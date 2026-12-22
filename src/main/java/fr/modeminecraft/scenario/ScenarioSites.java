@@ -26,7 +26,12 @@ public final class ScenarioSites {
         GENERAL_BUNKER(1, -4, -1, -5, 1, 1, new int[]{4, -6, 4}, new int[]{7, -6, 3}, Grade.GENERAL),
         OFFICERS_PARKING(2, -4, -2, -4, 2, 1, null, null, Grade.LIEUTENANT),
         SHOOTING_RANGE(2, -3, 1, -5, 2, 1, null, null, Grade.SOLDIER),
-        PRISON(2, -2, 1, -8, 2, 2, null, null, Grade.SOLDIER);
+        PRISON(2, -2, 1, -8, 2, 2, null, null, Grade.SOLDIER),
+        // bâtiments des quêtes (ajoutés en fin de liste)
+        MISSION_HQ(-2, -1, -2, -2, 1, 1, null, null, Grade.SOLDIER),
+        BRIEFING_ROOM(-1, -1, -1, -2, 1, 1, null, null, Grade.SOLDIER),
+        INTEL_OFFICE(0, -1, -2, -1, 1, 1, null, null, Grade.SOLDIER),
+        MONUMENT(-1, 0, -1, -1, 1, 1, null, null, Grade.SOLDIER);
 
         public final int usX, usZ, sovX, sovZ, w, h;
         public final int[] bed, locker;

@@ -131,6 +131,9 @@ public final class Missions {
         if (m.kind == Kind.MAIN && done(p, m)) {
             return "done";
         }
+        if (Story.locked(p, m)) {
+            return "locked_story";
+        }
         if (m == Mission.FINAL_STRIKE && (!done(p, Mission.COMPONENTS) || !flag(p, "sead"))) {
             return "locked_final";
         }
@@ -540,6 +543,7 @@ public final class Missions {
         p.level().playSound(null, p.blockPosition(), SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.PLAYERS, 1f, 1f);
         Reputation.add(p, m.reputation, "mission.modeminecraft." + m.id());
         Briefings.radio(p, "done." + m.id());
+        Story.advance(p);
         dirty(p);
         if (m == Mission.FINAL_STRIKE) {
             Victory.win(p);

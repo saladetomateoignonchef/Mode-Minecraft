@@ -92,6 +92,9 @@ public final class ModItems {
             fr.modeminecraft.scenario.GadgetItem.Kind.BRIEFCASE, new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)));
     public static final DeferredItem<Item> ZIP_TIES = ITEMS.register("zip_ties", () -> new fr.modeminecraft.scenario.GadgetItem(
             fr.modeminecraft.scenario.GadgetItem.Kind.ZIP_TIES, new Item.Properties().stacksTo(16)));
+    /** Livre de quêtes remis à l'engagement. */
+    public static final DeferredItem<Item> QUEST_BOOK = ITEMS.register("quest_book",
+            () -> new fr.modeminecraft.scenario.QuestBookItem(new Item.Properties().stacksTo(1)));
     /** Carte tactique de toutes les bases (vendue par l'armurier). */
     public static final DeferredItem<Item> STRATEGIC_BASES_MAP = ITEMS.register("strategic_bases_map",
             () -> new fr.modeminecraft.scenario.StrategicMapItem(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));

@@ -23,6 +23,8 @@ public class JournalScreen extends Screen {
         clearWidgets();
         var list = ScenarioClientState.missions.getList("Active", Tag.TAG_COMPOUND);
         count = list.size();
+        addRenderableWidget(Button.builder(Component.translatable("gui.modeminecraft.book.title"), b -> QuestBookScreen.open())
+                .bounds(width / 2 - 70, height - 52, 140, 18).build());
         int x = width / 2 - 180, y = 40;
         for (int i = 0; i < list.size(); i++) {
             CompoundTag e = list.getCompound(i);

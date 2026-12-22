@@ -766,10 +766,12 @@ final class CityGenRegions {
     // NEIGE A : cité soviétique (khrouchtchevkas, gare enneigée, usine sidérurgique, place à la statue)
     // =====================================================================================================
     private static void soviet(B b, CityLayout layout, String type, int dx, int dz, int rad, double h) {
+        var scenarioSite = fr.modeminecraft.scenario.ScenarioSites.byPlot(type);
+        if (scenarioSite != null) {
+            ScenarioBuildings.build(b, scenarioSite, fr.modeminecraft.scenario.Side.SOVIET);   // bâtiments du scénario
+            return;
+        }
         switch (type) {
-            case "dormitory", "recruitment", "armory", "canteen", "infirmary", "corporal_barracks", "nco_quarters", "officer_pavilion",
-                 "officers_club", "war_room", "command_residence", "general_bunker", "officers_parking", "shooting_range", "prison" ->
-                    ScenarioBuildings.build(b, fr.modeminecraft.scenario.ScenarioSites.byPlot(type), fr.modeminecraft.scenario.Side.SOVIET);
             case "road" -> {
                 b.ground(0, 0, 15, 15, Blocks.GRAY_CONCRETE.defaultBlockState(), Blocks.STONE.defaultBlockState(), 10);
                 if ((Math.abs(dx) == rad || Math.abs(dz) == rad) && h > 0.6) {

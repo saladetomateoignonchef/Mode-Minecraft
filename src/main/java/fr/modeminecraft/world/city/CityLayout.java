@@ -48,7 +48,8 @@ public final class CityLayout {
         }
         int[] a = site.anchor(side);
         int below = site == fr.modeminecraft.scenario.ScenarioSites.Site.GENERAL_BUNKER ? 10 : 2;
-        return new Plot(site.plot(), 14, below, a[0], a[1], site.w, site.h);
+        int above = site == fr.modeminecraft.scenario.ScenarioSites.Site.MONUMENT ? 22 : 14;
+        return new Plot(site.plot(), above, below, a[0], a[1], site.w, site.h);
     }
 
     private static Plot multi(String type, int above, int ax, int az, int w, int h) {

@@ -63,6 +63,11 @@ public class OperationsBoardScreen extends Screen {
         py += 12;
         g.drawString(font, Component.translatable("gui.modeminecraft.ops.reward", selected.reputation), px, py, 0xFF80FF80);
         py += 12;
+        int ch = fr.modeminecraft.scenario.Story.chapterOf(selected);
+        if (ch > 0) {
+            g.drawString(font, Component.translatable("story.modeminecraft.chapter", ch), px, py, 0xFFFFC060);
+            py += 12;
+        }
         for (var line : font.split(Component.translatable("mission.modeminecraft." + selected.id() + ".desc"), pw - 8)) {
             if (py > height - 70) {
                 break;
