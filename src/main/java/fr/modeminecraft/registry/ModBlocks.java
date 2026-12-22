@@ -94,6 +94,8 @@ public final class ModBlocks {
     public static final DeferredBlock<Block> TRAFFIC_LIGHT = BLOCKS.register("traffic_light",
             () -> new fr.modeminecraft.block.city.TrafficLightBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties.of()
                     .mapColor(net.minecraft.world.level.material.MapColor.COLOR_BLACK).strength(3f).noOcclusion().lightLevel(s -> 7)));
+    public static final DeferredBlock<Block> ROTATING_RADAR = BLOCKS.register("rotating_radar",
+            () -> new fr.modeminecraft.block.city.RotatingRadarBlock(steel().noOcclusion()));
     public static final DeferredBlock<Block> FIRE_HYDRANT = BLOCKS.register("fire_hydrant",
             () -> new fr.modeminecraft.block.city.BreakableDecoBlock(fr.modeminecraft.block.city.BreakableDecoBlock.Kind.HYDRANT,
                     net.minecraft.world.level.block.state.BlockBehaviour.Properties.of().mapColor(net.minecraft.world.level.material.MapColor.COLOR_RED)

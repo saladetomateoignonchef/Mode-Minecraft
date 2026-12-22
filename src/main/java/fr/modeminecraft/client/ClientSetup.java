@@ -63,6 +63,7 @@ public final class ClientSetup {
     @SubscribeEvent
     public static void registerLayers(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(PigeonRenderer.LAYER, PigeonRenderer::layer);
+        event.registerLayerDefinition(RotatingRadarRenderer.LAYER, RotatingRadarRenderer::definition);
         for (ProjectileRenderer.Model m : ProjectileRenderer.Model.values()) {
             event.registerLayerDefinition(m.layer(), () -> ProjectileRenderer.definition(m));
         }
@@ -76,6 +77,7 @@ public final class ClientSetup {
         event.registerBlockEntityRenderer(fr.modeminecraft.registry.ModBlockEntities.WEAPON_RACK.get(), WeaponRackRenderer::new);
         event.registerBlockEntityRenderer(fr.modeminecraft.registry.ModBlockEntities.TROPHY_RACK.get(), TrophyRackRenderer::new);
         event.registerBlockEntityRenderer(fr.modeminecraft.registry.ModBlockEntities.TRAFFIC_LIGHT.get(), TrafficLightRenderer::new);
+        event.registerBlockEntityRenderer(fr.modeminecraft.registry.ModBlockEntities.ROTATING_RADAR.get(), RotatingRadarRenderer::new);
         event.registerBlockEntityRenderer(fr.modeminecraft.registry.ModBlockEntities.JAIL_DOOR.get(), JailDoorRenderer::new);
         event.registerBlockEntityRenderer(fr.modeminecraft.registry.ModBlockEntities.WALL_CLOCK.get(), WallClockRenderer::new);
         event.registerEntityRenderer(ModEntities.BULLET.get(), BulletRenderer::new);

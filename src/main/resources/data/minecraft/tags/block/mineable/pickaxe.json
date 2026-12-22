@@ -15,6 +15,7 @@
     "modeminecraft:deepslate_uranium_ore",
     "modeminecraft:uranium_centrifuge",
     "modeminecraft:kerosene_tank",
-    "modeminecraft:aviation_ammo_crate"
+    "modeminecraft:aviation_ammo_crate",
+    "modeminecraft:rotating_radar"
   ]
 }

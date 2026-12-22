@@ -193,6 +193,10 @@ public final class ScenarioBuildings {
             case BRIEFING_ROOM -> StoryBuildings.briefing(b, side);
             case INTEL_OFFICE -> StoryBuildings.intel(b, side);
             case MONUMENT -> StoryBuildings.monument(b, side);
+            case REPAIR_HANGAR -> LogisticsBuildings.hangar(b, side);
+            case FUEL_DEPOT -> LogisticsBuildings.fuelDepot(b, side);
+            case MILITARY_STATION -> LogisticsBuildings.station(b, side);
+            case RADAR_STATION -> LogisticsBuildings.radar(b, side);
         }
     }
 

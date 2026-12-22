@@ -93,6 +93,12 @@ public class MesaTrainCarEntity extends Entity {
     private boolean whistled;
     private boolean pendingOpen;
 
+    /** Convoi de ravitaillement d'une gare militaire : il roule sur la voie de la gare, sans ligne entre villes. */
+    private boolean siding, leaving, delivered;
+    private double nose, from, stop;
+    private int dwell;
+    private UUID caller;
+
     public MesaTrainCarEntity(EntityType<? extends MesaTrainCarEntity> type, Level level) {
         super(type, level);
         noCulling = true;
@@ -291,7 +297,7 @@ public class MesaTrainCarEntity extends Entity {
         if (level().isClientSide) {
             return InteractionResult.SUCCESS;
         }
-        if (isFreight() || kind() == TGV_REAR) {
+        if (siding || isFreight() || kind() == TGV_REAR) {
             player.displayClientMessage(Component.translatable("message.modeminecraft.train.freight"), true);
             return InteractionResult.CONSUME;
         }
@@ -366,6 +372,10 @@ public class MesaTrainCarEntity extends Entity {
         if (!isLoco()) {
             return;                                             // la locomotive place les wagons
         }
+        if (siding) {
+            sidingTick(sl);
+            return;
+        }
         CityPlanner.Env env = CityPlanner.Env.of(sl);
         if (!planned) {
             planNext(env, true);
@@ -424,6 +434,68 @@ public class MesaTrainCarEntity extends Entity {
             TrainStaff.tick(this, cars);
         }
         if (Math.abs(speed) > 0.02f && tickCount % 24 == 0) {
+            sl.playSound(null, getX(), getY(), getZ(), SoundEvents.MINECART_RIDING, SoundSource.NEUTRAL, 0.9f, 0.5f);
+        }
+    }
+
+    /** Locomotive, wagon-citerne et porte-conteneurs qui entrent en gare par l'ouest (nez à l'abscisse x). */
+    public static void spawnSupply(ServerLevel level, double x, double y, double z, double stopX, UUID caller) {
+        UUID id = UUID.randomUUID();
+        int[] kinds = {LOCOMOTIVE, TANK, CONTAINER};
+        for (int i = 0; i < kinds.length; i++) {
+            MesaTrainCarEntity c = create(level, kinds[i], id, i);
+            c.siding = true;
+            c.wagonCount = kinds.length - 1;
+            c.nose = x;
+            c.from = x;
+            c.stop = stopX;
+            c.caller = caller;
+            c.moveTo(x - offset(i), y + 0.0625, z, -90, 0);
+            level.addFreshEntity(c);
+        }
+    }
+
+    private static double offset(int index) {
+        return index == 0 ? LOCO_HALF : 9.8 + 5.2 + (index - 1) * WAGON_LEN;
+    }
+
+    private void sidingTick(ServerLevel sl) {
+        List<MesaTrainCarEntity> cars = trainCars();
+        if (cars.size() < expectedCars()) {
+            return;
+        }
+        if (!leaving && nose < stop) {                                  // arrivée : ralentit en approchant
+            speed = (float) Math.max(0.03, Math.min(0.2, (stop - nose) * 0.03));
+            nose = Math.min(stop, nose + speed);
+            if (tickCount == 20) {
+                whistle(sl);
+            }
+        } else if (!leaving) {
+            speed = 0;
+            if (!delivered) {
+                delivered = true;
+                whistle(sl);
+                fr.modeminecraft.scenario.BaseFacilities.delivered(sl, caller, position());
+            }
+            if (++dwell >= 600) {
+                leaving = true;
+                whistle(sl);
+            }
+        } else {                                                        // départ en marche arrière
+            speed = (float) Math.min(0.2, speed + 0.004);
+            nose -= speed;
+            if (nose <= from) {
+                cars.forEach(Entity::discard);
+                return;
+            }
+        }
+        for (MesaTrainCarEntity c : cars) {
+            c.setPos(nose - offset(c.index), getY(), getZ());
+            c.setYRot(-90);
+            c.nose = nose;
+            c.entityData.set(SPEED, speed);
+        }
+        if (speed > 0.02f && tickCount % 24 == 0) {
             sl.playSound(null, getX(), getY(), getZ(), SoundEvents.MINECART_RIDING, SoundSource.NEUTRAL, 0.9f, 0.5f);
         }
     }
@@ -688,6 +760,14 @@ public class MesaTrainCarEntity extends Entity {
         }
         index = tag.getInt("Index");
         wagonCount = tag.contains("Wagons") ? tag.getInt("Wagons") : 2;
+        siding = tag.getBoolean("Siding");
+        leaving = tag.getBoolean("Leaving");
+        delivered = tag.getBoolean("Delivered");
+        nose = tag.getDouble("Nose");
+        from = tag.getDouble("From");
+        stop = tag.getDouble("Stop");
+        dwell = tag.getInt("Dwell");
+        caller = tag.hasUUID("Caller") ? tag.getUUID("Caller") : null;
         curRx = tag.getInt("CurRx");
         curRz = tag.getInt("CurRz");
         dstRx = tag.getInt("DstRx");
@@ -713,6 +793,18 @@ public class MesaTrainCarEntity extends Entity {
         tag.putUUID("Train", trainId);
         tag.putInt("Index", index);
         tag.putInt("Wagons", wagonCount);
+        if (siding) {
+            tag.putBoolean("Siding", true);
+            tag.putBoolean("Leaving", leaving);
+            tag.putBoolean("Delivered", delivered);
+            tag.putDouble("Nose", nose);
+            tag.putDouble("From", from);
+            tag.putDouble("Stop", stop);
+            tag.putInt("Dwell", dwell);
+            if (caller != null) {
+                tag.putUUID("Caller", caller);
+            }
+        }
         tag.putInt("CurRx", curRx);
         tag.putInt("CurRz", curRz);
         tag.putInt("DstRx", dstRx);

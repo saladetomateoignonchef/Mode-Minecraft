@@ -48,7 +48,7 @@ public final class CityLayout {
         }
         int[] a = site.anchor(side);
         int below = site == fr.modeminecraft.scenario.ScenarioSites.Site.GENERAL_BUNKER ? 10 : 2;
-        int above = site == fr.modeminecraft.scenario.ScenarioSites.Site.MONUMENT ? 22 : 14;
+        int above = site == fr.modeminecraft.scenario.ScenarioSites.Site.MONUMENT || site == fr.modeminecraft.scenario.ScenarioSites.Site.RADAR_STATION ? 24 : 14;
         return new Plot(site.plot(), above, below, a[0], a[1], site.w, site.h);
     }
 
