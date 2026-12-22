@@ -37,6 +37,9 @@ public final class QuestGivers {
     /** Postes dans le Centre de commandement (repère du bâtiment) : les trois guichets, puis l'officier des tâches. */
     private static final int[][] RECRUITER_POSTS = {{15, 0, 5}, {7, 0, 5}, {23, 0, 5}};
     private static final int[] OFFICER_POST = {12, 0, 20};
+    /** Bureaux du quartier général des missions (mondes où il est construit). */
+    private static final int[] HQ_OFFICER = {4, 0, 4}, HQ_RECRUITER = {11, 0, 4}, HQ_MARK = {7, -1, 7};
+    private static final Map<Long, Boolean> HQ = new HashMap<>();
 
     private static final Map<UUID, CompoundTag> SENT = new HashMap<>();
     private static final Map<String, Integer> MISSING = new HashMap<>();
@@ -61,6 +64,44 @@ public final class QuestGivers {
         return ScenarioSites.at(c, side, ScenarioSites.Site.RECRUITMENT, local);
     }
 
+    private static BlockPos hqPost(CityPlanner.City c, Side side, int[] local) {
+        return ScenarioSites.at(c, side, ScenarioSites.Site.MISSION_HQ, local);
+    }
+
+    /** Le quartier général existe-t-il dans ce monde (les bases déjà explorées avant la mise à jour n'en ont pas) ? */
+    private static boolean hasHq(ServerLevel level, CityPlanner.City c, Side side) {
+        // lu une fois par base (le chunk est chargé au besoin) : le repère ne change plus ensuite
+        return HQ.computeIfAbsent(c.center().toLong(),
+                k -> level.getBlockState(hqPost(c, side, HQ_MARK)).is(net.minecraft.world.level.block.Blocks.LODESTONE));
+    }
+
+    @SubscribeEvent
+    public static void onServerStopped(net.neoforged.neoforge.event.server.ServerStoppedEvent event) {
+        HQ.clear();                                                   // un autre monde peut avoir une base au même endroit
+        SENT.clear();
+        MISSING.clear();
+    }
+
+    private static BlockPos officerPost(ServerLevel level, CityPlanner.City c, Side side) {
+        return hasHq(level, c, side) ? hqPost(c, side, HQ_OFFICER) : post(c, side, OFFICER_POST);
+    }
+
+    private static BlockPos recruiterPost(ServerLevel level, CityPlanner.City c, Side side) {
+        return hasHq(level, c, side) ? hqPost(c, side, HQ_RECRUITER) : post(c, side, RECRUITER_POSTS[0]);
+    }
+
+    /** Chaque engagé reçoit une fois le livre de quêtes. */
+    private static void giveBook(ServerPlayer p) {
+        CompoundTag x = Scenario.record(p).extra;
+        if (!x.getBoolean("Book")) {
+            x.putBoolean("Book", true);
+            Missions.give(p, new net.minecraft.world.item.ItemStack(fr.modeminecraft.registry.ModItems.QUEST_BOOK.get()));
+            p.sendSystemMessage(Component.translatable("message.modeminecraft.quest_book.received").withStyle(net.minecraft.ChatFormatting.GOLD));
+            Story.brief(p);
+            ScenarioData.get(p.serverLevel()).setDirty();
+        }
+    }
+
     // ------------------------------------------------------------------ surveillance des postes et suivi des quêtes
     @SubscribeEvent
     public static void onTick(ServerTickEvent.Post event) {
@@ -75,6 +116,7 @@ public final class QuestGivers {
             if (c == null || p.serverLevel() != level) {
                 continue;
             }
+            giveBook(p);
             if (time % 100 == 11) {
                 ensurePosts(level, c, side);
             }
@@ -93,7 +135,10 @@ public final class QuestGivers {
         for (int i = 0; i < RECRUITER_POSTS.length; i++) {
             ensure(level, c, side, "recruiter" + i, post(c, side, RECRUITER_POSTS[i]), false);
         }
-        ensure(level, c, side, "officer", post(c, side, OFFICER_POST), true);
+        ensure(level, c, side, "officer", officerPost(level, c, side), true);
+        if (hasHq(level, c, side)) {
+            ensure(level, c, side, "recruiter_hq", hqPost(c, side, HQ_RECRUITER), false);
+        }
     }
 
     private static void ensure(ServerLevel level, CityPlanner.City c, Side side, String name, BlockPos post, boolean officer) {
@@ -181,7 +226,7 @@ public final class QuestGivers {
         }
         ServerLevel level = p.server.overworld();
         String r = recruiterMark(p), t = officerMark(p);
-        BlockPos rPost = post(c, side, RECRUITER_POSTS[0]), tPost = post(c, side, OFFICER_POST);
+        BlockPos rPost = recruiterPost(level, c, side), tPost = officerPost(level, c, side);
         ListTag npcs = new ListTag();
         for (HumanBotEntity b : level.getEntitiesOfClass(HumanBotEntity.class, baseBox(c), x -> x.isAlive() && x.faction() == side.ally && questGiver(x))) {
             String mark = isOfficer(b) ? t : r;
@@ -195,8 +240,9 @@ public final class QuestGivers {
         out.put("Npcs", npcs);
         // guidage : d'abord une quête à rendre ; sinon une quête disponible quand le joueur n'a rien en cours
         boolean idle = Missions.active(p).isEmpty();
-        boolean officer = t.equals("?") || idle && t.equals("!") && r.isEmpty();
-        boolean recruiter = !t.equals("?") && (r.equals("?") || idle && r.equals("!"));
+        boolean first = Story.current(p) == 1;                       // premier chapitre : commencer par une tâche
+        boolean officer = t.equals("?") || idle && t.equals("!") && (r.isEmpty() || first && !r.equals("?"));
+        boolean recruiter = !officer && (r.equals("?") || idle && r.equals("!"));
         if (officer || recruiter) {
             out.put("Pos", NbtUtils.writeBlockPos(officer ? tPost : rPost));
             out.putString("Mark", officer ? t : r);

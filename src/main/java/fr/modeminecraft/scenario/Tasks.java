@@ -154,6 +154,7 @@ public final class Tasks {
         Scenario.record(p).extra.putInt("TaskIndex", Scenario.record(p).extra.getInt("TaskIndex") + 1);
         p.sendSystemMessage(Component.translatable("message.modeminecraft.task.done", bot.getName()).withStyle(ChatFormatting.GREEN));
         Reputation.add(p, e.getInt("Rep"), "rep.modeminecraft.task");
+        Story.advance(p);
         MissionNet.sync(p);
     }
 

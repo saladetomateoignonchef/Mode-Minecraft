@@ -28,6 +28,7 @@ public final class MissionNet {
         t.put("Avail", avail);
         t.put("Enemy", EnemyNuke.hud(p));
         t.putLong("Jam", Math.max(0, Gadgets.jamEnd(p.getUUID()) - p.level().getGameTime()));
+        t.putInt("Chapter", Story.current(p));
         CompoundTag quest = QuestGivers.state(p);
         t.put("Quest", quest);
         QuestGivers.sent(p, quest.copy());

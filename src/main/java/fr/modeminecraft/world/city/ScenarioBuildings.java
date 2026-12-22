@@ -189,6 +189,10 @@ public final class ScenarioBuildings {
             case OFFICERS_PARKING -> parking(b, side);
             case SHOOTING_RANGE -> range(b, side);
             case PRISON -> PrisonBuilder.prison(b, side);
+            case MISSION_HQ -> StoryBuildings.hq(b, side);
+            case BRIEFING_ROOM -> StoryBuildings.briefing(b, side);
+            case INTEL_OFFICE -> StoryBuildings.intel(b, side);
+            case MONUMENT -> StoryBuildings.monument(b, side);
         }
     }
 
