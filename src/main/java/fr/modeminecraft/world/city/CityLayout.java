@@ -109,19 +109,52 @@ public final class CityLayout {
     private record Weighted(String type, int above, double weight) {}
 
     private static final Weighted[] DESERT_POOL = {
-            new Weighted("riad", 14, 0.30), new Weighted("riad_tall", 24, 0.16), new Weighted("oasis", 10, 0.14),
-            new Weighted("market_hall", 10, 0.14), new Weighted("worksite", 14, 0.12), new Weighted("square", 10, 0.14)};
+            new Weighted("riad", 14, 0.22), new Weighted("riad_tall", 24, 0.12), new Weighted("oasis", 10, 0.09),
+            new Weighted("market_hall", 10, 0.08), new Weighted("worksite", 14, 0.06), new Weighted("square", 10, 0.08),
+            new Weighted("dome_house", 16, 0.14), new Weighted("ksar", 18, 0.09), new Weighted("mosque", 30, 0.06),
+            new Weighted("stepped", 16, 0.14), new Weighted("caravanserai", 12, 0.07)};
     private static final Weighted[] COMMERCE_POOL = {
-            new Weighted("office", 28, 0.20), new Weighted("supermarket", 10, 0.10), new Weighted("cafe", 10, 0.12),
-            new Weighted("shop", 10, 0.14), new Weighted("plaza", 10, 0.08), new Weighted("apartment", 22, 0.18),
-            new Weighted("parking", 8, 0.08), new Weighted("market", 8, 0.06), new Weighted("pocket_park", 10, 0.04)};
+            new Weighted("office", 28, 0.12), new Weighted("supermarket", 10, 0.07), new Weighted("cafe", 10, 0.08),
+            new Weighted("shop", 10, 0.09), new Weighted("plaza", 10, 0.06), new Weighted("apartment", 22, 0.10),
+            new Weighted("parking", 8, 0.05), new Weighted("market", 8, 0.04), new Weighted("pocket_park", 10, 0.04),
+            new Weighted("glass_round", 34, 0.08), new Weighted("artdeco", 44, 0.07), new Weighted("loft", 28, 0.07),
+            new Weighted("cinema", 16, 0.04), new Weighted("diner", 16, 0.05), new Weighted("firehouse", 20, 0.03),
+            new Weighted("library", 18, 0.03), new Weighted("terraces", 28, 0.06)};
     private static final Weighted[] RESIDENTIAL_POOL = {
-            new Weighted("house", 12, 0.30), new Weighted("apartment", 22, 0.20), new Weighted("gas_station", 10, 0.06),
-            new Weighted("plaza", 10, 0.08), new Weighted("shop", 12, 0.08), new Weighted("cafe", 12, 0.06),
-            new Weighted("pocket_park", 10, 0.10), new Weighted("parking", 8, 0.06), new Weighted("market", 8, 0.06)};
+            new Weighted("house", 12, 0.16), new Weighted("apartment", 22, 0.10), new Weighted("gas_station", 10, 0.04),
+            new Weighted("plaza", 10, 0.05), new Weighted("shop", 12, 0.05), new Weighted("cafe", 12, 0.04),
+            new Weighted("pocket_park", 10, 0.07), new Weighted("parking", 8, 0.04), new Weighted("market", 8, 0.04),
+            new Weighted("brownstone", 20, 0.12), new Weighted("villa", 14, 0.09), new Weighted("cottage", 14, 0.14),
+            new Weighted("terraces", 28, 0.06), new Weighted("church", 28, 0.04), new Weighted("library", 18, 0.03),
+            new Weighted("diner", 16, 0.04), new Weighted("firehouse", 20, 0.02)};
     private static final Weighted[] INDUSTRIAL_POOL = {
-            new Weighted("warehouse", 18, 0.40), new Weighted("factory_m", 18, 0.26), new Weighted("gas_station", 10, 0.14),
-            new Weighted("water_tower", 24, 0.10), new Weighted("parking", 8, 0.10)};
+            new Weighted("warehouse", 18, 0.34), new Weighted("factory_m", 18, 0.22), new Weighted("gas_station", 10, 0.12),
+            new Weighted("water_tower", 24, 0.09), new Weighted("parking", 8, 0.08), new Weighted("loft", 28, 0.15)};
+    private static final Weighted[] SOVIET_POOL = {
+            new Weighted("khrushchyovka", 24, 0.20), new Weighted("soviet_stalinka", 30, 0.14), new Weighted("soviet_tower", 40, 0.12),
+            new Weighted("soviet_brick", 24, 0.14), new Weighted("soviet_izba", 16, 0.12), new Weighted("soviet_culture", 20, 0.05),
+            new Weighted("soviet_shop", 12, 0.09), new Weighted("soviet_school", 16, 0.06), new Weighted("soviet_yard", 12, 0.08)};
+    private static final Weighted[] BASE_POOL = {
+            new Weighted("barracks", 14, 0.12), new Weighted("barracks_quonset", 12, 0.12), new Weighted("barracks_tents", 10, 0.09),
+            new Weighted("barracks_containers", 12, 0.10), new Weighted("barracks_block", 16, 0.10), new Weighted("tanks", 14, 0.06),
+            new Weighted("motorpool", 10, 0.09), new Weighted("training", 10, 0.08), new Weighted("helipad", 10, 0.05),
+            new Weighted("ammo_igloos", 10, 0.07), new Weighted("sports", 10, 0.05), new Weighted("antenna_farm", 20, 0.04),
+            new Weighted("mess_tent", 10, 0.06)};
+    private static final Weighted[][] POOLS = {DESERT_POOL, COMMERCE_POOL, RESIDENTIAL_POOL, INDUSTRIAL_POOL, SOVIET_POOL, BASE_POOL};
+
+    /** Couleurs et matériaux dominants de la ville (les styles choisissent leur palette à partir de ce nombre). */
+    public int theme() {
+        return (int) (hash(0, 0, 91) * 1000);
+    }
+
+    /** Chaque ville a ses préférences : les poids des styles sont multipliés par un coefficient propre à la ville. */
+    private Weighted[] tuned(Weighted[] pool) {
+        Weighted[] out = new Weighted[pool.length];
+        for (int i = 0; i < pool.length; i++) {
+            out[i] = new Weighted(pool[i].type(), pool[i].above(), pool[i].weight() * (0.25 + 1.75 * hash(i, pool.length, 92)));
+        }
+        return out;
+    }
 
     private String[] kinds;                                        // type final de chaque parcelle de remplissage (voir diversify)
 
@@ -136,6 +169,8 @@ public final class CityLayout {
                 case "house", "apartment", "gas_station", "shop", "cafe", "supermarket", "office", "plaza", "warehouse", "factory_m" -> true;
                 default -> false;
             };
+            case "soviet" -> p.type().equals("khrushchyovka");
+            case "base" -> p.type().equals("barracks") || p.type().equals("tanks");
             default -> false;
         };
     }
@@ -143,6 +178,12 @@ public final class CityLayout {
     private Weighted[] pool(int dx, int dz) {
         if (variant.equals("desert")) {
             return DESERT_POOL;
+        }
+        if (variant.equals("soviet")) {
+            return SOVIET_POOL;
+        }
+        if (variant.equals("base")) {
+            return BASE_POOL;
         }
         if (dx >= 7 && dz <= -7) {
             return INDUSTRIAL_POOL;
@@ -161,12 +202,12 @@ public final class CityLayout {
             for (int z = -rad; z <= rad; z++) {
                 for (int x = -rad; x <= rad; x++) {
                     Plot raw = rawPlot(x, z);
-                    if (!filler(raw) || outside(x, z)) {
+                    if (!filler(raw) || organic() && outside(x, z)) {
                         continue;
                     }
                     String west = x > -rad ? k[(z + rad) * n + (x - 1 + rad)] : null;
                     String north = z > -rad ? k[(z - 1 + rad) * n + (x + rad)] : null;
-                    Weighted[] pool = pool(x, z);
+                    Weighted[] pool = tuned(pool(x, z));
                     String pick = null;
                     for (int attempt = 0; attempt < 8 && pick == null; attempt++) {
                         double r = hash(x, z, 60 + attempt), acc = 0;
@@ -208,16 +249,16 @@ public final class CityLayout {
     /** Parcelle d'une ville : plan de base, contour irrégulier et quartiers variés. */
     public Plot plot(int dx, int dz) {
         Plot p = rawPlot(dx, dz);
-        if (p == null || !organic() || Math.abs(dx) > rad || Math.abs(dz) > rad) {
+        if (p == null || Math.abs(dx) > rad || Math.abs(dz) > rad) {
             return p;                                              // hors du plan (voisines interrogées par les bâtiments)
         }
-        if (shapeable(p) && outside(p.ax(), p.az())) {
+        if (organic() && shapeable(p) && outside(p.ax(), p.az())) {
             return null;
         }
         if (filler(p)) {
             String type = kinds()[(dz + rad) * (2 * rad + 1) + (dx + rad)];
             if (type != null && !type.equals(p.type())) {
-                for (Weighted[] pool : new Weighted[][]{DESERT_POOL, COMMERCE_POOL, RESIDENTIAL_POOL, INDUSTRIAL_POOL}) {
+                for (Weighted[] pool : POOLS) {
                     for (Weighted w : pool) {
                         if (w.type().equals(type)) {
                             return Plot.of(type, w.above(), dx, dz);

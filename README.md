@@ -586,6 +586,15 @@ Des **villes générées** apparaissent selon le biome (un centre de ville par r
 - **Maxim M1910** sur affût Sokolov (tourelle refroidie à l'eau, bande de 7,62x54R) sur les tours du palais du désert.
 - Œufs d'apparition de chaque faction (et d'une escouade complète) dans l'onglet créatif.
 
+#### Styles de bâtiments
+
+Chaque ville a sa palette et ses styles dominants, et deux parcelles voisines n'ont pas le même style (zones pas encore explorées).
+
+- **Ville soviétique** : khrouchtchevka, immeuble stalinien à flèche, tour à loggias, immeuble de brique, izbas en bois, maison de la culture, magasins d'État, école, cour avec garages.
+- **Métropole** : maisons de ville, maisons mitoyennes, villa à piscine, pavillon, lofts, immeubles en gradins, tours de verre rondes, gratte-ciel art déco, église, caserne de pompiers, bibliothèque, cinéma, diner.
+- **Cité du désert** (grès, blanche et bleue, rouge ou ocre) : riads, maisons à coupole, ksar à tours, mosquées à minaret, maisons en gradins, caravansérails.
+- **Base américaine** : baraques, hangars demi-cylindriques, camp de tentes, conteneurs, bloc en béton, parc auto, parcours du combattant, héliport, soutes à munitions, terrain de sport, champ d'antennes, tente réfectoire.
+
 ### Faucons Blancs, nuit et Chefs de Faction
 
 ![Chefs de faction](docs/images/chefs.png)

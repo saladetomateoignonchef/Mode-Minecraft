@@ -26,8 +26,7 @@ final class CityGenRegions {
                     case "square" -> DesertDistricts.square(b, h);
                     case "palace" -> palace(b);
                     case "souk" -> souk(b);
-                    default -> {
-                    }
+                    default -> DesertStyles.build(b, plot.type(), layout.theme(), h);
                 }
             }
             case "rebels" -> {
@@ -36,7 +35,7 @@ final class CityGenRegions {
                     default -> rebelCamp(b, h);
                 }
             }
-            case "base" -> militaryBase(b, plot.type(), dx, dz, rad, h);
+            case "base" -> militaryBase(b, layout, plot.type(), dx, dz, rad, h);
             case "soviet" -> soviet(b, layout, plot.type(), dx, dz, rad, h);
             case "polar" -> polar(b, layout, plot.type(), dx, dz, h);
             default -> CityGenRegions2.build(b, layout, plot, variant, dx, dz, rad);
@@ -95,7 +94,7 @@ final class CityGenRegions {
 
     /** Riad : maison à patio, toit-terrasse (passerelles vers les voisins pour le parkour). */
     private static void riad(B b, CityLayout layout, int dx, int dz, double h) {
-        Block wall = h < 0.33 ? Blocks.SMOOTH_SANDSTONE : h < 0.66 ? Blocks.WHITE_TERRACOTTA : Blocks.ORANGE_TERRACOTTA;
+        Block wall = DesertStyles.wall(layout.theme(), h);
         b.ground(0, 0, 15, 15, Blocks.SMOOTH_SANDSTONE.defaultBlockState(), Blocks.SANDSTONE.defaultBlockState(), 16);
         int x0 = 2, z0 = 2, x1 = 13, z1 = 13;
         for (int f = 0; f < 2; f++) {
@@ -475,7 +474,7 @@ final class CityGenRegions {
     // =====================================================================================================
     // FORÊT B : base militaire secrète (double clôture, miradors, hangars, radar, bunker sur 3 niveaux)
     // =====================================================================================================
-    private static void militaryBase(B b, String type, int dx, int dz, int rad, double h) {
+    private static void militaryBase(B b, CityLayout layout, String type, int dx, int dz, int rad, double h) {
         var scenarioSite = fr.modeminecraft.scenario.ScenarioSites.byPlot(type);
         if (scenarioSite != null) {
             ScenarioBuildings.build(b, scenarioSite, fr.modeminecraft.scenario.Side.US);   // bâtiments du scénario
@@ -658,6 +657,9 @@ final class CityGenRegions {
             }
             case "bunker" -> bunker(b);
             default -> {
+                if (BaseStyles.build(b, type, layout.theme(), layout.hash(dx, dz, 25))) {
+                    return;
+                }
                 if (h < 0.5) {
                     Deco.czechHedgehog(b, 8, 0, 8);
                 }
@@ -800,7 +802,8 @@ final class CityGenRegions {
             }
             case "khrushchyovka" -> {
                 b.ground(0, 0, 15, 15, Blocks.SNOW_BLOCK.defaultBlockState(), Blocks.STONE.defaultBlockState(), 24);
-                Block panel = h < 0.5 ? Blocks.LIGHT_GRAY_CONCRETE : Blocks.GRAY_CONCRETE;
+                Block panel = Arch.pick(new Block[]{Blocks.LIGHT_GRAY_CONCRETE, Blocks.GRAY_CONCRETE, Blocks.WHITE_TERRACOTTA, Blocks.LIGHT_GRAY_CONCRETE,
+                        Blocks.CYAN_TERRACOTTA}, layout.theme(), layout.hash(dx, dz, 26));
                 for (int f = 0; f < 5; f++) {
                     int y = f * 4;
                     b.fill(1, y, 3, 14, y, 12, Blocks.SMOOTH_STONE);
@@ -911,6 +914,9 @@ final class CityGenRegions {
                 b.bot(12, 0, 21, Faction.CIVILIAN, BotRole.CONTRACTOR, 2);
             }
             default -> {
+                if (SovietStyles.build(b, type, layout.theme(), layout.hash(dx, dz, 27))) {
+                    return;
+                }
             }
         }
     }
