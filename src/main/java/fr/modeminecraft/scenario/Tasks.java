@@ -41,6 +41,28 @@ public final class Tasks {
         return POOL[Math.floorMod(bot.getUUID().hashCode(), POOL.length)];
     }
 
+    /** L'officier des tâches change de demande à chaque tâche rendue. */
+    private static Def offerFor(ServerPlayer p, HumanBotEntity bot) {
+        if (!QuestGivers.isOfficer(bot)) {
+            return forBot(bot);
+        }
+        int n = Scenario.record(p).extra.getInt("TaskIndex");
+        return POOL[Math.floorMod(p.getUUID().hashCode() + n * 5, POOL.length)];
+    }
+
+    /** La tâche du journal est remplie : elle peut être rendue. */
+    static boolean complete(ServerPlayer p, CompoundTag e) {
+        return e.getString("Kind").equals("deliver")
+                ? Missions.count(p, BuiltInRegistries.ITEM.get(ResourceLocation.parse(e.getString("Item")))) >= e.getInt("Goal")
+                : e.getInt("Progress") >= e.getInt("Goal");
+    }
+
+    /** Le soldat a lui-même confié la tâche en cours (tâches acceptées avant l'arrivée de l'officier). */
+    static boolean gaveCurrent(ServerPlayer p, HumanBotEntity bot) {
+        CompoundTag e = Missions.entry(p, "task");
+        return e != null && e.hasUUID("Giver") && e.getUUID("Giver").equals(bot.getUUID());
+    }
+
     static Item item(Def d) {
         return BuiltInRegistries.ITEM.get(ResourceLocation.parse(d.item()));
     }
@@ -56,39 +78,38 @@ public final class Tasks {
     }
 
     public static void interact(ServerPlayer p, HumanBotEntity bot) {
-        Def d = forBot(bot);
-        CompoundTag mine = null;
-        for (var t : Missions.active(p)) {
-            CompoundTag e = (CompoundTag) t;
-            if (e.getString("Id").equals("task") && e.hasUUID("Giver") && e.getUUID("Giver").equals(bot.getUUID())) {
-                mine = e;
-            }
-        }
-        if (mine != null) {
-            if (d.kind().equals("deliver")) {
-                if (Missions.count(p, item(d)) >= d.count()) {
-                    Missions.take(p, item(d), d.count());
-                    finish(p, mine, bot);
-                } else {
-                    p.displayClientMessage(Component.translatable("message.modeminecraft.task.missing", Missions.count(p, item(d)), d.count(),
-                            item(d).getDescription()).withStyle(ChatFormatting.YELLOW), true);
+        bot.getLookControl().setLookAt(p);
+        CompoundTag mine = Missions.entry(p, "task");
+        if (mine != null && (QuestGivers.isOfficer(bot) || gaveCurrent(p, bot))) {
+            // on rend la tâche telle qu'elle est inscrite au journal
+            Item wanted = BuiltInRegistries.ITEM.get(ResourceLocation.parse(mine.getString("Item")));
+            boolean deliver = mine.getString("Kind").equals("deliver");
+            if (complete(p, mine)) {
+                if (deliver) {
+                    Missions.take(p, wanted, mine.getInt("Goal"));
                 }
-            } else if (mine.getInt("Progress") >= d.count()) {
                 finish(p, mine, bot);
+            } else if (deliver) {
+                p.displayClientMessage(Component.translatable("message.modeminecraft.task.missing", Missions.count(p, wanted), mine.getInt("Goal"),
+                        wanted.getDescription()).withStyle(ChatFormatting.YELLOW), true);
             } else {
-                p.displayClientMessage(Component.translatable("message.modeminecraft.task.patrol_progress", mine.getInt("Progress"), d.count()), true);
+                p.displayClientMessage(Component.translatable("message.modeminecraft.task.patrol_progress", mine.getInt("Progress"), mine.getInt("Goal")), true);
             }
             return;
         }
+        if (mine != null) {
+            p.displayClientMessage(Component.translatable("message.modeminecraft.task.one_at_a_time"), true);
+            return;
+        }
+        Def d = offerFor(p, bot);
         long now = p.level().getGameTime();
+        if (Scenario.record(p).extra.getCompound("TaskCooldown").getLong(cooldownKey(bot)) > now) {
+            p.displayClientMessage(Component.translatable("message.modeminecraft.task.cooldown"), true);
+            return;                                                          // pas de nouvelle demande avant la fin du délai
+        }
         if (bot.getUUID().equals(OFFERED.get(p.getUUID())) && now - OFFER_TIME.getOrDefault(p.getUUID(), 0L) < 200) {
             if (Missions.active(p).size() >= Missions.MAX_ACTIVE) {
                 p.displayClientMessage(Component.translatable("message.modeminecraft.mission.unavailable.full").withStyle(ChatFormatting.RED), true);
-                return;
-            }
-            long cd = Scenario.record(p).extra.getCompound("TaskCooldown").getLong(bot.getUUID().toString());
-            if (cd > now) {
-                p.displayClientMessage(Component.translatable("message.modeminecraft.task.cooldown"), true);
                 return;
             }
             CompoundTag e = new CompoundTag();
@@ -120,11 +141,17 @@ public final class Tasks {
         bot.getLookControl().setLookAt(p);
     }
 
+    private static String cooldownKey(HumanBotEntity bot) {
+        return QuestGivers.isOfficer(bot) ? "officer" : bot.getUUID().toString();
+    }
+
     private static void finish(ServerPlayer p, CompoundTag e, HumanBotEntity bot) {
         Missions.active(p).remove(e);
         CompoundTag cd = Scenario.record(p).extra.getCompound("TaskCooldown");
-        cd.putLong(bot.getUUID().toString(), p.level().getGameTime() + 12000);   // nouvelle demande dans une demi-journée
+        // l'officier des tâches a vite une nouvelle demande ; un soldat, seulement une demi-journée plus tard
+        cd.putLong(cooldownKey(bot), p.level().getGameTime() + (QuestGivers.isOfficer(bot) ? 1200 : 12000));
         Scenario.record(p).extra.put("TaskCooldown", cd);
+        Scenario.record(p).extra.putInt("TaskIndex", Scenario.record(p).extra.getInt("TaskIndex") + 1);
         p.sendSystemMessage(Component.translatable("message.modeminecraft.task.done", bot.getName()).withStyle(ChatFormatting.GREEN));
         Reputation.add(p, e.getInt("Rep"), "rep.modeminecraft.task");
         MissionNet.sync(p);

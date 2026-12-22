@@ -381,7 +381,32 @@ public final class Missions {
 
     // ------------------------------------------------------------------ réalisation
     /** Remise au Centre de recrutement (clic droit sur l'officier recruteur) : livraisons, rapports. */
+    /** Une mission peut être rendue à l'officier recruteur (objets réunis, ou compte rendu d'une mission accomplie au loin). */
+    public static boolean readyToReport(ServerPlayer p) {
+        if (Scenario.record(p).extra.getBoolean("Debrief")) {
+            return true;
+        }
+        for (Tag t : active(p)) {
+            Mission m = Mission.byId(((CompoundTag) t).getString("Id"));
+            if (m == null) {
+                continue;
+            }
+            boolean ready = switch (m) {
+                case OIL -> count(p, ModItems.JERRYCAN.get()) + (oilBarrel() == ModItems.JERRYCAN.get() ? 0 : count(p, oilBarrel())) >= m.goal;
+                case YELLOWCAKE -> count(p, ModItems.URANIUM_CANISTER.get()) >= m.goal;
+                case COMPONENTS -> components(p) >= 4;
+                case ESPIONAGE -> count(p, ModItems.SECRET_PLANS.get()) > 0;
+                default -> false;
+            };
+            if (ready) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     public static void report(ServerPlayer p) {
+        boolean debrief = Scenario.record(p).extra.getBoolean("Debrief");
         boolean any = false;
         for (Tag t : List.copyOf(active(p))) {
             CompoundTag e = (CompoundTag) t;
@@ -422,9 +447,12 @@ public final class Missions {
                 }
             }
         }
+        Scenario.record(p).extra.remove("Debrief");                        // le compte rendu est fait
         if (!any) {
-            p.displayClientMessage(Component.translatable("message.modeminecraft.mission.nothing_to_report"), true);
+            p.displayClientMessage(Component.translatable(debrief ? "message.modeminecraft.mission.debriefed"
+                    : "message.modeminecraft.mission.nothing_to_report"), true);
         }
+        dirty(p);
     }
 
     public static int components(ServerPlayer p) {
@@ -495,6 +523,7 @@ public final class Missions {
             x.put("Cooldown", cd);
         }
         rewards(p, m);
+        x.putBoolean("Debrief", true);                                    // « ? » chez le recruteur jusqu'au compte rendu
         int setback = switch (m) {                                       // le programme nucléaire ennemi recule
             case ESPIONAGE -> 15;
             case CONVOY -> 8;

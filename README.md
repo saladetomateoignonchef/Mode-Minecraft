@@ -1079,7 +1079,9 @@ Activé par défaut en survie (règle de jeu `modeminecraftScenario`, à mettre 
   - 4 missions principales : Or Noir, Yellowcake, Pièces maîtresses, Frappe finale.
   - 5 missions stratégiques : espionnage, convoi blindé, sous-marin espion, extraction de scientifique, SEAD.
 - **Journal** (touche J) : 5 missions actives au maximum, dont 3 épinglées sur le HUD avec la distance et la direction.
-- **Petites tâches** : les soldats de la base proposent des livraisons et des patrouilles (+15 à +50 réputation).
+- **Petites tâches** : l'**Officier des tâches**, au poste fixe dans le hall du Centre de commandement, propose des livraisons et des patrouilles (+15 à +50 réputation), une à la fois ; une nouvelle demande arrive une minute après la précédente.
+- **Donneurs de quêtes** : les trois officiers recruteurs et l'officier des tâches restent à leur poste, sont invulnérables et reviennent s'ils ont disparu (y compris dans les mondes existants). Au-dessus d'eux, **« ! »** signale une quête disponible et **« ? »** une quête à rendre. En haut de l'écran, une **flèche avec la distance** vous guide vers le bon PNJ : dès qu'une quête est à rendre (compte rendu compris pour les missions accomplies au loin), ou quand vous n'avez rien en cours et qu'une quête est disponible. F1 la masque avec le reste de l'interface.
+- **Projectiles en 3D** : la roquette, le missile guidé et la grenade de 40 mm ont leur propre modèle, orienté selon la trajectoire.
 
 #### Réputation et grades
 Les 6 grades vont de Soldat (0) à Général (3000). Chaque grade donne :

@@ -968,6 +968,51 @@ public final class BotGoals {
 
     // =====================================================================================================
     /** Patrouilles en binôme le long des avenues (autour du point d'attache), ou flânerie des civils. */
+    /** PNJ à poste fixe (personnel, donneurs de quêtes) : revient à sa place et n'en bouge plus. */
+    static final class HoldPost extends Goal {
+        private final HumanBotEntity bot;
+        private int away;
+
+        HoldPost(HumanBotEntity bot) {
+            this.bot = bot;
+            setFlags(EnumSet.of(Flag.MOVE));
+        }
+
+        @Override
+        public boolean canUse() {
+            return fr.modeminecraft.scenario.QuestGivers.fixed(bot) && bot.home != null && bot.getTarget() == null && !bot.isPassenger()
+                    && bot.distanceToSqr(Vec3.atBottomCenterOf(bot.home)) > 0.6;
+        }
+
+        @Override
+        public void start() {
+            away = 0;
+        }
+
+        @Override
+        public boolean requiresUpdateEveryTick() {
+            return true;
+        }
+
+        @Override
+        public void tick() {
+            Vec3 post = Vec3.atBottomCenterOf(bot.home);
+            // trop loin, ou 10 secondes sans réussir à rentrer : retour direct
+            if (++away > 200 || bot.distanceToSqr(post) > 24 * 24) {
+                bot.getNavigation().stop();
+                bot.teleportTo(post.x, post.y, post.z);
+                away = 0;
+            } else if (away % 10 == 1) {
+                bot.getNavigation().moveTo(post.x, post.y, post.z, 0.6);
+            }
+        }
+
+        @Override
+        public void stop() {
+            bot.getNavigation().stop();
+        }
+    }
+
     static final class Patrol extends Goal {
         private final HumanBotEntity bot;
         private int wait;
@@ -981,6 +1026,7 @@ public final class BotGoals {
         public boolean canUse() {
             BotRole r = bot.role();
             return bot.getTarget() == null && !bot.isPassenger() && bot.squad == null && r != BotRole.SNIPER && r != BotRole.GUNNER
+                    && !fr.modeminecraft.scenario.QuestGivers.fixed(bot)
                     && r != BotRole.TRADER && r != BotRole.CONTRACTOR && bot.alertEnd() < bot.level().getGameTime();
         }
 

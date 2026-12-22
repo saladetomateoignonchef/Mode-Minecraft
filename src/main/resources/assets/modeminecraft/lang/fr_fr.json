@@ -3100,5 +3100,11 @@
   "entity.modeminecraft.gull": "Mouette",
   "entity.modeminecraft.scorpion": "Scorpion",
   "entity.modeminecraft.snake": "Serpent",
-  "entity.modeminecraft.deer": "Cerf"
+  "entity.modeminecraft.deer": "Cerf",
+  "entity.modeminecraft.quest_officer": "Officier des tâches",
+  "hud.modeminecraft.quest.officer": "Officier des tâches",
+  "hud.modeminecraft.quest.recruiter": "Officier recruteur",
+  "message.modeminecraft.mission.debriefed": "Compte rendu fait. Beau travail, soldat.",
+  "message.modeminecraft.task.see_officer": "Pour une tâche, va voir l'officier des tâches au Centre de commandement.",
+  "message.modeminecraft.task.one_at_a_time": "Termine d'abord ta tâche en cours."
 }
