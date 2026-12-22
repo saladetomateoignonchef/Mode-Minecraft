@@ -39,6 +39,8 @@ import org.joml.Matrix4f;
  */
 public class HumanBotRenderer extends HumanoidMobRenderer<HumanBotEntity, HumanBotRenderer.BotModel> {
     private static final ResourceLocation CAPE = ModeMinecraft.id("textures/entity/bot/falcon_cape.png");
+    private static final ResourceLocation QUEST_NEW = ModeMinecraft.id("textures/gui/quest_available.png");
+    private static final ResourceLocation QUEST_DONE = ModeMinecraft.id("textures/gui/quest_complete.png");
 
     public HumanBotRenderer(EntityRendererProvider.Context ctx) {
         super(ctx, new BotModel(ctx.bakeLayer(ModelLayers.PLAYER)), 0.5f);
@@ -92,6 +94,31 @@ public class HumanBotRenderer extends HumanoidMobRenderer<HumanBotEntity, HumanB
         pose.popPose();
         if (bot.alertEnd() > bot.level().getGameTime()) {
             renderAlert(bot, pose, buffers, light);
+        }
+        renderQuestMark(bot, pose, buffers);
+    }
+
+    /** « ! » : quête disponible ; « ? » : quête à rendre. Icône dorée, visible à travers les murs. */
+    private void renderQuestMark(HumanBotEntity bot, PoseStack pose, MultiBufferSource buffers) {
+        var npcs = fr.modeminecraft.scenario.ScenarioClientState.missions.getCompound("Quest").getList("Npcs", net.minecraft.nbt.Tag.TAG_COMPOUND);
+        for (int i = 0; i < npcs.size(); i++) {
+            var n = npcs.getCompound(i);
+            if (!n.getUUID("Id").equals(bot.getUUID())) {
+                continue;
+            }
+            pose.pushPose();
+            pose.translate(0, bot.getBbHeight() + 1.05 + 0.07 * Mth.sin(bot.tickCount * 0.15f), 0);
+            pose.mulPose(entityRenderDispatcher.cameraOrientation());
+            var buffer = buffers.getBuffer(RenderType.textSeeThrough(n.getString("Mark").equals("?") ? QUEST_DONE : QUEST_NEW));
+            Matrix4f mat = pose.last().pose();
+            float r = 0.36f;
+            float[][] corners = {{-r, r, 0, 0}, {-r, -r, 0, 1}, {r, -r, 1, 1}, {r, r, 1, 0}};
+            for (int k = 0; k < 8; k++) {
+                // les deux sens d'enroulement : l'icône reste visible quelle que soit l'élimination des faces
+                float[] c = corners[k < 4 ? k : 7 - k];
+                buffer.addVertex(mat, c[0], c[1], 0).setColor(0xFFFFFFFF).setUv(c[2], c[3]).setLight(0xF000F0);
+            }
+            pose.popPose();
         }
     }
 

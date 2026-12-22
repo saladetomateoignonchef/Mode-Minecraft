@@ -81,5 +81,38 @@ public final class ScenarioHud {
             y += 26;
         }
         g.pose().popPose();
+        guide(g, mc);
+    }
+
+    /** Flèche et distance vers le donneur de quête (haut de l'écran) : « ! » quête disponible, « ? » quête à rendre. */
+    private static void guide(GuiGraphics g, Minecraft mc) {
+        CompoundTag quest = ScenarioClientState.missions.getCompound("Quest");
+        var pos = net.minecraft.nbt.NbtUtils.readBlockPos(quest, "Pos").orElse(null);
+        if (pos == null || mc.level == null || mc.level.dimension() != net.minecraft.world.level.Level.OVERWORLD) {
+            return;
+        }
+        double dx = pos.getX() + 0.5 - mc.player.getX(), dz = pos.getZ() + 0.5 - mc.player.getZ(), dy = pos.getY() - mc.player.getY();
+        double dist = Math.hypot(dx, dz);
+        if (dist < 4 && Math.abs(dy) < 3) {
+            return;                                                    // arrivé : le marqueur au-dessus du PNJ suffit
+        }
+        float angle = net.minecraft.util.Mth.wrapDegrees((float) Math.toDegrees(Math.atan2(-dx, dz)) - mc.player.getViewYRot(1f));
+        int cx = g.guiWidth() / 2, cy = 30;
+        g.pose().pushPose();
+        g.pose().translate(cx, cy, 0);
+        g.pose().mulPose(com.mojang.math.Axis.ZP.rotationDegrees(angle));      // 0° = droit devant (flèche vers le haut)
+        for (int row = 0; row < 8; row++) {
+            g.fill(-row - 2, -10 + row, row + 2, -9 + row, 0xFF202020);        // liseré
+            g.fill(-row - 1, -9 + row, row + 1, -8 + row, 0xFFF0C020);
+        }
+        g.fill(-4, -2, 4, 9, 0xFF202020);
+        g.fill(-3, -2, 3, 8, 0xFFF0C020);
+        g.pose().popPose();
+        Component who = Component.translatable("hud.modeminecraft.quest." + quest.getString("Who"));
+        Component line = Component.literal(quest.getString("Mark") + "  ").append(who)
+                .append(Component.literal("  " + (int) dist + " m" + (dy > 3 ? "  ▲" : dy < -3 ? "  ▼" : "")));
+        int w = mc.font.width(line);
+        g.fill(cx - w / 2 - 4, cy + 13, cx + w / 2 + 4, cy + 25, 0x90000000);
+        g.drawString(mc.font, line, cx - w / 2, cy + 15, 0xFFFFE080);
     }
 }

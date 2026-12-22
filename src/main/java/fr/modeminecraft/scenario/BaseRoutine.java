@@ -62,7 +62,7 @@ public final class BaseRoutine {
             BlockPos dorm = ScenarioSites.at(c, side, ScenarioSites.Site.DORMITORY, new int[]{16, 0, 8});
             BlockPos parade = new BlockPos(c.middleX(), c.baseY(), c.middleZ());
             for (HumanBotEntity b : level.getEntitiesOfClass(HumanBotEntity.class, box, b -> b.isAlive() && b.faction() == side.ally
-                    && b.role() == BotRole.SOLDIER && !b.convoy && !Prisoners.prisoner(b) && b.getVehicle() == null
+                    && b.role() == BotRole.SOLDIER && !QuestGivers.fixed(b) && !b.convoy && !Prisoners.prisoner(b) && b.getVehicle() == null
                     && !b.getPersistentData().hasUUID("modeminecraft_escort") && b.home != null)) {
                 step(level, b, ph, dorm, parade);
             }

@@ -63,6 +63,9 @@ public final class ClientSetup {
     @SubscribeEvent
     public static void registerLayers(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(PigeonRenderer.LAYER, PigeonRenderer::layer);
+        for (ProjectileRenderer.Model m : ProjectileRenderer.Model.values()) {
+            event.registerLayerDefinition(m.layer(), () -> ProjectileRenderer.definition(m));
+        }
         for (fr.modeminecraft.entity.wild.WildlifeEntity.Kind k : fr.modeminecraft.entity.wild.WildlifeEntity.Kind.values()) {
             event.registerLayerDefinition(WildlifeRenderer.layer(k), () -> WildlifeRenderer.definition(k));
         }
@@ -76,9 +79,9 @@ public final class ClientSetup {
         event.registerBlockEntityRenderer(fr.modeminecraft.registry.ModBlockEntities.JAIL_DOOR.get(), JailDoorRenderer::new);
         event.registerBlockEntityRenderer(fr.modeminecraft.registry.ModBlockEntities.WALL_CLOCK.get(), WallClockRenderer::new);
         event.registerEntityRenderer(ModEntities.BULLET.get(), BulletRenderer::new);
-        event.registerEntityRenderer(ModEntities.ROCKET.get(), ctx -> new ThrownItemRenderer<>(ctx, 1.25f, true));
-        event.registerEntityRenderer(ModEntities.GRENADE.get(), ctx -> new ThrownItemRenderer<>(ctx, 0.8f, false));
-        event.registerEntityRenderer(ModEntities.MISSILE.get(), ctx -> new ThrownItemRenderer<>(ctx, 1.4f, true));
+        event.registerEntityRenderer(ModEntities.ROCKET.get(), ctx -> new ProjectileRenderer(ctx, ProjectileRenderer.Model.ROCKET));
+        event.registerEntityRenderer(ModEntities.GRENADE.get(), ctx -> new ProjectileRenderer(ctx, ProjectileRenderer.Model.GRENADE));
+        event.registerEntityRenderer(ModEntities.MISSILE.get(), ctx -> new ProjectileRenderer(ctx, ProjectileRenderer.Model.MISSILE));
         event.registerEntityRenderer(ModEntities.PLASMA.get(), ctx -> new ThrownItemRenderer<>(ctx, 0.9f, true));
         event.registerEntityRenderer(ModEntities.BOLT.get(), BoltRenderer::new);
         event.registerEntityRenderer(ModEntities.TOMAHAWK.get(), ctx -> new ThrownItemRenderer<>(ctx, 1.2f, false));

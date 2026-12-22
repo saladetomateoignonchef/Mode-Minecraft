@@ -66,8 +66,12 @@ public final class ScenarioNpc {
                 return true;
             }
             default -> {
-                if (!p.isSecondaryUseActive() && Tasks.ofMyBase(p, bot)) {
-                    Tasks.interact(p, bot);
+                if (!p.isSecondaryUseActive() && (QuestGivers.isOfficer(bot) || Tasks.ofMyBase(p, bot))) {
+                    if (QuestGivers.isOfficer(bot) || Tasks.gaveCurrent(p, bot)) {
+                        Tasks.interact(p, bot);
+                    } else {
+                        p.displayClientMessage(Component.translatable("message.modeminecraft.task.see_officer"), true);
+                    }
                     return true;
                 }
                 return false;

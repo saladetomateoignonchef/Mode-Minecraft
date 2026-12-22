@@ -3100,5 +3100,11 @@
   "entity.modeminecraft.gull": "Seagull",
   "entity.modeminecraft.scorpion": "Scorpion",
   "entity.modeminecraft.snake": "Snake",
-  "entity.modeminecraft.deer": "Deer"
+  "entity.modeminecraft.deer": "Deer",
+  "entity.modeminecraft.quest_officer": "Tasking Officer",
+  "hud.modeminecraft.quest.officer": "Tasking Officer",
+  "hud.modeminecraft.quest.recruiter": "Recruiting Officer",
+  "message.modeminecraft.mission.debriefed": "Report received. Good work, soldier.",
+  "message.modeminecraft.task.see_officer": "For a task, see the Tasking Officer at the Command Center.",
+  "message.modeminecraft.task.one_at_a_time": "Finish your current task first."
 }

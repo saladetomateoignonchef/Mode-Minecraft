@@ -287,6 +287,7 @@ public class HumanBotEntity extends PathfinderMob implements net.minecraft.world
         goalSelector.addGoal(2, new BotGoals.MeleeCombat(this));
         goalSelector.addGoal(3, new BotGoals.Warn(this));
         goalSelector.addGoal(4, new BotGoals.SquadMarch(this));
+        goalSelector.addGoal(4, new BotGoals.HoldPost(this));
         goalSelector.addGoal(5, new CivilianLife.Routine(this));
         goalSelector.addGoal(5, new BotGoals.Patrol(this));
         goalSelector.addGoal(6, new OpenDoorGoal(this, true));
@@ -798,6 +799,19 @@ public class HumanBotEntity extends PathfinderMob implements net.minecraft.world
     @Override
     protected SoundEvent getDeathSound() {
         return SoundEvents.PLAYER_DEATH;
+    }
+
+    /** Les donneurs de quêtes ne peuvent pas mourir (sauf commande). */
+    @Override
+    public boolean isInvulnerableTo(net.minecraft.world.damagesource.DamageSource source) {
+        return !source.is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY) && fr.modeminecraft.scenario.QuestGivers.questGiver(this)
+                || super.isInvulnerableTo(source);
+    }
+
+    /** Un PNJ à poste fixe ne se laisse pas pousser hors de sa place. */
+    @Override
+    public boolean isPushable() {
+        return !fr.modeminecraft.scenario.QuestGivers.fixed(this) && super.isPushable();
     }
 
     @Override
