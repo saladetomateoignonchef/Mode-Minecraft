@@ -3850,6 +3850,21 @@ public class MilVehicleEntity extends Entity {
         }
     }
 
+    /** Remise à neuf au hangar de la base : blindage, moteur, chenilles et incendie ; faux si rien à faire. */
+    public boolean serviceRepair() {
+        MilType t = type();
+        if (!isAlive() || is(WRECK) || is(CRASHING) || is(DROWNED) && getFluidHeight(net.minecraft.tags.FluidTags.WATER) > 0.4
+                || health() >= t.health && !is(ENGINE_DOWN) && !is(MOBILITY_DOWN) && !is(BURNING)) {
+            return false;
+        }
+        entityData.set(HEALTH, t.health);
+        setState(ENGINE_DOWN, false);
+        setState(MOBILITY_DOWN, false);
+        setState(BURNING, false);
+        setState(DROWNED, false);
+        return true;
+    }
+
     /** Clé à molette + plaques d'acier (ou de titane pour les chars lourds) : +15 % de blindage, modules réparés. */
     private InteractionResult repair(Player player) {
         MilType t = type();

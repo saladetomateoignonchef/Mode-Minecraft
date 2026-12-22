@@ -31,7 +31,12 @@ public final class ScenarioSites {
         MISSION_HQ(-2, -1, -2, -2, 1, 1, null, null, Grade.SOLDIER),
         BRIEFING_ROOM(-1, -1, -1, -2, 1, 1, null, null, Grade.SOLDIER),
         INTEL_OFFICE(0, -1, -2, -1, 1, 1, null, null, Grade.SOLDIER),
-        MONUMENT(-1, 0, -1, -1, 1, 1, null, null, Grade.SOLDIER);
+        MONUMENT(-1, 0, -1, -1, 1, 1, null, null, Grade.SOLDIER),
+        // logistique
+        REPAIR_HANGAR(-4, 0, -5, -2, 2, 1, null, null, Grade.SOLDIER),
+        FUEL_DEPOT(-4, 1, -5, -1, 2, 1, null, null, Grade.SOLDIER),
+        MILITARY_STATION(1, 0, 1, -2, 4, 1, null, null, Grade.SOLDIER),
+        RADAR_STATION(4, -2, -2, 1, 1, 1, null, null, Grade.SOLDIER);
 
         public final int usX, usZ, sovX, sovZ, w, h;
         public final int[] bed, locker;

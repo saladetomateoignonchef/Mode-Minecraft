@@ -1084,6 +1084,11 @@ Activé par défaut en survie (règle de jeu `modeminecraftScenario`, à mettre 
 - **Livre de quêtes** : remis à l'engagement (clic droit, ou bouton dans le journal J). Onglet **Histoire** (huit chapitres, page lisible avec le texte, l'objectif, la mission et ce qu'il reste à faire), onglet **Secondaires** (petites tâches et opérations hors histoire), onglet **En cours**.
 - **Histoire principale « Course à l'arme nucléaire »** : Premiers ordres, Le nerf de la guerre, Dans l'ombre, Le gâteau jaune, Le transfuge, Les pièces maîtresses, Ouvrir le ciel, Frappe finale. Les missions principales, l'espionnage, l'extraction du scientifique et le SEAD s'ouvrent dans cet ordre ; le convoi et le sous-marin restent libres. Les parties en cours gardent leurs missions déjà accomplies.
 - **Bâtiments de quêtes** (bases des deux camps, mondes ou zones pas encore explorés) : **quartier général des missions** (l'officier des tâches et un recruteur à des bureaux devant le tableau des chapitres), **salle de briefing** (le pupitre raconte le chapitre en cours), **bureau du renseignement** (le pupitre donne le programme ennemi et les opérations disponibles), **place d'armes et monument**.
+- **Installations des bases** (un pupitre dans chacune, réservé à son armée) :
+  - **hangar de réparation** : remet à neuf les véhicules garés dans le hangar (blindage, moteur, chenilles, incendie), une fois toutes les 5 minutes ;
+  - **dépôt de carburant** : un stock par armée, alimenté par les jerricans et barils que l'on y dépose ; il fait le plein des véhicules garés à côté. Chez l'ennemi, le pupitre pose une charge : le stock est détruit, son programme nucléaire recule de 6 % et vous gagnez 60 de réputation (une fois par jour) ;
+  - **gare militaire** : le chef de gare appelle un convoi (un par jour) qui entre en gare, livre jerricans, munitions, rations et plaques d'acier, réapprovisionne le dépôt puis repart ;
+  - **station radar** : antennes tournantes, salle d'écrans et rapport des avions et hélicoptères en vol à moins de 1 000 blocs (camp, distance, direction, altitude).
 - **Projectiles en 3D** : la roquette, le missile guidé et la grenade de 40 mm ont leur propre modèle, orienté selon la trajectoire.
 
 #### Réputation et grades

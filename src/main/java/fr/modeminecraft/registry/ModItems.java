@@ -92,6 +92,7 @@ public final class ModItems {
             fr.modeminecraft.scenario.GadgetItem.Kind.BRIEFCASE, new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)));
     public static final DeferredItem<Item> ZIP_TIES = ITEMS.register("zip_ties", () -> new fr.modeminecraft.scenario.GadgetItem(
             fr.modeminecraft.scenario.GadgetItem.Kind.ZIP_TIES, new Item.Properties().stacksTo(16)));
+    public static final DeferredItem<BlockItem> ROTATING_RADAR = ITEMS.registerSimpleBlockItem(ModBlocks.ROTATING_RADAR);
     /** Livre de quêtes remis à l'engagement. */
     public static final DeferredItem<Item> QUEST_BOOK = ITEMS.register("quest_book",
             () -> new fr.modeminecraft.scenario.QuestBookItem(new Item.Properties().stacksTo(1)));

@@ -18,6 +18,9 @@ public final class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<fr.modeminecraft.block.city.TrafficLightBlockEntity>> TRAFFIC_LIGHT =
             BLOCK_ENTITIES.register("traffic_light", () -> BlockEntityType.Builder.of(fr.modeminecraft.block.city.TrafficLightBlockEntity::new,
                     ModBlocks.TRAFFIC_LIGHT.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<fr.modeminecraft.block.city.RotatingRadarBlockEntity>> ROTATING_RADAR =
+            BLOCK_ENTITIES.register("rotating_radar", () -> BlockEntityType.Builder.of(fr.modeminecraft.block.city.RotatingRadarBlockEntity::new,
+                    ModBlocks.ROTATING_RADAR.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<fr.modeminecraft.block.police.PoliceLockerBlockEntity>> POLICE_LOCKER =
             BLOCK_ENTITIES.register("police_locker", () -> BlockEntityType.Builder.of(fr.modeminecraft.block.police.PoliceLockerBlockEntity::new,
                     ModBlocks.POLICE_LOCKER.get()).build(null));
