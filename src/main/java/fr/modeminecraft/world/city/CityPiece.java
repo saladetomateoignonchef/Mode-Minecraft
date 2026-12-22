@@ -76,7 +76,7 @@ public class CityPiece extends StructurePiece {
             jammer(new B(level, chunkBox, box.minX(), baseY, box.minZ(), r, generator.getSeaLevel()));
         }
         // haut-parleurs d'annonces : bases militaires, cité sous dictature (palais, avenues)
-        if (dx == plot.ax() && dz == plot.az() && (plot.type().equals("barracks") || plot.type().equals("palace") || plot.type().equals("radar")
+        if (dx == plot.ax() && dz == plot.az() && (plot.type().startsWith("barracks") || plot.type().equals("palace") || plot.type().equals("radar")
                 || plot.type().equals("avenue") && layout.hash(dx, dz, 21) < 0.25)) {
             loudspeaker(new B(level, chunkBox, box.minX(), baseY, box.minZ(), r, generator.getSeaLevel()));
         }

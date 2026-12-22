@@ -28,7 +28,16 @@ final class CityGen {
     private static void metropolis(B b, CityLayout layout, CityLayout.Plot plot, int dx, int dz, int rad) {
         switch (plot.type()) {
             case "road" -> road(b, layout, dx, dz, rad);
-            case "tower" -> tower(b, plot.above() - 6, layout.hash(dx, dz, 7));
+            case "tower" -> {
+                double shape = layout.hash(dx, dz, 23);
+                if (shape < 0.25) {
+                    MetroStyles.build(b, "artdeco", plot.above(), layout.theme(), layout.hash(dx, dz, 7));
+                } else if (shape < 0.42) {
+                    MetroStyles.build(b, "glass_round", plot.above() - 2, layout.theme(), layout.hash(dx, dz, 7));
+                } else {
+                    tower(b, plot.above() - 6, layout.hash(dx, dz, 7));
+                }
+            }
             case "office" -> office(b, plot.above() - 4, layout.hash(dx, dz, 8));
             case "house" -> townhouse(b, layout.hash(dx, dz, 9));
             case "shop" -> shop(b, layout.hash(dx, dz, 10));
@@ -48,6 +57,8 @@ final class CityGen {
             case "market" -> UrbanLots.market(b, layout.hash(dx, dz, 16));
             case "pocket_park" -> UrbanLots.pocketPark(b, layout.hash(dx, dz, 17));
             case "water_tower" -> UrbanLots.waterTower(b, layout.hash(dx, dz, 18));
+            case "brownstone", "villa", "cottage", "loft", "terraces", "glass_round", "artdeco", "church", "firehouse", "library", "cinema", "diner" ->
+                    MetroStyles.build(b, plot.type(), plot.above(), layout.theme(), layout.hash(dx, dz, 24));
             default -> {
             }
         }
