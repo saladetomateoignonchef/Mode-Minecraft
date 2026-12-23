@@ -15,7 +15,7 @@ import java.util.List;
 import java.util.Optional;
 
 /**
- * Placement à positions fixes : les lieux d'un groupe de la carte (« cities », « outposts », « naval », « camps »).
+ * Placement à positions fixes : les lieux d'un groupe de la carte (« cities », « outposts », « naval », « camps », « rural »).
  * Dérive de random_spread pour que la recherche de structures (/locate) les trouve. Les structures de la carte
  * refusent de se générer dans les autres mondes.
  */
@@ -43,7 +43,8 @@ public class MapPlacement extends RandomSpreadStructurePlacement {
     @Override
     public ChunkPos getPotentialStructureChunk(long seed, int x, int z) {
         int rx = Math.floorDiv(x, CELL), rz = Math.floorDiv(z, CELL);
-        List<ChunkPos> chunks = group.equals("cities") ? MapPlan.get().cities.stream().map(MapPlan.CitySite::center).toList()
+        Iterable<ChunkPos> chunks = group.equals("rural") ? MapPlan.get().rural.keySet()
+                : group.equals("cities") ? MapPlan.get().cities.stream().map(MapPlan.CitySite::center).toList()
                 : sites().stream().map(MapPlan.Site::chunk).toList();
         for (ChunkPos c : chunks) {
             if (Math.floorDiv(c.x, CELL) == rx && Math.floorDiv(c.z, CELL) == rz) {
@@ -55,6 +56,9 @@ public class MapPlacement extends RandomSpreadStructurePlacement {
 
     @Override
     protected boolean isPlacementChunk(ChunkGeneratorStructureState state, int x, int z) {
+        if (group.equals("rural")) {
+            return MapPlan.get().rural(new ChunkPos(x, z)) != null;
+        }
         if (!group.equals("cities")) {
             return MapPlan.siteAt(sites(), new ChunkPos(x, z)) != null;
         }

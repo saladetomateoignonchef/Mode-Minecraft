@@ -10,7 +10,9 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.zip.GZIPInputStream;
 
 /**
@@ -27,6 +29,13 @@ public final class MapPlan {
 
     public record Road(String kind, int[] xs, int[] zs) {}
 
+    /** Lieu de campagne : coin (x, z), côté, sol `y`, quarts de tour. */
+    public record Rural(String kind, int x, int z, int size, int y, int rot) {
+        public ChunkPos chunk() {
+            return new ChunkPos((x + size / 2) >> 4, (z + size / 2) >> 4);
+        }
+    }
+
     private static MapPlan instance;
 
     private final int cell, size, min;
@@ -34,6 +43,9 @@ public final class MapPlan {
     public final List<CitySite> cities = new ArrayList<>();
     public final List<Site> outposts = new ArrayList<>(), naval = new ArrayList<>(), camps = new ArrayList<>();
     public final List<Road> roads = new ArrayList<>();
+    public final Map<ChunkPos, Rural> rural = new HashMap<>();
+    /** Noms des biomes, dans l'ordre des numéros de la carte. */
+    public final List<String> biomeNames = new ArrayList<>();
 
     public static synchronized MapPlan get() {
         if (instance == null) {
@@ -56,6 +68,15 @@ public final class MapPlan {
         sites(plan.getAsJsonArray("outposts"), outposts);
         sites(plan.getAsJsonArray("naval"), naval);
         sites(plan.getAsJsonArray("camps"), camps);
+        for (JsonElement e : plan.getAsJsonArray("biomes")) {
+            biomeNames.add(e.getAsString());
+        }
+        for (JsonElement e : plan.getAsJsonArray("rural")) {
+            JsonObject o = e.getAsJsonObject();
+            Rural r = new Rural(o.get("kind").getAsString(), o.get("x").getAsInt(), o.get("z").getAsInt(), o.get("size").getAsInt(),
+                    o.get("y").getAsInt(), o.get("rot").getAsInt());
+            rural.put(r.chunk(), r);
+        }
         for (JsonElement e : plan.getAsJsonArray("roads")) {
             JsonObject o = e.getAsJsonObject();
             JsonArray points = o.getAsJsonArray("points");
@@ -123,6 +144,10 @@ public final class MapPlan {
     /** Numéro du biome (ordre de la liste du type de monde). */
     public int biome(int x, int z) {
         return at(biome, Math.floorDiv(x - min, cell), Math.floorDiv(z - min, cell));
+    }
+
+    public Rural rural(ChunkPos chunk) {
+        return rural.get(chunk);
     }
 
     /** Lieu de la liste posé sur ce chunk, ou null. */

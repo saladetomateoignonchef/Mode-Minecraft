@@ -29,7 +29,9 @@ rng = np.random.default_rng(1947)
 
 BIOMES = ["plains", "forest", "dark_forest", "taiga", "snowy_plains", "snowy_taiga", "snowy_slopes", "jagged_peaks",
           "windswept_hills", "badlands", "wooded_badlands", "desert", "jungle", "mangrove_swamp", "river", "frozen_river",
-          "beach", "snowy_beach", "ocean", "deep_ocean", "frozen_ocean", "deep_frozen_ocean"]
+          "beach", "snowy_beach", "ocean", "deep_ocean", "frozen_ocean", "deep_frozen_ocean",
+          # ajouter à la fin : les mondes déjà créés gardent leurs numéros
+          "sunflower_plains", "meadow", "birch_forest", "flower_forest"]
 B = {name: i for i, name in enumerate(BIOMES)}
 
 # villes : variante du plan de ville, demi-taille en chunks (la même que CityStructure.radius)
@@ -110,6 +112,7 @@ def terrain():
     h = 64.0 + smoothstep(coast / 260) * 4 + hills
     h += blur(zone == 1, 120) * np.maximum(0, noise(180, 7))         # forêts vallonnées
     h += blur(zone == 4, 120) * np.abs(noise(90, 3.5))               # dunes
+    h += blur(zone == 0, 150) * (4 + noise(340, 7.5) + noise(120, 2.5)) * smoothstep(coast / 300)    # plaines vallonnées
 
     # canyons : plateau rouge entaillé de gorges
     mesa = blur(zone == 2, 160)
@@ -231,6 +234,15 @@ def build():
     biome[zone == 4] = B["desert"]
     biome[zone == 5] = B["snowy_plains"]
     biome[(zone == 5) & (patches > 0.3)] = B["snowy_taiga"]
+    # plaines : bosquets, champs de tournesols et prairies, à l'écart des routes
+    roads_near = road_distance()
+    open_land = (zone == 0) & (roads_near > 30)
+    grove, kind, bloom, meadow = noise(150, 1.0), noise(400, 1.0), noise(170, 1.0), noise(260, 1.0)
+    biome[open_land & (meadow > 0.4)] = B["meadow"]
+    biome[open_land & (bloom > 0.5)] = B["sunflower_plains"]
+    biome[open_land & (grove > 0.42)] = B["forest"]
+    biome[open_land & (grove > 0.42) & (kind > 0.15)] = B["birch_forest"]
+    biome[open_land & (grove > 0.42) & (kind < -0.45)] = B["flower_forest"]
     mountain = (ridge_k > 0.2) & (top > 84)
     biome[mountain & (zone != 2)] = B["windswept_hills"]
     biome[mountain & (top > 112) & (zone != 2)] = B["snowy_slopes"]
@@ -248,11 +260,110 @@ def build():
     biome[sea & (top <= 45)] = B["deep_ocean"]
     biome[sea & north & (XS + noise(240, 420) > 1400)] = B["frozen_ocean"]
     biome[sea & north & (XS + noise(240, 420) > 1400) & (top <= 45)] = B["deep_frozen_ocean"]
+    plan["rural"], h = countryside(h, biome, river, plan, roads_near)
+    top = np.clip(np.floor(h), 1, 250).astype(np.uint8)
     # les bords de la grille : haute mer, prolongée à l'infini par le jeu
     for a, v in ((top, 30), (biome, B["deep_ocean"])):
         a[:2, :] = a[-2:, :] = v
         a[:, :2] = a[:, -2:] = v
     return top, biome, plan
+
+
+# ------------------------------------------------------------------ campagne
+# côté (en blocs) de chaque genre de lieu ; les genres à terre-plein sont construits à plat
+RURAL = {"farm": 40, "fields": 48, "hamlet": 48, "windmill": 16, "watertower": 12, "station_us": 24, "station_su": 24,
+         "battlefield": 48, "ruins": 20, "mast": 16, "pond": 24}
+FOLLOWS_RELIEF = ("fields", "battlefield")
+OPEN_PLAINS = [B[n] for n in ("plains", "sunflower_plains", "meadow")]
+
+
+def road_distance():
+    best = np.full(XS.shape, 1e9, np.float32)
+    for road in ROADS:
+        best = np.minimum(best, distance(catmull(road, 32.0), XS, ZS))
+    return best
+
+
+def cells(cx, cz, half):
+    i0, i1 = int((cx - half - MIN) // CELL), int((cx + half - MIN) // CELL) + 1
+    j0, j1 = int((cz - half - MIN) // CELL), int((cz + half - MIN) // CELL) + 1
+    return slice(max(j0, 0), min(j1, SIZE)), slice(max(i0, 0), min(i1, SIZE))
+
+
+def countryside(h, biome, river, plan, roads_near):
+    """Fermes, champs, hameaux, stations-service, champs de bataille... dans les plaines encore vides."""
+    taken = []                                          # (x, z, demi-côté réservé)
+    for c in plan["cities"]:
+        rad = next(r for v, r, _, _ in CITIES if v == c["variant"])
+        taken.append((c["cx"] * 16 + 8, c["cz"] * 16 + 8, rad * 16 + 60))
+    for c in plan["outposts"] + plan["camps"]:
+        taken.append((c["cx"] * 16 + 8, c["cz"] * 16 + 8, 45))
+    for c in plan["naval"]:
+        taken.append((c["cx"] * 16 + 8, c["cz"] * 16 + 8, 220))
+    sites, centers = [], set()
+    front = distance(FRONT, XS, ZS)
+
+    def fits(kind, x, z, road_gap):
+        size = RURAL[kind]
+        half = size / 2
+        if any(abs(x - tx) < th + half + 14 and abs(z - tz) < th + half + 14 for tx, tz, th in taken):
+            return None
+        if ((int(x) >> 4), (int(z) >> 4)) in centers:
+            return None
+        area = cells(x, z, half + 3)
+        if not np.isin(biome[area], OPEN_PLAINS).all() or river[area].any():
+            return None
+        if roads_near[area].min() < road_gap:
+            return None
+        low, high = np.percentile(h[area], 2), np.percentile(h[area], 98)
+        if low < 63 or high - low > (11 if kind in FOLLOWS_RELIEF else 7):
+            return None
+        return int(round(float(np.median(h[area]))))
+
+    def add(kind, x, z, y, rot):
+        nonlocal h
+        size = RURAL[kind]
+        x0, z0 = int(x - size / 2), int(z - size / 2)
+        if kind not in FOLLOWS_RELIEF:
+            h = pad(h, x0 + size / 2, z0 + size / 2, size / 2 + 4, size / 2 + 4, 18, float(y))
+        sites.append({"kind": kind, "x": x0, "z": z0, "size": size, "y": y, "rot": rot})
+        taken.append((x, z, size / 2))
+        centers.add(((x0 + size // 2) >> 4, (z0 + size // 2) >> 4))
+
+    # stations-service au bord des routes, une tous les 450 blocs environ
+    for road in ROADS:
+        pts, run = catmull(road, 8.0), 200.0
+        for a, b in zip(pts, pts[1:]):
+            run += math.dist(a, b)
+            if run < 450:
+                continue
+            dx, dz = b[0] - a[0], b[1] - a[1]
+            n = math.hypot(dx, dz) or 1
+            for side in (1, -1):
+                x, z = a[0] - dz / n * 22 * side, a[1] + dx / n * 22 * side
+                kind = "station_us" if x < 0 else "station_su"
+                y = fits(kind, x, z, 6)
+                if y is not None:
+                    ox, oz = a[0] - x, a[1] - z                 # vers la route
+                    rot = (0 if oz > 0 else 2) if abs(oz) >= abs(ox) else (1 if ox < 0 else 3)
+                    add(kind, x, z, y, rot)
+                    run = 0.0
+                    break
+
+    weights = {"farm": 22, "fields": 34, "hamlet": 9, "windmill": 8, "watertower": 5, "ruins": 7, "mast": 4, "pond": 11}
+    for gz in range(-2700, 2700, 96):
+        for gx in range(-2700, 2700, 96):
+            x, z = gx + rng.uniform(-28, 28), gz + rng.uniform(-28, 28)
+            d = front[int((z - MIN) // CELL), int((x - MIN) // CELL)]
+            table = {"battlefield": 70, "ruins": 20, "fields": 6, "farm": 4} if d < 420 else weights
+            names = list(table)
+            p = np.array([table[n] for n in names], float)
+            for kind in rng.choice(names, size=len(names), replace=False, p=p / p.sum()):
+                y = fits(str(kind), x, z, RURAL[str(kind)] * 0.65 + 6)
+                if y is not None:
+                    add(str(kind), x, z, y, int(rng.integers(4)))
+                    break
+    return sites, h
 
 
 # ------------------------------------------------------------------ routes
@@ -303,7 +414,7 @@ def roads(biome):
 def main():
     top, biome, plan = build()
     plan["roads"] = roads(biome)
-    plan["cell"], plan["size"] = CELL, SIZE
+    plan["cell"], plan["size"], plan["biomes"] = CELL, SIZE, BIOMES
     folder = os.path.join(DATA, "map")
     os.makedirs(folder, exist_ok=True)
     for name, a in (("height", top), ("biome", biome)):
@@ -330,6 +441,8 @@ def main():
 
     for c in plan["cities"]:
         print(c)
+    from collections import Counter
+    print("campagne", len(plan["rural"]), dict(Counter(r["kind"] for r in plan["rural"])))
     print("routes", len(plan["roads"]), "hauteur", top.min(), top.max())
     print({n: os.path.getsize(os.path.join(folder, n)) for n in os.listdir(folder)})
     return top, biome

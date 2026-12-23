@@ -84,20 +84,46 @@ public final class ScenarioHud {
         guide(g, mc);
     }
 
-    /** Flèche et distance vers le donneur de quête (haut de l'écran) : « ! » quête disponible, « ? » quête à rendre. */
+    /** Quête à rendre déjà annoncée (« officer » ou « recruiter »), et fin d'affichage de la fenêtre. */
+    private static String announced = "";
+    private static long popupUntil;
+
+    /**
+     * Flèche et distance vers le donneur de quête (haut de l'écran) : « ! » quête disponible, « ? » quête à rendre.
+     * Dans la base, elle guide toujours ; dehors, seulement quand un objectif est rempli, avec une fenêtre qui
+     * l'annonce et donne l'emplacement de l'officier.
+     */
     private static void guide(GuiGraphics g, Minecraft mc) {
         CompoundTag quest = ScenarioClientState.missions.getCompound("Quest");
         var pos = net.minecraft.nbt.NbtUtils.readBlockPos(quest, "Pos").orElse(null);
-        if (pos == null || mc.level == null || mc.level.dimension() != net.minecraft.world.level.Level.OVERWORLD) {
+        if (mc.level == null || mc.level.dimension() != net.minecraft.world.level.Level.OVERWORLD) {
+            return;
+        }
+        boolean ready = pos != null && quest.getString("Mark").equals("?");
+        String done = ready ? quest.getString("Who") : "";
+        if (ready && !done.equals(announced)) {
+            popupUntil = net.minecraft.Util.getMillis() + 8000;
+            mc.getSoundManager().play(net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(
+                    net.minecraft.sounds.SoundEvents.PLAYER_LEVELUP, 1.2f));
+        }
+        announced = done;
+        if (pos == null) {
             return;
         }
         double dx = pos.getX() + 0.5 - mc.player.getX(), dz = pos.getZ() + 0.5 - mc.player.getZ(), dy = pos.getY() - mc.player.getY();
         double dist = Math.hypot(dx, dz);
-        if (dist < 4 && Math.abs(dy) < 3) {
-            return;                                                    // arrivé : le marqueur au-dessus du PNJ suffit
+        boolean popup = ready && net.minecraft.Util.getMillis() < popupUntil;
+        if (popup) {
+            popup(g, mc, quest, pos, (int) dist);
+        }
+        int[] base = quest.getIntArray("Base");
+        boolean inBase = base.length == 4 && mc.player.getX() >= base[0] && mc.player.getX() <= base[2] + 1
+                && mc.player.getZ() >= base[1] && mc.player.getZ() <= base[3] + 1;
+        if (!inBase && !ready || dist < 4 && Math.abs(dy) < 3) {
+            return;                                                    // dehors sans rien à rendre, ou arrivé
         }
         float angle = net.minecraft.util.Mth.wrapDegrees((float) Math.toDegrees(Math.atan2(-dx, dz)) - mc.player.getViewYRot(1f));
-        int cx = g.guiWidth() / 2, cy = 30;
+        int cx = g.guiWidth() / 2, cy = popup ? 76 : 30;
         g.pose().pushPose();
         g.pose().translate(cx, cy, 0);
         g.pose().mulPose(com.mojang.math.Axis.ZP.rotationDegrees(angle));      // 0° = droit devant (flèche vers le haut)
@@ -114,5 +140,23 @@ public final class ScenarioHud {
         int w = mc.font.width(line);
         g.fill(cx - w / 2 - 4, cy + 13, cx + w / 2 + 4, cy + 25, 0x90000000);
         g.drawString(mc.font, line, cx - w / 2, cy + 15, 0xFFFFE080);
+    }
+
+    /** Fenêtre « objectif rempli » : qui aller voir, et où. */
+    private static void popup(GuiGraphics g, Minecraft mc, CompoundTag quest, net.minecraft.core.BlockPos pos, int dist) {
+        Component title = Component.translatable("hud.modeminecraft.quest.ready.title");
+        Component see = Component.translatable("hud.modeminecraft.quest.ready.see",
+                Component.translatable("hud.modeminecraft.quest." + quest.getString("Who")));
+        Component where = Component.translatable("hud.modeminecraft.quest.ready.where", pos.getX(), pos.getZ(), dist);
+        int w = Math.max(mc.font.width(title), Math.max(mc.font.width(see), mc.font.width(where))) + 24;
+        int x = (g.guiWidth() - w) / 2, y = 6;
+        g.pose().pushPose();
+        g.pose().translate(0, 0, 200);                                    // au-dessus des missions épinglées
+        g.fill(x - 1, y - 1, x + w + 1, y + 45, 0xFFF0C020);
+        g.fill(x, y, x + w, y + 44, 0xF0101418);
+        g.drawCenteredString(mc.font, title, x + w / 2, y + 6, 0xFF70E060);
+        g.drawCenteredString(mc.font, see, x + w / 2, y + 19, 0xFFFFFFFF);
+        g.drawCenteredString(mc.font, where, x + w / 2, y + 31, 0xFFA0D0FF);
+        g.pose().popPose();
     }
 }

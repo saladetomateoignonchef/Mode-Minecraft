@@ -74,3 +74,7 @@ laboratoire et camps **actuels** sont posés aux positions du plan (`python3 too
 Pas encore en jeu : voies ferrées, aéroports hors métropole, passages et mur du front (lot 3), forteresse soviétique
 (lot 3), sites 15 à 17 du grand nord (lot 6), sites 27 et 28 (lot 7). Le repaire de pirates est pour l'instant une
 plateforme ordinaire.
+
+**Campagne (ajout demandé après le lot 1) :** plaines vallonnées avec bosquets, et environ 360 lieux à position fixe
+(liste `rural` de `plan.json`, construits par `Countryside.java`). Le carreau de la mine est rempli en surface ; son
+style définitif reste au lot 5.

@@ -34,7 +34,25 @@ public class MapBiomeSource extends BiomeSource {
 
     @Override
     public Holder<Biome> getNoiseBiome(int x, int y, int z, Climate.Sampler sampler) {
-        int index = MapPlan.get().biome(QuartPos.toBlock(x) + 2, QuartPos.toBlock(z) + 2);
-        return biomes.get(Math.min(index, biomes.size() - 1));
+        return byIndex()[MapPlan.get().biome(QuartPos.toBlock(x) + 2, QuartPos.toBlock(z) + 2)];
+    }
+
+    private volatile Holder<Biome>[] byIndex;
+
+    /** Biomes dans l'ordre des numéros de la carte, retrouvés par leur nom (absent de la liste : le premier). */
+    @SuppressWarnings("unchecked")
+    private Holder<Biome>[] byIndex() {
+        Holder<Biome>[] got = byIndex;
+        if (got == null) {
+            List<String> names = MapPlan.get().biomeNames;
+            got = new Holder[names.size()];
+            for (int i = 0; i < got.length; i++) {
+                String name = names.get(i);
+                got[i] = biomes.stream().filter(b -> b.unwrapKey().map(k -> k.location().getPath().equals(name)).orElse(false))
+                        .findFirst().orElse(biomes.get(0));
+            }
+            byIndex = got;
+        }
+        return got;
     }
 }

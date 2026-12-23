@@ -33,6 +33,11 @@ public final class ModStructures {
             TYPES.register("naval", () -> () -> fr.modeminecraft.world.city.NavalStructure.CODEC);
     public static final DeferredHolder<StructurePieceType, StructurePieceType> NAVAL_PIECE = PIECES.register("naval_piece",
             () -> (StructurePieceType) fr.modeminecraft.world.city.NavalPiece::new);
+    /** Campagne de la carte « Guerre froide ». */
+    public static final DeferredHolder<StructureType<?>, StructureType<fr.modeminecraft.world.city.CountrysideStructure>> COUNTRYSIDE =
+            TYPES.register("countryside", () -> () -> fr.modeminecraft.world.city.CountrysideStructure.CODEC);
+    public static final DeferredHolder<StructurePieceType, StructurePieceType> COUNTRYSIDE_PIECE = PIECES.register("countryside_piece",
+            () -> (StructurePieceType) fr.modeminecraft.world.city.CountrysidePiece::new);
     public static final DeferredHolder<StructurePieceType, StructurePieceType> CITY_PIECE = PIECES.register("city_piece",
             () -> (StructurePieceType) CityPiece::new);
 
