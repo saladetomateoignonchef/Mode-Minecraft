@@ -101,6 +101,7 @@ public final class ClientSetup {
         event.registerEntityRenderer(ModEntities.GEYSER.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);
         event.registerEntityRenderer(ModEntities.VEHICLE.get(), VehicleRenderer::new);
         event.registerEntityRenderer(ModEntities.FIRE_VEHICLE.get(), FireVehicleRenderer::new);
+        event.registerEntityRenderer(ModEntities.ELECTRIC_CAR.get(), ElectricCarRenderer::new);
         for (var h : ModEntities.MIL_VEHICLE_TYPES.values()) {
             event.registerEntityRenderer(h.get(), MilVehicleRenderer::new);
         }
@@ -203,6 +204,7 @@ public final class ClientSetup {
         event.registerAbove(VanillaGuiLayers.CROSSHAIR, ModeMinecraft.id("grenade_timer"), GunHudLayer::renderGrenadeTimer);
         event.registerAbove(VanillaGuiLayers.CROSSHAIR, ModeMinecraft.id("robbery"), RobberyClient::render);
         event.registerAbove(VanillaGuiLayers.HOTBAR, ModeMinecraft.id("fire_gauges"), FireClient::renderHud);
+        event.registerAbove(VanillaGuiLayers.HOTBAR, ModeMinecraft.id("battery"), ElectricCarRenderer::renderHud);
         event.registerAboveAll(ModeMinecraft.id("flashbang"), FlashClient::render);
         event.registerAboveAll(ModeMinecraft.id("drone_hud"), DroneClient::renderHud);
         event.registerAboveAll(ModeMinecraft.id("military_hud"), MilClient::renderHud);

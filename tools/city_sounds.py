@@ -76,6 +76,15 @@ def city_sound(name, seed):
         ph = 2 * np.pi * np.cumsum(f) / SR
         x = np.sin(ph) + 0.4 * np.sin(2 * ph) + 0.18 * np.sin(3 * ph) + 0.15 * np.sign(np.sin(ph))
         return norm(x, 0.8)
+    if name == "ev_whine":                                     # sifflement électrique (boucle d'une seconde)
+        t = t_axis(1.0)
+        x = 0.5 * np.sin(2 * np.pi * 620 * t) + 0.3 * np.sin(2 * np.pi * 1240 * t) + 0.18 * np.sin(2 * np.pi * 2480 * t)
+        x += 0.12 * band(rng.uniform(-1, 1, len(t)), 100, 600)
+        return norm(x, 0.45)
+    if name == "ev_avas":                                      # avertisseur piéton : deux notes douces
+        t = t_axis(1.1)
+        x = np.sin(2 * np.pi * 392 * t) + 0.7 * np.sin(2 * np.pi * 523 * t)
+        return norm(x * np.clip(t / 0.3, 0, 1) * np.clip((1.1 - t) / 0.4, 0, 1), 0.4)
     if name == "crowbar_pry":
         t = t_axis(0.9)
         groan = np.sin(2 * np.pi * np.cumsum(180 + 60 * np.sin(2 * np.pi * 3 * t)) / SR) * 0.5
@@ -251,4 +260,4 @@ def city_sound(name, seed):
 
 CITY_SOUNDS = ["crowbar_pry", "jail_door_slide", "jail_buzzer", "cash_register_bell", "civilian_scream", "car_horn", "bus_brakes",
                "traffic_loop", "wind_loop", "market_loop", "cafe_music", "saloon_piano", "street_guitar", "radio_crackle", "loudspeaker",
-               "dog_bark", "pigeon_coo", "pigeon_flap", "rain_tin_loop", "transformer_hum", "spray_paint"]
+               "dog_bark", "pigeon_coo", "pigeon_flap", "rain_tin_loop", "transformer_hum", "spray_paint", "ev_whine", "ev_avas"]

@@ -15,6 +15,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.inventory.InventoryMenu;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.phys.Vec3;
 
 /** Rendu des véhicules : carrosserie (modèle à l'échelle 1/2, dessiné x2) et roues qui tournent / braquent. */
 public class VehicleRenderer extends EntityRenderer<VehicleEntity> {
@@ -41,6 +42,8 @@ public class VehicleRenderer extends EntityRenderer<VehicleEntity> {
             case SEDAN, TAXI -> new Wheels(new float[]{20, -4}, 1.0f, 15.0f, 2.8f);
             case BUS -> new Wheels(new float[]{25f, -8f}, 0.6f, 15.4f, 3.6f);
             case AMBULANCE, VSAV -> new Wheels(new float[]{22f, -6f}, 0.8f, 15.2f, 3.2f);
+            case EV_SEDAN -> new Wheels(new float[]{21f, -5f}, 1.0f, 15.0f, 2.9f);
+            case EV_CITY -> new Wheels(new float[]{18f, -2f}, 1.0f, 15.0f, 2.8f);
             case FPT -> new Wheels(new float[]{22f, -7f}, 0.4f, 15.6f, 4.0f);
             case EPA -> new Wheels(new float[]{23f, -5f, -11f}, 0.4f, 15.6f, 4.0f);
         };
@@ -79,6 +82,33 @@ public class VehicleRenderer extends EntityRenderer<VehicleEntity> {
         }
         pose.popPose();
         super.render(v, yaw, partial, pose, buffers, light);
+    }
+
+    /** Câble ou tuyau souple : tronçons qui retombent vers le sol entre les deux raccords (pièce 3D d'un bloc de long). */
+    protected static void cord(PoseStack pose, MultiBufferSource buffers, int light, ItemStack stack, ModelResourceLocation model, Vec3 from, Vec3 to, double low) {
+        var mc = Minecraft.getInstance();
+        int n = Math.max(2, (int) (from.distanceTo(to) * 2.2));
+        double ground = Math.max(low, Math.min(from.y, to.y) * 0.1);
+        Vec3 previous = from;
+        for (int i = 1; i <= n; i++) {
+            double t = (double) i / n;
+            Vec3 p = from.lerp(to, t);
+            double dip = Math.min(1, 6 * Math.min(t, 1 - t));                 // descend vite après chaque raccord
+            p = new Vec3(p.x, p.y - dip * Math.max(0, p.y - Math.min(p.y, ground)), p.z);
+            Vec3 d = p.subtract(previous);
+            float len = (float) d.length();
+            if (len > 0.01f) {
+                pose.pushPose();
+                pose.translate(previous.x, previous.y, previous.z);
+                pose.mulPose(Axis.YP.rotation((float) Math.atan2(d.x, d.z) - Mth.HALF_PI));
+                pose.mulPose(Axis.ZP.rotation((float) Math.asin(Mth.clamp(d.y / len, -1, 1))));
+                pose.scale(len, 1, 1);
+                mc.getItemRenderer().render(stack, ItemDisplayContext.NONE, false, pose, buffers, light, OverlayTexture.NO_OVERLAY,
+                        mc.getModelManager().getModel(model));
+                pose.popPose();
+            }
+            previous = p;
+        }
     }
 
     @Override

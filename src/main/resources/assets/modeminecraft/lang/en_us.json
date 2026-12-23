@@ -3280,5 +3280,19 @@
   "message.modeminecraft.fire.loaded": "Patient on the stretcher: drive to a hospital",
   "message.modeminecraft.fire.no_patient": "No injured person nearby",
   "message.modeminecraft.fire.delivered": "Patient handed over to the hospital: 3 emeralds",
-  "message.modeminecraft.fire.alert": "Alarm: turn out!"
+  "message.modeminecraft.fire.alert": "Alarm: turn out!",
+  "item.modeminecraft.ev_sedan": "Electric saloon",
+  "item.modeminecraft.ev_city": "Electric city car",
+  "entity.modeminecraft.electric_car": "Electric car",
+  "block.modeminecraft.ev_charger": "Standard charger",
+  "block.modeminecraft.ev_fast_charger": "Fast charger",
+  "subtitles.modeminecraft.ev_whine": "Electric whine",
+  "subtitles.modeminecraft.ev_avas": "Pedestrian alert",
+  "hud.modeminecraft.ev.charging": "Charging",
+  "hud.modeminecraft.ev.eco": "Eco mode: speed limited",
+  "message.modeminecraft.ev.empty": "Battery empty: plug in to a charger",
+  "message.modeminecraft.ev.no_car": "Park an electric car next to the charger first",
+  "message.modeminecraft.ev.plugged": "Cable plugged in — battery %s %%",
+  "message.modeminecraft.ev.unplugged": "Cable unplugged — battery %s %%",
+  "block.modeminecraft.ev_marking": "Charging bay marking"
 }

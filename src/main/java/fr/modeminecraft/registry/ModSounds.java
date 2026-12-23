@@ -89,6 +89,9 @@ public final class ModSounds {
     /** Sirène de police : entendue à 80 blocs. */
     public static final DeferredHolder<SoundEvent, SoundEvent> POLICE_SIREN = SOUNDS.register("bot.police_siren",
             () -> SoundEvent.createFixedRangeEvent(ModeMinecraft.id("bot.police_siren"), 80));
+    /** Voitures électriques : sifflement du moteur et avertisseur piéton à basse vitesse. */
+    public static final DeferredHolder<SoundEvent, SoundEvent> EV_WHINE = register("city.ev_whine");
+    public static final DeferredHolder<SoundEvent, SoundEvent> EV_AVAS = register("city.ev_avas");
     /** Sirène deux-tons des sapeurs-pompiers. */
     public static final DeferredHolder<SoundEvent, SoundEvent> FIRE_SIREN = SOUNDS.register("bot.fire_siren",
             () -> SoundEvent.createFixedRangeEvent(ModeMinecraft.id("bot.fire_siren"), 96));

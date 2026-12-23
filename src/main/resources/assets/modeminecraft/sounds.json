@@ -815,5 +815,17 @@
     "sounds": [
       "modeminecraft:bot/fire_siren"
     ]
+  },
+  "city.ev_whine": {
+    "subtitle": "subtitles.modeminecraft.ev_whine",
+    "sounds": [
+      "modeminecraft:city/ev_whine"
+    ]
+  },
+  "city.ev_avas": {
+    "subtitle": "subtitles.modeminecraft.ev_avas",
+    "sounds": [
+      "modeminecraft:city/ev_avas"
+    ]
   }
 }

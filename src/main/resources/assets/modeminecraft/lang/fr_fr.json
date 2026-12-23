@@ -3280,5 +3280,19 @@
   "message.modeminecraft.fire.loaded": "Blessé installé sur le brancard : direction l'hôpital",
   "message.modeminecraft.fire.no_patient": "Aucun blessé à proximité",
   "message.modeminecraft.fire.delivered": "Blessé pris en charge à l'hôpital : 3 émeraudes",
-  "message.modeminecraft.fire.alert": "Alerte : départ en intervention !"
+  "message.modeminecraft.fire.alert": "Alerte : départ en intervention !",
+  "item.modeminecraft.ev_sedan": "Berline électrique",
+  "item.modeminecraft.ev_city": "Citadine électrique",
+  "entity.modeminecraft.electric_car": "Voiture électrique",
+  "block.modeminecraft.ev_charger": "Borne de recharge standard",
+  "block.modeminecraft.ev_fast_charger": "Borne de recharge rapide",
+  "subtitles.modeminecraft.ev_whine": "Sifflement électrique",
+  "subtitles.modeminecraft.ev_avas": "Avertisseur piéton",
+  "hud.modeminecraft.ev.charging": "Charge en cours",
+  "hud.modeminecraft.ev.eco": "Mode éco : vitesse bridée",
+  "message.modeminecraft.ev.empty": "Batterie vide : rechargez sur une borne",
+  "message.modeminecraft.ev.no_car": "Garez d'abord une voiture électrique à côté de la borne",
+  "message.modeminecraft.ev.plugged": "Câble branché — batterie %s %%",
+  "message.modeminecraft.ev.unplugged": "Câble débranché — batterie %s %%",
+  "block.modeminecraft.ev_marking": "Place de recharge"
 }

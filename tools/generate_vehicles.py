@@ -20,7 +20,7 @@ COLORS = {"red": "#b02a20", "olive": "#4b5a2a", "olive_d": "#353f1d", "black": "
           "tire": "#141414", "rim": "#8a9098", "metal": "#5b6068", "seat": "#2a2420", "light": "#fff6c0", "red_l": "#ff2030",
           "blue_l": "#2050ff", "sand": "#a68b5b", "chrome": "#c8ccd2", "navy": "#24324e", "silver": "#9aa2ac", "yellow": "#e8b81e",
           "checker": "#202020", "bus": "#c8322a", "bus_w": "#ececec",
-          "fire": "#c01c14", "fyellow": "#e4ee2c", "hose": "#c9b36a"}
+          "fire": "#c01c14", "teal": "#1c8f9c", "fyellow": "#e4ee2c", "hose": "#c9b36a"}
 MATERIAL = {"glass": "glass", "light": "flat", "red_l": "flat", "blue_l": "flat", "tire": "polymer", "seat": "leather"}
 
 
@@ -240,7 +240,32 @@ def vsav():
     return squeeze_x(e, 0.96)
 
 
-EXTRA = {"fire_engine": {"mast": fire_engine_mast, "hose": fire_engine_hose},
+def electric(color, x0, x1, cab0, cab1, roof):
+    """Voiture électrique : lignes lisses, calandre fermée, signatures LED, écran au tableau de bord, toit vitré."""
+    return [zb(x0, 2.2, x1, 6.2, 0.6, 15.4, color), zb(x0 + 2, 6.2, x1 - 4, 6.8, 1.2, 14.8, color),
+            zb(cab0, 6.8, cab1, roof - 0.6, 1.6, 14.4, color),
+            zb(cab0 + 0.5, 7.2, cab1 - 0.4, roof - 1, 1.5, 14.5, "glass"),
+            zb(cab0 + 1, roof - 0.6, cab1 - 1.5, roof, 2, 14, "black"),
+            zb(x1 - 0.2, 5, x1 + 0.4, 5.6, 1.4, 14.6, "light"), zb(x0 - 0.4, 5.2, x0 + 0.2, 5.9, 1.2, 14.8, "red_l"),
+            zb(x1 - 0.1, 2.6, x1 + 0.3, 3.6, 3, 13, "black"), zb(x0 - 0.2, 2.4, x0 + 0.3, 3.4, 3, 13, "black"),
+            zb(x0 + 1, 1.8, x1 - 1, 2.4, 0.8, 15.2, "black"),                        # batterie dans le plancher
+            zb(cab1 - 2.6, 7.2, cab1 - 2.2, 8.8, 6, 10, "blue_l"),                    # écran central
+            zb(x0 + 4, 4.4, x0 + 5.6, 5.6, 15.4, 15.6, "chrome")]                    # trappe de charge
+
+
+def ev_sedan():
+    return electric("white", -10, 26, -2, 16, 10.4)
+
+
+def ev_city():
+    return electric("teal", -5, 23, -4, 14, 11.6)
+
+
+def ev_cable():
+    return [box([8, 7, 7], [24, 9, 9], "fyellow")]
+
+
+EXTRA = {"ev_sedan": {"cable": ev_cable}, "fire_engine": {"mast": fire_engine_mast, "hose": fire_engine_hose},
          "ladder_truck": {"turret": ladder_truck_turret, "ladder": ladder_truck_ladder, "basket": ladder_truck_basket, "jack": ladder_truck_jack}}
 
 
@@ -254,11 +279,11 @@ def squeeze_x(els, k):
 
 VEHICLES = {"quad": (quad, 2.6, 2.2), "police_car": (police_car, 3.0, 2.4), "jeep": (jeep, 3.4, 2.6), "armored_truck": (armored_truck, 4.0, 3.2),
             "sedan": (sedan, 2.8, 2.2), "taxi": (taxi, 2.8, 2.2), "bus": (bus, 3.6, 3.0), "ambulance": (ambulance, 3.2, 2.8),
-            "fire_engine": (fire_engine, 4.0, 3.2), "ladder_truck": (ladder_truck, 4.0, 3.2), "vsav": (vsav, 3.2, 2.8)}
+            "fire_engine": (fire_engine, 4.0, 3.2), "ladder_truck": (ladder_truck, 4.0, 3.2), "vsav": (vsav, 3.2, 2.8), "ev_sedan": (ev_sedan, 2.9, 2.2), "ev_city": (ev_city, 2.8, 2.2)}
 
 
 def main():
-    painter = vb.Painter(COLORS, lambda k: MATERIAL.get(k, "paint" if k in ("red", "white", "olive", "olive_d", "sand", "navy", "yellow", "bus", "bus_w", "fire", "fyellow")
+    painter = vb.Painter(COLORS, lambda k: MATERIAL.get(k, "paint" if k in ("red", "white", "olive", "olive_d", "sand", "navy", "yellow", "bus", "bus_w", "fire", "fyellow", "teal")
                                                        else "metal"),
                          {"glass": 160}, seed="vehicle")
     os.makedirs(os.path.join(ASSETS, "textures/item/vehicle"), exist_ok=True)

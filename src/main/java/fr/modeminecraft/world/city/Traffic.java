@@ -266,7 +266,8 @@ public final class Traffic {
             boolean ns = Math.floorMod(dx + city.rad(), 3) == 0;
             Direction h = ns ? (r.nextBoolean() ? Direction.SOUTH : Direction.NORTH) : (r.nextBoolean() ? Direction.EAST : Direction.WEST);
             float t = r.nextFloat();
-            VehicleEntity.Type type = t < 0.55f ? VehicleEntity.Type.SEDAN : t < 0.82f ? VehicleEntity.Type.TAXI : VehicleEntity.Type.POLICE_CAR;
+            VehicleEntity.Type type = t < 0.24f ? VehicleEntity.Type.EV_SEDAN : t < 0.4f ? VehicleEntity.Type.EV_CITY
+                    : t < 0.62f ? VehicleEntity.Type.SEDAN : t < 0.82f ? VehicleEntity.Type.TAXI : VehicleEntity.Type.POLICE_CAR;
             spawn(level, city, new Route(city, dx, dz, h, false), type);
             return;
         }
@@ -294,7 +295,7 @@ public final class Traffic {
         if (!level.isLoaded(BlockPos.containing(at)) || !level.getEntitiesOfClass(VehicleEntity.class, new AABB(at, at).inflate(6)).isEmpty()) {
             return;
         }
-        VehicleEntity v = new VehicleEntity(level, type, at.x, at.y + 0.1, at.z, route.heading.toYRot());
+        VehicleEntity v = VehicleEntity.create(level, type, at.x, at.y + 0.1, at.z, route.heading.toYRot());
         v.trafficCar = true;
         v.traffic = route;
         level.addFreshEntity(v);

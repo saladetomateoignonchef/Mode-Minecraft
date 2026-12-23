@@ -25,7 +25,7 @@ final class UrbanLots {
         }
         b.fill(1, -1, 1, 14, -1, 1, Blocks.WHITE_CONCRETE);
         b.fill(1, -1, 14, 14, -1, 14, Blocks.WHITE_CONCRETE);
-        VehicleEntity.Type[] cars = {VehicleEntity.Type.SEDAN, VehicleEntity.Type.TAXI, VehicleEntity.Type.SEDAN, VehicleEntity.Type.JEEP};
+        VehicleEntity.Type[] cars = {VehicleEntity.Type.EV_SEDAN, VehicleEntity.Type.TAXI, VehicleEntity.Type.SEDAN, VehicleEntity.Type.EV_CITY, VehicleEntity.Type.JEEP};
         int n = 0;
         for (int x = 2; x <= 12; x += 3) {                                                    // voitures dans quelques places
             if (b.chance(0.6f)) {
@@ -37,8 +37,8 @@ final class UrbanLots {
         }
         Deco.lampPost(b, 0, 0, 7, Direction.EAST);
         Deco.lampPost(b, 15, 0, 8, Direction.WEST);
-        Deco.chargingStation(b, 7, 0, 7);
-        Deco.chargingStation(b, 8, 0, 8);
+        Deco.charger(b, 7, 0, 7, Direction.NORTH, false);
+        Deco.charger(b, 8, 0, 8, Direction.SOUTH, false);
         Deco.dumpster(b, 14, 0, 7);
         b.set(0, 0, 4, ModBlocks.realism("mailbox").defaultBlockState());
         for (int x = 0; x <= 15; x += 3) {                                                     // haie de bordure au nord

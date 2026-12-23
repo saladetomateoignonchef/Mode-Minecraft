@@ -117,6 +117,10 @@ public final class ModEntities {
     public static final DeferredHolder<EntityType<?>, EntityType<fr.modeminecraft.entity.FireVehicleEntity>> FIRE_VEHICLE = ENTITY_TYPES.register("fire_vehicle",
             () -> EntityType.Builder.<fr.modeminecraft.entity.FireVehicleEntity>of(fr.modeminecraft.entity.FireVehicleEntity::new, net.minecraft.world.entity.MobCategory.MISC)
                     .sized(2.6f, 3f).clientTrackingRange(10).updateInterval(1).build("fire_vehicle"));
+    /** Voitures électriques. */
+    public static final DeferredHolder<EntityType<?>, EntityType<fr.modeminecraft.entity.ElectricCarEntity>> ELECTRIC_CAR = ENTITY_TYPES.register("electric_car",
+            () -> EntityType.Builder.<fr.modeminecraft.entity.ElectricCarEntity>of(fr.modeminecraft.entity.ElectricCarEntity::new, net.minecraft.world.entity.MobCategory.MISC)
+                    .sized(2f, 1.5f).clientTrackingRange(10).updateInterval(1).build("electric_car"));
     /** Drones de combat pilotables. */
     public static final DeferredHolder<EntityType<?>, EntityType<fr.modeminecraft.entity.drone.DroneEntity>> DRONE = ENTITY_TYPES.register("drone",
             () -> EntityType.Builder.<fr.modeminecraft.entity.drone.DroneEntity>of(fr.modeminecraft.entity.drone.DroneEntity::new, net.minecraft.world.entity.MobCategory.MISC)

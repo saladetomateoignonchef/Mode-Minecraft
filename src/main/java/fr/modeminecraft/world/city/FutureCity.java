@@ -4,6 +4,7 @@ import fr.modeminecraft.entity.VehicleEntity;
 import fr.modeminecraft.entity.bot.BotRole;
 import fr.modeminecraft.entity.bot.Faction;
 import fr.modeminecraft.registry.ModBlocks;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -435,23 +436,53 @@ final class FutureCity {
         }
     }
 
-    /** Station de recharge : auvent solaire, bornes, voitures. */
+    /** Station de recharge : ombrière solaire inclinée, six places marquées d'un éclair, bornes standard et rapides. */
     private static void chargingHub(B b) {
         b.ground(0, 0, 15, 15, Blocks.GRAY_CONCRETE.defaultBlockState(), Blocks.STONE.defaultBlockState(), 14);
-        for (int[] c : new int[][]{{2, 3}, {13, 3}, {2, 12}, {13, 12}}) {
-            b.fill(c[0], 0, c[1], c[0], 3, c[1], Blocks.IRON_BLOCK);
+        // marquages : lignes vertes, carré bleu et éclair peint au milieu de chaque place
+        for (int z0 : new int[]{2, 9}) {
+            for (int x : new int[]{1, 5, 9, 13}) {
+                b.fill(x, -1, z0, x, -1, z0 + 4, Blocks.LIME_CONCRETE);
+            }
+            for (int x : new int[]{2, 6, 10}) {
+                b.fill(x, -1, z0 + 1, x + 2, -1, z0 + 3, Blocks.BLUE_CONCRETE);
+                b.set(x + 1, -1, z0 + 2, fr.modeminecraft.registry.ModBlocks.EV_MARKING.get().defaultBlockState());
+            }
         }
-        b.fill(1, 4, 2, 14, 4, 13, Blocks.WHITE_CONCRETE);
-        for (int x = 2; x <= 13; x += 2) {
-            b.fill(x, 5, 3, x, 5, 12, Blocks.DAYLIGHT_DETECTOR);
+        // poteaux d'acier fins et toit incliné couvert de panneaux solaires, éclairé par dessous
+        for (int x : new int[]{1, 13}) {
+            for (int z : new int[]{1, 7, 14}) {
+                b.fill(x, 0, z, x, 2 + z / 6, z, Blocks.IRON_BARS);
+            }
         }
-        for (int x : new int[]{4, 11}) {
-            Deco.chargingStation(b, x, 0, 4);
-            Deco.chargingStation(b, x, 0, 10);
-            b.set(x, 3, 7, Blocks.SEA_LANTERN);
+        for (int z = 0; z <= 15; z++) {
+            int y = 3 + z / 6;
+            b.fill(1, y, z, 13, y, z, B.slab(Blocks.SMOOTH_QUARTZ_SLAB, true));
+            b.fill(1, y + 1, z, 13, y + 1, z, Blocks.DAYLIGHT_DETECTOR);
+            if (z % 4 == 2) {
+                for (int x = 3; x <= 11; x += 4) {
+                    b.fill(x, y, z, x, y, z, Blocks.SEA_LANTERN);
+                }
+            }
         }
-        b.vehicle(5, 0, 7, VehicleEntity.Type.SEDAN, 0);
-        b.vehicle(10, 0, 7, VehicleEntity.Type.SEDAN, 180);
-        Deco.vendingMachine(b, 1, 0, 7, Direction.EAST);
+        // bornes en tête de place : standard au nord, rapides au sud (une standard)
+        for (int x : new int[]{3, 7, 11}) {
+            Deco.charger(b, x, 0, 1, Direction.SOUTH, false);
+            Deco.charger(b, x, 0, 14, Direction.NORTH, x != 3);
+        }
+        // voitures en charge, nez vers l'allée
+        charging(b, 3, 4, VehicleEntity.Type.EV_SEDAN, 0, 1);
+        charging(b, 11, 11, VehicleEntity.Type.EV_CITY, 180, 14);
+        Deco.vendingMachine(b, 15, 0, 7, Direction.WEST);
+        ScenarioBuildings.sign(b, 14, 1, 7, Direction.EAST, "", "⚡ RECHARGE", "standard / rapide", "");
+    }
+
+    private static void charging(B b, int x, int z, VehicleEntity.Type type, float yaw, int chargerZ) {
+        BlockPos charger = b.pos(x, 0, chargerZ);
+        b.vehicle(x, 0, z, type, yaw, v -> {
+            if (v instanceof fr.modeminecraft.entity.ElectricCarEntity car) {
+                car.plug(charger);
+            }
+        });
     }
 }

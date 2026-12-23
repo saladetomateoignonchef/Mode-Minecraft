@@ -20,7 +20,7 @@ import net.minecraft.world.phys.Vec3;
 public class FireVehicleRenderer extends VehicleRenderer {
     /** Pièces 3D supplémentaires (véhicule, pièce), enregistrées avec les modèles. */
     public static final String[][] EXTRA_PARTS = {{"fire_engine", "mast"}, {"fire_engine", "hose"}, {"ladder_truck", "turret"},
-            {"ladder_truck", "ladder"}, {"ladder_truck", "basket"}, {"ladder_truck", "jack"}};
+            {"ladder_truck", "ladder"}, {"ladder_truck", "basket"}, {"ladder_truck", "jack"}, {"ev_sedan", "cable"}};
 
     public FireVehicleRenderer(EntityRendererProvider.Context ctx) {
         super(ctx);
@@ -93,6 +93,10 @@ public class FireVehicleRenderer extends VehicleRenderer {
         pose.popPose();
     }
 
+    private static void hose(FireVehicleEntity v, PoseStack pose, MultiBufferSource buffers, int light, Vec3 from, Vec3 to) {
+        cord(pose, buffers, light, new ItemStack(v.type().item()), part("fire_engine", "hose"), from, to, 0.08);
+    }
+
     /** Tuyaux : vers la borne (ou l'autre camion) et vers chaque porteur de lance alimenté par ce fourgon. */
     private void hoses(FireVehicleEntity v, float partial, PoseStack pose, MultiBufferSource buffers, int light) {
         Vec3 origin = v.getPosition(partial);
@@ -110,31 +114,6 @@ public class FireVehicleRenderer extends VehicleRenderer {
                 Vec3 hand = p.getPosition(partial).add(Vec3.directionFromRotation(0, p.getYRot()).scale(0.4)).add(0, 0.9, 0);
                 hose(v, pose, buffers, light, v.point(-2.6, 0.9, 1.2).subtract(v.position()), hand.subtract(origin));
             }
-        }
-    }
-
-    /** Tuyau souple : tronçons d'un demi-bloc qui retombent au sol entre les deux raccords. */
-    private void hose(FireVehicleEntity v, PoseStack pose, MultiBufferSource buffers, int light, Vec3 from, Vec3 to) {
-        int n = Math.max(2, (int) (from.distanceTo(to) * 2.2));
-        double sag = Math.max(0, Math.min(from.y, to.y));
-        Vec3 previous = from;
-        for (int i = 1; i <= n; i++) {
-            double t = (double) i / n;
-            Vec3 p = from.lerp(to, t);
-            double dip = Math.min(1, 6 * Math.min(t, 1 - t));                 // descend vite après chaque raccord
-            p = new Vec3(p.x, p.y - dip * Math.max(0, p.y - Math.max(0.08, Math.min(p.y, sag * 0.1))), p.z);
-            Vec3 d = p.subtract(previous);
-            float len = (float) d.length();
-            if (len > 0.01f) {
-                pose.pushPose();
-                pose.translate(previous.x, previous.y, previous.z);
-                pose.mulPose(Axis.YP.rotation((float) Math.atan2(d.x, d.z) - Mth.HALF_PI));
-                pose.mulPose(Axis.ZP.rotation((float) Math.asin(Mth.clamp(d.y / len, -1, 1))));
-                pose.scale(len, 1, 1);
-                draw(v, pose, buffers, light, "fire_engine", "hose");
-                pose.popPose();
-            }
-            previous = p;
         }
     }
 }
