@@ -157,6 +157,7 @@ public class FireVehicleEntity extends VehicleEntity {
     /** Point du véhicule : avant / hauteur / droite, en blocs. */
     public Vec3 point(double front, double up, double right) {
         Vec3 f = forward();
+        front *= type().stretch();                                          // positions dessinées avant la mise à l'échelle
         return position().add(f.x * front - f.z * right, up, f.z * front + f.x * right);
     }
 

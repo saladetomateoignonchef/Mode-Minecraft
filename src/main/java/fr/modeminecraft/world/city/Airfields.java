@@ -80,7 +80,7 @@ final class Airfields {
 
     /** Méga-hangar 36 x 32 x 14 dans une parcelle de 48 x 48, porte vers -X (côté piste), taxiway jusqu'au bord. */
     static void megaHangar(B b, Faction f, float b29Chance) {
-        int x0 = 6, x1 = 41, z0 = 8, z1 = 39, top = 14;
+        int x0 = 6, x1 = 41, z0 = 1, z1 = 46, top = 16;            // B-29 à l'échelle 1:1 : 43 m d'envergure
         b.ground(0, 0, 47, 47, Blocks.LIGHT_GRAY_CONCRETE.defaultBlockState(), Blocks.STONE.defaultBlockState(), 22);
         b.fill(x0, -1, z0, x1, -1, z1, Blocks.POLISHED_ANDESITE);
         // voûte : profil en arc (hauteur 14 au faîte, 6 sur les côtés)

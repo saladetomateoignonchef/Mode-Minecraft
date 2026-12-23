@@ -29,7 +29,7 @@ import net.minecraft.world.phys.Vec3;
 public class MonorailCarEntity extends Entity {
     public static final int CARS = 4;
     /** Distance entre les milieux de deux voitures, demi-écartement des bogies. */
-    private static final double SPACING = 7.6, BOGIE = 2.4;
+    private static final double SPACING = 10.6, BOGIE = 3.4;                  // caisses de 10 m à l'échelle 1:1
 
     private static final EntityDataAccessor<Integer> INDEX = SynchedEntityData.defineId(MonorailCarEntity.class, EntityDataSerializers.INT);
     /** Centre de la boucle ; y = dessus de la poutre. */

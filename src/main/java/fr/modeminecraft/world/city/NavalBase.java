@@ -552,7 +552,8 @@ final class NavalBase {
         prop("forklift", 126, 3, -8, 0, -1);
         prop("forklift", 150, 3, -16, 0, 1);
         r.chest(123, 3, -42, "naval_depot");
-        r.ship(HC, -24, soviet ? MilType.BUYAN : MilType.VIRGINIA, r.yaw(0, 1), f, 3, true, 80, 70);
+        // sous-marin de 114 m (échelle 1:1) : trop long pour l'abri, mouillé au large
+        r.anchored(HC, -24, -30, 220, soviet ? MilType.BUYAN : MilType.VIRGINIA, r.yaw(0, 1), f, 3, 80, 70);
     }
 
     // ------------------------------------------------------------------ parc à carburant
@@ -1222,9 +1223,9 @@ final class NavalBase {
         r.pair(118, 3, -10, f, 20);
         r.pair(61, 3, 40, f, 20);
         r.bot(20, 18, -52, f, BotRole.SNIPER, 4);
-        // navires à quai, étrave vers le large
-        r.ship(41, 44, soviet ? MilType.UDALOY : MilType.ARLEIGH_BURKE, sea, f, 4, true, 80, 70);
-        r.ship(81, 44, soviet ? MilType.SLAVA : MilType.TICONDEROGA, sea, f, 4, true, 80, 70);
-        r.ship(118, 45, soviet ? MilType.BUYAN : MilType.ZUMWALT, sea, f, 4, true, 80, 70);
+        // escorteurs à l'échelle 1:1 (74 à 186 m) au mouillage devant les jetées, étrave vers le large
+        r.anchored(41, 44, 30, 230, soviet ? MilType.UDALOY : MilType.ARLEIGH_BURKE, sea, f, 4, 80, 70);
+        r.anchored(81, 44, 90, 240, soviet ? MilType.SLAVA : MilType.TICONDEROGA, sea, f, 4, 80, 70);
+        r.anchored(118, 45, 150, 220, soviet ? MilType.BUYAN : MilType.ZUMWALT, sea, f, 4, 80, 70);
     }
 }

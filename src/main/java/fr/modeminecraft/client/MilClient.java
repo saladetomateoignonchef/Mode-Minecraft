@@ -224,7 +224,7 @@ public final class MilClient {
         MilVehicleEntity v = vehicle();
         if (v != null) {
             float[] d = MilVehicleEntity.dims(v.type());
-            event.setDistance(Math.max(event.getDistance(), d[0] * 0.8f + 2));
+            event.setDistance(Math.max(event.getDistance(), Math.min(d[0] * 0.8f + 2, 150)));
         }
     }
 
@@ -365,7 +365,7 @@ public final class MilClient {
             return;
         }
         SOUNDS.values().removeIf(Loop::isStopped);
-        for (MilVehicleEntity v : mc.level.getEntitiesOfClass(MilVehicleEntity.class, mc.player.getBoundingBox().inflate(80))) {
+        for (MilVehicleEntity v : mc.level.getEntitiesOfClass(MilVehicleEntity.class, mc.player.getBoundingBox().inflate(190))) {
             boolean running = v.type().heli() ? v.rotor() > 0.05f : v.getControllingPassenger() != null;
             if (running && !SOUNDS.containsKey(v.getId())) {
                 Loop l = new Loop(v);

@@ -282,6 +282,22 @@ VEHICLES = {"quad": (quad, 2.6, 2.2), "police_car": (police_car, 3.0, 2.4), "jee
             "fire_engine": (fire_engine, 4.0, 3.2), "ladder_truck": (ladder_truck, 4.0, 3.2), "vsav": (vsav, 3.2, 2.8), "ev_sedan": (ev_sedan, 2.9, 2.2), "ev_city": (ev_city, 2.8, 2.2)}
 
 
+# Échelle 1:1 : bus de 12 m, FPT de 7,8 m, échelle de 10,4 m. La carrosserie et les roues sont dessinées comprimées en
+# hauteur et en largeur, puis rendues K fois plus grandes (voir VehicleEntity.Type.stretch).
+STRETCH = {"bus": 2.1, "fire_engine": 1.32, "ladder_truck": 1.75}
+
+
+def compress(els, k):
+    for e in els:
+        for p in (e["from"], e["to"]):
+            p[1] = round(p[1] / k, 3)
+            p[2] = round(8 + (p[2] - 8) / k, 3)
+        if "rotation" in e:
+            o = e["rotation"]["origin"]
+            o[1], o[2] = round(o[1] / k, 3), round(8 + (o[2] - 8) / k, 3)
+    return els
+
+
 def main():
     painter = vb.Painter(COLORS, lambda k: MATERIAL.get(k, "paint" if k in ("red", "white", "olive", "olive_d", "sand", "navy", "yellow", "bus", "bus_w", "fire", "fyellow", "teal")
                                                        else "metal"),
@@ -291,7 +307,8 @@ def main():
         for el in fn() + [e for f in EXTRA.get(name, {}).values() for e in f()]:
             assert all(-16 <= v <= 32 for v in el["from"] + el["to"]), (name, el["from"], el["to"])
         extra = {k: f() for k, f in EXTRA.get(name, {}).items()}
-        baked = vb.bake({"body": fn(), "wheel": wheel(r, w), **extra}, skip_chamfer=("glass", "light", "red_l", "blue_l"))
+        k = STRETCH.get(name, 1.0)
+        baked = vb.bake({"body": compress(fn(), k), "wheel": wheel(r / k, w / k), **extra}, skip_chamfer=("glass", "light", "red_l", "blue_l"))
         vb.paint(baked, painter).save(os.path.join(ASSETS, f"textures/item/vehicle/{name}.png"))
         tex = {"p": f"{MOD}:item/vehicle/{name}", "particle": f"{MOD}:item/vehicle/{name}"}
         for part in ("body", "wheel", *extra):

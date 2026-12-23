@@ -46,9 +46,12 @@ public final class ModEntities {
     static {
         for (var t : fr.modeminecraft.entity.military.MilType.values()) {
             float[] d = fr.modeminecraft.entity.military.MilVehicleEntity.dims(t);
+            // navires à l'échelle 1:1 : la boîte physique reste étroite (collisions avec les blocs calculées à chaque tick),
+            // la coque entière est couverte par les parties MilPart (tirs, interaction)
+            float boxWidth = t.naval() ? Math.min(d[1], 14f) : d[1], boxHeight = t.naval() ? Math.min(d[2], 10f) : d[2];
             MIL_VEHICLE_TYPES.put(t, ENTITY_TYPES.register(t.id, () -> EntityType.Builder.<fr.modeminecraft.entity.military.MilVehicleEntity>of(
                     (et, level) -> new fr.modeminecraft.entity.military.MilVehicleEntity(et, level, t), MobCategory.MISC)
-                    .sized(d[1], d[2]).clientTrackingRange(16).updateInterval(1).build(t.id)));
+                    .sized(boxWidth, boxHeight).clientTrackingRange(16).updateInterval(1).build(t.id)));
         }
     }
 

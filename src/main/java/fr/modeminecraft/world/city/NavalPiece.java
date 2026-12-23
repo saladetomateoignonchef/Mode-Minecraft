@@ -240,6 +240,41 @@ public class NavalPiece extends StructurePiece {
             return s;
         }
 
+        /**
+         * Grand bâtiment au mouillage, au large : à l'échelle 1:1 il dépasse l'emprise de la structure, il est donc créé sur le
+         * fil du serveur (et non pendant la génération du chunk) quand le chunk du point d'ancrage (au, av) est construit.
+         */
+        void anchored(int au, int av, int u, int v, MilType t, float yaw, Faction f, int crew, int hu, int hv) {
+            if (!inside(au, 0, av)) {
+                return;
+            }
+            ServerLevel sl = b.level.getLevel();
+            BlockPos p = pos(u, 0, v), home = pos(hu, 0, hv);
+            double sea = b.sea;
+            long seed = b.er.nextLong();
+            sl.getServer().execute(() -> {
+                MilVehicleEntity s = MilVehicleEntity.create(sl, t, p.getX() + 0.5, sea - 0.1 - t.draft(), p.getZ() + 0.5, yaw);
+                s.fillAmmo(1f);
+                s.setFuel(1f);
+                s.moored = true;
+                s.navalHome = home;
+                s.autoDefense = crew > 0;
+                net.minecraft.util.RandomSource random = net.minecraft.util.RandomSource.create(seed);
+                for (int i = 0; i < crew; i++) {
+                    HumanBotEntity bot = ModEntities.HUMAN_BOT.get().create(sl);
+                    if (bot == null) {
+                        break;
+                    }
+                    bot.moveTo(p.getX() + 0.5, sea + 2, p.getZ() + 0.5, yaw, 0);
+                    bot.setup(f, i == 0 ? BotRole.OFFICER : BotRole.SOLDIER, random);
+                    bot.battle = true;
+                    bot.setPersistenceRequired();
+                    bot.startRiding(s, true);
+                }
+                sl.addFreshEntityWithPassengers(s);
+            });
+        }
+
         /** Chasseur garé sur le pont d'envol (place d'appontage mémorisée). */
         void jet(int u, int y, int v, MilType t, float yaw, int lu, int lv) {
             if (!inside(u, y, v)) {
@@ -518,7 +553,7 @@ public class NavalPiece extends StructurePiece {
         r.bot(ix + 2, 17, iz + 2, f, BotRole.OFFICER, 4);
         r.bot(ix + 6, 21, iz + 2, f, BotRole.SOLDIER, 4);
         MilType esc1 = kuz ? MilType.SLAVA : MilType.TICONDEROGA, esc2 = kuz ? MilType.UDALOY : MilType.ARLEIGH_BURKE;
-        r.ship(L / 2, c - 45, esc1, bowYaw, f, 5, false, L / 2, c);
-        r.ship(L / 2 - 20, c + 45, esc2, bowYaw, f, 5, false, L / 2, c);
+        r.ship(L / 2, c - 60, esc1, bowYaw, f, 5, false, L / 2, c);
+        r.ship(L / 2 - 20, c + 60, esc2, bowYaw, f, 5, false, L / 2, c);
     }
 }

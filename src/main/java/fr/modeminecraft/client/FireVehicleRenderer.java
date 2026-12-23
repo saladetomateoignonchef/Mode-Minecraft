@@ -50,7 +50,7 @@ public class FireVehicleRenderer extends VehicleRenderer {
             float up = Mth.lerp(partial, v.mastO, v.mast);
             if (up > 0.01f) {
                 pose.pushPose();
-                pose.translate(0.1, 1.5 + up * 1.2, 0);
+                pose.translate(0.1 * v.type().stretch(), 1.5 + up * 1.2, 0);
                 draw(v, pose, buffers, up >= 1 ? 0xF000F0 : light, "fire_engine", "mast");
                 pose.popPose();
             }
@@ -61,7 +61,8 @@ public class FireVehicleRenderer extends VehicleRenderer {
 
     private static void ladder(FireVehicleEntity v, float partial, PoseStack pose, MultiBufferSource buffers, int light) {
         float deploy = Mth.lerp(partial, v.jacksO, v.jacks);
-        for (float x : new float[]{-1.35f, 0.3f}) {
+        float k = v.type().stretch();
+        for (float x : new float[]{-1.35f * k, 0.3f * k}) {
             for (int side = -1; side <= 1; side += 2) {
                 pose.pushPose();
                 pose.translate(x, 0.45 + (1 - deploy) * 0.2, side * (0.34 + deploy * 0.5));
@@ -71,7 +72,7 @@ public class FireVehicleRenderer extends VehicleRenderer {
             }
         }
         pose.pushPose();
-        pose.translate(-0.7, 1.5, 0);                                  // pivot (voir FireVehicleEntity.pivot)
+        pose.translate(-0.7 * k, 1.5, 0);                                  // pivot (voir FireVehicleEntity.pivot)
         pose.mulPose(Axis.YP.rotationDegrees(-v.ladderYaw()));
         draw(v, pose, buffers, light, "ladder_truck", "turret");
         float elevation = v.ladderElevation();

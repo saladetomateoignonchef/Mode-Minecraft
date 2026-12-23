@@ -256,7 +256,7 @@ public class MilVehicleEntity extends Entity {
             case BMP_2 -> new float[]{6.8f, 3.1f, 2.6f};
             case BM_21_GRAD -> new float[]{7.4f, 2.5f, 3.0f};
             case ZSU_23_4 -> new float[]{6.5f, 3.0f, 2.9f};
-            case MI_24 -> new float[]{13.5f, 2.4f, 3.4f};
+            case MI_24 -> new float[]{17.4f, 2.4f, 4.1f};
             case T_90M, T_80BVM -> new float[]{6.9f, 3.6f, 2.4f};
             case T_14_ARMATA -> new float[]{8.4f, 3.6f, 2.6f};
             case BMPT_TERMINATOR -> new float[]{6.8f, 3.5f, 2.5f};
@@ -270,13 +270,13 @@ public class MilVehicleEntity extends Entity {
             case M1A2_ABRAMS -> new float[]{7.8f, 3.7f, 2.5f};
             case M142_HIMARS -> new float[]{7.2f, 2.5f, 3.0f};
             case AVENGER -> new float[]{4.8f, 2.2f, 2.4f};
-            case UH_60_BLACK_HAWK -> new float[]{14.5f, 2.4f, 3.1f};
-            case AH_64E_APACHE -> new float[]{13.5f, 2.2f, 2.8f};
-            case B29_SUPERFORTRESS -> new float[]{20.5f, 3.2f, 4.4f};
+            case UH_60_BLACK_HAWK -> new float[]{17.3f, 2.4f, 3.7f};
+            case AH_64E_APACHE -> new float[]{16.2f, 2.2f, 3.1f};
+            case B29_SUPERFORTRESS -> new float[]{30.2f, 4.8f, 6.3f};
             case IL_2 -> new float[]{11.4f, 2.0f, 3.2f};
             case LA_7 -> new float[]{8.6f, 1.8f, 2.8f};
             case MIG_15 -> new float[]{10.0f, 1.8f, 3.0f};
-            case TU_95 -> new float[]{30.5f, 3.4f, 5.5f};
+            case TU_95 -> new float[]{46.0f, 4.8f, 7.7f};
             case MIG_21 -> new float[]{13.4f, 1.8f, 3.2f};
             case MIG_25 -> new float[]{19.4f, 3.8f, 4.4f};
             case SU_25 -> new float[]{14.6f, 2.6f, 3.8f};
@@ -284,32 +284,32 @@ public class MilVehicleEntity extends Entity {
             case SU_34 -> new float[]{20.6f, 3.8f, 4.4f};
             case SU_57 -> new float[]{19.0f, 4.0f, 3.8f};
             case P_51 -> new float[]{9.4f, 1.6f, 2.8f};
-            case LIGHT_CIVIL_PLANE -> new float[]{6.5f, 1.8f, 2.5f};
-            case REGIONAL_AIRLINER -> new float[]{22f, 3.8f, 5.4f};
-            case GERALD_FORD -> new float[]{130f, 34f, 19f};
-            case KUZNETSOV -> new float[]{120f, 30f, 18f};
+            case LIGHT_CIVIL_PLANE -> new float[]{8.3f, 2.3f, 3.2f};
+            case REGIONAL_AIRLINER -> new float[]{29.7f, 3.8f, 7.3f};
+            case GERALD_FORD -> new float[]{332f, 78f, 22f};
+            case KUZNETSOV -> new float[]{306f, 72f, 20f};
             case F_86 -> new float[]{10.8f, 1.8f, 3.2f};
             case F_4E -> new float[]{17.6f, 3.2f, 4.0f};
             case C_130 -> new float[]{28.5f, 4.2f, 6.2f};
             case A_10 -> new float[]{16.0f, 3.2f, 4.2f};
-            case F_117 -> new float[]{14.6f, 4.0f, 2.8f};
+            case F_117 -> new float[]{19.3f, 4.0f, 3.7f};
             case F_15E -> new float[]{18.6f, 3.6f, 4.2f};
             case F_16C -> new float[]{14.6f, 2.0f, 3.8f};
-            case B_2 -> new float[]{15.0f, 7.5f, 3.6f};
+            case B_2 -> new float[]{21.0f, 11.0f, 5.0f};
             case F_22 -> new float[]{17.8f, 4.0f, 3.8f};
             case S_400, ISKANDER -> new float[]{12.6f, 2.8f, 3.0f};
             case S_500 -> new float[]{13.6f, 2.9f, 3.1f};
-            // marine (longueur réelle du modèle ; la hauteur est celle de la coque jusqu'au pont)
-            case KIROV -> new float[]{95f, 16f, 9.5f};
-            case GORSHKOV -> new float[]{55f, 9.0f, 6.5f};
-            case SLAVA -> new float[]{75f, 13.5f, 8.0f};
-            case UDALOY -> new float[]{65f, 11.4f, 7.5f};
-            case BUYAN -> new float[]{32f, 6.8f, 4.5f};
-            case ARLEIGH_BURKE -> new float[]{62f, 10.5f, 7.0f};
-            case TICONDEROGA -> new float[]{72f, 12.0f, 7.5f};
-            case ZUMWALT -> new float[]{74f, 12.0f, 8.0f};
-            case OHIO -> new float[]{70f, 7.2f, 7.2f};
-            case VIRGINIA -> new float[]{50f, 5.6f, 5.6f};
+            // marine, échelle 1:1 (longueur réelle du modèle ; la hauteur est celle de la coque jusqu'au pont)
+            case KIROV -> new float[]{251f, 28.5f, 14f};
+            case GORSHKOV -> new float[]{135f, 16.4f, 10f};
+            case SLAVA -> new float[]{186f, 21f, 13f};
+            case UDALOY -> new float[]{162f, 19f, 12f};
+            case BUYAN -> new float[]{74f, 11f, 6.3f};
+            case ARLEIGH_BURKE -> new float[]{155f, 20f, 11f};
+            case TICONDEROGA -> new float[]{173f, 17.5f, 12f};
+            case ZUMWALT -> new float[]{185f, 24.5f, 13.6f};
+            case OHIO -> new float[]{170f, 13f, 10.4f};
+            case VIRGINIA -> new float[]{114f, 10f, 8f};
             case RHIB -> new float[]{8.5f, 3.4f, 1.6f};
             case INTERCEPTOR_BOAT -> new float[]{12f, 3.6f, 2.2f};
             case EXPLOSIVE_USV -> new float[]{5.6f, 1.8f, 1.1f};
@@ -1919,7 +1919,7 @@ public class MilVehicleEntity extends Entity {
     private MilVehicleEntity nearestCarrier() {
         MilVehicleEntity best = null;
         double bd = Double.MAX_VALUE;
-        for (MilVehicleEntity c : level().getEntitiesOfClass(MilVehicleEntity.class, getBoundingBox().inflate(100, 60, 100),
+        for (MilVehicleEntity c : level().getEntitiesOfClass(MilVehicleEntity.class, getBoundingBox().inflate(200, 70, 200),
                 c -> c != this && c.type().carrier() && !c.is(SINKING) && !c.is(WRECK))) {
             double d = c.distanceToSqr(this);
             if (d < bd) {
@@ -2077,7 +2077,7 @@ public class MilVehicleEntity extends Entity {
     /** Avions posés sur le pont de ce porte-avions, sans pilote (serveur). */
     private List<MilVehicleEntity> deckPlanes() {
         List<MilVehicleEntity> out = new ArrayList<>();
-        for (MilVehicleEntity p : level().getEntitiesOfClass(MilVehicleEntity.class, getBoundingBox().inflate(80, 40, 80),
+        for (MilVehicleEntity p : level().getEntitiesOfClass(MilVehicleEntity.class, getBoundingBox().inflate(180, 60, 180),
                 p -> p != this && p.type().plane() && p.deck == this && p.getPassengers().isEmpty() && !p.is(WRECK))) {
             out.add(p);
         }
@@ -2102,11 +2102,10 @@ public class MilVehicleEntity extends Entity {
     public void populateDeck() {
         boolean us = type() == MilType.GERALD_FORD;
         MilType a = us ? MilType.F_16C : MilType.MIG_29, b = us ? MilType.F_22 : MilType.SU_57;
-        float half = type().deckHalfLength();
-        parkOnDeck(a, -half + 22, -10);
-        parkOnDeck(b, -half + 42, -10);
-        parkOnDeck(a, -half + 62, -10);
-        parkOnDeck(b, -half + 82, -10);
+        float half = type().deckHalfLength(), side = type().deckHalfWidth() - 12;
+        for (int i = 0; i < 8; i++) {                                   // pont à l'échelle 1:1 : deux fois plus d'avions
+            parkOnDeck(i % 2 == 0 ? a : b, -half + 30 + i * 26, -side);
+        }
     }
 
     /** L'avion est-il posé sur le pont d'un porte-avions (le pont fait office de sol) ? */
