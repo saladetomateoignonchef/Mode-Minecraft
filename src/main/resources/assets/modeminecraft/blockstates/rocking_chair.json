@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "modeminecraft:block/western/rocking_chair"
+  },
+  "facing=east": {
+   "model": "modeminecraft:block/western/rocking_chair",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "modeminecraft:block/western/rocking_chair",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "modeminecraft:block/western/rocking_chair",
+   "y": 270
+  }
+ }
+}

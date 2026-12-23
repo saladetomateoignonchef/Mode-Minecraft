@@ -1341,7 +1341,8 @@ public final class ModItems {
             () -> new fr.modeminecraft.fire.FireGearItem(net.minecraft.world.item.ArmorItem.Type.CHESTPLATE, 0x1b2133));
     static {
         for (var block : java.util.List.of(ModBlocks.SECURITY_FENCE, ModBlocks.SECURITY_FENCE_GREEN, ModBlocks.CONCERTINA_WIRE,
-                ModBlocks.SECURITY_GATE, ModBlocks.WEDGE_BARRIER, ModBlocks.SECURITY_WICKET)) {
+                ModBlocks.SECURITY_GATE, ModBlocks.WEDGE_BARRIER, ModBlocks.SECURITY_WICKET, ModBlocks.WESTERN_SIGN, ModBlocks.SHERIFF_STAR,
+                ModBlocks.GRAVE_CROSS, ModBlocks.HEADSTONE, ModBlocks.ROCKING_CHAIR, ModBlocks.HITCHING_POST, ModBlocks.BELL_ROPE)) {
             ITEMS.registerSimpleBlockItem(block);
         }
     }

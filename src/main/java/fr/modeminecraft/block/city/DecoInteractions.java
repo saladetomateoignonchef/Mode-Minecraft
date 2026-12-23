@@ -53,7 +53,7 @@ public final class DecoInteractions {
             + "corner_sofa_grey .4 corner_sofa_navy .4 corner_sofa_beige .4 prayer_bench .35 interrogation_chair .55 punishment_stool .55 "
             + "deck_chair .35 pool_lounger .35 pool_bar_stools .75 folding_chair_row .5 pouf_stack .55 hammock .5 hammock_lounge .5 "
             + "tree_hammock .5 hammock_bunk_row .5 beach_hammock .5 refuge_bench .5 wheelchair .55 steam_bench .5 school_desk .5 "
-            + "barracks_table_set .5 prison_bench .5");
+            + "barracks_table_set .5 prison_bench .5 rocking_chair .45");
     private static final Map<String, Double> BEDS = seats(
             "army_cot .35 iron_bed .5 folding_cot .35 barracks_bunk_frame .5 hospital_stretcher .7 dispensary_cot .45");
     private static final Set<String> WATER = set(
@@ -156,7 +156,15 @@ public final class DecoInteractions {
                 return InteractionResult.CONSUME;
             }
         }
-        if (PICKUP.contains(id) && player.getMainHandItem().isEmpty()) {
+        if (id.equals("bell_rope")) {                                            // la corde sonne la cloche au-dessus
+            for (int k = 1; k <= 24; k++) {
+                BlockPos up = pos.above(k);
+                if (level.getBlockState(up).getBlock() instanceof net.minecraft.world.level.block.BellBlock bell) {
+                    bell.attemptToRing(level, up, level.getBlockState(up).getValue(net.minecraft.world.level.block.BellBlock.FACING));
+                    break;
+                }
+            }
+        } else if (PICKUP.contains(id) && player.getMainHandItem().isEmpty()) {
             player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(state.getBlock()));
             level.removeBlock(pos, false);
             done(level, pos, SoundEvents.ITEM_PICKUP, 1f);

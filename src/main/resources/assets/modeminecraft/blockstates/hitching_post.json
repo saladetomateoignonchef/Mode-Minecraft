@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "modeminecraft:block/western/hitching_post"
+  },
+  "facing=east": {
+   "model": "modeminecraft:block/western/hitching_post",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "modeminecraft:block/western/hitching_post",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "modeminecraft:block/western/hitching_post",
+   "y": 270
+  }
+ }
+}

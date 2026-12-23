@@ -3369,5 +3369,12 @@
   "message.modeminecraft.deco.weather_clear": "Weather: clear",
   "message.modeminecraft.deco.weather_rain": "Weather: rain",
   "message.modeminecraft.deco.weather_storm": "Weather: thunderstorm",
-  "message.modeminecraft.deco.score": "Score: %s"
+  "message.modeminecraft.deco.score": "Score: %s",
+  "block.modeminecraft.western_sign": "Western sign board",
+  "block.modeminecraft.sheriff_star": "Sheriff star",
+  "block.modeminecraft.grave_cross": "Wooden grave marker",
+  "block.modeminecraft.headstone": "Weathered headstone",
+  "block.modeminecraft.rocking_chair": "Rocking chair",
+  "block.modeminecraft.hitching_post": "Hitching post",
+  "block.modeminecraft.bell_rope": "Bell rope"
 }

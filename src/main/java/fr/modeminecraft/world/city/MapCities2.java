@@ -55,9 +55,9 @@ final class MapCities2 {
             case "m_diner" -> diner(b);
             case "m_gas" -> gas(b);
             case "m_junk" -> junkyard(b, h);
-            case "m_church" -> church(b);
+            case "m_church" -> Western.church(b, true);
             case "m_smithy" -> smithy(b);
-            case "m_boothill" -> cemetery(b);
+            case "m_boothill" -> Western.cemetery(b, true);
             case "m_columns" -> columns(b, h);
             case "m_spheres" -> spheres(b);
             case "m_tank" -> bigTank(b, h);
@@ -96,8 +96,14 @@ final class MapCities2 {
         if (dz == 5 && Math.abs(dx) < rad) {
             return CityLayout.Plot.of("m_junk", 10, dx, dz);
         }
-        if (dz == -3 && (dx == 0 || Math.abs(dx) == 3)) {
-            return CityLayout.Plot.of(dx == 0 ? "m_church" : dx < 0 ? "m_smithy" : "m_boothill", 24, dx, dz);
+        if ((dz == -4 || dz == -3) && dx == 0) {
+            return multi("m_church", 36, 2, 0, -4, 1, 2);                          // église et son enclos
+        }
+        if ((dz == -4 || dz == -3) && (dx == 3 || dx == 4)) {
+            return multi("m_boothill", 26, 2, 3, -4, 2, 2);                        // Boot Hill
+        }
+        if (dz == -3 && dx == -3) {
+            return CityLayout.Plot.of("m_smithy", 24, dx, dz);
         }
         return null;
     }
@@ -225,30 +231,6 @@ final class MapCities2 {
         }
     }
 
-    private static void church(B b) {
-        desert(b, 26);
-        b.walls(4, 0, 2, 11, 6, 13, Blocks.WHITE_CONCRETE.defaultBlockState());
-        b.fill(4, -1, 2, 11, -1, 13, Blocks.SPRUCE_PLANKS);
-        for (int i = 0; i < 4; i++) {
-            b.fill(4 + i, 7 + i, 2, 4 + i, 7 + i, 13, Blocks.DARK_OAK_PLANKS);
-            b.fill(11 - i, 7 + i, 2, 11 - i, 7 + i, 13, Blocks.DARK_OAK_PLANKS);
-        }
-        b.fill(7, 0, 13, 8, 2, 13, Blocks.AIR);
-        for (int z = 4; z <= 10; z += 2) {
-            b.fill(5, 0, z, 6, 0, z, B.stairs(Blocks.SPRUCE_STAIRS, Direction.SOUTH));
-            b.fill(9, 0, z, 10, 0, z, B.stairs(Blocks.SPRUCE_STAIRS, Direction.SOUTH));
-            b.set(4, 3, z, Blocks.GLASS);
-            b.set(11, 3, z, Blocks.GLASS);
-        }
-        b.fill(6, 7, 12, 9, 14, 14, Blocks.WHITE_CONCRETE);
-        b.fill(7, 11, 12, 8, 13, 14, Blocks.AIR);
-        b.set(7, 13, 13, Blocks.BELL);
-        b.fill(7, 15, 13, 7, 19, 13, Blocks.SPRUCE_FENCE);
-        b.set(6, 18, 13, Blocks.SPRUCE_FENCE);
-        b.set(8, 18, 13, Blocks.SPRUCE_FENCE);
-        b.bot(7, 0, 3, Faction.CIVILIAN, BotRole.CIVILIAN, 4);
-    }
-
     private static void smithy(B b) {
         desert(b, 14);
         b.fill(2, -1, 2, 13, -1, 13, Blocks.COBBLESTONE);
@@ -267,22 +249,6 @@ final class MapCities2 {
         b.fill(3, 0, 12, 5, 1, 12, Blocks.HAY_BLOCK);
         b.chest(12, 0, 12, Direction.NORTH, "camp_supplies", false);
         b.bot(8, 0, 8, Faction.TRADER, BotRole.ARMORER, 3);
-    }
-
-    private static void cemetery(B b) {
-        desert(b, 10);
-        b.walls(1, 0, 1, 14, 0, 14, Blocks.SPRUCE_FENCE.defaultBlockState());
-        b.fill(7, 0, 14, 8, 0, 14, Blocks.AIR);
-        for (int x = 3; x <= 12; x += 3) {
-            for (int z = 3; z <= 11; z += 4) {
-                b.set(x, 0, z, b.chance(0.5f) ? Blocks.COBBLESTONE_WALL : Blocks.MOSSY_COBBLESTONE_WALL);
-                b.set(x, -1, z + 1, Blocks.COARSE_DIRT);
-            }
-        }
-        b.fill(2, 0, 2, 2, 4, 2, Blocks.STRIPPED_SPRUCE_LOG);
-        b.fill(3, 4, 2, 5, 4, 2, Blocks.SPRUCE_FENCE);
-        b.set(5, 3, 2, Blocks.CHAIN);
-        b.set(12, 0, 12, Blocks.SKELETON_SKULL);
     }
 
     // ------------------------------------------------------------------ raffinerie géante

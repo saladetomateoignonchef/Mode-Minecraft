@@ -311,6 +311,27 @@ public final class ModBlocks {
     public static final DeferredBlock<Block> SECURITY_WICKET = BLOCKS.register("security_wicket",
             () -> new fr.modeminecraft.block.security.WicketBlock(metalwork()));
 
+    // ------------------------------------------------------------------ western
+    private static BlockBehaviour.Properties timber() {
+        return BlockBehaviour.Properties.of().mapColor(net.minecraft.world.level.material.MapColor.WOOD).strength(1.5f, 3f)
+                .sound(net.minecraft.world.level.block.SoundType.WOOD).noOcclusion();
+    }
+
+    public static final DeferredBlock<Block> WESTERN_SIGN = BLOCKS.register("western_sign",
+            () -> new fr.modeminecraft.block.western.SignBoardBlock(timber()));
+    public static final DeferredBlock<Block> SHERIFF_STAR = BLOCKS.register("sheriff_star",
+            () -> new fr.modeminecraft.block.police.FacingDecoBlock(timber().noCollission(), Block.box(0, 0, 14, 16, 16, 16)));
+    public static final DeferredBlock<Block> GRAVE_CROSS = BLOCKS.register("grave_cross",
+            () -> new fr.modeminecraft.block.city.VariantDecoBlock(timber(), Block.box(3, 0, 6, 13, 15, 10)));
+    public static final DeferredBlock<Block> HEADSTONE = BLOCKS.register("headstone",
+            () -> new fr.modeminecraft.block.city.VariantDecoBlock(timber().sound(net.minecraft.world.level.block.SoundType.STONE), Block.box(3, 0, 6, 13, 12, 10)));
+    public static final DeferredBlock<Block> ROCKING_CHAIR = BLOCKS.register("rocking_chair",
+            () -> new fr.modeminecraft.block.police.FacingDecoBlock(timber(), Block.box(2, 0, 2, 14, 15, 14)));
+    public static final DeferredBlock<Block> HITCHING_POST = BLOCKS.register("hitching_post",
+            () -> new fr.modeminecraft.block.police.FacingDecoBlock(timber(), Block.box(0, 0, 7, 16, 14, 9)));
+    public static final DeferredBlock<Block> BELL_ROPE = BLOCKS.register("bell_rope",
+            () -> new fr.modeminecraft.block.police.FacingDecoBlock(timber().noCollission(), Block.box(6, 0, 6, 10, 16, 10)));
+
     /** Un décor de réalisme par son identifiant (pour la génération des bâtiments). */
     public static Block realism(String id) {
         return REALISM.get(id).get();

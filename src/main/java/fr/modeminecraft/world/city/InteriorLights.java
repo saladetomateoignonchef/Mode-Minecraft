@@ -6,7 +6,6 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 
 import java.util.ArrayDeque;
@@ -14,10 +13,8 @@ import java.util.ArrayDeque;
 /**
  * Éclairage garanti des intérieurs (hangars, maisons, bunkers, étages...) : après la construction d'un morceau de
  * bâtiment, tout endroit où l'on peut marcher sous un toit et qui reçoit moins de {@link #MIN_LIGHT} de lumière reçoit
- * un luminaire, jusqu'à ce que partout la lumière soit supérieure à 10 (plus aucune place pour les monstres vanilla) :
- * - plafond bas (2 blocs) : plafonnier encastré (néon de ville) ;
- * - plafond de 3 à 4 blocs : lanterne suspendue ;
- * - grande hauteur (hangars) : balise encastrée au sol.
+ * une source invisible à hauteur de tête, jusqu'à ce que partout la lumière soit supérieure à 10 (plus aucune place pour les
+ * monstres vanilla). Les lampes visibles sont celles que le bâtiment pose lui-même.
  * La propagation de la lumière est simulée comme dans le jeu (la lumière perd 1 par bloc, les murs l'arrêtent) ;
  * les éclairages déjà présents (néons, lanternes, torches, lave...) sont comptés.
  */
@@ -70,24 +67,15 @@ final class InteriorLights {
                     if (roof < 0) {
                         continue;                                      // plein air : rues et cours (lampadaires)
                     }
-                    int gap = roof - wy;
-                    int py, kind;                                       // position et type du luminaire
-                    if (gap >= 3 && gap <= 4 && level.getBlockState(m.set(wx, roof - 1, wz)).isAir()) {
-                        py = roof - 1;
-                        kind = 0;                                       // lanterne suspendue
-                    } else if (gap <= 2 && plain(level, m, wx, roof, wz)) {
-                        py = roof;
-                        kind = 1;                                       // plafonnier encastré
-                    } else if (plain(level, m, wx, wy - 1, wz)) {
-                        py = wy - 1;
-                        kind = 1;                                       // balise encastrée au sol
-                    } else {
-                        continue;
+                    // source invisible à hauteur de tête : la pièce est éclairée sans guirlandes de lanternes au plafond
+                    int py = wy + 1;
+                    if (!level.getBlockState(m.set(wx, py, wz)).isAir()) {
+                        py = wy;
+                        if (!level.getBlockState(m.set(wx, py, wz)).isAir()) {
+                            continue;
+                        }
                     }
-                    BlockState light = kind == 0
-                            ? Blocks.LANTERN.defaultBlockState().setValue(BlockStateProperties.HANGING, true)
-                            : Blocks.SEA_LANTERN.defaultBlockState();
-                    level.setBlock(m.set(wx, py, wz), light, 2);       // luminaire fixe (ne s'éteint ni le jour ni en cas de panne)
+                    level.setBlock(m.set(wx, py, wz), Blocks.LIGHT.defaultBlockState(), 2);
                     spread(level, lit, x0, minY, z0, w, d, h, x, py - minY, z, 15);
                     lit[(x * d + z) * h + y] = true;
                 }
@@ -162,12 +150,5 @@ final class InteriorLights {
             }
         }
         return -1;
-    }
-
-    /** Bloc plein ordinaire que l'on peut remplacer par un luminaire (ni coffre, ni porte, ni objet technique). */
-    private static boolean plain(WorldGenLevel level, BlockPos.MutableBlockPos m, int x, int y, int z) {
-        BlockState s = level.getBlockState(m.set(x, y, z));
-        return !s.hasBlockEntity() && s.isSolidRender(level, m) && s.getDestroySpeed(level, m) >= 0 && !s.is(BlockTags.DOORS)
-                && s.getLightEmission() == 0 && !(s.getBlock() instanceof net.minecraft.world.level.block.BedBlock);
     }
 }
