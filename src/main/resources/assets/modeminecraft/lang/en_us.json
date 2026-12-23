@@ -3413,5 +3413,12 @@
   "message.modeminecraft.crane.released": "Load released",
   "message.modeminecraft.crane.blocked": "No room to release the load",
   "message.modeminecraft.crane.nothing": "Nothing to grab under the hook",
-  "message.modeminecraft.crane.noroom": "A clear 3 x 3 footing is required"
+  "message.modeminecraft.crane.noroom": "A clear 3 x 3 footing is required",
+  "block.modeminecraft.carrier_lift_platform": "Aircraft lift platform",
+  "block.modeminecraft.carrier_lift_panel": "Aircraft lift panel",
+  "block.modeminecraft.catapult_rail": "Catapult rail",
+  "block.modeminecraft.arresting_wire": "Arresting wire",
+  "message.modeminecraft.carrier_lift.down": "Lift going down to the hangar",
+  "message.modeminecraft.carrier_lift.up": "Lift going up to the flight deck",
+  "message.modeminecraft.carrier_lift.busy": "A lift is already moving"
 }

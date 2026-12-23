@@ -1,0 +1,49 @@
+{
+  "variants": {
+    "facing=north,moving=0": {
+      "model": "modeminecraft:block/naval/lift_panel"
+    },
+    "facing=north,moving=1": {
+      "model": "modeminecraft:block/naval/lift_panel"
+    },
+    "facing=north,moving=2": {
+      "model": "modeminecraft:block/naval/lift_panel"
+    },
+    "facing=east,moving=0": {
+      "model": "modeminecraft:block/naval/lift_panel",
+      "y": 90
+    },
+    "facing=east,moving=1": {
+      "model": "modeminecraft:block/naval/lift_panel",
+      "y": 90
+    },
+    "facing=east,moving=2": {
+      "model": "modeminecraft:block/naval/lift_panel",
+      "y": 90
+    },
+    "facing=south,moving=0": {
+      "model": "modeminecraft:block/naval/lift_panel",
+      "y": 180
+    },
+    "facing=south,moving=1": {
+      "model": "modeminecraft:block/naval/lift_panel",
+      "y": 180
+    },
+    "facing=south,moving=2": {
+      "model": "modeminecraft:block/naval/lift_panel",
+      "y": 180
+    },
+    "facing=west,moving=0": {
+      "model": "modeminecraft:block/naval/lift_panel",
+      "y": 270
+    },
+    "facing=west,moving=1": {
+      "model": "modeminecraft:block/naval/lift_panel",
+      "y": 270
+    },
+    "facing=west,moving=2": {
+      "model": "modeminecraft:block/naval/lift_panel",
+      "y": 270
+    }
+  }
+}

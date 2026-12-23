@@ -575,6 +575,9 @@ public class MilVehicleEntity extends Entity {
             }
             if (type().plane()) {
                 deckStep();                                                  // pont d'un porte-avions : sol virtuel, suit le navire
+                if (deck == null) {
+                    blockDeckStep();                                         // porte-avions au mouillage, en blocs
+                }
             }
         } else if (!level().isClientSide) {
             double rad = Math.toRadians(getYRot());
@@ -2032,6 +2035,73 @@ public class MilVehicleEntity extends Entity {
         boolean inside = Math.abs(f[0]) <= ct.deckHalfLength() && Math.abs(f[1]) <= ct.deckHalfWidth();
         if (inside && h > -1.0 && h < 2.5 && !is(GEAR_UP) && now >= deckCooldown && getDeltaMovement().y <= 0.25) {
             attachToCarrier(c);
+        }
+    }
+
+    private float wireDecel;
+    private int railThrottle;
+    private long railUntil;
+
+    /**
+     * Porte-avions en blocs : un brin d'arrêt accroche un avion qui se pose train sorti, un rail de catapulte le lance
+     * après un bref plein gaz.
+     */
+    private void blockDeckStep() {
+        MilType t = type();
+        if (is(WRECK) || is(CRASHING) || is(DROWNED)) {
+            return;
+        }
+        long now = level().getGameTime();
+        double dx = getX() - xo, dz = getZ() - zo;
+        int n = Mth.clamp((int) Math.ceil(Math.sqrt(dx * dx + dz * dz) * 2), 1, 12);
+        boolean wire = false, rail = false;
+        for (int k = 0; k <= n; k++) {                                        // l'avion franchit plusieurs cases par tick
+            var s = level().getBlockState(BlockPos.containing(Mth.lerp(k / (double) n, xo, getX()), getY() + 0.05,
+                    Mth.lerp(k / (double) n, zo, getZ())));
+            wire |= s.is(fr.modeminecraft.registry.ModBlocks.ARRESTING_WIRE.get());
+            rail |= s.is(fr.modeminecraft.registry.ModBlocks.CATAPULT_RAIL.get());
+        }
+        float stall = t.maxSpeed() * 0.45f;
+        boolean throttle = canRun() && input()[0] > 0 && getControllingPassenger() != null;
+        if (wire && wireDecel == 0 && !throttle && !is(GEAR_UP) && speed > stall * 0.6f) {
+            wireDecel = Math.max(0.02f, speed * speed / 60f);
+            if (level().isClientSide) {
+                level().playLocalSound(getX(), getY(), getZ(), SoundEvents.ANVIL_LAND, SoundSource.NEUTRAL, 2f, 0.7f, false);
+            }
+            announce("message.modeminecraft.mil.hook_caught");
+        }
+        if (wireDecel > 0) {
+            if (throttle && spool > 0.8f) {
+                wireDecel = 0;                                               // remise des gaz : pas de brin
+            } else if (speed > 0.03f) {
+                speed = Math.max(0, speed - wireDecel);
+            } else {
+                speed = 0;
+                wireDecel = 0;
+                announce("message.modeminecraft.mil.arrested");
+            }
+        }
+        if (rail) {
+            railUntil = now + 30;
+        }
+        if (throttle && now < railUntil && now >= deckCooldown) {
+            if (++railThrottle >= 25 && speed < stall * 1.2f) {
+                speed = stall * 1.4f;
+                spool = 1f;
+                planePitch = Math.max(planePitch, 8);
+                launchGrace = 40;
+                deckCooldown = now + 100;
+                railThrottle = 0;
+                if (level().isClientSide) {
+                    level().playLocalSound(getX(), getY(), getZ(), SoundEvents.PISTON_EXTEND, SoundSource.NEUTRAL, 3f, 0.5f, false);
+                    for (int k = 0; k < 14; k++) {
+                        level().addParticle(ParticleTypes.CLOUD, getX() + random.nextGaussian() * 2, getY() + 0.3,
+                                getZ() + random.nextGaussian() * 2, 0, 0.05, 0);
+                    }
+                }
+            }
+        } else {
+            railThrottle = 0;
         }
     }
 

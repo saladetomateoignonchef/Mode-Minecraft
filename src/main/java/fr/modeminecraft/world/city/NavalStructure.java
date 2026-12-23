@@ -114,9 +114,9 @@ public class NavalStructure extends Structure {
                     return Optional.empty();
                 }
                 boolean soviet = force ? imposed : cold(ctx, cx, cz);
-                int ox = cx - 65, oz = cz - 17;
+                int ox = cx - 76, oz = cz - 17;
                 return Optional.of(new GenerationStub(new BlockPos(cx, sea, cz), b -> pieces(b, kind, soviet, ox, oz, 0,
-                        -4, -60, 136, 96, sea - 14, sea + 40, seed)));
+                        -12, -60, 160, 96, sea - 14, sea + 48, seed)));
             }
             default -> {
                 // base navale : le port (eau libre) ici, la terre dans l'une des quatre directions

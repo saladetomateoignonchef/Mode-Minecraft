@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "modeminecraft:block/naval/lift_platform"
+    }
+  }
+}

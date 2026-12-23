@@ -3413,5 +3413,12 @@
   "message.modeminecraft.crane.released": "Charge posée",
   "message.modeminecraft.crane.blocked": "Pas la place de poser la charge",
   "message.modeminecraft.crane.nothing": "Rien à saisir sous le crochet",
-  "message.modeminecraft.crane.noroom": "Il faut un socle libre de 3 x 3"
+  "message.modeminecraft.crane.noroom": "Il faut un socle libre de 3 x 3",
+  "block.modeminecraft.carrier_lift_platform": "Plate-forme d'ascenseur d'avions",
+  "block.modeminecraft.carrier_lift_panel": "Pupitre d'ascenseur d'avions",
+  "block.modeminecraft.catapult_rail": "Rail de catapulte",
+  "block.modeminecraft.arresting_wire": "Brin d'arrêt",
+  "message.modeminecraft.carrier_lift.down": "Ascenseur : descente vers le hangar",
+  "message.modeminecraft.carrier_lift.up": "Ascenseur : montée vers le pont d'envol",
+  "message.modeminecraft.carrier_lift.busy": "Un ascenseur est déjà en manœuvre"
 }
