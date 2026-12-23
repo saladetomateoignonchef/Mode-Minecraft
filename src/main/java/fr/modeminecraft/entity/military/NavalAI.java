@@ -127,7 +127,8 @@ public final class NavalAI {
 
     /** Sous-marin : +1 remonter, -1 plonger, 0 tenir l'immersion (20 blocs en présence d'une menace, 8 sinon). */
     static int dive(MilVehicleEntity v, HumanBotEntity bot) {
-        float want = target(v, bot) != null ? 20 : 8;
+        // amarré (quai, cale sèche) : reste en surface, visible
+        float want = v.moored ? 0 : target(v, bot) != null ? 20 : 8;
         return v.subDepth < want - 1 ? -1 : v.subDepth > want + 1 ? 1 : 0;
     }
 
