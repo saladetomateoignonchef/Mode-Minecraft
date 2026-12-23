@@ -49,7 +49,7 @@ final class Landmarks {
             case "landing" -> l.landing();
             case "arsenal" -> l.arsenal();
             case "rig_annex" -> l.rigAnnex();
-            case "pirates" -> l.pirates();
+            case "pirates" -> PirateCity.build(b);
             case "silo_mount_us" -> l.mountainSilo(false);
             case "silo_mount_su" -> l.mountainSilo(true);
             case "launchers_us" -> l.launchers(false);
@@ -349,38 +349,6 @@ final class Landmarks {
         b.set(4, 13, 30, Blocks.AIR);
         b.chest(48, 13, 44, Direction.WEST, "camp_supplies", false);
         b.pair(30, 13, 30, Faction.OFFSHORE, 20);
-    }
-
-    private void pirates() {
-        platform(20, 20, 59, 59, 9, Blocks.SPRUCE_PLANKS);
-        // pontons au ras de l'eau
-        b.fill(2, -1, 38, 77, -1, 41, Blocks.DARK_OAK_PLANKS);
-        b.fill(38, -1, 2, 41, -1, 77, Blocks.DARK_OAK_PLANKS);
-        for (int[] p : new int[][]{{8, 30}, {66, 46}, {30, 66}, {46, 8}}) {
-            b.milVehicle(p[0], -1, p[1], p[0] < 40 ? MilType.RHIB : MilType.INTERCEPTOR_BOAT, p[1] % 2 * 90);
-        }
-        // cabanes de tôle rouillée
-        Block[] rust = {Blocks.WEATHERED_COPPER, Blocks.EXPOSED_COPPER, Blocks.BROWN_TERRACOTTA, Blocks.OXIDIZED_COPPER};
-        int i = 0;
-        for (int[] h : new int[][]{{23, 23}, {47, 23}, {23, 47}, {47, 47}}) {
-            b.walls(h[0], 10, h[1], h[0] + 9, 13, h[1] + 9, rust[i].defaultBlockState());
-            b.fill(h[0] - 1, 14, h[1] - 1, h[0] + 10, 14, h[1] + 10, B.slab(Blocks.CUT_COPPER_SLAB, false));
-            b.fill(h[0] + 4, 10, h[1] + (i < 2 ? 9 : 0), h[0] + 5, 11, h[1] + (i < 2 ? 9 : 0), Blocks.AIR);
-            b.set(h[0] + 4, 13, h[1] + 4, Shapes.hanging(Blocks.LANTERN));
-            b.chest(h[0] + 2, 10, h[1] + 2, Direction.SOUTH, i == 3 ? "cartel_safe" : "camp_supplies", false);
-            b.pair(h[0] + 4, 10, h[1] + 4, Faction.GANG, 8);
-            i++;
-        }
-        b.bot(40, 10, 40, Faction.GANG, BotRole.OFFICER, 6);
-        // pavillon noir
-        Shapes.flag(b, 39, 10, 39, 16, Blocks.BLACK_WOOL, Blocks.BLACK_WOOL);
-        b.set(41, 24, 39, Blocks.WHITE_WOOL);
-        b.set(42, 23, 39, Blocks.WHITE_WOOL);
-        b.set(41, 23, 39, Blocks.WHITE_WOOL);
-        // échelle
-        b.fill(20, -1, 40, 20, 9, 40, Blocks.SPRUCE_LOG);
-        b.fill(19, -1, 40, 19, 10, 40, B.facing(Blocks.LADDER, Direction.WEST));
-        b.set(20, 10, 40, Blocks.AIR);
     }
 
     // ------------------------------------------------------------------ silos (lot 7)
