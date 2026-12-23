@@ -6,9 +6,10 @@
     }
   ],
   "placement": {
-    "type": "minecraft:random_spread",
+    "type": "modeminecraft:city_grid",
     "spacing": 52,
     "separation": 20,
-    "salt": 64118277
+    "salt": 64118277,
+    "district": 7
   }
 }
