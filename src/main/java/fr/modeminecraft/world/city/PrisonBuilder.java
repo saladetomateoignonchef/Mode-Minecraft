@@ -18,7 +18,7 @@ import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 /**
  * Prison militaire de la base (site de 32 x 32, entrée au sud) :
  * - double enceinte grillagée surmontée de barbelés, chemin de ronde gravillonné, deux miradors avec projecteurs et
- *   tireurs, projecteurs d'angle, portail à double sas gardé, guérite et barrière levante ;
+ *   tireurs, projecteurs d'angle, portail motorisé, barrière anti-bélier et guérite ;
  * - bâtiment principal : bloc cellulaire de 9 cellules (couchette, WC-lavabo, banc, lucarne à barreaux, éclairage
  *   encastré, porte coulissante verrouillable) de part et d'autre d'une coursive centrale, cellule d'isolement
  *   aveugle, poste de garde (pupitre d'ouverture des cellules, mur d'écrans de vidéosurveillance, casiers, râtelier,
@@ -34,6 +34,7 @@ final class PrisonBuilder {
 
     static void prison(B b, Side side) {
         boolean us = side == Side.US;
+        b.zone = us ? fr.modeminecraft.block.security.SecurityFenceBlock.Sign.US : fr.modeminecraft.block.security.SecurityFenceBlock.Sign.USSR;
         Faction guard = side.ally;
         Block wall = us ? Blocks.LIGHT_GRAY_CONCRETE : Blocks.GRAY_CONCRETE;
         Block trim = us ? Blocks.CYAN_TERRACOTTA : Blocks.RED_TERRACOTTA;
@@ -63,11 +64,7 @@ final class PrisonBuilder {
         b.set(13, 1, 31, Blocks.LANTERN);
         b.set(18, 0, 31, Blocks.ANDESITE_WALL);
         b.set(18, 1, 31, Blocks.LANTERN);
-        for (int x = 14; x <= 17; x++) {
-            b.set(x, 1, 31, Blocks.STRIPPED_BIRCH_LOG.defaultBlockState().setValue(BlockStateProperties.AXIS, Direction.Axis.X));   // barrière levante
-        }
-        b.set(14, 1, 31, Blocks.RED_CONCRETE);
-        b.set(16, 1, 31, Blocks.RED_CONCRETE);
+        Deco.gate(b, 14, 31, 17, 31, Direction.NORTH);                              // portail + barrière STOP
         // guérite (entre portail et bâtiment)
         b.fill(19, 0, 25, 22, 3, 28, wall);
         b.fill(20, 0, 26, 21, 2, 27, Blocks.AIR);

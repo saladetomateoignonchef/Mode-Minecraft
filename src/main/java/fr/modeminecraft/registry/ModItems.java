@@ -1339,6 +1339,13 @@ public final class ModItems {
             () -> new fr.modeminecraft.fire.FireGearItem(net.minecraft.world.item.ArmorItem.Type.HELMET, 0x2b2e33));
     public static final DeferredItem<Item> FIRE_SUIT = ITEMS.register("fire_suit",
             () -> new fr.modeminecraft.fire.FireGearItem(net.minecraft.world.item.ArmorItem.Type.CHESTPLATE, 0x1b2133));
+    static {
+        for (var block : java.util.List.of(ModBlocks.SECURITY_FENCE, ModBlocks.SECURITY_FENCE_GREEN, ModBlocks.CONCERTINA_WIRE,
+                ModBlocks.SECURITY_GATE, ModBlocks.WEDGE_BARRIER, ModBlocks.SECURITY_WICKET)) {
+            ITEMS.registerSimpleBlockItem(block);
+        }
+    }
+
     public static final DeferredItem<Item> SECTIONAL_DOOR = ITEMS.register("sectional_door",
             () -> new net.minecraft.world.item.BlockItem(ModBlocks.SECTIONAL_DOOR.get(), new Item.Properties()));
     public static final DeferredItem<Item> FIRE_ALARM = ITEMS.register("fire_alarm",

@@ -263,14 +263,16 @@ final class Airport {
         }
     }
 
-    /** Un élément de la clôture de l'aéroport : grillage surélevé, poteau tous les 4 blocs. */
+    /** Un élément de la clôture de l'aéroport : grillage haute sécurité de 3 blocs et barbelés sur bavolet. */
     private static void fence(B b, int x, int z, boolean alongX) {
-        if ((x + z) % 4 == 0) {
-            b.fill(x, 0, z, x, 2, z, Blocks.LIGHT_GRAY_CONCRETE);
-        } else {
-            BaseCompounds.bars(b, x, 0, z, alongX, !alongX);
-            BaseCompounds.bars(b, x, 1, z, alongX, !alongX);
+        for (int y = 0; y < 3; y++) {
+            Deco.pane(b, fr.modeminecraft.registry.ModBlocks.SECURITY_FENCE.get(), x, y, z, !alongX, !alongX, alongX, alongX,
+                    fr.modeminecraft.block.security.SecurityFenceBlock.Sign.NONE);
         }
+        b.set(x, 3, z, fr.modeminecraft.registry.ModBlocks.CONCERTINA_WIRE.get().defaultBlockState()
+                .setValue(fr.modeminecraft.block.security.ConcertinaBlock.AXIS,
+                        alongX ? net.minecraft.core.Direction.Axis.X : net.minecraft.core.Direction.Axis.Z)
+                .setValue(fr.modeminecraft.block.security.ConcertinaBlock.BRACKET, true));
     }
 
     /** Fût octogonal effilé, vigie vitrée à 360° et radar. */

@@ -283,6 +283,25 @@ public final class ModBlocks {
         }
     }
 
+    // ------------------------------------------------------------------ clôtures haute sécurité
+    private static BlockBehaviour.Properties metalwork() {
+        return BlockBehaviour.Properties.of().mapColor(net.minecraft.world.level.material.MapColor.METAL).strength(4f, 6f)
+                .sound(net.minecraft.world.level.block.SoundType.CHAIN).noOcclusion();
+    }
+
+    public static final DeferredBlock<Block> SECURITY_FENCE = BLOCKS.register("security_fence",
+            () -> new fr.modeminecraft.block.security.SecurityFenceBlock(metalwork()));
+    public static final DeferredBlock<Block> SECURITY_FENCE_GREEN = BLOCKS.register("security_fence_green",
+            () -> new fr.modeminecraft.block.security.SecurityFenceBlock(metalwork()));
+    public static final DeferredBlock<Block> CONCERTINA_WIRE = BLOCKS.register("concertina_wire",
+            () -> new fr.modeminecraft.block.security.ConcertinaBlock(metalwork().noCollission()));
+    public static final DeferredBlock<Block> SECURITY_GATE = BLOCKS.register("security_gate",
+            () -> new fr.modeminecraft.block.security.SecurityGateBlock(metalwork()));
+    public static final DeferredBlock<Block> WEDGE_BARRIER = BLOCKS.register("wedge_barrier",
+            () -> new fr.modeminecraft.block.security.WedgeBarrierBlock(metalwork().strength(20f, 60f)));
+    public static final DeferredBlock<Block> SECURITY_WICKET = BLOCKS.register("security_wicket",
+            () -> new fr.modeminecraft.block.security.WicketBlock(metalwork()));
+
     /** Un décor de réalisme par son identifiant (pour la génération des bâtiments). */
     public static Block realism(String id) {
         return REALISM.get(id).get();

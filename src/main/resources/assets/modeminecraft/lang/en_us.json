@@ -3354,5 +3354,14 @@
   "block.modeminecraft.wall_extinguisher": "Wall extinguisher",
   "block.modeminecraft.collective_sink": "Collective steel washbasin",
   "block.modeminecraft.officer_field_desk": "Officer's desk",
-  "block.modeminecraft.field_manual_shelf": "Field manual shelf"
+  "block.modeminecraft.field_manual_shelf": "Field manual shelf",
+  "block.modeminecraft.security_fence": "High security fence",
+  "block.modeminecraft.security_fence_green": "High security fence (green)",
+  "block.modeminecraft.concertina_wire": "Concertina razor wire",
+  "block.modeminecraft.security_gate": "Motorised sliding gate",
+  "block.modeminecraft.wedge_barrier": "STOP wedge barrier",
+  "block.modeminecraft.security_wicket": "Badge wicket gate",
+  "message.modeminecraft.security.sign_us": "RESTRICTED AREA — STOP — NO PHOTOGRAPHY",
+  "message.modeminecraft.security.sign_ussr": "ЗАПРЕТНАЯ ЗОНА — СТОЙ! СТРЕЛЯЮТ",
+  "message.modeminecraft.security.sign_civil": "RESTRICTED ZONE — NO ACCESS"
 }

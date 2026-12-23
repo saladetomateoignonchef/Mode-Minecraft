@@ -521,6 +521,7 @@ final class Landmarks {
         Deco.fence(b, 2, 2, 61, 2, 4);
         Deco.fence(b, 2, 61, 28, 61, 4);
         Deco.fence(b, 36, 61, 61, 61, 4);
+        Deco.gate(b, 29, 61, 35, 61, Direction.NORTH);
         for (int z = 56; z <= 60; z += 2) {
             put(30, 0, z, Blocks.YELLOW_CONCRETE);
             put(34, 0, z, Blocks.YELLOW_CONCRETE);

@@ -1,5 +1,8 @@
 package fr.modeminecraft.world.city;
 
+import fr.modeminecraft.block.security.ConcertinaBlock;
+import fr.modeminecraft.block.security.SecurityFenceBlock;
+import fr.modeminecraft.block.security.SecurityGateBlock;
 import fr.modeminecraft.ModeMinecraft;
 import fr.modeminecraft.entity.MountedGunEntity;
 import fr.modeminecraft.entity.VehicleEntity;
@@ -113,6 +116,35 @@ final class NavalBase {
 
     private void fill(int u0, int y0, int v0, int u1, int y1, int v1, Block b) {
         r.fill(u0, y0, v0, u1, y1, v1, b);
+    }
+
+    /** Un montant de l'enceinte : grillage relié le long du quai (u) ou des côtés (v), coiffé de concertina. */
+    private void fence(int u, int v, boolean uBefore, boolean uAfter, boolean vBefore, boolean vAfter) {
+        boolean sides = vBefore || vAfter;
+        for (int y = 3; y <= 5; y++) {
+            BlockState s = ModBlocks.SECURITY_FENCE.get().defaultBlockState()
+                    .setValue(SecurityFenceBlock.POST, (u + v) % 4 == 0 || (u == 0 || u == 159) && v == -60
+                            || u == 44 || u == 52);
+            if (uBefore) {
+                s = s.setValue(side(dir(-1, 0)), true);
+            }
+            if (uAfter) {
+                s = s.setValue(side(dir(1, 0)), true);
+            }
+            if (vBefore && v > -60) {
+                s = s.setValue(side(dir(0, -1)), true);
+            }
+            if (vAfter) {
+                s = s.setValue(side(dir(0, 1)), true);
+            }
+            if (y == 4 && v == -60 && u % 29 == 8) {
+                s = s.setValue(SecurityFenceBlock.SIGN, soviet ? SecurityFenceBlock.Sign.USSR : SecurityFenceBlock.Sign.US);
+            }
+            set(u, y, v, s);
+        }
+        set(u, 6, v, ModBlocks.CONCERTINA_WIRE.get().defaultBlockState()
+                .setValue(ConcertinaBlock.AXIS, dir(sides && v > -60 ? 0 : 1, sides && v > -60 ? 1 : 0).getAxis())
+                .setValue(ConcertinaBlock.BRACKET, true));
     }
 
     /** Décor du mod, tourné vers (du, dv). */
@@ -1111,22 +1143,15 @@ final class NavalBase {
 
     // ------------------------------------------------------------------ clôture, poste de garde, DCA
     private void perimeter() {
+        // grillage haute sécurité de 3 blocs et concertina sur bavolet : front de mer intérieur et deux côtés
         for (int u = 0; u <= 159; u++) {
-            if (u < 42 || u > 54) {
-                set(u, 3, -60, Blocks.MUD_BRICKS);
-                if (u % 2 == 0) {
-                    set(u, 4, -60, Blocks.MUD_BRICK_SLAB);
-                } else {
-                    prop("razor_wire", u, 4, -60, 0, -1);
-                }
+            if (u < 45 || u > 51) {
+                fence(u, -60, u > 0 && u != 52, u < 159 && u != 44, u == 0 || u == 159, false);
             }
         }
         for (int v = -59; v <= -5; v++) {
             for (int u : new int[]{0, 159}) {
-                set(u, 3, v, bars(false, true));
-                if (v % 3 == 0) {
-                    prop("razor_wire", u, 4, v, u == 0 ? -1 : 1, 0);
-                }
+                fence(u, v, false, false, true, v < -5);
             }
         }
         // route d'accès, barrière levante, deux guérites
@@ -1137,11 +1162,14 @@ final class NavalBase {
                 }
             }
         }
-        fill(44, 3, -58, 44, 4, -58, Blocks.IRON_BLOCK);
+        // portail coulissant motorisé et barrière anti-bélier « STOP » trois blocs en retrait
         for (int u = 45; u <= 51; u++) {
-            set(u, 4, -58, hazard(u));
+            for (int y = 3; y <= 4; y++) {
+                set(u, y, -60, ModBlocks.SECURITY_GATE.get().defaultBlockState()
+                        .setValue(SecurityGateBlock.FACING, dir(0, 1)).setValue(SecurityGateBlock.TOP, y == 4));
+            }
+            set(u, 3, -57, B.facing(ModBlocks.WEDGE_BARRIER.get(), dir(0, -1)));
         }
-        set(52, 3, -58, Blocks.BLACK_CONCRETE);
         for (int u0 : new int[]{40, 53}) {
             fill(u0, 3, -59, u0 + 3, 6, -56, wall);
             fill(u0 + 1, 3, -58, u0 + 2, 5, -57, Blocks.AIR);

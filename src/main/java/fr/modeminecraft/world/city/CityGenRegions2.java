@@ -614,6 +614,10 @@ final class CityGenRegions2 {
             }
             if (dz == rad && dx != 0) {
                 Deco.fence(b, 0, 15, 15, 15, 4);
+            } else if (dz == rad) {
+                Deco.fence(b, 0, 15, 4, 15, 4);
+                Deco.fence(b, 11, 15, 15, 15, 4);
+                Deco.gate(b, 5, 15, 10, 15, net.minecraft.core.Direction.NORTH);
             }
         }
         if (type.equals("fence") && h < 0.35) {

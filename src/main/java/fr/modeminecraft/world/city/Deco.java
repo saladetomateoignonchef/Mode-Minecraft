@@ -1,5 +1,6 @@
 package fr.modeminecraft.world.city;
 
+import fr.modeminecraft.registry.ModBlocks;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -234,8 +235,70 @@ final class Deco {
 
     /** Clôture grillagée (barreaux) de hauteur h, avec barbelés. */
     static void fence(B b, int x0, int z0, int x1, int z1, int h) {
-        b.fill(x0, 0, z0, x1, h - 1, z1, Blocks.IRON_BARS);
-        barbedWire(b, x0, h, z0, x1, z1);
+        boolean alongX = x0 != x1 || z0 == z1;
+        int height = Math.max(3, h);                                             // trop haut pour être sauté
+        for (int x = Math.min(x0, x1); x <= Math.max(x0, x1); x++) {
+            for (int z = Math.min(z0, z1); z <= Math.max(z0, z1); z++) {
+                int at = alongX ? x : z, a = Math.min(alongX ? x0 : z0, alongX ? x1 : z1), c = Math.max(alongX ? x0 : z0, alongX ? x1 : z1);
+                for (int y = 0; y < height; y++) {
+                    pane(b, ModBlocks.SECURITY_FENCE.get(), x, y, z, !alongX && at > a, !alongX && at < c, alongX && at > a, alongX && at < c,
+                            y == 1 && Math.floorMod(at, 23) == 11 ? b.zone : fr.modeminecraft.block.security.SecurityFenceBlock.Sign.NONE);
+                }
+                b.set(x, height, z, ModBlocks.CONCERTINA_WIRE.get().defaultBlockState()
+                        .setValue(fr.modeminecraft.block.security.ConcertinaBlock.AXIS, alongX ? Direction.Axis.X : Direction.Axis.Z)
+                        .setValue(fr.modeminecraft.block.security.ConcertinaBlock.BRACKET, true));
+            }
+        }
+    }
+
+    /** Un pan de grillage, raccordé comme demandé et à ce qui s'y trouve déjà (angles) ; poteau tous les quatre blocs. */
+    static void pane(B b, Block fence, int x, int y, int z, boolean north, boolean south, boolean west, boolean east,
+                     fr.modeminecraft.block.security.SecurityFenceBlock.Sign sign) {
+        net.minecraft.world.level.block.state.BlockState before = b.get(x, y, z);
+        if (before.getBlock() == fence) {
+            north |= before.getValue(net.minecraft.world.level.block.IronBarsBlock.NORTH);
+            south |= before.getValue(net.minecraft.world.level.block.IronBarsBlock.SOUTH);
+            west |= before.getValue(net.minecraft.world.level.block.IronBarsBlock.WEST);
+            east |= before.getValue(net.minecraft.world.level.block.IronBarsBlock.EAST);
+        }
+        boolean corner = (north || south) && (east || west);
+        north |= joins(b.get(x, y, z - 1), net.minecraft.world.level.block.IronBarsBlock.SOUTH);
+        south |= joins(b.get(x, y, z + 1), net.minecraft.world.level.block.IronBarsBlock.NORTH);
+        west |= joins(b.get(x - 1, y, z), net.minecraft.world.level.block.IronBarsBlock.EAST);
+        east |= joins(b.get(x + 1, y, z), net.minecraft.world.level.block.IronBarsBlock.WEST);
+        b.set(x, y, z, fence.defaultBlockState()
+                .setValue(net.minecraft.world.level.block.IronBarsBlock.NORTH, north)
+                .setValue(net.minecraft.world.level.block.IronBarsBlock.SOUTH, south)
+                .setValue(net.minecraft.world.level.block.IronBarsBlock.WEST, west)
+                .setValue(net.minecraft.world.level.block.IronBarsBlock.EAST, east)
+                .setValue(fr.modeminecraft.block.security.SecurityFenceBlock.POST,
+                        corner || fr.modeminecraft.block.security.SecurityFenceBlock.postAt(b.pos(x, y, z)))
+                .setValue(fr.modeminecraft.block.security.SecurityFenceBlock.SIGN, sign));
+    }
+
+    private static boolean joins(net.minecraft.world.level.block.state.BlockState neighbour,
+                                 net.minecraft.world.level.block.state.properties.BooleanProperty towardsUs) {
+        return neighbour.getBlock() instanceof fr.modeminecraft.block.security.SecurityFenceBlock && neighbour.getValue(towardsUs);
+    }
+
+    /**
+     * Entrée routière : portail coulissant motorisé fermé (il s'ouvre à l'approche), barbelés au-dessus des montants, et
+     * barrière anti-bélier « STOP » trois blocs en retrait vers l'intérieur `inward`.
+     */
+    static void gate(B b, int x0, int z0, int x1, int z1, Direction inward) {
+        boolean alongX = x0 != x1;
+        for (int x = Math.min(x0, x1); x <= Math.max(x0, x1); x++) {
+            for (int z = Math.min(z0, z1); z <= Math.max(z0, z1); z++) {
+                for (int y = 0; y < 2; y++) {
+                    b.set(x, y, z, ModBlocks.SECURITY_GATE.get().defaultBlockState()
+                            .setValue(fr.modeminecraft.block.security.SecurityGateBlock.FACING, alongX ? Direction.NORTH : Direction.EAST)
+                            .setValue(fr.modeminecraft.block.security.SecurityGateBlock.TOP, y == 1));
+                }
+                b.fill(x, 2, z, x, 3, z, Blocks.AIR);
+                b.set(x + inward.getStepX() * 3, 0, z + inward.getStepZ() * 3, ModBlocks.WEDGE_BARRIER.get().defaultBlockState()
+                        .setValue(fr.modeminecraft.block.security.WedgeBarrierBlock.FACING, inward.getOpposite()));
+            }
+        }
     }
 
     /** Mirador : 4 poteaux, plate-forme à h, toit, échelle. */

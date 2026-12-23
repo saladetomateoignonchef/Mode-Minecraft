@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x,bracket=false": {
+      "model": "modeminecraft:block/security/concertina_x"
+    },
+    "axis=x,bracket=true": {
+      "model": "modeminecraft:block/security/concertina_top_x"
+    },
+    "axis=z,bracket=false": {
+      "model": "modeminecraft:block/security/concertina_z"
+    },
+    "axis=z,bracket=true": {
+      "model": "modeminecraft:block/security/concertina_top_z"
+    }
+  }
+}

@@ -16,6 +16,12 @@
     "modeminecraft:uranium_centrifuge",
     "modeminecraft:kerosene_tank",
     "modeminecraft:aviation_ammo_crate",
-    "modeminecraft:rotating_radar"
+    "modeminecraft:rotating_radar",
+    "modeminecraft:security_fence",
+    "modeminecraft:security_fence_green",
+    "modeminecraft:concertina_wire",
+    "modeminecraft:security_gate",
+    "modeminecraft:wedge_barrier",
+    "modeminecraft:security_wicket"
   ]
 }
