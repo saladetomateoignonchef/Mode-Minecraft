@@ -89,6 +89,7 @@ public final class ClientSetup {
         event.registerEntityRenderer(ModEntities.BOLT.get(), BoltRenderer::new);
         event.registerEntityRenderer(ModEntities.TOMAHAWK.get(), ctx -> new ThrownItemRenderer<>(ctx, 1.2f, false));
         event.registerEntityRenderer(ModEntities.MOUNTED_GUN.get(), MountedGunRenderer::new);
+        event.registerEntityRenderer(ModEntities.OFFSHORE_CRANE.get(), CraneRenderer::new);
         event.registerEntityRenderer(ModEntities.ROCKET_LAUNCHER.get(), RocketLauncherRenderer::new);
         event.registerEntityRenderer(ModEntities.BOMB.get(), BombRenderer::new);
         event.registerEntityRenderer(ModEntities.NUKE_CLOUD.get(), NukeCloudRenderer::new);
@@ -138,6 +139,8 @@ public final class ClientSetup {
     @SubscribeEvent
     public static void registerKeys(RegisterKeyMappingsEvent event) {
         event.register(ModKeyMappings.RELOAD);
+        event.register(ModKeyMappings.CRANE_UP);
+        event.register(ModKeyMappings.CRANE_DOWN);
         event.register(ModKeyMappings.JOURNAL);
         event.register(ModKeyMappings.VEHICLE_ZOOM);
         event.register(ModKeyMappings.BOMB_BAY);

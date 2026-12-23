@@ -69,7 +69,7 @@ public final class ModCreativeTabs {
                 || item instanceof fr.modeminecraft.entity.drone.DroneControllerItem || item instanceof fr.modeminecraft.entity.drone.DroneModuleItem) {
             return Tab.AIR;
         }
-        if (GROUND_IDS.contains(path) || item instanceof fr.modeminecraft.item.VehicleItem
+        if (GROUND_IDS.contains(path) || item instanceof fr.modeminecraft.item.VehicleItem || item instanceof fr.modeminecraft.item.CraneItem
                 || item instanceof fr.modeminecraft.item.military.RocketLauncherItem || item instanceof fr.modeminecraft.item.MountedGunItem) {
             return Tab.GROUND;
         }

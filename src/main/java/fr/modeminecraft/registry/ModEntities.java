@@ -107,6 +107,11 @@ public final class ModEntities {
             () -> EntityType.Builder.<fr.modeminecraft.entity.MountedGunEntity>of(fr.modeminecraft.entity.MountedGunEntity::new, MobCategory.MISC)
                     .sized(1.0f, 1.0f).clientTrackingRange(10).updateInterval(3).build("mounted_gun"));
 
+    public static final DeferredHolder<EntityType<?>, EntityType<fr.modeminecraft.entity.crane.CraneEntity>> OFFSHORE_CRANE =
+            ENTITY_TYPES.register("offshore_crane",
+                    () -> EntityType.Builder.<fr.modeminecraft.entity.crane.CraneEntity>of(fr.modeminecraft.entity.crane.CraneEntity::new, MobCategory.MISC)
+                            .sized(2.8f, 3.4f).clientTrackingRange(10).updateInterval(1).build("offshore_crane"));
+
     /** Tomahawk lancé. */
     public static final DeferredHolder<EntityType<?>, EntityType<fr.modeminecraft.entity.TomahawkEntity>> TOMAHAWK = ENTITY_TYPES.register("tomahawk",
             () -> EntityType.Builder.<fr.modeminecraft.entity.TomahawkEntity>of(fr.modeminecraft.entity.TomahawkEntity::new, MobCategory.MISC)

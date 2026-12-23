@@ -1359,6 +1359,8 @@ public final class ModItems {
             () -> new fr.modeminecraft.item.VehicleItem(fr.modeminecraft.entity.VehicleEntity.Type.EV_SEDAN, new Item.Properties()));
     public static final DeferredItem<Item> TRACTOR = ITEMS.register("tractor",
             () -> new fr.modeminecraft.item.VehicleItem(fr.modeminecraft.entity.VehicleEntity.Type.TRACTOR, new Item.Properties()));
+    public static final DeferredItem<Item> OFFSHORE_CRANE = ITEMS.register("item_offshore_crane",
+            () -> new fr.modeminecraft.item.CraneItem(new Item.Properties().stacksTo(1)));
     public static final DeferredItem<Item> FARM_TRAILER = ITEMS.register("farm_trailer", () -> new Item(new Item.Properties().stacksTo(1)) {
         @Override
         public void appendHoverText(net.minecraft.world.item.ItemStack stack, TooltipContext c, java.util.List<net.minecraft.network.chat.Component> tooltip,

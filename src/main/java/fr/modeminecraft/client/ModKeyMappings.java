@@ -11,6 +11,11 @@ public final class ModKeyMappings {
     public static final KeyMapping RELOAD = new KeyMapping("key.modeminecraft.reload",
             InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_R, CATEGORY);
 
+    public static final KeyMapping CRANE_UP = new KeyMapping("key.modeminecraft.crane_up",
+            InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_R, CATEGORY);
+    public static final KeyMapping CRANE_DOWN = new KeyMapping("key.modeminecraft.crane_down",
+            InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_F, CATEGORY);
+
     public static final KeyMapping FIRE_MODE = new KeyMapping("key.modeminecraft.fire_mode",
             InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_B, CATEGORY);
 
