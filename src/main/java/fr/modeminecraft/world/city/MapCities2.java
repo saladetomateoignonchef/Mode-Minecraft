@@ -362,7 +362,7 @@ final class MapCities2 {
             b.set(alongZ ? 10 : x, 9, alongZ ? z : 10, Blocks.AIR);
         }
         if (dx == 0 && dz == 0) {
-            b.milVehicle(2, 0, 13, MilType.KAMAZ, 0);
+            b.milVehicle(5, 0, 13, MilType.KAMAZ, 0);                         // dégagé de l'échelle
         }
         if (Math.floorMod(dx + dz, 2) == 0) {
             b.chest(2, 0, 2, Direction.UP, "refinery_fuel", true);

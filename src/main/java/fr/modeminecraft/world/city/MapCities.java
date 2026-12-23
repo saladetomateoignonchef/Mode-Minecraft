@@ -66,7 +66,12 @@ public final class MapCities {
             return true;
         }
         switch (type) {
-            case "m_runway" -> AirFacilities.runway(b, 17 * 16, false);
+            case "m_runway" -> {
+                AirFacilities.runway(b, 17 * 16, false);
+                b.fill(1, -1, 0, 62, -1, 13, Blocks.LIGHT_GRAY_CONCRETE);     // bretelle devant le hangar et le taxiway
+                b.fill(23, -1, 0, 24, -1, 13, Blocks.YELLOW_CONCRETE);
+                b.fill(55, -1, 0, 56, -1, 13, Blocks.YELLOW_CONCRETE);
+            }
             case "m_runway_su" -> AirFacilities.runway(b, 11 * 16, true);
             case "m_cbunker" -> CommandBunker.surface(b, false);
             case "m_cbunker_su" -> CommandBunker.surface(b, true);
@@ -78,6 +83,14 @@ public final class MapCities {
             case "m_heliport_su" -> AirFacilities.heliport(b, true);
             case "m_hq" -> headquarters(b);
             case "m_taxi" -> taxiway(b, dx);
+            case "m_taxiway_v" -> {
+                b.ground(0, 0, 15, 15, s(Blocks.LIGHT_GRAY_CONCRETE), s(Blocks.STONE), 24);
+                b.fill(7, -1, 0, 8, -1, 15, Blocks.YELLOW_CONCRETE);
+                for (int z = 2; z < 16; z += 6) {
+                    b.set(1, -1, z, Blocks.SEA_LANTERN);
+                    b.set(14, -1, z, Blocks.SEA_LANTERN);
+                }
+            }
             case "m_apron" -> apron(b, dx);
             case "m_wall" -> {
                 if (roadThrough(b) || dx == 0 || dz == 0) {
@@ -104,7 +117,7 @@ public final class MapCities {
             case "m_strip" -> baronStrip(b);
             case "m_garage" -> garage(b);
             case "m_market" -> floatingMarket(b);
-            case "m_smugglers" -> smugglers(b, h);
+            case "m_smugglers" -> smugglers(b, h, dx == rad);
             case "m_trees" -> treeVillage(b, h);
             case "m_ghost" -> HauntedMangrove.build(b, dx, dz, h);
             case "m_pontoon" -> pontoon(b, h);
@@ -181,6 +194,9 @@ public final class MapCities {
         if (in(dx, dz, 5, -8, 7, -7)) {
             return multi("m_heliport", 20, 5, -8, 3, 2);
         }
+        if (dx == -5 && dz >= -3 && dz <= 5) {
+            return CityLayout.Plot.of("m_taxiway_v", 10, dx, dz);             // hangar nord -> piste
+        }
         if (dz == 5 && dx >= -5 && dx <= 5) {
             return CityLayout.Plot.of("m_apron", 14, dx, dz);
         }
@@ -195,7 +211,7 @@ public final class MapCities {
             b.set(x, -1, 1, Blocks.SEA_LANTERN);
             b.set(x, -1, 14, Blocks.SEA_LANTERN);
         }
-        if (dx % 3 == 0) {
+        if (dx % 3 == 0 && dx != 0) {                                    // jamais sur le passage du B-29
             b.vehicle(4, 0, 3, VehicleEntity.Type.JEEP, 90);
         }
     }
@@ -204,10 +220,10 @@ public final class MapCities {
         b.ground(0, 0, 15, 15, s(Blocks.LIGHT_GRAY_CONCRETE), s(Blocks.STONE), 24);
         b.fill(0, -1, 0, 0, -1, 15, Blocks.YELLOW_CONCRETE);
         switch (dx) {
-            case -7, -2 -> b.milVehicle(8, 0, 8, MilType.F_16C, 0);
-            case -5, 0 -> b.milVehicle(8, 0, 8, MilType.F_22, 0);
-            case 3, 5 -> b.milVehicle(8, 0, 8, MilType.F_15E, 0);
-            case 7 -> b.milVehicle(8, 0, 8, MilType.A_10, 0);
+            case -7, -2 -> b.milVehicle(8, 0, 11, MilType.F_16C, 0);
+            case -5, 0 -> b.milVehicle(8, 0, 11, MilType.F_22, 0);
+            case 3, 5 -> b.milVehicle(8, 0, 11, MilType.F_15E, 0);
+            case 7 -> b.milVehicle(8, 0, 11, MilType.A_10, 0);
             default -> {
                 Shapes.crates(b, 3, 0, 3);
                 Deco.explosiveBarrel(b, 12, 0, 12);
@@ -504,8 +520,8 @@ public final class MapCities {
         b.chest(22, 0, 37, Direction.NORTH, "city_vault", false);
         Deco.armoryRack(b, 24, 0, 37, Direction.NORTH);
         b.chest(26, 0, 37, Direction.NORTH, "military_crate", false);
-        b.milVehicle(26, 0, 74, MilType.T_80BVM, 180);
-        b.milVehicle(54, 0, 74, MilType.BTR_80, 180);
+        b.milVehicle(26, 0, 71, MilType.T_80BVM, 180);
+        b.milVehicle(54, 0, 71, MilType.BTR_80, 180);
     }
 
     /** Grande mosquée (48 x 48) : cour à ablutions, salle de prière sous coupole, quatre minarets. */
@@ -887,7 +903,8 @@ public final class MapCities {
         b.bot(24, 0, 22, Faction.CIVILIAN, BotRole.CIVILIAN, 14);
     }
 
-    private static void smugglers(B b, double h) {
+    /** openWater : parcelle au bord est, le bateau peut sortir droit devant lui. */
+    private static void smugglers(B b, double h, boolean openWater) {
         walkways(b, 16, Blocks.DARK_OAK_PLANKS);
         hut(b, 1, 1, Blocks.DARK_OAK_PLANKS, Blocks.DARK_OAK_SLAB);
         b.chest(2, 0, 2, Direction.SOUTH, "cartel_safe", false);
@@ -896,8 +913,8 @@ public final class MapCities {
         Shapes.crates(b, 13, 0, 13);
         b.fill(9, 3, 9, 15, 3, 15, Shapes.leaves(Blocks.MANGROVE_LEAVES));
         b.pair(11, 0, 13, Faction.CARTEL, 8);
-        if (h < 0.3) {
-            b.milVehicle(12, -1, 3, MilType.RHIB, 90);
+        if (openWater && h < 0.6) {
+            b.milVehicle(14, -1, 3, MilType.RHIB, -90);                    // amarré face au large (poupe hors des passerelles)
         }
     }
 

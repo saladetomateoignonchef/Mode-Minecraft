@@ -94,7 +94,7 @@ final class AirFacilities {
             b.set(x, -1, 27, soviet ? Blocks.RED_CONCRETE : Blocks.YELLOW_CONCRETE);
             b.set(x, -1, 31, soviet ? Blocks.RED_CONCRETE : Blocks.YELLOW_CONCRETE);
         }
-        b.vehicle(ex + 2, 0, 29, VehicleEntity.Type.AMBULANCE, 90);
+        b.vehicle(ex + 2, 0, 28, VehicleEntity.Type.AMBULANCE, 90);         // poteaux à z = 30 : voie libre
         sign(b, ex + 1, 4, 31, Direction.SOUTH, "✚", soviet ? "СКОРАЯ" : "AMBULANCE", soviet ? "ПОМОЩЬ" : "ONLY", "✚");
         sign(b, ex + 2, 4, 31, Direction.SOUTH, "✚", soviet ? "СКОРАЯ" : "AMBULANCE", soviet ? "ПОМОЩЬ" : "ONLY", "✚");
         // entrée principale
@@ -404,7 +404,7 @@ final class AirFacilities {
             b.set(c[0], 8, c[1], Blocks.ORANGE_CANDLE.defaultBlockState().setValue(BlockStateProperties.LIT, false));
         }
         b.milVehicle(13, 8, 15, soviet ? MilType.MI_24 : MilType.UH_60_BLACK_HAWK, 0);
-        b.milVehicle(34, 8, 15, soviet ? MilType.MI_24 : MilType.AH_64E_APACHE, 0);
+        b.milVehicle(34, 8, 17, soviet ? MilType.MI_24 : MilType.AH_64E_APACHE, 0);
         // ---- sous la plateforme : cuve de carburant, garage d'alerte, salle des équipages
         for (int x = 6; x <= 11; x++) {
             b.fill(x, 0, 10, x, 2, 12, soviet ? Blocks.GRAY_CONCRETE : Blocks.WHITE_CONCRETE);

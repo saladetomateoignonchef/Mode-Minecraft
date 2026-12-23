@@ -431,7 +431,7 @@ final class BaseCompounds {
         dec(b, "wooden_pallet", 11, 1, 27, Direction.SOUTH);
         dec(b, soviet ? "grenade_crates" : "ammo_crates_us", 13, 1, 27, Direction.SOUTH);
         b.set(16, 1, 27, ModBlocks.AVIATION_AMMO_CRATE.get());
-        b.milVehicle(14, 0, 36, soviet ? MilType.KAMAZ : MilType.M939, 0);
+        b.milVehicle(16, 0, 36, soviet ? MilType.KAMAZ : MilType.M939, 0);
         // chariot élévateur dans sa zone peinte
         for (int x = 20; x <= 26; x++) {
             b.set(x, -1, 26, Blocks.YELLOW_CONCRETE);

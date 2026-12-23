@@ -25,7 +25,9 @@ import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
  */
 final class CarrierShip {
     private static final int L = 152, C = 17, DECK = 13, HANGAR = 4;
-    private static final int[] LIFTS = {40, 58, 100};
+    /** Deux ascenseurs à l'échelle des chasseurs 1:1 (F-22 : 20 x 14). */
+    private static final int[] LIFTS = {30, 52};
+    private static final int LIFT_LEN = 20;
     private static final String[] DIGITS = {
             "111101101101111", "010110010010111", "111001111100111", "111001111001111", "101101111001001",
             "111100111001111", "111100111101111", "111001001001001", "111101111101111", "111101111001111"};
@@ -54,6 +56,7 @@ final class CarrierShip {
         s.markings();
         s.edges();
         s.island();
+        s.lifts();                                                          // après le marquage du pont
         s.forces();
         InteriorLights.apply(r.b, r.b.sea - 1, r.b.sea + 36);
     }
@@ -203,7 +206,7 @@ final class CarrierShip {
         }
         digits(132, C - (soviet ? 5 : 3), number());
         // brins d'arrêt
-        for (int u : new int[]{14, 20, 26, 32}) {
+        for (int u : new int[]{9, 15, 21, 26}) {
             for (int v = runway(u) - 6; v <= runway(u) + 6; v++) {
                 if (column(u)) {
                     set(u, DECK + 1, v, ModBlocks.ARRESTING_WIRE.get());
@@ -453,29 +456,28 @@ final class CarrierShip {
             prop("wall_extinguisher", u + 6, HANGAR + 2, C - 13, Direction.SOUTH);
             r.chest(u + 8, HANGAR + 1, C - 12, "military_crate");
         }
-        ladder(30, C + 10, HANGAR + 1, DECK);
-        lifts();
+        ladder(30, C - 10, HANGAR + 1, DECK);
     }
 
     private void lifts() {
         Block floor = ModBlocks.CARRIER_LIFT_PLATFORM.get();
         for (int u0 : LIFTS) {
-            fill(u0, HANGAR, C + 3, u0 + 8, HANGAR, C + 12, Blocks.AIR);               // fosse de l'ascenseur au hangar
-            fill(u0, HANGAR - 1, C + 3, u0 + 8, HANGAR - 1, C + 12, Blocks.POLISHED_DEEPSLATE);
-            fill(u0, DECK - 2, C + 3, u0 + 8, DECK - 1, C + 12, Blocks.AIR);           // trémie
-            fill(u0, DECK, C + 3, u0 + 8, DECK, C + 12, floor);
-            for (int u = u0 - 1; u <= u0 + 9; u++) {
-                mark(u, C + 2, u % 2 == 0 ? Blocks.YELLOW_CONCRETE : Blocks.BLACK_CONCRETE);
-                mark(u, C + 13, u % 2 == 0 ? Blocks.YELLOW_CONCRETE : Blocks.BLACK_CONCRETE);
+            fill(u0, HANGAR, C, u0 + LIFT_LEN - 1, HANGAR, C + 13, Blocks.AIR);               // fosse de l'ascenseur au hangar
+            fill(u0, HANGAR - 1, C, u0 + LIFT_LEN - 1, HANGAR - 1, C + 13, Blocks.POLISHED_DEEPSLATE);
+            fill(u0, DECK - 2, C, u0 + LIFT_LEN - 1, DECK - 1, C + 13, Blocks.AIR);           // trémie
+            fill(u0, DECK, C, u0 + LIFT_LEN - 1, DECK, C + 13, floor);
+            for (int u = u0 - 1; u <= u0 + LIFT_LEN; u++) {
+                mark(u, C - 1, u % 2 == 0 ? Blocks.YELLOW_CONCRETE : Blocks.BLACK_CONCRETE);
+                mark(u, C + 14, u % 2 == 0 ? Blocks.YELLOW_CONCRETE : Blocks.BLACK_CONCRETE);
             }
             BlockState panel = ModBlocks.CARRIER_LIFT_PANEL.get().defaultBlockState();
             // pupitre du pont : sur un poteau au bord de la trémie
-            set(u0 - 2, DECK + 1, C + 2, Blocks.IRON_BLOCK);
-            set(u0 - 2, DECK + 1, C + 1, panel.setValue(CarrierLiftPanelBlock.FACING, Direction.NORTH));
+            set(u0 - 1, DECK + 1, C - 2, Blocks.IRON_BLOCK);
+            set(u0 - 1, DECK + 1, C - 3, panel.setValue(CarrierLiftPanelBlock.FACING, Direction.NORTH));
             // pupitre du hangar
-            set(u0 - 2, HANGAR + 1, C + 2, Blocks.IRON_BLOCK);
-            set(u0 - 2, HANGAR + 2, C + 2, Blocks.IRON_BLOCK);
-            set(u0 - 2, HANGAR + 2, C + 1, panel.setValue(CarrierLiftPanelBlock.FACING, Direction.NORTH));
+            set(u0 - 1, HANGAR + 1, C - 2, Blocks.IRON_BLOCK);
+            set(u0 - 1, HANGAR + 2, C - 2, Blocks.IRON_BLOCK);
+            set(u0 - 1, HANGAR + 2, C - 3, panel.setValue(CarrierLiftPanelBlock.FACING, Direction.NORTH));
         }
     }
 
@@ -579,12 +581,12 @@ final class CarrierShip {
         float bow = r.yaw(1, 0);
         MilType a = soviet ? MilType.MIG_29 : MilType.F_16C, b = soviet ? MilType.SU_57 : MilType.F_22;
         int launchU = soviet ? 77 : 112;
-        int[][] deck = {{14, C + 11}, {31, C + 11}, {52, C - 11}, {108, C + 9}};
+        int[][] deck = {{14, C + 11}, {30, C - 11}, {52, C - 11}, {108, C + 9}};
         for (int i = 0; i < deck.length; i++) {
             r.jet(deck[i][0], DECK + 1, deck[i][1], i % 2 == 0 ? a : b, bow, launchU, i % 2 == 0 ? C - 4 : C + 4);
         }
         for (int i = 0; i < 3; i++) {                                                  // réserve au hangar
-            r.jet(52 + i * 22, HANGAR + 1, C - 5, i % 2 == 0 ? a : b, bow, launchU, C - 4);
+            r.jet(52 + i * 22, HANGAR + 1, C - 6, i % 2 == 0 ? a : b, bow, launchU, C - 4);
         }
         if (r.inside(100, DECK + 1, C + 14)) {                                         // grue de pont
             var crane = ModEntities.OFFSHORE_CRANE.get().create(r.b.level.getLevel());
@@ -598,7 +600,7 @@ final class CarrierShip {
         r.b.vehicle(66, DECK + 1, C + 14, VehicleEntity.Type.TRACTOR, -90);            // tracteur de pont
         r.pair(36, DECK + 1, C - 6, f, 30);
         r.pair(94, DECK + 1, C - 8, f, 30);
-        r.pair(64, HANGAR + 1, C + 1, f, 20);
+        r.pair(64, HANGAR + 1, C - 1, f, 20);
         r.bot(82, DECK + 11, C + 12, f, BotRole.OFFICER, 3);
         r.bot(81, DECK + 16, C + 11, f, BotRole.SOLDIER, 3);
         r.bot(70, -1, C, f, BotRole.OFFICER, 5);

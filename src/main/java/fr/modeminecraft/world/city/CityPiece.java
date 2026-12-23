@@ -122,7 +122,8 @@ public class CityPiece extends StructurePiece {
             loudspeaker(new B(level, chunkBox, box.minX(), baseY, box.minZ(), r, generator.getSeaLevel()));
         }
         // un transformateur haute tension par quartier (blocs de 3 x 3 chunks), dans une ruelle contre un mur
-        if (Math.floorMod(dx, 3) == 1 && Math.floorMod(dz, 3) == 1) {
+        if (Math.floorMod(dx, 3) == 1 && Math.floorMod(dz, 3) == 1
+                && !plot.type().equals("parking") && !plot.type().equals("mil_hangar")) {   // jamais au milieu des véhicules
             transformer(new B(level, chunkBox, box.minX(), baseY, box.minZ(), r, generator.getSeaLevel()));
         }
     }

@@ -498,11 +498,11 @@ final class CityGenRegions {
         }
         if (dz == rad) {
             if (dx == 0) {
-                Deco.sandbags(b, 4, 0, 13, 6, 13);                          // entrée gardée
+                Deco.sandbags(b, 3, 0, 13, 4, 13);                          // entrée gardée
                 Deco.sandbags(b, 9, 0, 13, 11, 13);
                 Deco.fence(b, 0, 15, 5, 15, 4);
                 Deco.fence(b, 10, 15, 15, 15, 4);
-                Deco.gate(b, 6, 15, 9, 15, net.minecraft.core.Direction.NORTH);
+                Deco.gate(b, 5, 15, 10, 15, net.minecraft.core.Direction.NORTH);
             } else {
                 Deco.fence(b, 0, 15, 15, 15, 4);
                 Deco.fence(b, 0, 12, 15, 12, 4);
@@ -521,7 +521,15 @@ final class CityGenRegions {
         }
         switch (type) {
             case "airstrip" -> Airfields.airstrip(b, 96, Faction.GARRISON);
-            case "aircraft_hangar" -> Airfields.megaHangar(b, Faction.GARRISON, 0.45f);
+            case "aircraft_hangar" -> {
+                if (!layout.map()) {
+                    Airfields.megaHangar(b, Faction.GARRISON, 0.45f, net.minecraft.core.Direction.WEST);
+                } else if (dz > 0) {                                        // au sud : la porte donne droit sur la piste
+                    Airfields.megaHangar(b, Faction.GARRISON, 0.75f, net.minecraft.core.Direction.SOUTH);
+                } else {                                                    // au nord : chasseurs, par le taxiway à l'est
+                    Airfields.megaHangar(b, Faction.GARRISON, 0, net.minecraft.core.Direction.EAST);
+                }
+            }
             case "mirador" -> BaseCompounds.mirador(b, dx > 0 ? 3 : 4, dz > 0 ? 3 : 4, false,
                     Math.abs(dz) >= Math.abs(dx) ? (dz < 0 ? Direction.NORTH : Direction.SOUTH) : (dx < 0 ? Direction.WEST : Direction.EAST));
             case "ammo_depot" -> BaseCompounds.ammoDepot(b, false);
@@ -542,7 +550,7 @@ final class CityGenRegions {
                     }
                 }
                 b.fill(2, 0, 3, 2, 11, 29, Blocks.LIGHT_GRAY_CONCRETE);
-                b.fill(2, 1, 9, 2, 7, 23, Blocks.AIR.defaultBlockState());                      // grande porte
+                b.fill(2, 0, 6, 2, 7, 26, Blocks.AIR.defaultBlockState());                      // grande porte : 21 de large, de plain-pied
                 b.fill(29, 0, 3, 29, 11, 29, Blocks.LIGHT_GRAY_CONCRETE);                         // mur du fond (fermé)
                 for (int z = 3; z <= 29; z++) {
                     for (int y = 0; y <= 11; y++) {
@@ -884,7 +892,7 @@ final class CityGenRegions {
             }
             case "mil_hangar" -> Hangars.soviet(b);
             case "airstrip" -> Airfields.airstrip(b, 112, Faction.SOVIET);
-            case "aircraft_hangar" -> Airfields.megaHangar(b, Faction.SOVIET, 0.3f);
+            case "aircraft_hangar" -> Airfields.megaHangar(b, Faction.SOVIET, 0.3f, net.minecraft.core.Direction.WEST);
             case "factory" -> {
                 int n = 31;
                 b.ground(0, 0, n, n, Blocks.GRAY_CONCRETE.defaultBlockState(), Blocks.STONE.defaultBlockState(), 28);

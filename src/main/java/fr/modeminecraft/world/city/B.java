@@ -57,12 +57,29 @@ public final class B {
         this.d = d;
     }
 
+    /** Orientation d'un ouvrage carré de côté `span` : sa façade « -X » (ouest) peut être tournée vers le sud ou l'est. */
+    private Direction front = Direction.WEST;
+    private int span;
+
+    void orient(Direction front, int span) {
+        this.front = front;
+        this.span = span;
+    }
+
+    /** Cap d'un véhicule posé dans un ouvrage orienté. */
+    float yaw(float yaw) {
+        return front == Direction.SOUTH ? yaw - 90 : front == Direction.EAST ? -yaw : yaw;
+    }
+
     BlockPos pos(int x, int y, int z) {
-        return new BlockPos(ox + x, oy + y, oz + z);
+        if (front == Direction.SOUTH) {
+            return new BlockPos(ox + z, oy + y, oz + span - 1 - x);
+        }
+        return new BlockPos(ox + (front == Direction.EAST ? span - 1 - x : x), oy + y, oz + z);
     }
 
     boolean inside(int x, int y, int z) {
-        return clip.isInside(ox + x, oy + y, oz + z);
+        return clip.isInside(pos(x, y, z));
     }
 
     /** Qui interdit l'accès : détermine le texte des panneaux posés sur les clôtures de ce site. */
@@ -72,6 +89,11 @@ public final class B {
         if (inside(x, y, z)) {
             s = fr.modeminecraft.world.night.NightOps.cityLight(s);   // éclairage qui s'allume la nuit
             s = solidGlass(s);                                         // vitres pleines sur tous les bâtiments
+            if (front == Direction.SOUTH) {
+                s = s.rotate(net.minecraft.world.level.block.Rotation.COUNTERCLOCKWISE_90);
+            } else if (front == Direction.EAST) {
+                s = s.mirror(net.minecraft.world.level.block.Mirror.FRONT_BACK);
+            }
             BlockPos p = pos(x, y, z);
             level.setBlock(p, s, 2);
             if (fr.modeminecraft.world.night.NightOps.isCityLight(s)) {
@@ -104,8 +126,11 @@ public final class B {
     }
 
     void fill(int x0, int y0, int z0, int x1, int y1, int z1, BlockState s) {
-        int ax = Math.max(Math.min(x0, x1), clip.minX() - ox), bx = Math.min(Math.max(x0, x1), clip.maxX() - ox);
-        int az = Math.max(Math.min(z0, z1), clip.minZ() - oz), bz = Math.min(Math.max(z0, z1), clip.maxZ() - oz);
+        boolean turned = front != Direction.WEST;                       // orienté : set() filtre au chunk
+        int ax = turned ? Math.min(x0, x1) : Math.max(Math.min(x0, x1), clip.minX() - ox);
+        int bx = turned ? Math.max(x0, x1) : Math.min(Math.max(x0, x1), clip.maxX() - ox);
+        int az = turned ? Math.min(z0, z1) : Math.max(Math.min(z0, z1), clip.minZ() - oz);
+        int bz = turned ? Math.max(z0, z1) : Math.min(Math.max(z0, z1), clip.maxZ() - oz);
         for (int x = ax; x <= bx; x++) {
             for (int z = az; z <= bz; z++) {
                 for (int y = Math.min(y0, y1); y <= Math.max(y0, y1); y++) {
@@ -142,12 +167,17 @@ public final class B {
     }
 
     void ground(int x0, int z0, int x1, int z1, BlockState surface, BlockState under, int clear) {
-        int ax = Math.max(x0, clip.minX() - ox), bx = Math.min(x1, clip.maxX() - ox);
-        int az = Math.max(z0, clip.minZ() - oz), bz = Math.min(z1, clip.maxZ() - oz);
+        boolean turned = front != Direction.WEST;
+        int ax = turned ? x0 : Math.max(x0, clip.minX() - ox), bx = turned ? x1 : Math.min(x1, clip.maxX() - ox);
+        int az = turned ? z0 : Math.max(z0, clip.minZ() - oz), bz = turned ? z1 : Math.min(z1, clip.maxZ() - oz);
         for (int x = ax; x <= bx; x++) {
             for (int z = az; z <= bz; z++) {
+                if (turned && !inside(x, 0, z)) {
+                    continue;
+                }
                 // tout ce qui dépasse le niveau de la rue est rasé, jusqu'au sommet de la colline (60 blocs au plus)
-                int top = level.getHeight(surfaceType(ox + x, oz + z), ox + x, oz + z) - oy;
+                BlockPos at = pos(x, 0, z);
+                int top = level.getHeight(surfaceType(at.getX(), at.getZ()), at.getX(), at.getZ()) - oy;
                 int limit = Math.max(clear, Math.min(60, top));
                 for (int y = 0; y <= limit; y++) {
                     BlockPos p = pos(x, y, z);
@@ -343,7 +373,7 @@ public final class B {
             return;
         }
         BlockPos p = pos(x, y, z);
-        var v = fr.modeminecraft.entity.military.MilVehicleEntity.create(level.getLevel(), type, p.getX() + 0.5, p.getY(), p.getZ() + 0.5, yaw);
+        var v = fr.modeminecraft.entity.military.MilVehicleEntity.create(level.getLevel(), type, p.getX() + 0.5, p.getY(), p.getZ() + 0.5, yaw(yaw));
         v.fillAmmo(0.5f);
         // scénario : réservoirs à sec, il faut voler du carburant (plateformes offshore, raffineries)
         v.setFuel(level.getLevel().getGameRules().getBoolean(fr.modeminecraft.scenario.Scenario.RULE) ? 0 : 0.25f + r.nextFloat() * 0.3f);
