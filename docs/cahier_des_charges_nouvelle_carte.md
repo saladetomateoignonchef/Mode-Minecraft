@@ -47,6 +47,13 @@ Porte-avions, gares, trains et aéroports : pas de nouveau thème demandé, ils 
 - **En mer :** plateformes pétrolières et porte-avions.
 - **Compatibilité :** la carte ne concerne que les nouveaux mondes ; les mondes actuels restent jouables.
 
+## Plan de la carte (à valider)
+
+![Plan de la carte](plan_carte.png)
+
+Le dessin est produit par `python3 tools/generate_world_plan.py` : les coordonnées des côtes, fleuves, montagnes,
+climats, routes et lieux y sont décrites en blocs et serviront à fabriquer le terrain.
+
 ## Découpage proposé
 
 1. Plan de la carte dessiné et validé, puis terrain (relief, côtes, fleuves, climats, routes) et nouveau type de monde.
