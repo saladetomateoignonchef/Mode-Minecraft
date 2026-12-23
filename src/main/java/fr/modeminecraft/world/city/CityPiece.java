@@ -95,6 +95,10 @@ public class CityPiece extends StructurePiece {
         b.part(dx - plot.ax(), dz - plot.az(), plot.w() * 16, plot.h() * 16);
         CityGen.build(b, layout, plot, variant, dx, dz, rad);
         InteriorLights.apply(b, box.minY(), box.maxY());                    // aucun intérieur sombre : pas de monstres vanilla
+        String kind = plot.type();
+        Facade.apply(b, box.minX(), box.minZ(), box.minY(), box.maxY(),
+                kind.startsWith("barracks") || kind.equals("radar") || kind.startsWith("base") || kind.startsWith("command"),
+                variant.equals("soviet"));
         // capitale stalinienne : métro luxueux sous l'avenue centrale, quelle que soit la parcelle au-dessus
         if (map && variant.equals("soviet") && (Metro.onLine(dx, dz) || dz == 0 && dx == Metro.FIRST - 1)) {
             B under = new B(level, chunkBox, box.minX(), baseY, box.minZ(), r, generator.getSeaLevel());
