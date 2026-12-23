@@ -58,7 +58,8 @@ public final class Missions {
     public enum Mission {
         OIL(Kind.MAIN, 200, 4), YELLOWCAKE(Kind.MAIN, 300, 8), COMPONENTS(Kind.MAIN, 400, 4), FINAL_STRIKE(Kind.MAIN, 1000, 1),
         ESPIONAGE(Kind.STRATEGIC, 250, 1), CONVOY(Kind.STRATEGIC, 200, 1), SUBMARINE(Kind.STRATEGIC, 300, 1),
-        SCIENTIST(Kind.STRATEGIC, 350, 1), SEAD(Kind.STRATEGIC, 400, 1);
+        SCIENTIST(Kind.STRATEGIC, 350, 1), SEAD(Kind.STRATEGIC, 400, 1),
+        BUNKER(Kind.STRATEGIC, 350, 1), LABORATORY(Kind.STRATEGIC, 300, 1);
 
         public final Kind kind;
         public final int reputation, goal;
@@ -224,6 +225,21 @@ public final class Missions {
                     return false;
                 }
                 putTarget(e, new BlockPos(enemy.middleX(), enemy.baseY(), enemy.middleZ()));
+                if (m == Mission.FINAL_STRIKE) {
+                    BlockPos silo = OutpostOps.nearest(level, "silo_" + side.id, p.blockPosition());
+                    if (silo != null) {
+                        e.putInt("SiloX", silo.getX());
+                        e.putInt("SiloZ", silo.getZ());
+                    }
+                }
+            }
+            case BUNKER, LABORATORY -> {
+                BlockPos at = OutpostOps.nearest(level, m == Mission.BUNKER ? "bunker_" + side.opposite().id : "secret_lab", p.blockPosition());
+                if (at == null) {
+                    p.displayClientMessage(Component.translatable("message.modeminecraft.mission.no_spot").withStyle(ChatFormatting.RED), true);
+                    return false;
+                }
+                putTarget(e, at);
             }
             case CONVOY -> {
                 Vec3 at = landSpot(level, p.position(), 180, 300);
@@ -399,6 +415,7 @@ public final class Missions {
                 case YELLOWCAKE -> count(p, ModItems.URANIUM_CANISTER.get()) >= m.goal;
                 case COMPONENTS -> components(p) >= 4;
                 case ESPIONAGE -> count(p, ModItems.SECRET_PLANS.get()) > 0;
+                case LABORATORY -> count(p, ModItems.LAB_DOCUMENTS.get()) > 0;
                 default -> false;
             };
             if (ready) {
@@ -442,6 +459,13 @@ public final class Missions {
                 case ESPIONAGE -> {
                     if (count(p, ModItems.SECRET_PLANS.get()) > 0) {
                         take(p, ModItems.SECRET_PLANS.get(), 1);
+                        complete(p, e, m);
+                        any = true;
+                    }
+                }
+                case LABORATORY -> {
+                    if (count(p, ModItems.LAB_DOCUMENTS.get()) > 0) {
+                        take(p, ModItems.LAB_DOCUMENTS.get(), 1);
                         complete(p, e, m);
                         any = true;
                     }
@@ -533,6 +557,8 @@ public final class Missions {
             case SUBMARINE -> 10;
             case SCIENTIST -> 12;
             case SEAD -> 6;
+            case BUNKER -> 10;
+            case LABORATORY -> 12;
             default -> 0;
         };
         if (setback > 0) {
@@ -572,6 +598,8 @@ public final class Missions {
                 setFlag(p, "sead");                                               // couloir aérien sécurisé
                 give(p, item("agm_missile", 4), item("guided_bomb", 2));
             }
+            case BUNKER -> give(p, new ItemStack(Items.GOLD_INGOT, 6), item("he_shell", 4), item("ap_i_belt", 2));
+            case LABORATORY -> give(p, new ItemStack(Items.GOLD_INGOT, 4), new ItemStack(Items.DIAMOND, 2));
             default -> {
             }
         }
@@ -687,6 +715,7 @@ public final class Missions {
                     }
                 }
                 case SCIENTIST -> escort(p, e);
+                case LABORATORY -> e.putInt("Progress", Math.min(1, count(p, ModItems.LAB_DOCUMENTS.get())));
                 default -> {
                 }
             }

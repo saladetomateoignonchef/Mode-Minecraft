@@ -116,6 +116,11 @@ public final class Story {
         }
         p.sendSystemMessage(Component.translatable(any ? "message.modeminecraft.intel.accept" : "message.modeminecraft.intel.none")
                 .withStyle(ChatFormatting.GRAY));
+        Side side = Scenario.side(p);
+        BlockPos silo = side == null ? null : OutpostOps.nearest(p.serverLevel(), "silo_" + side.opposite().id, p.blockPosition());
+        if (silo != null) {
+            p.sendSystemMessage(Component.translatable("message.modeminecraft.intel.silo", silo.getX(), silo.getZ()).withStyle(ChatFormatting.GOLD));
+        }
     }
 
     @SubscribeEvent

@@ -80,6 +80,7 @@ public final class ModItems {
     public static final DeferredItem<Item> NUCLEAR_NEUTRON_REFLECTOR = ITEMS.registerSimpleItem("nuclear_neutron_reflector", new Item.Properties().stacksTo(1).rarity(Rarity.EPIC));
     public static final DeferredItem<Item> NUCLEAR_IMPLOSION_LENSES = ITEMS.registerSimpleItem("nuclear_implosion_lenses", new Item.Properties().stacksTo(1).rarity(Rarity.EPIC));
     public static final DeferredItem<Item> NUCLEAR_KRYTRON_TRIGGER = ITEMS.registerSimpleItem("nuclear_krytron_trigger", new Item.Properties().stacksTo(1).rarity(Rarity.EPIC));
+    public static final DeferredItem<Item> LAB_DOCUMENTS = ITEMS.registerSimpleItem("lab_documents", new Item.Properties().stacksTo(1).rarity(Rarity.RARE));
     public static final DeferredItem<Item> SECRET_PLANS = ITEMS.registerSimpleItem("secret_plans", new Item.Properties().stacksTo(1).rarity(Rarity.RARE));
     /** Fût de pétrole brut / carburant naval (plateformes offshore, raffineries) : +60 % de réservoir. */
     public static final DeferredItem<Item> OIL_BARREL = ITEMS.registerSimpleItem("oil_barrel", new Item.Properties().stacksTo(4));

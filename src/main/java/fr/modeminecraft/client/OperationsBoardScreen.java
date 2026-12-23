@@ -34,11 +34,11 @@ public class OperationsBoardScreen extends Screen {
     @Override
     protected void init() {
         int x = left(), y = 34;
-        int i = 0;
+        int i = 0, step = step();
         for (Missions.Mission m : Missions.Mission.values()) {
             int row = i++;
             addRenderableWidget(Button.builder(Component.translatable("mission.modeminecraft." + m.id()), b -> selected = m)
-                    .bounds(x, y + row * 21 + (m.kind == Missions.Kind.STRATEGIC ? 10 : 0), 160, 19).build());
+                    .bounds(x, y + row * step + (m.kind == Missions.Kind.STRATEGIC ? 10 : 0), 160, step - 2).build());
         }
         accept = addRenderableWidget(Button.builder(Component.translatable("gui.modeminecraft.ops.accept"), b -> {
             PacketDistributor.sendToServer(new MissionNet.Action("accept", selected.id()));
@@ -47,13 +47,18 @@ public class OperationsBoardScreen extends Screen {
                 .bounds(x + 290, height - 34, 110, 20).build());
     }
 
+    /** Hauteur d'une ligne de la liste, resserrée quand l'écran est petit. */
+    private int step() {
+        return Math.max(13, Math.min(21, (height - 34 - 10 - 40) / Missions.Mission.values().length));
+    }
+
     @Override
     public void render(GuiGraphics g, int mx, int my, float partial) {
         super.render(g, mx, my, partial);
         int x = left();
         g.drawCenteredString(font, title, width / 2, 10, 0xFFE8D890);
         g.drawString(font, Component.translatable("gui.modeminecraft.ops.main"), x, 24, 0xFFFFC060);
-        g.drawString(font, Component.translatable("gui.modeminecraft.ops.strategic"), x, 34 + 4 * 21 + 1, 0xFF80C0FF);
+        g.drawString(font, Component.translatable("gui.modeminecraft.ops.strategic"), x, 34 + 4 * step() + 1, 0xFF80C0FF);
         var avail = ScenarioClientState.missions.getCompound("Avail");
         String why = avail.getString(selected.id());
         accept.active = why.isEmpty();

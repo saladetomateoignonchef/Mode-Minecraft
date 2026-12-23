@@ -21,6 +21,13 @@ public final class ModStructures {
             TYPES.register("camp", () -> () -> fr.modeminecraft.world.city.CampStructure.CODEC);
     public static final DeferredHolder<StructurePieceType, StructurePieceType> CAMP_PIECE = PIECES.register("camp_piece",
             () -> (StructurePieceType) fr.modeminecraft.world.city.CampPiece::new);
+    /** Sites militaires isolés : silo nucléaire, bunker de commandement, laboratoire secret. */
+    public static final DeferredHolder<StructureType<?>, StructureType<fr.modeminecraft.world.city.OutpostStructure>> OUTPOST =
+            TYPES.register("outpost", () -> () -> fr.modeminecraft.world.city.OutpostStructure.CODEC);
+    public static final DeferredHolder<StructurePieceType, StructurePieceType> OUTPOST_PIECE = PIECES.register("outpost_piece",
+            () -> (StructurePieceType) fr.modeminecraft.world.city.OutpostPiece::new);
+    public static final net.minecraft.tags.TagKey<net.minecraft.world.level.levelgen.structure.Structure> OUTPOSTS =
+            net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.STRUCTURE, ModeMinecraft.id("outposts"));
     /** Structures maritimes : plateforme offshore, porte-avions, base navale. */
     public static final DeferredHolder<StructureType<?>, StructureType<fr.modeminecraft.world.city.NavalStructure>> NAVAL =
             TYPES.register("naval", () -> () -> fr.modeminecraft.world.city.NavalStructure.CODEC);

@@ -49,6 +49,12 @@ public final class Disguise {
             return true;                                               // l'armée de son camp : ni sommation ni arrestation, armé ou non
         }
         Outfit o = worn(p);
+        // poste frontière : l'uniforme du camp suffit, arme au fourreau
+        if (o != null && bot.getTags().contains(fr.modeminecraft.world.city.BorderPostBuilding.GUARD_TAG) && matches(o, bot.faction())
+                && !bot.hasGrudge(p) && !FactionRelations.isHostile(p.getUUID(), bot.faction(), bot.level().getGameTime())
+                && !BotGoals.armedInHand(p)) {
+            return true;
+        }
         if (o != Outfit.POLICE && o != Outfit.DESERT || !matches(o, bot.faction())) {
             return false;
         }

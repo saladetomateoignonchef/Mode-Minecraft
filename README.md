@@ -147,6 +147,15 @@ Suite du cahier des charges (voir le lot 1 ci-dessus). Tout se déduit de l'heur
 
 Non livrés : **[23]** herbes et feuillages agités par le vent (demande un shader de sommets) et **[42]** eau turquoise selon la profondeur (NeoForge interdit de redéfinir la teinte de l'eau, ce qui faisait planter le jeu).
 
+## Sites militaires isolés et postes frontière
+
+Hors des villes (uniquement dans les zones pas encore explorées) :
+
+- **Silo nucléaire** (un par camp) : missile dans son puits, trois niveaux de galeries. Depuis le pupitre de **son** silo, on peut tirer la bombe de la **Frappe finale** ; dans le silo **ennemi**, on sabote le missile (programme adverse -25 %). Le bureau du renseignement donne la position d'un silo ennemi.
+- **Bunker de commandement** (un par camp) : entrée gardée, porte blindée, salle de commandement. Mission **Assaut du bunker** ; le bunker de son camp offre un ravitaillement par jour.
+- **Laboratoire secret** : caché sous une cabane en forêt ou en montagne, tenu par des mercenaires. Mission **Documents du laboratoire** : voler les dossiers et les rapporter au recruteur.
+- **Poste frontière** : sur les routes des bases militaires. La barrière s'ouvre au contrôle des papiers pour les siens, ou avec l'uniforme du camp (arme rangée) ; sinon l'alerte est donnée.
+
 ## Installation et mises à jour automatiques
 1. **Une seule fois** : télécharge le dernier `.jar` sur la page
    [Releases](https://github.com/saladetomateoignonchef/Mode-Minecraft/releases/latest) et mets-le dans le dossier `mods`
