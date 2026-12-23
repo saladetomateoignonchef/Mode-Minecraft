@@ -1,0 +1,139 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "post": "true"
+      },
+      "apply": {
+        "model": "modeminecraft:block/security/security_fence_green_post"
+      }
+    },
+    {
+      "when": {
+        "post": "false"
+      },
+      "apply": {
+        "model": "modeminecraft:block/security/security_fence_green_core"
+      }
+    },
+    {
+      "when": {
+        "north": "true"
+      },
+      "apply": {
+        "model": "modeminecraft:block/security/security_fence_green_side"
+      }
+    },
+    {
+      "when": {
+        "east": "true"
+      },
+      "apply": {
+        "model": "modeminecraft:block/security/security_fence_green_side",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "south": "true"
+      },
+      "apply": {
+        "model": "modeminecraft:block/security/security_fence_green_side",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "west": "true"
+      },
+      "apply": {
+        "model": "modeminecraft:block/security/security_fence_green_side",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "sign": "us",
+            "east": "true"
+          },
+          {
+            "sign": "us",
+            "west": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "modeminecraft:block/security/sign_us"
+      }
+    },
+    {
+      "when": {
+        "sign": "us",
+        "east": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "modeminecraft:block/security/sign_us",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "sign": "ussr",
+            "east": "true"
+          },
+          {
+            "sign": "ussr",
+            "west": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "modeminecraft:block/security/sign_ussr"
+      }
+    },
+    {
+      "when": {
+        "sign": "ussr",
+        "east": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "modeminecraft:block/security/sign_ussr",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "sign": "civil",
+            "east": "true"
+          },
+          {
+            "sign": "civil",
+            "west": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "modeminecraft:block/security/sign_civil"
+      }
+    },
+    {
+      "when": {
+        "sign": "civil",
+        "east": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "modeminecraft:block/security/sign_civil",
+        "y": 90
+      }
+    }
+  ]
+}

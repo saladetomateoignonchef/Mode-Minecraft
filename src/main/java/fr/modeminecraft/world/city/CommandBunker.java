@@ -76,12 +76,13 @@ final class CommandBunker {
     private static void perimeter(B b, int x0, int z0, int x1, int z1, int h) {
         Deco.fence(b, x0, z0, x1, z0, h);
         Deco.fence(b, x0, z1, x1, z1, h);
-        Deco.fence(b, x0, z0 + 1, x0, z1 - 1, h);
-        Deco.fence(b, x1, z0 + 1, x1, z1 - 1, h);
+        Deco.fence(b, x0, z0, x0, z1, h);
+        Deco.fence(b, x1, z0, x1, z1, h);
     }
 
     // ================================================================ surface : bunker de commandement (32 x 32)
     static void surface(B b, boolean soviet) {
+        b.zone = soviet ? fr.modeminecraft.block.security.SecurityFenceBlock.Sign.USSR : fr.modeminecraft.block.security.SecurityFenceBlock.Sign.US;
         Side side = side(soviet);
         Block concrete = soviet ? Blocks.GRAY_CONCRETE : Blocks.LIGHT_GRAY_CONCRETE;
         Block hazA = soviet ? Blocks.RED_CONCRETE : Blocks.YELLOW_CONCRETE;
@@ -89,6 +90,7 @@ final class CommandBunker {
         b.ground(0, 0, 31, 31, Blocks.SMOOTH_STONE.defaultBlockState(), Blocks.STONE.defaultBlockState(), 26);
         perimeter(b, 1, 1, 30, 30, 2);
         b.fill(13, 0, 30, 18, 3, 30, Blocks.AIR);
+        Deco.gate(b, 13, 30, 18, 30, Direction.NORTH);
         // casemate semi-enterrée sous son talus de terre
         for (int x = 4; x <= 27; x++) {
             for (int z = 5; z <= 24; z++) {

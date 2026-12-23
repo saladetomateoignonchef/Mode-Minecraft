@@ -44,5 +44,9 @@ public final class ModBlockEntities {
             BLOCK_ENTITIES.register("trophy_weapon_rack", () -> BlockEntityType.Builder.of(fr.modeminecraft.block.TrophyRackBlockEntity::new,
                     ModBlocks.TROPHY_WEAPON_RACK.get()).build(null));
 
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<fr.modeminecraft.block.security.SecurityGateBlockEntity>> SECURITY_GATE =
+            BLOCK_ENTITIES.register("security_gate", () -> BlockEntityType.Builder.of(fr.modeminecraft.block.security.SecurityGateBlockEntity::new,
+                    ModBlocks.SECURITY_GATE.get()).build(null));
+
     private ModBlockEntities() {}
 }

@@ -65,6 +65,9 @@ public final class B {
         return clip.isInside(ox + x, oy + y, oz + z);
     }
 
+    /** Qui interdit l'accès : détermine le texte des panneaux posés sur les clôtures de ce site. */
+    fr.modeminecraft.block.security.SecurityFenceBlock.Sign zone = fr.modeminecraft.block.security.SecurityFenceBlock.Sign.CIVIL;
+
     void set(int x, int y, int z, BlockState s) {
         if (inside(x, y, z)) {
             s = fr.modeminecraft.world.night.NightOps.cityLight(s);   // éclairage qui s'allume la nuit

@@ -1,0 +1,57 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {
+    "f": "modeminecraft:block/security/sign_us",
+    "particle": "modeminecraft:block/security/sign_us"
+  },
+  "elements": [
+    {
+      "from": [
+        1,
+        1,
+        6.9
+      ],
+      "to": [
+        15,
+        15,
+        6.9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#f",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        1,
+        9.1
+      ],
+      "to": [
+        15,
+        15,
+        9.1
+      ],
+      "faces": {
+        "south": {
+          "texture": "#f",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      }
+    }
+  ]
+}

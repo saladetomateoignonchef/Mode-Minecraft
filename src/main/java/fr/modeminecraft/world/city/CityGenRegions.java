@@ -500,6 +500,9 @@ final class CityGenRegions {
             if (dx == 0) {
                 Deco.sandbags(b, 4, 0, 13, 6, 13);                          // entrée gardée
                 Deco.sandbags(b, 9, 0, 13, 11, 13);
+                Deco.fence(b, 0, 15, 5, 15, 4);
+                Deco.fence(b, 10, 15, 15, 15, 4);
+                Deco.gate(b, 6, 15, 9, 15, net.minecraft.core.Direction.NORTH);
             } else {
                 Deco.fence(b, 0, 15, 15, 15, 4);
                 Deco.fence(b, 0, 12, 15, 12, 4);

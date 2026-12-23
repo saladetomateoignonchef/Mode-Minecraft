@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/door_top_right",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "bottom": "modeminecraft:block/security/gate_door_bottom",
+    "top": "modeminecraft:block/security/gate_door_top"
+  }
+}

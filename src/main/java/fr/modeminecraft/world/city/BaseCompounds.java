@@ -358,6 +358,7 @@ final class BaseCompounds {
     static void ammoDepot(B b, boolean soviet) {
         Skin k = skin(soviet);
         Side side = soviet ? Side.SOVIET : Side.US;
+        b.zone = soviet ? fr.modeminecraft.block.security.SecurityFenceBlock.Sign.USSR : fr.modeminecraft.block.security.SecurityFenceBlock.Sign.US;
         b.ground(0, 0, 63, 47, Blocks.GRASS_BLOCK.defaultBlockState(), Blocks.DIRT.defaultBlockState(), 26);
         for (int x = 0; x < 64; x++) {
             for (int z = 0; z < 48; z++) {
@@ -386,11 +387,7 @@ final class BaseCompounds {
             b.fill(27, 0, z, 27, 3, z, Blocks.IRON_BLOCK);
             b.fill(36, 0, z, 36, 3, z, Blocks.IRON_BLOCK);
         }
-        for (int x = 24; x <= 27; x++) {                                         // portail coulissant, ouvert
-            for (int y = 0; y <= 2; y++) {
-                bars(b, x, y, 44, true, false);
-            }
-        }
+        Deco.gate(b, 28, 45, 35, 45, Direction.NORTH);
         // guérite, barrière et panneaux
         b.fill(37, 0, 39, 41, 3, 43, k.wall);
         b.fill(38, 0, 40, 40, 2, 42, Blocks.AIR);
