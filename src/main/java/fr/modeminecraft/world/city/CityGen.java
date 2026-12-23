@@ -68,6 +68,7 @@ final class CityGen {
             case "warehouse" -> warehouse(b, layout.hash(dx, dz, 12));
             case "factory_m" -> factory(b, layout.hash(dx, dz, 13));
             case "plaza" -> plaza(b, layout.hash(dx, dz, 14));
+            case "car_park" -> ParkingTower.build(b);
             case "parking" -> UrbanLots.parking(b, layout.hash(dx, dz, 15));
             case "market" -> UrbanLots.market(b, layout.hash(dx, dz, 16));
             case "pocket_park" -> UrbanLots.pocketPark(b, layout.hash(dx, dz, 17));

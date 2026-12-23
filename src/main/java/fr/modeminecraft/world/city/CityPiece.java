@@ -98,9 +98,11 @@ public class CityPiece extends StructurePiece {
         if (!kind.equals("m_ghost")) {                                      // la mangrove hantée reste sombre et délabrée
             InteriorLights.apply(b, box.minY(), box.maxY());                // aucun intérieur sombre : pas de monstres vanilla
         }
-        Facade.apply(b, box.minX(), box.minZ(), box.minY(), box.maxY(),
-                kind.startsWith("barracks") || kind.equals("radar") || kind.startsWith("base") || kind.startsWith("command"),
-                variant.equals("soviet"));
+        if (!kind.equals("car_park")) {                                    // ni appuis ni volets sur un parking
+            Facade.apply(b, box.minX(), box.minZ(), box.minY(), box.maxY(),
+                    kind.startsWith("barracks") || kind.equals("radar") || kind.startsWith("base") || kind.startsWith("command"),
+                    variant.equals("soviet"));
+        }
         // capitale stalinienne : métro luxueux sous l'avenue centrale, quelle que soit la parcelle au-dessus
         if (map && variant.equals("soviet") && (Metro.onLine(dx, dz) || dz == 0 && dx == Metro.FIRST - 1)) {
             B under = new B(level, chunkBox, box.minX(), baseY, box.minZ(), r, generator.getSeaLevel());

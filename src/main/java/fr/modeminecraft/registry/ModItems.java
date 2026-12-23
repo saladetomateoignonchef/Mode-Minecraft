@@ -1343,7 +1343,8 @@ public final class ModItems {
         for (var block : java.util.List.of(ModBlocks.SECURITY_FENCE, ModBlocks.SECURITY_FENCE_GREEN, ModBlocks.CONCERTINA_WIRE,
                 ModBlocks.SECURITY_GATE, ModBlocks.WEDGE_BARRIER, ModBlocks.SECURITY_WICKET, ModBlocks.WESTERN_SIGN, ModBlocks.SHERIFF_STAR,
                 ModBlocks.GRAVE_CROSS, ModBlocks.HEADSTONE, ModBlocks.ROCKING_CHAIR, ModBlocks.HITCHING_POST, ModBlocks.BELL_ROPE,
-                ModBlocks.MONUMENT, ModBlocks.MONUMENT_PLAQUE, ModBlocks.FLOOR_SPOTLIGHT)) {
+                ModBlocks.MONUMENT, ModBlocks.MONUMENT_PLAQUE, ModBlocks.FLOOR_SPOTLIGHT,
+                ModBlocks.PARKING_SIGN, ModBlocks.PARKING_MARKING, ModBlocks.PARKING_FIXTURE, ModBlocks.PARKING_BARRIER, ModBlocks.LIFT_BUTTON)) {
             ITEMS.registerSimpleBlockItem(block);
         }
     }
