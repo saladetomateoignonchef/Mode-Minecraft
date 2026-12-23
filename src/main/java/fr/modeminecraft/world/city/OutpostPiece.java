@@ -60,7 +60,7 @@ public class OutpostPiece extends StructurePiece {
         B b = new B(level, chunkBox, ox, oy, oz, RandomSource.create(seed), generator.getSeaLevel());
         boolean soviet = kind.endsWith("soviet");
         if (kind.startsWith("silo")) {
-            OutpostBuildings.silo(b, soviet);
+            SiloSite.build(b, soviet);
         } else if (kind.startsWith("bunker")) {
             OutpostBuildings.bunker(b, soviet);
         } else {

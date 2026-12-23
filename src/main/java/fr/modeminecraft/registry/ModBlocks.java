@@ -352,6 +352,8 @@ public final class ModBlocks {
             () -> new fr.modeminecraft.block.parking.PlateBlock(metalwork().noCollission(), fr.modeminecraft.block.parking.PlateBlock.Kind.FIXTURE));
     public static final DeferredBlock<Block> PARKING_BARRIER = BLOCKS.register("parking_barrier",
             () -> new fr.modeminecraft.block.parking.BoomBarrierBlock(metalwork()));
+    public static final DeferredBlock<Block> MISSILE_LETTER = BLOCKS.register("missile_letter",
+            () -> new fr.modeminecraft.block.silo.MissileLetterBlock(metalwork()));
     public static final DeferredBlock<Block> LIFT_BUTTON = BLOCKS.register("lift_button",
             () -> new fr.modeminecraft.block.parking.LiftButtonBlock(metalwork().noCollission()));
     public static final DeferredBlock<Block> BELL_ROPE = BLOCKS.register("bell_rope",
