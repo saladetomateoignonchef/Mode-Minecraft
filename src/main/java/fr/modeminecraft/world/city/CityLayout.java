@@ -144,7 +144,7 @@ public final class CityLayout {
             new Weighted("shop", 10, 0.09), new Weighted("plaza", 10, 0.06), new Weighted("apartment", 22, 0.10),
             new Weighted("parking", 8, 0.05), new Weighted("market", 8, 0.04), new Weighted("pocket_park", 10, 0.04),
             new Weighted("glass_round", 34, 0.08), new Weighted("artdeco", 44, 0.07), new Weighted("loft", 28, 0.07),
-            new Weighted("cinema", 16, 0.04), new Weighted("diner", 16, 0.05), new Weighted("firehouse", 20, 0.03),
+            new Weighted("cinema", 16, 0.04), new Weighted("diner", 16, 0.05),
             new Weighted("library", 18, 0.03), new Weighted("terraces", 28, 0.06)};
     private static final Weighted[] RESIDENTIAL_POOL = {
             new Weighted("house", 12, 0.16), new Weighted("apartment", 22, 0.10), new Weighted("gas_station", 10, 0.04),
@@ -152,7 +152,7 @@ public final class CityLayout {
             new Weighted("pocket_park", 10, 0.07), new Weighted("parking", 8, 0.04), new Weighted("market", 8, 0.04),
             new Weighted("brownstone", 20, 0.12), new Weighted("villa", 14, 0.09), new Weighted("cottage", 14, 0.14),
             new Weighted("terraces", 28, 0.06), new Weighted("church", 28, 0.04), new Weighted("library", 18, 0.03),
-            new Weighted("diner", 16, 0.04), new Weighted("firehouse", 20, 0.02)};
+            new Weighted("diner", 16, 0.04)};
     private static final Weighted[] INDUSTRIAL_POOL = {
             new Weighted("warehouse", 18, 0.34), new Weighted("factory_m", 18, 0.22), new Weighted("gas_station", 10, 0.12),
             new Weighted("water_tower", 24, 0.09), new Weighted("parking", 8, 0.08), new Weighted("loft", 28, 0.15)};
@@ -326,6 +326,9 @@ public final class CityLayout {
                     return Plot.of(Math.floorMod(dx, 3) == 1 ? "airport_depot" : "parking", 16, dx, dz);
                 }
                 // îlots de 2 x 2 chunks entre les avenues (une avenue tous les 3 chunks)
+                if (in(dx, dz, 10, 3, 12, 5)) {
+                    return multi("cis", 32, 10, 3, 3, 3);                          // centre d'incendie et de secours
+                }
                 if (in(dx, dz, 1, 1, 2, 2)) {
                     return multi("park", 12, 1, 1, 2, 2);                          // Central Park
                 }

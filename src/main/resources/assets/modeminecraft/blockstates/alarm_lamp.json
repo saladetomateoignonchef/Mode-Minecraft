@@ -1,0 +1,100 @@
+{
+  "variants": {
+    "phase=0": {
+      "model": "modeminecraft:block/alarm_lamp_off"
+    },
+    "phase=1": {
+      "model": "modeminecraft:block/alarm_lamp_on"
+    },
+    "phase=2": {
+      "model": "modeminecraft:block/alarm_lamp_off"
+    },
+    "phase=3": {
+      "model": "modeminecraft:block/alarm_lamp_on"
+    },
+    "phase=4": {
+      "model": "modeminecraft:block/alarm_lamp_off"
+    },
+    "phase=5": {
+      "model": "modeminecraft:block/alarm_lamp_on"
+    },
+    "phase=6": {
+      "model": "modeminecraft:block/alarm_lamp_off"
+    },
+    "phase=7": {
+      "model": "modeminecraft:block/alarm_lamp_on"
+    },
+    "phase=8": {
+      "model": "modeminecraft:block/alarm_lamp_off"
+    },
+    "phase=9": {
+      "model": "modeminecraft:block/alarm_lamp_on"
+    },
+    "phase=10": {
+      "model": "modeminecraft:block/alarm_lamp_off"
+    },
+    "phase=11": {
+      "model": "modeminecraft:block/alarm_lamp_on"
+    },
+    "phase=12": {
+      "model": "modeminecraft:block/alarm_lamp_off"
+    },
+    "phase=13": {
+      "model": "modeminecraft:block/alarm_lamp_on"
+    },
+    "phase=14": {
+      "model": "modeminecraft:block/alarm_lamp_off"
+    },
+    "phase=15": {
+      "model": "modeminecraft:block/alarm_lamp_on"
+    },
+    "phase=16": {
+      "model": "modeminecraft:block/alarm_lamp_off"
+    },
+    "phase=17": {
+      "model": "modeminecraft:block/alarm_lamp_on"
+    },
+    "phase=18": {
+      "model": "modeminecraft:block/alarm_lamp_off"
+    },
+    "phase=19": {
+      "model": "modeminecraft:block/alarm_lamp_on"
+    },
+    "phase=20": {
+      "model": "modeminecraft:block/alarm_lamp_off"
+    },
+    "phase=21": {
+      "model": "modeminecraft:block/alarm_lamp_on"
+    },
+    "phase=22": {
+      "model": "modeminecraft:block/alarm_lamp_off"
+    },
+    "phase=23": {
+      "model": "modeminecraft:block/alarm_lamp_on"
+    },
+    "phase=24": {
+      "model": "modeminecraft:block/alarm_lamp_off"
+    },
+    "phase=25": {
+      "model": "modeminecraft:block/alarm_lamp_on"
+    },
+    "phase=26": {
+      "model": "modeminecraft:block/alarm_lamp_off"
+    },
+    "phase=27": {
+      "model": "modeminecraft:block/alarm_lamp_on"
+    },
+    "phase=28": {
+      "model": "modeminecraft:block/alarm_lamp_off"
+    },
+    "phase=29": {
+      "model": "modeminecraft:block/alarm_lamp_on"
+    },
+    "phase=30": {
+      "model": "modeminecraft:block/alarm_lamp_off"
+    },
+    "phase=31": {
+      "model": "modeminecraft:block/alarm_lamp_on"
+    }
+  }
+}

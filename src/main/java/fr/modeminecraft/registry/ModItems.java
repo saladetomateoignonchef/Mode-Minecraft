@@ -1320,6 +1320,31 @@ public final class ModItems {
             () -> new fr.modeminecraft.item.VehicleItem(fr.modeminecraft.entity.VehicleEntity.Type.TAXI, new Item.Properties()));
     public static final DeferredItem<Item> BUS = ITEMS.register("bus",
             () -> new fr.modeminecraft.item.VehicleItem(fr.modeminecraft.entity.VehicleEntity.Type.BUS, new Item.Properties().rarity(Rarity.UNCOMMON)));
+    public static final DeferredItem<Item> FIRE_ENGINE = ITEMS.register("fire_engine",
+            () -> new fr.modeminecraft.item.VehicleItem(fr.modeminecraft.entity.VehicleEntity.Type.FPT, new Item.Properties().rarity(Rarity.UNCOMMON)));
+    public static final DeferredItem<Item> LADDER_TRUCK = ITEMS.register("ladder_truck",
+            () -> new fr.modeminecraft.item.VehicleItem(fr.modeminecraft.entity.VehicleEntity.Type.EPA, new Item.Properties().rarity(Rarity.UNCOMMON)));
+    public static final DeferredItem<Item> VSAV = ITEMS.register("vsav",
+            () -> new fr.modeminecraft.item.VehicleItem(fr.modeminecraft.entity.VehicleEntity.Type.VSAV, new Item.Properties().rarity(Rarity.UNCOMMON)));
+    public static final DeferredItem<Item> FIRE_HOSE = ITEMS.register("fire_hose",
+            () -> new fr.modeminecraft.fire.FireHoseItem(new Item.Properties().stacksTo(1)));
+    public static final DeferredItem<Item> SUPPLY_HOSE = ITEMS.register("supply_hose",
+            () -> new fr.modeminecraft.fire.SupplyHoseItem(new Item.Properties().stacksTo(1)));
+    public static final DeferredItem<Item> FIRE_AXE = ITEMS.register("fire_axe",
+            () -> new fr.modeminecraft.fire.FireAxeItem(new Item.Properties().attributes(
+                    net.minecraft.world.item.AxeItem.createAttributes(net.minecraft.world.item.Tiers.IRON, 6f, -3.1f))));
+    public static final DeferredItem<Item> EXTINGUISHER = ITEMS.register("extinguisher",
+            () -> new fr.modeminecraft.fire.ExtinguisherItem(new Item.Properties().durability(240)));
+    public static final DeferredItem<Item> BREATHING_APPARATUS = ITEMS.register("breathing_apparatus",
+            () -> new fr.modeminecraft.fire.FireGearItem(net.minecraft.world.item.ArmorItem.Type.HELMET, 0x2b2e33));
+    public static final DeferredItem<Item> FIRE_SUIT = ITEMS.register("fire_suit",
+            () -> new fr.modeminecraft.fire.FireGearItem(net.minecraft.world.item.ArmorItem.Type.CHESTPLATE, 0x1b2133));
+    public static final DeferredItem<Item> SECTIONAL_DOOR = ITEMS.register("sectional_door",
+            () -> new net.minecraft.world.item.BlockItem(ModBlocks.SECTIONAL_DOOR.get(), new Item.Properties()));
+    public static final DeferredItem<Item> FIRE_ALARM = ITEMS.register("fire_alarm",
+            () -> new net.minecraft.world.item.BlockItem(ModBlocks.FIRE_ALARM.get(), new Item.Properties()));
+    public static final DeferredItem<Item> ALARM_LAMP = ITEMS.register("alarm_lamp",
+            () -> new net.minecraft.world.item.BlockItem(ModBlocks.ALARM_LAMP.get(), new Item.Properties()));
     public static final DeferredItem<Item> AMBULANCE = ITEMS.register("ambulance",
             () -> new fr.modeminecraft.item.VehicleItem(fr.modeminecraft.entity.VehicleEntity.Type.AMBULANCE, new Item.Properties().rarity(Rarity.UNCOMMON)));
     /** Sac à dos tactique : 18 cases, porté dans la case « sac à dos » de l'inventaire. */

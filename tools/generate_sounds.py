@@ -504,6 +504,8 @@ def main():
         add(f"city.{name}", [f"city/{name}"], name)
     write_ogg(os.path.join(sounds_dir, "bot", "police_siren.ogg"), city_sounds.city_sound("police_siren", 8999))
     add("bot.police_siren", ["bot/police_siren"], "police_siren")
+    write_ogg(os.path.join(sounds_dir, "bot", "fire_siren.ogg"), city_sounds.city_sound("fire_siren", 8998))
+    add("bot.fire_siren", ["bot/fire_siren"], "fire_siren")
 
     import military_sounds  # sons de la mise à jour 0.4 (générés par military_sounds.py)
     military_sounds.register(add)

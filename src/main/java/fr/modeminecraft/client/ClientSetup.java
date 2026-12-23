@@ -100,6 +100,7 @@ public final class ClientSetup {
         event.registerEntityRenderer(ModEntities.AIRDROP.get(), AirdropRenderer::new);
         event.registerEntityRenderer(ModEntities.GEYSER.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);
         event.registerEntityRenderer(ModEntities.VEHICLE.get(), VehicleRenderer::new);
+        event.registerEntityRenderer(ModEntities.FIRE_VEHICLE.get(), FireVehicleRenderer::new);
         for (var h : ModEntities.MIL_VEHICLE_TYPES.values()) {
             event.registerEntityRenderer(h.get(), MilVehicleRenderer::new);
         }
@@ -152,6 +153,11 @@ public final class ClientSetup {
         event.register(ModKeyMappings.HELMET_MODULE);
         event.register(ModKeyMappings.BACKPACK);
         event.register(ModKeyMappings.SIREN);
+        event.register(ModKeyMappings.FIRE_STABILIZERS);
+        event.register(ModKeyMappings.FIRE_BEACONS);
+        event.register(ModKeyMappings.FIRE_MAST);
+        event.register(ModKeyMappings.FIRE_MONITOR);
+        event.register(ModKeyMappings.FIRE_JET);
         event.register(ModKeyMappings.ITEM_PANEL);
         event.register(ModKeyMappings.PRONE);
         event.register(ModKeyMappings.SHOW_RECIPE);
@@ -196,6 +202,7 @@ public final class ClientSetup {
         event.registerAbove(VanillaGuiLayers.CROSSHAIR, ModeMinecraft.id("lock_on"), LockOnClient::render);
         event.registerAbove(VanillaGuiLayers.CROSSHAIR, ModeMinecraft.id("grenade_timer"), GunHudLayer::renderGrenadeTimer);
         event.registerAbove(VanillaGuiLayers.CROSSHAIR, ModeMinecraft.id("robbery"), RobberyClient::render);
+        event.registerAbove(VanillaGuiLayers.HOTBAR, ModeMinecraft.id("fire_gauges"), FireClient::renderHud);
         event.registerAboveAll(ModeMinecraft.id("flashbang"), FlashClient::render);
         event.registerAboveAll(ModeMinecraft.id("drone_hud"), DroneClient::renderHud);
         event.registerAboveAll(ModeMinecraft.id("military_hud"), MilClient::renderHud);

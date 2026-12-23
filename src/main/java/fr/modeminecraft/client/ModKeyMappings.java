@@ -84,5 +84,17 @@ public final class ModKeyMappings {
     public static final KeyMapping JOURNAL = new KeyMapping("key.modeminecraft.journal",
             net.neoforged.neoforge.client.settings.KeyConflictContext.IN_GAME, InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_J, CATEGORY);
 
+    /** Sapeurs-pompiers : stabilisateurs, gyrophares, mât d'éclairage, canon à eau, réglage du jet. */
+    public static final KeyMapping FIRE_STABILIZERS = new KeyMapping("key.modeminecraft.fire_stabilizers",
+            InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_K, CATEGORY);
+    public static final KeyMapping FIRE_BEACONS = new KeyMapping("key.modeminecraft.fire_beacons",
+            InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_L, CATEGORY);
+    public static final KeyMapping FIRE_MAST = new KeyMapping("key.modeminecraft.fire_mast",
+            InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_J, CATEGORY);
+    public static final KeyMapping FIRE_MONITOR = new KeyMapping("key.modeminecraft.fire_monitor",
+            InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_R, CATEGORY);
+    public static final KeyMapping FIRE_JET = new KeyMapping("key.modeminecraft.fire_jet",
+            InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_V, CATEGORY);
+
     private ModKeyMappings() {}
 }

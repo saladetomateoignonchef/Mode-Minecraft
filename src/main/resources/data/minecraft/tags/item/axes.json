@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "modeminecraft:rubis_axe"
+    "modeminecraft:rubis_axe",
+    "modeminecraft:fire_axe"
   ]
 }

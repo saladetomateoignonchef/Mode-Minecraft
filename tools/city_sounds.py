@@ -70,6 +70,12 @@ def city_sound(name, seed):
         ph = 2 * np.pi * np.cumsum(f) / SR
         x = np.sin(ph) + 0.35 * np.sin(2 * ph) + 0.2 * np.sign(np.sin(ph)) * 0.5
         return norm(x, 0.8)
+    if name == "fire_siren":                                   # deux-tons français « pin-pon » : 2 secondes
+        t = t_axis(2.0)
+        f = np.where((t % 1.0) < 0.5, 580.0, 435.0)
+        ph = 2 * np.pi * np.cumsum(f) / SR
+        x = np.sin(ph) + 0.4 * np.sin(2 * ph) + 0.18 * np.sin(3 * ph) + 0.15 * np.sign(np.sin(ph))
+        return norm(x, 0.8)
     if name == "crowbar_pry":
         t = t_axis(0.9)
         groan = np.sin(2 * np.pi * np.cumsum(180 + 60 * np.sin(2 * np.pi * 3 * t)) / SR) * 0.5

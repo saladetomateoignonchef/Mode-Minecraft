@@ -58,6 +58,7 @@ final class CityGen {
             case "gas_station" -> gasStation(b);
             case "park" -> park(b);
             case "police" -> policeStation(b);
+            case "cis" -> FireStation.build(b);
             case "hospital" -> Hospital.build(b);
             case "airport_terminal" -> Airport.terminal(b);
             case "airport_airside" -> Airport.airside(b);
@@ -71,7 +72,7 @@ final class CityGen {
             case "market" -> UrbanLots.market(b, layout.hash(dx, dz, 16));
             case "pocket_park" -> UrbanLots.pocketPark(b, layout.hash(dx, dz, 17));
             case "water_tower" -> UrbanLots.waterTower(b, layout.hash(dx, dz, 18));
-            case "brownstone", "villa", "cottage", "loft", "terraces", "glass_round", "artdeco", "church", "firehouse", "library", "cinema", "diner" ->
+            case "brownstone", "villa", "cottage", "loft", "terraces", "glass_round", "artdeco", "church", "library", "cinema", "diner" ->
                     MetroStyles.build(b, plot.type(), plot.above(), layout.theme(), layout.hash(dx, dz, 24));
             default -> {
             }

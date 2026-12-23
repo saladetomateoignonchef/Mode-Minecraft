@@ -19,7 +19,8 @@ MOD = "modeminecraft"
 COLORS = {"red": "#b02a20", "olive": "#4b5a2a", "olive_d": "#353f1d", "black": "#1c1e22", "white": "#e6e8ea", "glass": "#7fb0c8",
           "tire": "#141414", "rim": "#8a9098", "metal": "#5b6068", "seat": "#2a2420", "light": "#fff6c0", "red_l": "#ff2030",
           "blue_l": "#2050ff", "sand": "#a68b5b", "chrome": "#c8ccd2", "navy": "#24324e", "silver": "#9aa2ac", "yellow": "#e8b81e",
-          "checker": "#202020", "bus": "#c8322a", "bus_w": "#ececec"}
+          "checker": "#202020", "bus": "#c8322a", "bus_w": "#ececec",
+          "fire": "#c01c14", "fyellow": "#e4ee2c", "hose": "#c9b36a"}
 MATERIAL = {"glass": "glass", "light": "flat", "red_l": "flat", "blue_l": "flat", "tire": "polymer", "seat": "leather"}
 
 
@@ -133,6 +134,116 @@ def ambulance():
             zb(30.4, 2, 31.4, 3.5, 0.5, 15.5, "chrome"), zb(-15.4, 2, -14.4, 3.5, 0.5, 15.5, "chrome")], 0.96)
 
 
+def fire_engine():
+    """FPT : cabine double rouge, rideaux en aluminium, bande jaune fluo, rampe bleue, deux échelles sur le toit."""
+    e = [zb(-16, 3, 31, 5, 0.5, 15.5, "black"),
+         zb(16, 5, 31, 20, -0.4, 16.4, "fire"),                                      # cabine double
+         zb(30.6, 11.5, 31.3, 18, 1, 15, "glass"),
+         zb(24.5, 11.5, 29.5, 18, -0.55, 16.55, "glass"), zb(18, 11.5, 23, 18, -0.55, 16.55, "glass"),
+         zb(23.6, 5, 24, 19, -0.6, 16.6, "black"),                                   # montant entre les portes
+         zb(31, 3, 32, 7.5, -0.5, 16.5, "white"), zb(31, 8, 31.5, 10.5, 4, 12, "black"),
+         zb(31.4, 5, 32, 6.6, 1, 3.5, "light"), zb(31.4, 5, 32, 6.6, 12.5, 15, "light"),
+         zb(31.4, 8.5, 31.9, 9.8, 2, 3.5, "blue_l"), zb(31.4, 8.5, 31.9, 9.8, 12.5, 14, "blue_l"),
+         zb(-16, 5, 15.4, 18, -0.4, 16.4, "fire"),                                    # caisson à matériel
+         zb(-16, 18, 15.4, 18.6, 0, 16, "silver"),
+         zb(22, 20, 26, 21.6, 1.5, 14.5, "blue_l"), zb(22.5, 20, 25.5, 21.8, 6.5, 9.5, "white"),
+         zb(-16, 7.6, 31.2, 9.4, -0.65, 16.65, "fyellow"), zb(-16, 9.4, 31.1, 10, -0.6, 16.6, "white"),
+         zb(-16.5, 6, -16, 16, 3.5, 12.5, "metal"), zb(-16.7, 9, -16.5, 11, 5, 7, "chrome"), zb(-16.7, 12, -16.5, 14, 9, 11, "chrome"),
+         zb(-16.6, 5, -16, 7, 0.5, 3, "red_l"), zb(-16.6, 5, -16, 7, 13, 15.5, "red_l")]
+    for x0 in (-14.5, -4.5, 5.5):                                                     # rideaux coulissants
+        for z0, z1 in ((-0.55, -0.4), (16.4, 16.55)):
+            e.append(zb(x0, 10.5, x0 + 8.5, 17, z0, z1, "silver"))
+            for y in (12, 13.6, 15.2):
+                e.append(zb(x0, y, x0 + 8.5, y + 0.35, z0 - 0.05, z1 + 0.05, "metal"))
+    for z0 in (2.0, 9.6):                                                             # échelles à coulisses
+        e += [zb(-15, 19.4, 14, 20, z0, z0 + 0.6, "chrome"), zb(-15, 19.4, 14, 20, z0 + 3.6, z0 + 4.2, "chrome")]
+        e += [zb(x, 19.5, x + 0.5, 19.9, z0 + 0.6, z0 + 3.6, "chrome") for x in range(-14, 14, 3)]
+    return squeeze_x(e, 0.97)                        # les modèles sont limités à -16..32 pixels
+
+
+def fire_engine_mast():
+    return [box([7.4, -4, 7.4], [8.6, 9, 8.6], "chrome"), box([6, 9, 4], [10, 12, 12], "black"),
+            box([9.8, 9.4, 4.4], [10.4, 11.6, 7.6], "light"), box([9.8, 9.4, 8.4], [10.4, 11.6, 11.6], "light")]
+
+
+def fire_engine_hose():
+    return [box([8, 6.9, 6.9], [24, 9.1, 9.1], "hose")]
+
+
+def ladder_truck():
+    """EPA : cabine basse (l'échelle passe au-dessus), plateau, coffres, tourelle à l'arrière."""
+    e = [zb(-16, 3, 31, 5, 0.5, 15.5, "black"),
+         zb(18, 5, 31, 19, -0.4, 16.4, "fire"),
+         zb(30.6, 11, 31.3, 17, 1, 15, "glass"), zb(20, 11, 29.5, 17, -0.55, 16.55, "glass"),
+         zb(31, 3, 32, 7.5, -0.5, 16.5, "white"), zb(31, 8, 31.5, 10, 4, 12, "black"),
+         zb(31.4, 5, 32, 6.6, 1, 3.5, "light"), zb(31.4, 5, 32, 6.6, 12.5, 15, "light"),
+         zb(31.4, 8.4, 31.9, 9.6, 2, 3.5, "blue_l"), zb(31.4, 8.4, 31.9, 9.6, 12.5, 14, "blue_l"),
+         zb(24, 19, 28, 20.6, 1.5, 14.5, "blue_l"), zb(24.5, 19, 27.5, 20.8, 6.5, 9.5, "white"),
+         zb(-16, 5, 18, 12, -0.4, 16.4, "fire"), zb(-16, 12, 17.5, 13, 0, 16, "metal"),
+         zb(15, 13, 17, 20, 6.5, 9.5, "metal"),                                        # berceau de l'échelle
+         zb(-16, 6.4, 31.2, 8.2, -0.65, 16.65, "fyellow"), zb(-16, 8.2, 31.1, 8.8, -0.6, 16.6, "white"),
+         zb(-16.6, 5, -16, 7, 0.5, 3, "red_l"), zb(-16.6, 5, -16, 7, 13, 15.5, "red_l"),
+         zb(-16.4, 8, -16, 12, 4, 12, "fyellow")]
+    for x0 in (-14, -4, 6):
+        for z0, z1 in ((-0.55, -0.4), (16.4, 16.55)):
+            e += [zb(x0, 9, x0 + 8, 11.6, z0, z1, "silver"), zb(x0 + 3.5, 9.6, x0 + 4.5, 10.2, z0 - 0.05, z1 + 0.05, "black")]
+    return squeeze_x(e, 0.97)
+
+
+def ladder_truck_turret():
+    return [box([4.5, -3, 4.5], [11.5, -0.5, 11.5], "metal"), box([5.5, -0.5, 5], [10.5, 7, 11], "fire"),
+            box([3, 0, 11], [8, 1, 14], "metal"), box([3, 1, 11.5], [4, 5, 13.5], "seat"),
+            box([8.5, 1, 11.2], [9.5, 4.5, 13], "black"), box([8.5, 4.5, 11.5], [9.5, 5.2, 12.7], "light")]
+
+
+def ladder_truck_ladder():
+    """Un tronçon de 2 blocs : deux longerons, deux mains courantes, barreaux et montants."""
+    e = []
+    for z in (4.6, 10.6):
+        e += [box([8, 7, z], [24, 8.4, z + 0.8], "chrome"), box([8, 10.6, z], [24, 11.2, z + 0.8], "chrome")]
+        for x in (8, 16):
+            e.append(box([x, 8.4, z + 0.15], [x + 0.6, 10.6, z + 0.65], "chrome"))
+    e += [box([x, 7.2, 5.4], [x + 0.8, 7.9, 10.6], "metal") for x in (9, 13, 17, 21)]
+    return e
+
+
+def ladder_truck_basket():
+    e = [box([7, 5, 2], [15, 6, 14], "metal"), box([7, 6, 2], [7.6, 8, 14], "fire"), box([14.4, 6, 2], [15, 9, 14], "fire"),
+         box([7, 6, 2], [15, 9, 2.6], "fire"), box([7, 6, 13.4], [15, 9, 14], "fire"),
+         box([14.4, 12, 2], [15, 12.6, 14], "chrome"), box([7, 12, 2], [15, 12.6, 2.6], "chrome"), box([7, 12, 13.4], [15, 12.6, 14], "chrome"),
+         box([14.6, 12.6, 7], [18.5, 14, 9], "fire"), box([18.5, 12.9, 7.4], [20, 13.7, 8.6], "chrome")]
+    for x in (7, 14.4):
+        for z in (2, 13.4):
+            e.append(box([x, 9, z], [x + 0.6, 12, z + 0.6], "chrome"))
+    return e
+
+
+def ladder_truck_jack():
+    """Stabilisateur : bras coulissant vers +z, vérin et patin."""
+    return [box([7, 7, 3], [9, 9, 10.5], "chrome"), box([6.8, 6.8, 9], [9.2, 9.2, 11.4], "fire"),
+            box([7.5, 1.6, 9.6], [8.5, 7, 10.8], "metal"), box([6, 0.8, 8.4], [10, 1.8, 12], "black"),
+            box([6.8, 8.2, 11.4], [9.2, 9, 11.6], "fyellow")]
+
+
+def vsav():
+    """VSAV : fourgon-ambulance rouge, bande jaune réfléchissante, croix, gyrophares bleus avant et arrière."""
+    e = [zb(-14, 3, 17, 18, -0.4, 16.4, "fire"), zb(17, 3, 30, 11.5, -0.4, 16.4, "fire"), zb(17, 11.5, 29, 12.5, 0.3, 15.7, "fire"),
+         zb(28.8, 6.5, 29.8, 11.3, 1, 15, "glass"), zb(18, 7, 28, 10.8, -0.5, 16.5, "glass"),
+         zb(-14, 5.6, 30.2, 7, -0.65, 16.65, "fyellow"), zb(-14, 17, 17, 18.2, -0.6, 16.6, "white"),
+         zb(2, 9, 4.5, 15.5, -0.7, -0.4, "white"), zb(0, 11, 6.5, 13.5, -0.72, -0.4, "white"),
+         zb(2, 9, 4.5, 15.5, 16.4, 16.7, "white"), zb(0, 11, 6.5, 13.5, 16.4, 16.72, "white"),
+         zb(20, 12.5, 24, 14, 2, 14, "blue_l"), zb(-13.5, 18.2, -10.5, 19.4, 2, 14, "blue_l"),
+         zb(-14.4, 7, -13.8, 16, 1, 7.8, "white"), zb(-14.4, 7, -13.8, 16, 8.2, 15, "white"),
+         zb(30, 4, 30.8, 5.6, 1, 4, "light"), zb(30, 4, 30.8, 5.6, 12, 15, "light"),
+         zb(-14.8, 4, -14, 5.6, 1, 4, "red_l"), zb(-14.8, 4, -14, 5.6, 12, 15, "red_l"),
+         zb(30.4, 2, 31.4, 3.5, 0.5, 15.5, "white"), zb(-15.4, 2, -14.4, 3.5, 0.5, 15.5, "chrome")]
+    return squeeze_x(e, 0.96)
+
+
+EXTRA = {"fire_engine": {"mast": fire_engine_mast, "hose": fire_engine_hose},
+         "ladder_truck": {"turret": ladder_truck_turret, "ladder": ladder_truck_ladder, "basket": ladder_truck_basket, "jack": ladder_truck_jack}}
+
+
 def squeeze_x(els, k):
     """Resserre le modèle en longueur (les modèles de Minecraft sont limités à 48 pixels)."""
     for e in els:
@@ -142,19 +253,23 @@ def squeeze_x(els, k):
 
 
 VEHICLES = {"quad": (quad, 2.6, 2.2), "police_car": (police_car, 3.0, 2.4), "jeep": (jeep, 3.4, 2.6), "armored_truck": (armored_truck, 4.0, 3.2),
-            "sedan": (sedan, 2.8, 2.2), "taxi": (taxi, 2.8, 2.2), "bus": (bus, 3.6, 3.0), "ambulance": (ambulance, 3.2, 2.8)}
+            "sedan": (sedan, 2.8, 2.2), "taxi": (taxi, 2.8, 2.2), "bus": (bus, 3.6, 3.0), "ambulance": (ambulance, 3.2, 2.8),
+            "fire_engine": (fire_engine, 4.0, 3.2), "ladder_truck": (ladder_truck, 4.0, 3.2), "vsav": (vsav, 3.2, 2.8)}
 
 
 def main():
-    painter = vb.Painter(COLORS, lambda k: MATERIAL.get(k, "paint" if k in ("red", "white", "olive", "olive_d", "sand", "navy", "yellow", "bus", "bus_w")
+    painter = vb.Painter(COLORS, lambda k: MATERIAL.get(k, "paint" if k in ("red", "white", "olive", "olive_d", "sand", "navy", "yellow", "bus", "bus_w", "fire", "fyellow")
                                                        else "metal"),
                          {"glass": 160}, seed="vehicle")
     os.makedirs(os.path.join(ASSETS, "textures/item/vehicle"), exist_ok=True)
     for name, (fn, r, w) in VEHICLES.items():
-        baked = vb.bake({"body": fn(), "wheel": wheel(r, w)}, skip_chamfer=("glass", "light", "red_l", "blue_l"))
+        for el in fn() + [e for f in EXTRA.get(name, {}).values() for e in f()]:
+            assert all(-16 <= v <= 32 for v in el["from"] + el["to"]), (name, el["from"], el["to"])
+        extra = {k: f() for k, f in EXTRA.get(name, {}).items()}
+        baked = vb.bake({"body": fn(), "wheel": wheel(r, w), **extra}, skip_chamfer=("glass", "light", "red_l", "blue_l"))
         vb.paint(baked, painter).save(os.path.join(ASSETS, f"textures/item/vehicle/{name}.png"))
         tex = {"p": f"{MOD}:item/vehicle/{name}", "particle": f"{MOD}:item/vehicle/{name}"}
-        for part in ("body", "wheel"):
+        for part in ("body", "wheel", *extra):
             path = os.path.join(ASSETS, f"models/vehicle/{name}_{part}.json")
             os.makedirs(os.path.dirname(path), exist_ok=True)
             with open(path, "w", encoding="utf-8") as f:
