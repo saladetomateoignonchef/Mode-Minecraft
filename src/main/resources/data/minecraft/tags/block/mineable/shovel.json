@@ -1,0 +1,8 @@
+{
+ "replace": false,
+ "values": [
+  "modeminecraft:lunar_regolith_dust",
+  "modeminecraft:lunar_regolith_packed",
+  "modeminecraft:lunar_dust_layer"
+ ]
+}

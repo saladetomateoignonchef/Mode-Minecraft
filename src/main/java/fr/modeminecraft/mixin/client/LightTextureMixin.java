@@ -34,7 +34,8 @@ public abstract class LightTextureMixin {
             modeminecraft$night = Mth.clamp((0.75f - mc.level.getSkyDarken(1.0F)) / 0.5f, 0, 1);
         }
         // Pleine lune : lueur argentée sur les plaines et la mer ; nouvelle lune : noir profond
-        modeminecraft$moon = mc.level == null ? 0 : mc.level.getMoonBrightness();
+        modeminecraft$moon = mc.level == null || mc.level.dimension() == fr.modeminecraft.world.moon.MoonPhysics.MOON
+                ? 0 : mc.level.getMoonBrightness();
     }
 
     @Redirect(method = "updateLightTexture", at = @At(value = "INVOKE",

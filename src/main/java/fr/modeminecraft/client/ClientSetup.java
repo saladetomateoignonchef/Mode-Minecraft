@@ -117,6 +117,11 @@ public final class ClientSetup {
     }
 
     @SubscribeEvent
+    public static void registerDimensionEffects(net.neoforged.neoforge.client.event.RegisterDimensionSpecialEffectsEvent event) {
+        event.register(ModeMinecraft.id("moon"), new fr.modeminecraft.client.space.MoonEffects());
+    }
+
+    @SubscribeEvent
     public static void registerParticles(net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent event) {
         event.registerSpriteSet(fr.modeminecraft.registry.ModParticles.CASING_BRASS.get(), CasingParticle.Provider::new);
         event.registerSpriteSet(fr.modeminecraft.registry.ModParticles.NEWSPAPER.get(), fr.modeminecraft.client.particle.NewspaperParticle.Provider::new);
@@ -128,6 +133,7 @@ public final class ClientSetup {
         event.registerSpriteSet(fr.modeminecraft.registry.ModParticles.BUTTERFLY.get(), fr.modeminecraft.client.particle.NatureParticles.ButterflyProvider::new);
         event.registerSpriteSet(fr.modeminecraft.registry.ModParticles.FOOTPRINT.get(), s -> new fr.modeminecraft.client.particle.NatureParticles.PrintProvider(s, 0.16f));
         event.registerSpriteSet(fr.modeminecraft.registry.ModParticles.TIRE_TRACK.get(), s -> new fr.modeminecraft.client.particle.NatureParticles.PrintProvider(s, 0.5f));
+        event.registerSpriteSet(fr.modeminecraft.registry.ModParticles.LUNAR_DUST.get(), fr.modeminecraft.client.space.LunarDustParticle.Provider::new);
         event.registerSpriteSet(fr.modeminecraft.registry.ModParticles.TRACER.get(),
                 fr.modeminecraft.client.particle.TracerParticle.Provider::new);
         event.registerSpriteSet(fr.modeminecraft.registry.ModParticles.MUZZLE_FLASH.get(),

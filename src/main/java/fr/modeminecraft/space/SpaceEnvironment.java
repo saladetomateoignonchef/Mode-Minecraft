@@ -7,7 +7,7 @@ import net.minecraft.world.level.Level;
 public final class SpaceEnvironment {
     /** Vrai dans le vide (la Lune, voir le lot suivant). */
     public static boolean airless(Level level) {
-        return level.dimension().location().getPath().equals("moon");
+        return level.dimension() == fr.modeminecraft.world.moon.MoonPhysics.MOON;
     }
 
     /** Température extérieure en °C, pour l'affichage du casque. */

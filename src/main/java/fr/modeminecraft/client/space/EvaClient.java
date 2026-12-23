@@ -15,6 +15,8 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.player.AbstractClientPlayer;
+import net.minecraft.core.BlockPos;
+import net.minecraft.util.Mth;
 import net.minecraft.client.renderer.entity.player.PlayerRenderer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -98,6 +100,16 @@ public final class EvaClient {
                 SpaceEnvironment.temperature(mc.level, player.blockPosition())), x, y + 28, 0xFFE0E0E0, false);
         g.drawString(font, Component.translatable(pwr > 0 ? "hud.modeminecraft.eva.comms_ok" : "hud.modeminecraft.eva.comms_lost"),
                 x, y + 39, pwr > 0 ? 0xFF70E070 : 0xFF909090, false);
+        BlockPos beacon = MoonClient.nearestBeacon(player.position());
+        if (beacon != null && pwr > 0) {
+            // direction relative au regard : ↑ devant, → à droite, ↓ derrière, ← à gauche
+            double angle = Math.toDegrees(Math.atan2(-(beacon.getX() + 0.5 - player.getX()), beacon.getZ() + 0.5 - player.getZ()));
+            int octant = Math.floorMod((int) Math.round(Mth.wrapDegrees(angle - player.getYRot()) / 45.0), 8);
+            String arrow = new String[]{"↑", "↗", "→", "↘", "↓", "↙", "←", "↖"}[octant];
+            Component line = Component.translatable("hud.modeminecraft.moon.beacon",
+                    (int) Math.sqrt(beacon.distToCenterSqr(player.position())), arrow);
+            g.drawString(font, line, (w - font.width(line)) / 2, 22, 0xFFFF6A50, true);
+        }
         Component state = Component.translatable(sealed ? "hud.modeminecraft.eva.sealed" : "hud.modeminecraft.eva.unsealed");
         g.drawString(font, state, x + 90 - font.width(state), y + 39, sealed ? 0xFF70E070 : 0xFFFF5050, false);
     }

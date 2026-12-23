@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "SWB",
+  "SRW",
+  "S  "
+ ],
+ "key": {
+  "S": {
+   "item": "minecraft:iron_nugget"
+  },
+  "W": {
+   "item": "minecraft:white_wool"
+  },
+  "B": {
+   "item": "minecraft:blue_wool"
+  },
+  "R": {
+   "item": "minecraft:red_wool"
+  }
+ },
+ "result": {
+  "id": "modeminecraft:lunar_flag_us",
+  "count": 1
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "modeminecraft:block/lunar/lunar_boulder_small"
+  },
+  "facing=east": {
+   "model": "modeminecraft:block/lunar/lunar_boulder_small",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "modeminecraft:block/lunar/lunar_boulder_small",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "modeminecraft:block/lunar/lunar_boulder_small",
+   "y": 270
+  }
+ }
+}

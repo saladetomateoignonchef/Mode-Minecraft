@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "modeminecraft:block/lunar/lunar_flag_urss"
+  },
+  "facing=east": {
+   "model": "modeminecraft:block/lunar/lunar_flag_urss",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "modeminecraft:block/lunar/lunar_flag_urss",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "modeminecraft:block/lunar/lunar_flag_urss",
+   "y": 270
+  }
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " TT",
+  " RT",
+  "D  "
+ ],
+ "key": {
+  "T": {
+   "item": "modeminecraft:titanium_ingot"
+  },
+  "R": {
+   "item": "minecraft:redstone_block"
+  },
+  "D": {
+   "item": "minecraft:diamond"
+  }
+ },
+ "result": {
+  "id": "modeminecraft:lunar_drill",
+  "count": 1
+ }
+}

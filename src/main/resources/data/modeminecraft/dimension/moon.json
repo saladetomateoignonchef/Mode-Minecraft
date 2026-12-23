@@ -1,0 +1,10 @@
+{
+ "type": "modeminecraft:moon",
+ "generator": {
+  "type": "modeminecraft:moon",
+  "biome_source": {
+   "type": "minecraft:fixed",
+   "biome": "modeminecraft:moon"
+  }
+ }
+}

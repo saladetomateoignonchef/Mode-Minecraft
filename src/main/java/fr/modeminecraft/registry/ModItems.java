@@ -1030,6 +1030,23 @@ public final class ModItems {
         return ITEMS.register(name, () -> new fr.modeminecraft.space.EvaSuitItem(slot, soviet, new Item.Properties().rarity(Rarity.RARE)));
     }
 
+    // ---------- La Lune ----------
+    public static final DeferredItem<BlockItem> LUNAR_REGOLITH_DUST = ITEMS.registerSimpleBlockItem(ModBlocks.LUNAR_REGOLITH_DUST);
+    public static final DeferredItem<BlockItem> LUNAR_REGOLITH_PACKED = ITEMS.registerSimpleBlockItem(ModBlocks.LUNAR_REGOLITH_PACKED);
+    public static final DeferredItem<BlockItem> LUNAR_MARE_BASALT = ITEMS.registerSimpleBlockItem(ModBlocks.LUNAR_MARE_BASALT);
+    public static final DeferredItem<BlockItem> LUNAR_ANORTHOSITE = ITEMS.registerSimpleBlockItem(ModBlocks.LUNAR_ANORTHOSITE);
+    public static final DeferredItem<BlockItem> LUNAR_HELIUM3_REGOLITH = ITEMS.registerSimpleBlockItem(ModBlocks.LUNAR_HELIUM3_REGOLITH);
+    public static final DeferredItem<BlockItem> LUNAR_BOULDER_SMALL = ITEMS.registerSimpleBlockItem(ModBlocks.LUNAR_BOULDER_SMALL);
+    public static final DeferredItem<BlockItem> LUNAR_BOULDER_MEDIUM = ITEMS.registerSimpleBlockItem(ModBlocks.LUNAR_BOULDER_MEDIUM);
+    public static final DeferredItem<BlockItem> LUNAR_BOULDER_LARGE = ITEMS.registerSimpleBlockItem(ModBlocks.LUNAR_BOULDER_LARGE);
+    public static final DeferredItem<BlockItem> LUNAR_FLAG_US = ITEMS.registerSimpleBlockItem(ModBlocks.LUNAR_FLAG_US);
+    public static final DeferredItem<BlockItem> LUNAR_FLAG_URSS = ITEMS.registerSimpleBlockItem(ModBlocks.LUNAR_FLAG_URSS);
+    public static final DeferredItem<BlockItem> LUNAR_BEACON = ITEMS.registerSimpleBlockItem(ModBlocks.LUNAR_BEACON);
+    public static final DeferredItem<Item> HELIUM3_SAMPLE = ITEMS.registerSimpleItem("helium3_sample");
+    public static final DeferredItem<Item> LUNAR_DRILL = ITEMS.register("lunar_drill",
+            () -> new net.minecraft.world.item.PickaxeItem(net.minecraft.world.item.Tiers.DIAMOND, new Item.Properties()
+                    .attributes(net.minecraft.world.item.PickaxeItem.createAttributes(net.minecraft.world.item.Tiers.DIAMOND, 1f, -2.8f))));
+
     /** Manuel d'armement & d'ingénierie militaire : ouvre le livre des recettes. */
     public static final DeferredItem<Item> MILITARY_FIELD_MANUAL = ITEMS.register("military_field_manual",
             () -> new fr.modeminecraft.item.FieldManualItem(new Item.Properties().stacksTo(1)));
