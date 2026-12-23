@@ -245,6 +245,8 @@ public final class QuestGivers {
         boolean recruiter = !officer && (r.equals("?") || idle && r.equals("!"));
         if (officer || recruiter) {
             out.put("Pos", NbtUtils.writeBlockPos(officer ? tPost : rPost));
+            // hors de la base, la flèche ne reste que pour une quête à rendre
+            out.putIntArray("Base", new int[]{c.minX() - 16, c.minZ() - 16, c.maxX() + 16, c.maxZ() + 16});
             out.putString("Mark", officer ? t : r);
             out.putString("Who", officer ? "officer" : "recruiter");
         }

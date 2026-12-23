@@ -21,6 +21,10 @@
     "minecraft:ocean",
     "minecraft:deep_ocean",
     "minecraft:frozen_ocean",
-    "minecraft:deep_frozen_ocean"
+    "minecraft:deep_frozen_ocean",
+    "minecraft:sunflower_plains",
+    "minecraft:meadow",
+    "minecraft:birch_forest",
+    "minecraft:flower_forest"
   ]
 }

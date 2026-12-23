@@ -25,6 +25,52 @@ final class CityGenRegions2 {
         }
     }
 
+    /** Surface au-dessus des galeries : terrils, baraquements, voie de wagonnets, réserve de minerai, grue. */
+    private static void mineSurface(B b, int dx, int dz) {
+        b.ground(0, 0, 15, 15, Blocks.GRAVEL.defaultBlockState(), Blocks.STONE.defaultBlockState(), 12);
+        switch (Math.floorMod(dx * 3 + dz + dx * dz, 5)) {
+            case 0 -> {                                                              // terril
+                for (int i = 0; i < 6; i++) {
+                    b.fill(2 + i, i, 2 + i, 13 - i, i, 13 - i, (i % 3 == 0 ? Blocks.COBBLESTONE : i % 3 == 1 ? Blocks.GRAVEL : Blocks.TUFF).defaultBlockState());
+                }
+            }
+            case 1 -> {                                                              // baraquement des mineurs
+                b.walls(2, 0, 3, 13, 3, 11, Blocks.SPRUCE_PLANKS);
+                b.fill(2, 4, 3, 13, 4, 11, Blocks.DARK_OAK_SLAB);
+                b.fill(7, 0, 11, 8, 1, 11, Blocks.AIR.defaultBlockState());
+                for (int x = 4; x <= 11; x += 3) {
+                    b.set(x, 1, 3, Blocks.GLASS);
+                    b.fill(x, 0, 4, x, 0, 5, Blocks.RED_WOOL.defaultBlockState());
+                }
+                b.set(7, 3, 7, Blocks.LANTERN.defaultBlockState().setValue(net.minecraft.world.level.block.LanternBlock.HANGING, true));
+                b.chest(12, 0, 4, Direction.WEST, "mine_crate", false);
+            }
+            case 2 -> {                                                              // voie et wagonnets
+                for (int z : new int[]{5, 10}) {
+                    b.fill(0, 0, z, 15, 0, z, Blocks.RAIL);
+                    b.set(3 + z / 2, 0, z, B.facing(ModBlocks.realism("mine_cart_wreck"), Direction.EAST));
+                }
+                b.fill(2, 0, 13, 6, 1, 14, Blocks.STONE_BRICKS);
+                b.set(12, 0, 2, B.facing(ModBlocks.realism("ore_vein_rock"), Direction.SOUTH));
+            }
+            case 3 -> {                                                              // réserve de minerai
+                for (int x = 2; x <= 11; x += 4) {
+                    b.fill(x, 0, 2, x + 2, 1, 6, (x < 6 ? Blocks.RAW_IRON_BLOCK : x < 10 ? Blocks.COAL_BLOCK : Blocks.DEEPSLATE).defaultBlockState());
+                }
+                b.fill(3, 0, 10, 12, 0, 12, Blocks.BARREL);
+                Deco.explosiveBarrel(b, 14, 0, 14);
+            }
+            default -> {                                                             // grue
+                b.fill(7, 0, 7, 8, 11, 8, Blocks.IRON_BARS);
+                b.fill(7, 12, 1, 8, 12, 14, Blocks.YELLOW_CONCRETE);
+                b.fill(7, 8, 2, 7, 11, 2, Blocks.CHAIN);
+                b.set(7, 7, 2, Blocks.IRON_BLOCK);
+                b.fill(3, 0, 12, 5, 1, 14, Blocks.COBBLESTONE);
+                Deco.lampPost(b, 13, 0, 3, Direction.WEST);
+            }
+        }
+    }
+
     // =====================================================================================================
     // NEIGE C : avant-poste minier fortifié (galeries riches en titane)
     // =====================================================================================================
@@ -59,6 +105,7 @@ final class CityGenRegions2 {
                 b.pair(3, 0, 8, Faction.MINE_SECURITY, 16);
             }
             case "mine_gallery" -> {
+                mineSurface(b, dx, dz);
                 galleries(b, gy, h);
                 if (h < 0.5) {
                     b.bot(7, gy + 1, 3, Faction.MINE_SECURITY, BotRole.SOLDIER, 12);
