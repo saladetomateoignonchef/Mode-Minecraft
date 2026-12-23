@@ -18,6 +18,7 @@
     "PlayerExhaustionMixin",
     "EntityStepMixin",
     "InventoryMenuMixin",
-    "TrackedEntityMixin"
+    "TrackedEntityMixin",
+    "TreeFeatureMixin"
   ]
 }

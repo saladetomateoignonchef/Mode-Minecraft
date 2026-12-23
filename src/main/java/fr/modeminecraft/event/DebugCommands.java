@@ -26,6 +26,34 @@ public final class DebugCommands {
                                 .executes(c -> set(c.getSource(), StringArgumentType.getString(c, "variante"), IntegerArgumentType.getInteger(c, "demi_taille"))))));
     }
 
+    @SubscribeEvent
+    public static void onRegisterAudit(RegisterCommandsEvent event) {
+        event.getDispatcher().register(Commands.literal("mmaudit").requires(s -> s.hasPermission(2))
+                .then(Commands.argument("x0", IntegerArgumentType.integer()).then(Commands.argument("z0", IntegerArgumentType.integer())
+                        .then(Commands.argument("x1", IntegerArgumentType.integer()).then(Commands.argument("z1", IntegerArgumentType.integer())
+                                .then(Commands.argument("nom", StringArgumentType.word()).executes(c -> audit(c.getSource(),
+                                        IntegerArgumentType.getInteger(c, "x0"), IntegerArgumentType.getInteger(c, "z0"),
+                                        IntegerArgumentType.getInteger(c, "x1"), IntegerArgumentType.getInteger(c, "z1"),
+                                        StringArgumentType.getString(c, "nom")))))))));
+    }
+
+    /** Contrôle de cohérence spatiale de la zone (chunks chargés) : rapport et image dans le dossier « audit » du serveur. */
+    private static int audit(net.minecraft.commands.CommandSourceStack src, int x0, int z0, int x1, int z1, String name) {
+        if (Math.abs(x1 - x0) > 640 || Math.abs(z1 - z0) > 640) {
+            src.sendFailure(Component.literal("Zone trop grande (640 blocs au plus)"));
+            return 0;
+        }
+        try {
+            String summary = fr.modeminecraft.world.audit.SpatialAudit.run(src.getLevel(), x0, z0, x1, z1,
+                    java.nio.file.Path.of("audit"), name);
+            src.sendSuccess(() -> Component.literal(summary), false);
+            return 1;
+        } catch (java.io.IOException e) {
+            src.sendFailure(Component.literal("Contrôle impossible : " + e.getMessage()));
+            return 0;
+        }
+    }
+
     private static int set(net.minecraft.commands.CommandSourceStack src, String variant, int radius) {
         CityStructure.forceVariant = variant.equals("off") ? null : variant;
         CityStructure.forceRadius = radius;

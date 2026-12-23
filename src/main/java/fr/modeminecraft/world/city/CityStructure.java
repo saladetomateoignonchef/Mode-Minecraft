@@ -160,6 +160,18 @@ public class CityStructure extends Structure {
                 builder.addPiece(new CityPiece(box, variant, plot.type(), dx, dz, rad, baseY, seed, map));
             }
         }
+        // piste du baron : la trouée d'approche dépasse l'enceinte de 3 chunks à chaque bout
+        if (map && variant.equals("cartel") && z0 <= 3 && z1 >= 3) {
+            for (int k = 1; k <= 3; k++) {
+                for (int dx : new int[]{x0 == -rad ? -rad - k : 0, x1 == rad ? rad + k : 0}) {
+                    if (dx != 0) {
+                        BoundingBox box = new BoundingBox((center.x + dx) * 16, baseY - 2, (center.z + 3) * 16,
+                                (center.x + dx) * 16 + 15, baseY + 6, (center.z + 3) * 16 + 15);
+                        builder.addPiece(new CityPiece(box, variant, "m_clear", dx, 3, rad, baseY, seed, true));
+                    }
+                }
+            }
+        }
         // complexe de commandement souterrain : ajouté en dernier pour être creusé après les parcelles de surface
         if (map && (variant.equals("base") || variant.equals("soviet"))) {
             int[] a = CityPiece.complexAnchor(variant);

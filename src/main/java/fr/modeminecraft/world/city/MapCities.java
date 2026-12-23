@@ -41,12 +41,14 @@ public final class MapCities {
 
     /** Parcelle de la carte, ou null pour garder le plan ordinaire. */
     static CityLayout.Plot plot(CityLayout layout, String variant, int rad, int dx, int dz) {
+        if (variant.equals("cartel") && dz == 3 && Math.abs(dx) > rad && Math.abs(dx) <= rad + 3) {
+            return CityLayout.Plot.of("m_clear", 6, dx, dz);                  // trouée d'approche dans la jungle
+        }
         if (Math.abs(dx) > rad || Math.abs(dz) > rad) {
             return null;
         }
-        int ring = Math.max(Math.abs(dx), Math.abs(dz));
         return switch (variant) {
-            case "base" -> ring <= 4 ? null : airBase(layout, rad, dx, dz);
+            case "base" -> airBase(rad, dx, dz);
             case "desert" -> medina(rad, dx, dz);
             case "cartel" -> baron(rad, dx, dz);
             case "stilts" -> stiltVillage(dx, dz);
@@ -57,8 +59,8 @@ public final class MapCities {
     static boolean build(B b, CityLayout layout, CityLayout.Plot plot, String variant, int dx, int dz, int rad) {
         String type = plot.type();
         double h = layout.hash(dx, dz, 51);
-        if (variant.equals("base") && (type.equals("perimeter") || type.equals("mirador")) && roadThrough(b)) {
-            gate(b, Faction.GARRISON);
+        if (variant.equals("base") && (type.equals("perimeter") || type.equals("mirador"))) {
+            baseEdge(b, dx, dz, rad, type, layout.hash(dx, dz, 51));
             return true;
         }
         if (variant.equals("desert") && type.equals("palace")) {
@@ -67,10 +69,11 @@ public final class MapCities {
         }
         switch (type) {
             case "m_runway" -> {
-                AirFacilities.runway(b, 17 * 16, false);
-                b.fill(1, -1, 0, 62, -1, 13, Blocks.LIGHT_GRAY_CONCRETE);     // bretelle devant le hangar et le taxiway
-                b.fill(23, -1, 0, 24, -1, 13, Blocks.YELLOW_CONCRETE);
-                b.fill(55, -1, 0, 56, -1, 13, Blocks.YELLOW_CONCRETE);
+                AirFacilities.runway(b, 15 * 16, false);
+                for (int x : new int[]{8, 112, 200}) {                        // trois bretelles depuis le taxiway
+                    b.fill(x, -1, 0, x + 31, -1, 13, Blocks.LIGHT_GRAY_CONCRETE);
+                    b.fill(x + 15, -1, 0, x + 16, -1, 13, Blocks.YELLOW_CONCRETE);
+                }
             }
             case "m_runway_su" -> AirFacilities.runway(b, 11 * 16, true);
             case "m_cbunker" -> CommandBunker.surface(b, false);
@@ -83,14 +86,9 @@ public final class MapCities {
             case "m_heliport_su" -> AirFacilities.heliport(b, true);
             case "m_hq" -> headquarters(b);
             case "m_taxi" -> taxiway(b, dx);
-            case "m_taxiway_v" -> {
-                b.ground(0, 0, 15, 15, s(Blocks.LIGHT_GRAY_CONCRETE), s(Blocks.STONE), 24);
-                b.fill(7, -1, 0, 8, -1, 15, Blocks.YELLOW_CONCRETE);
-                for (int z = 2; z < 16; z += 6) {
-                    b.set(1, -1, z, Blocks.SEA_LANTERN);
-                    b.set(14, -1, z, Blocks.SEA_LANTERN);
-                }
-            }
+            case "m_road" -> baseRoad(b, layout, dx, dz);
+            case "m_tarmac" -> tarmac(b, dx == -7 || dx == 6 || variant.equals("soviet") && dx == 9, dz);
+            case "m_clear" -> clearway(b, dx, variant.equals("base"));
             case "m_apron" -> apron(b, dx);
             case "m_wall" -> {
                 if (roadThrough(b) || dx == 0 || dz == 0) {
@@ -115,6 +113,7 @@ public final class MapCities {
             case "m_pool" -> pool(b);
             case "m_zoo" -> zoo(b);
             case "m_strip" -> baronStrip(b);
+            case "m_strip_end" -> stripEnd(b, dx);
             case "m_garage" -> garage(b);
             case "m_market" -> floatingMarket(b);
             case "m_smugglers" -> smugglers(b, h, dx == rad);
@@ -157,30 +156,44 @@ public final class MapCities {
     }
 
     // ------------------------------------------------------------------ base aérienne géante et QG (lot 3)
-    private static CityLayout.Plot airBase(CityLayout layout, int rad, int dx, int dz) {
-        if (in(dx, dz, -8, 6, 8, 8)) {
-            return multi("m_runway", 24, -8, 6, 17, 3);
-        }
+    /**
+     * Plan de masse de la base américaine, une ligne par rangée de chunks (nord en haut, colonnes -8 à 8) ; l'enceinte
+     * est au rang 9. Règles : hangars portes au sud sur un tarmac libre, taxiway parallèle à la piste, routes entre les
+     * zones, bouts de piste dégagés.
+     * <p>« . » bâtiment du scénario (plan commun), R route, a tarmac libre, P stationnement des chasseurs, T taxiway,
+     * X dégagement de bout de piste, # parcelle d'un grand ouvrage (voir {@link #airBase}), b bâtiment de troupe en dur,
+     * q baraque Quonset, c conteneurs, m parc auto, n antennes, t entraînement, o sport, H ordinaire.
+     */
+    private static final String[] US_PLAN = {
+            "####RbtqRnocbR###",      // -8
+            "####R##mR########",      // -7
+            "####R##mR#####RRR",      // -6
+            "RRRRRRRRRRRRRRRRR",      // -5
+            "qcbR.....b..qR###",      // -4
+            "###Rq...H...cR###",      // -3
+            "###Rc....b...R###",      // -2
+            "###R........q###R",      // -1
+            "aaaa.........###R",      //  0
+            "aaaa......mcm###R",      //  1
+            "aaaa......RRRaaaa",      //  2
+            "aaaaaaaaaaa##aaaa",      //  3
+            "aaaaPPPPPPa##aaaa",      //  4
+            "TTTTTTTTTTTTTTTTT",      //  5
+            "X###############X",      //  6
+            "X###############X",      //  7
+            "X###############X"       //  8
+    };
+
+    private static CityLayout.Plot airBase(int rad, int dx, int dz) {
         if (Math.abs(dx) == rad || Math.abs(dz) == rad) {
-            // miradors aux angles puis tous les 48 à 64 blocs le long de l'enceinte
-            int along = Math.abs(dx) == rad ? Math.abs(dz) : Math.abs(dx);
-            boolean tower = Math.abs(dx) == Math.abs(dz) || along == 2 || along == 6 && !(Math.abs(dx) == rad && dz > 0);
+            boolean tower = baseTower(rad, dx, dz);
             return CityLayout.Plot.of(tower ? "mirador" : "perimeter", tower ? 26 : 16, dx, dz);
         }
+        if (in(dx, dz, -7, 6, 7, 8)) {
+            return multi("m_runway", 24, -7, 6, 15, 3);
+        }
         if (in(dx, dz, -8, -8, -5, -6)) {
-            return multi("ammo_depot", 26, -8, -8, 4, 3);
-        }
-        if (in(dx, dz, 6, -4, 8, -2)) {
-            return multi("m_hq", 34, 6, -4, 3, 3);
-        }
-        if (in(dx, dz, -8, 3, -6, 5)) {
-            return multi("aircraft_hangar", 18, -8, 3, 3, 3);
-        }
-        if (in(dx, dz, -8, -3, -6, -1)) {
-            return multi("aircraft_hangar", 18, -8, -3, 3, 3);
-        }
-        if (in(dx, dz, 6, 3, 7, 4)) {
-            return multi("m_ctower", 48, 6, 3, 2, 2);
+            return multi("ammo_depot", 26, -8, -8, 4, 3);                    // à l'écart, angle nord-ouest
         }
         if (in(dx, dz, -3, -7, -2, -6)) {
             return multi("general_bunker", 24, -3, -7, 2, 2);                // complexe de commandement
@@ -188,20 +201,236 @@ public final class MapCities {
         if (in(dx, dz, 1, -7, 2, -6)) {
             return multi("m_cbunker", 24, 1, -7, 2, 2);
         }
-        if (in(dx, dz, -8, 1, -6, 2)) {
-            return multi("m_hospital", 24, -8, 1, 3, 2);
+        if (in(dx, dz, 3, -7, 5, -6)) {
+            return multi("m_hospital", 24, 3, -7, 3, 2);                     // à côté de l'héliport (évacuations)
         }
-        if (in(dx, dz, 5, -8, 7, -7)) {
-            return multi("m_heliport", 20, 5, -8, 3, 2);
+        if (in(dx, dz, 6, -8, 8, -7)) {
+            return multi("m_heliport", 20, 6, -8, 3, 2);
         }
-        if (dx == -5 && dz >= -3 && dz <= 5) {
-            return CityLayout.Plot.of("m_taxiway_v", 10, dx, dz);             // hangar nord -> piste
+        if (in(dx, dz, 6, -4, 8, -2)) {
+            return multi("m_hq", 34, 6, -4, 3, 3);
         }
-        if (dz == 5 && dx >= -5 && dx <= 5) {
-            return CityLayout.Plot.of("m_apron", 14, dx, dz);
+        if (in(dx, dz, -8, -3, -6, -1)) {
+            return multi("aircraft_hangar", 18, -8, -3, 3, 3);               // bombardier
         }
-        String[] pool = {"motorpool", "antenna_farm", "barracks_block", "barracks_quonset", "training", "barracks_containers"};
-        return CityLayout.Plot.of(pool[(int) (layout.hash(dx, dz, 52) * pool.length)], 20, dx, dz);
+        if (in(dx, dz, 5, -1, 7, 1)) {
+            return multi("aircraft_hangar", 18, 5, -1, 3, 3);                // chasseurs
+        }
+        if (in(dx, dz, 3, 3, 4, 4)) {
+            return multi("m_ctower", 48, 3, 3, 2, 2);                        // vue sur le tarmac et toute la piste
+        }
+        String type = switch (US_PLAN[dz + 8].charAt(dx + 8)) {
+            case 'R' -> "m_road";
+            case 'a' -> "m_tarmac";
+            case 'P' -> "m_apron";
+            case 'T' -> "m_taxi";
+            case 'X' -> "m_clear";
+            case 'b' -> "barracks_block";
+            case 'q' -> "barracks_quonset";
+            case 'c' -> "barracks_containers";
+            case 'm' -> "motorpool";
+            case 'n' -> "antenna_farm";
+            case 't' -> "training";
+            case 'o' -> "sports";
+            case 'H' -> "mess_hall";
+            default -> null;                                                  // scénario : plan commun
+        };
+        int above = type == null ? 0 : type.equals("antenna_farm") ? 20 : 16;
+        return type == null ? null : CityLayout.Plot.of(type, above, dx, dz);
+    }
+
+    /** Miradors : aux angles et le long de l'enceinte, jamais dans l'axe de la piste ni devant un hangar. */
+    private static boolean baseTower(int rad, int dx, int dz) {
+        if (Math.abs(dx) == rad && Math.abs(dz) == rad) {
+            return true;
+        }
+        if (dz == -rad) {
+            return Math.abs(dx) == 2 || Math.abs(dx) == 6;
+        }
+        if (dz == rad) {
+            return Math.abs(dx) == 5;
+        }
+        return dx == -rad ? dz == -7 || dz == -4 : dz == -4 || dz == 1;
+    }
+
+    /**
+     * Enceinte de la base, en coordonnées (u : profondeur depuis le bord extérieur, v : le long du bord) : clôture, mines,
+     * clôture intérieure, puis chemin de ronde de 4 blocs que rien n'interrompt. Portail coulissant là où passe une route.
+     */
+    private static void baseEdge(B b, int dx, int dz, int rad, String type, double h) {
+        b.ground(0, 0, 15, 15, s(Blocks.GRAVEL), s(Blocks.STONE), 26);
+        java.util.List<Direction> sides = new java.util.ArrayList<>();
+        if (dx == -rad) {
+            sides.add(Direction.WEST);
+        }
+        if (dx == rad) {
+            sides.add(Direction.EAST);
+        }
+        if (dz == -rad) {
+            sides.add(Direction.NORTH);
+        }
+        if (dz == rad) {
+            sides.add(Direction.SOUTH);
+        }
+        boolean runwayEnd = Math.abs(dx) == rad && dz >= 6 && dz <= 8;
+        boolean gate = sides.size() == 1 && (roadThrough(b) || dz == rad && dx == 0);
+        for (Direction side : sides) {
+            // à un angle, la clôture intérieure et la voie s'arrêtent sur celles de l'autre côté
+            boolean startCorner = sides.size() == 2 && (side.getAxis() == Direction.Axis.X ? dz == -rad : dx == -rad);
+            boolean endCorner = sides.size() == 2 && (side.getAxis() == Direction.Axis.X ? dz == rad : dx == rad);
+            for (int u = 3; u <= 6; u++) {
+                for (int v = startCorner ? 3 : 0; v <= (endCorner ? 12 : 15); v++) {
+                    set(b, side, u, -1, v, u == 3 && v % 4 < 2 ? Blocks.YELLOW_CONCRETE : Blocks.GRAY_CONCRETE);
+                }
+            }
+            int in0 = startCorner ? 2 : 0, in1 = endCorner ? 13 : 15;                     // clôture intérieure
+            if (gate) {
+                edgeFence(b, side, 0, 0, 3, 4);
+                edgeFence(b, side, 0, 12, 15, 4);
+                edgeFence(b, side, 2, 0, 3, 3);
+                edgeFence(b, side, 2, 12, 15, 3);
+                for (int v = 4; v <= 11; v++) {
+                    for (int u = 0; u <= 6; u++) {
+                        set(b, side, u, -1, v, Blocks.GRAY_CONCRETE);
+                    }
+                }
+            } else {
+                edgeFence(b, side, 0, 0, 15, 4);
+                edgeFence(b, side, 2, in0, in1, 3);
+            }
+            for (int v = 2; v <= 14; v += 4) {
+                if (!gate || v < 4 || v > 11) {
+                    mine(b, side, 1, v);
+                }
+            }
+        }
+        if (gate) {
+            Direction side = sides.get(0);
+            int[] p = local(side, 0, 4), q = local(side, 0, 11);
+            Deco.gate(b, p[0], p[1], q[0], q[1], side.getOpposite());
+            for (int v = 4; v <= 11; v++) {
+                for (int u = 7; u < 16; u++) {
+                    set(b, side, u, -1, v, Blocks.GRAY_CONCRETE);
+                }
+            }
+            if (!runwayEnd) {                                                // aucun volume dans l'axe de la piste
+                for (int v0 : new int[]{0, 12}) {
+                    for (int v = v0; v < v0 + 4; v++) {
+                        for (int u = 8; u < 12; u++) {
+                            boolean wall = v == v0 || v == v0 + 3 || u == 8 || u == 11;
+                            for (int y = 0; y <= 3; y++) {
+                                set(b, side, u, y, v, y == 3 ? Blocks.SMOOTH_STONE : wall ? y == 1 ? Blocks.GLASS : Blocks.LIGHT_GRAY_CONCRETE : Blocks.AIR);
+                            }
+                        }
+                    }
+                    int[] w = local(side, 9, v0 == 0 ? 3 : 12);
+                    b.fill(w[0], 0, w[1], w[0], 1, w[1], Blocks.AIR);
+                    int[] g = local(side, 13, v0 + 1);
+                    b.pair(g[0], 0, g[1], Faction.GARRISON, 6);
+                }
+            }
+            return;
+        }
+        if (type.equals("mirador")) {
+            int x0 = dx == -rad ? 7 : dx == rad ? 0 : 3, z0 = dz == -rad ? 7 : dz == rad ? 0 : 3;
+            BaseCompounds.mirador(b, x0, z0, false, Math.abs(dz) >= Math.abs(dx) ? (dz < 0 ? Direction.NORTH : Direction.SOUTH)
+                    : (dx < 0 ? Direction.WEST : Direction.EAST));
+        } else if (h < 0.3 && !runwayEnd && !(dx == -rad && dz >= -3)) {      // batteries de roquettes tournées vers l'extérieur
+            int[] r = local(sides.get(0), 11, 8);
+            b.rocketBattery(r[0], 0, r[1], Integer.signum(dx) * (Math.abs(dx) == rad ? 1 : 0), Integer.signum(dz) * (Math.abs(dz) == rad ? 1 : 0));
+        }
+    }
+
+    private static int[] local(Direction side, int u, int v) {
+        return switch (side) {
+            case WEST -> new int[]{u, v};
+            case EAST -> new int[]{15 - u, v};
+            case NORTH -> new int[]{v, u};
+            default -> new int[]{v, 15 - u};
+        };
+    }
+
+    private static void set(B b, Direction side, int u, int y, int v, Block block) {
+        int[] p = local(side, u, v);
+        b.set(p[0], y, p[1], block);
+    }
+
+    private static void edgeFence(B b, Direction side, int u, int v0, int v1, int height) {
+        int[] p = local(side, u, v0), q = local(side, u, v1);
+        Deco.fence(b, p[0], p[1], q[0], q[1], height);
+    }
+
+    private static void mine(B b, Direction side, int u, int v) {
+        int[] p = local(side, u, v);
+        b.mine(p[0], 0, p[1], false);
+    }
+
+    // ------------------------------------------------------------------ parcelles de circulation
+    /** Route intérieure de 8 blocs, raccordée aux routes et portails voisins. */
+    private static void baseRoad(B b, CityLayout layout, int dx, int dz) {
+        b.ground(0, 0, 15, 15, s(Blocks.GRAVEL), s(Blocks.STONE), 24);
+        boolean north = linked(layout, dx, dz - 1), south = linked(layout, dx, dz + 1),
+                west = linked(layout, dx - 1, dz), east = linked(layout, dx + 1, dz);
+        pave(b, 4, 4, 11, 11);
+        if (north) {
+            pave(b, 4, 0, 11, 3);
+        }
+        if (south) {
+            pave(b, 4, 12, 11, 15);
+        }
+        if (west) {
+            pave(b, 0, 4, 3, 11);
+        }
+        if (east) {
+            pave(b, 12, 4, 15, 11);
+        }
+        for (int i = 0; i < 16; i += 4) {                                    // axe pointillé
+            if ((west || east) && !(north && south)) {
+                if (i < 4 ? west : i >= 12 ? east : true) {
+                    b.fill(i + 1, -1, 7, i + 2, -1, 7, Blocks.WHITE_CONCRETE);
+                }
+            } else if (i < 4 ? north : i >= 12 ? south : true) {
+                b.fill(7, -1, i + 1, 7, -1, i + 2, Blocks.WHITE_CONCRETE);
+            }
+        }
+        if (Math.floorMod(dx + dz, 2) == 0 && !(north && west)) {
+            Deco.lampPost(b, 1, 0, 1, Direction.EAST);
+        }
+    }
+
+    private static void pave(B b, int x0, int z0, int x1, int z1) {
+        b.fill(x0, -1, z0, x1, -1, z1, Blocks.GRAY_CONCRETE);
+    }
+
+    private static boolean linked(CityLayout layout, int dx, int dz) {
+        CityLayout.Plot p = layout.plot(dx, dz);
+        return p != null && (p.type().equals("m_road") || p.type().equals("perimeter"));
+    }
+
+    /** Tarmac libre : rien ne s'y dresse (c'est le dégagement des portes de hangars). */
+    private static void tarmac(B b, boolean axis, int dz) {
+        b.ground(0, 0, 15, 15, s(Blocks.LIGHT_GRAY_CONCRETE), s(Blocks.STONE), 24);
+        if (axis) {
+            b.fill(7, -1, 0, 7, -1, 15, Blocks.YELLOW_CONCRETE);                // axe de roulage devant le hangar
+        }
+        if (Math.floorMod(dz, 2) == 0) {
+            b.set(0, -1, 8, Blocks.SEA_LANTERN);
+        }
+    }
+
+    /** Dégagement de bout de piste : herbe rase, feux d'approche au ras du sol, voie venant du portail. */
+    private static void clearway(B b, int dx, boolean road) {
+        b.ground(0, 0, 15, 15, s(Blocks.GRASS_BLOCK), s(Blocks.DIRT), 30);
+        if (road) {
+            pave(b, 6, 0, 9, 15);
+            pave(b, dx < 0 ? 0 : 6, 6, dx < 0 ? 9 : 15, 9);
+        }
+        for (int x = 2; x < 16; x += 4) {
+            if (x < 6 || x > 9) {
+                b.set(x, -1, 2, Blocks.SEA_LANTERN);
+                b.set(x, -1, 13, Blocks.SEA_LANTERN);
+            }
+        }
     }
 
     private static void taxiway(B b, int dx) {
@@ -211,25 +440,18 @@ public final class MapCities {
             b.set(x, -1, 1, Blocks.SEA_LANTERN);
             b.set(x, -1, 14, Blocks.SEA_LANTERN);
         }
-        if (dx % 3 == 0 && dx != 0) {                                    // jamais sur le passage du B-29
-            b.vehicle(4, 0, 3, VehicleEntity.Type.JEEP, 90);
-        }
     }
 
     private static void apron(B b, int dx) {
         b.ground(0, 0, 15, 15, s(Blocks.LIGHT_GRAY_CONCRETE), s(Blocks.STONE), 24);
         b.fill(0, -1, 0, 0, -1, 15, Blocks.YELLOW_CONCRETE);
-        switch (dx) {
-            case -7, -2 -> b.milVehicle(8, 0, 11, MilType.F_16C, 0);
-            case -5, 0 -> b.milVehicle(8, 0, 11, MilType.F_22, 0);
-            case 3, 5 -> b.milVehicle(8, 0, 11, MilType.F_15E, 0);
-            case 7 -> b.milVehicle(8, 0, 11, MilType.A_10, 0);
-            default -> {
-                Shapes.crates(b, 3, 0, 3);
-                Deco.explosiveBarrel(b, 12, 0, 12);
-                b.bot(8, 0, 8, Faction.GARRISON, BotRole.SOLDIER, 12);
-            }
-        }
+        MilType jet = switch (Math.floorMod(dx, 4)) {
+            case 0 -> MilType.F_16C;
+            case 1 -> MilType.F_22;
+            case 2 -> MilType.F_15E;
+            default -> MilType.A_10;
+        };
+        b.milVehicle(8, 0, 8, jet, 0);                                      // nez vers le taxiway (sud)
     }
 
     /** QG ultramoderne : anneau de verre sombre, salle d'opérations aux écrans géants, héliport et paraboles en toiture. */
@@ -636,8 +858,11 @@ public final class MapCities {
         if (in(dx, dz, -4, -2, -3, -1)) {
             return multi("m_garage", 10, -4, -2, 2, 2);
         }
-        if (in(dx, dz, -4, 3, 4, 3)) {
-            return multi("m_strip", 12, -4, 3, 9, 1);
+        if (in(dx, dz, -3, 3, 3, 3)) {
+            return multi("m_strip", 12, -3, 3, 7, 1);
+        }
+        if (dz == 3) {                                                        // bouts de piste dégagés jusqu'à l'enceinte
+            return CityLayout.Plot.of(Math.abs(dx) == rad ? "m_strip_end" : "m_clear", 6, dx, dz);
         }
         return CityLayout.Plot.of("m_estate", 16, dx, dz);
     }
@@ -786,21 +1011,28 @@ public final class MapCities {
     }
 
     private static void baronStrip(B b) {
-        b.ground(0, 0, 143, 15, s(Blocks.GRASS_BLOCK), s(Blocks.DIRT), 20);
-        b.fill(2, -1, 3, 141, -1, 12, Blocks.BLACK_CONCRETE);
-        for (int x = 6; x < 138; x += 8) {
+        b.ground(0, 0, 111, 15, s(Blocks.GRASS_BLOCK), s(Blocks.DIRT), 20);
+        b.fill(2, -1, 3, 109, -1, 12, Blocks.BLACK_CONCRETE);
+        for (int x = 6; x < 106; x += 8) {
             b.fill(x, -1, 7, x + 3, -1, 8, Blocks.WHITE_CONCRETE);
         }
-        for (int x = 4; x < 140; x += 8) {
+        for (int x = 4; x < 108; x += 8) {
             b.set(x, -1, 2, Blocks.SEA_LANTERN);
             b.set(x, -1, 13, Blocks.SEA_LANTERN);
         }
         b.milVehicle(14, 0, 8, MilType.LIGHT_CIVIL_PLANE, -90);
         Shapes.crates(b, 26, 0, 0);
         Shapes.crates(b, 30, 0, 0);
-        b.fill(134, 0, 0, 134, 6, 0, Blocks.OAK_FENCE);
-        b.set(135, 6, 0, Blocks.ORANGE_WOOL);
+        b.fill(102, 0, 0, 102, 6, 0, Blocks.OAK_FENCE);
+        b.set(103, 6, 0, Blocks.ORANGE_WOOL);
         b.pair(32, 0, 1, Faction.CARTEL, 20);
+    }
+
+    /** Enceinte au bout de la piste du baron : clôture basse (le mur et les palmiers couperaient la trajectoire). */
+    private static void stripEnd(B b, int dx) {
+        b.ground(0, 0, 15, 15, s(Blocks.GRASS_BLOCK), s(Blocks.DIRT), 24);
+        int x = dx < 0 ? 0 : 15;
+        Deco.fence(b, x, 0, x, 15, 3);
     }
 
     private static void garage(B b) {

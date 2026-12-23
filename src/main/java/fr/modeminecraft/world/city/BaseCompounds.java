@@ -1026,12 +1026,12 @@ final class BaseCompounds {
         dec(b, soviet ? "tube_radio" : "radio_console_us", 2, 7, 5, Direction.EAST);
         dec(b, soviet ? "tube_radio" : "radio_console_us", 29, 7, 5, Direction.WEST);
         dec(b, "situation_map", 29, 8, 8, Direction.WEST);
-        door(b, 10, 7, 19, Direction.SOUTH, false);
-        door(b, 21, 7, 19, Direction.SOUTH, false);
-        button(b, 11, 8, 20, Direction.SOUTH);
-        button(b, 11, 8, 18, Direction.NORTH);
-        button(b, 20, 8, 20, Direction.SOUTH);
-        button(b, 20, 8, 18, Direction.NORTH);
+        door(b, 11, 7, 19, Direction.SOUTH, false);      // hors des pans coupés
+        door(b, 20, 7, 19, Direction.SOUTH, false);
+        button(b, 12, 8, 20, Direction.SOUTH);
+        button(b, 12, 8, 18, Direction.NORTH);
+        button(b, 19, 8, 20, Direction.SOUTH);
+        button(b, 19, 8, 18, Direction.NORTH);
         // ---- éclairage
         for (int x = 4; x <= 28; x += 6) {
             for (int z = 4; z <= 19; z += 5) {

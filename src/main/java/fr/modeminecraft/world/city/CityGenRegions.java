@@ -524,10 +524,8 @@ final class CityGenRegions {
             case "aircraft_hangar" -> {
                 if (!layout.map()) {
                     Airfields.megaHangar(b, Faction.GARRISON, 0.45f, net.minecraft.core.Direction.WEST);
-                } else if (dz > 0) {                                        // au sud : la porte donne droit sur la piste
-                    Airfields.megaHangar(b, Faction.GARRISON, 0.75f, net.minecraft.core.Direction.SOUTH);
-                } else {                                                    // au nord : chasseurs, par le taxiway à l'est
-                    Airfields.megaHangar(b, Faction.GARRISON, 0, net.minecraft.core.Direction.EAST);
+                } else {                                                    // portes au sud sur le tarmac ; bombardier à l'ouest
+                    Airfields.megaHangar(b, Faction.GARRISON, dx < 0 ? 1f : 0f, net.minecraft.core.Direction.SOUTH);
                 }
             }
             case "mirador" -> BaseCompounds.mirador(b, dx > 0 ? 3 : 4, dz > 0 ? 3 : 4, false,
@@ -542,6 +540,9 @@ final class CityGenRegions {
                 }
             }
             case "hangar" -> {
+                if (layout.map()) {
+                    b.orient(Direction.SOUTH, 32);                                  // porte au sud, sur le tarmac
+                }
                 for (int x = 2; x <= 29; x++) {
                     for (int i = 0; i <= 90; i++) {                                          // voûte pleine (sans jour)
                         double a = Math.PI * i / 90;
@@ -593,6 +594,7 @@ final class CityGenRegions {
                 b.set(22, 9, 16, Blocks.SEA_LANTERN);
                 b.pair(14, 0, 16, Faction.GARRISON, 14);
                 b.bot(16, 12, 16, Faction.GARRISON, BotRole.SNIPER, 2);
+                b.orient(Direction.WEST, 0);
             }
             case "radar" -> {
                 b.fill(4, -1, 4, 11, 4, 11, Blocks.GRAY_CONCRETE);                              // poste de contrôle
@@ -892,7 +894,8 @@ final class CityGenRegions {
             }
             case "mil_hangar" -> Hangars.soviet(b);
             case "airstrip" -> Airfields.airstrip(b, 112, Faction.SOVIET);
-            case "aircraft_hangar" -> Airfields.megaHangar(b, Faction.SOVIET, 0.3f, net.minecraft.core.Direction.WEST);
+            case "aircraft_hangar" -> Airfields.megaHangar(b, Faction.SOVIET, 0.3f,
+                    layout.map() ? net.minecraft.core.Direction.NORTH : net.minecraft.core.Direction.WEST);
             case "factory" -> {
                 int n = 31;
                 b.ground(0, 0, n, n, Blocks.GRAY_CONCRETE.defaultBlockState(), Blocks.STONE.defaultBlockState(), 28);

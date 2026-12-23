@@ -295,7 +295,7 @@ final class Western {
         fill(5, 1, 4, 5, 3, 13, Blocks.IRON_BARS);
         fill(2, 1, 8, 4, 4, 8, Blocks.STONE_BRICKS);
         for (int z : new int[]{6, 11}) {
-            fill(5, 1, z, 5, 2, z, Blocks.AIR);
+            fill(5, 1, z, 6, 2, z, Blocks.AIR);                              // passage depuis le bureau à travers le mur
             Deco.door(b, 5, 1, mz(z), Direction.WEST, ModBlocks.LOCKED_METAL_DOOR.get());
             deco("iron_bed", 2, 1, z - 1, Direction.EAST);
             deco("bucket_ladle", 2, 1, z + 1, Direction.EAST);
@@ -495,8 +495,8 @@ final class Western {
         fill(7, 4, 8, 7, 7, 8, Blocks.BIRCH_FENCE);
         set(6, 6, 8, Blocks.BIRCH_FENCE);
         set(8, 6, 8, Blocks.BIRCH_FENCE);
-        lantern(8, 2, 8);
-        set(8, 3, 8, B.slab(Blocks.SPRUCE_SLAB, false));
+        lantern(8, 3, 8);                                                       // au-dessus de la porte, pas devant
+        set(8, 4, 8, B.slab(Blocks.SPRUCE_SLAB, false));
         // beffroi ouvert, cloche, flèche en bardeaux bruns et grande croix
         for (int x : new int[]{6, 10}) {
             for (int z : new int[]{9, 13}) {
