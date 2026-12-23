@@ -13,12 +13,14 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ViewportEvent;
 
-/** Brume permanente de la mangrove hantée : on ne voit qu'à une trentaine de blocs (la couleur vient du biome). */
+/** Brumes permanentes (mangrove hantée : une trentaine de blocs ; champ de bataille 14-18 : une cinquantaine). */
 @EventBusSubscriber(modid = ModeMinecraft.MODID, value = Dist.CLIENT)
 public final class HauntedFog {
     private static final ResourceKey<Biome> HAUNTED =
             ResourceKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath(ModeMinecraft.MODID, "haunted_mangrove"));
-    private static float density;
+    private static final ResourceKey<Biome> GREAT_WAR =
+            ResourceKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath(ModeMinecraft.MODID, "great_war"));
+    private static float density, reach = 32f;
     private static long lastTime;
 
     @SubscribeEvent
@@ -27,7 +29,11 @@ public final class HauntedFog {
         if (mc.level == null) {
             return;
         }
-        boolean inside = mc.level.getBiome(BlockPos.containing(event.getCamera().getPosition())).is(HAUNTED);
+        var biome = mc.level.getBiome(BlockPos.containing(event.getCamera().getPosition()));
+        boolean inside = biome.is(HAUNTED) || biome.is(GREAT_WAR);
+        if (inside) {
+            reach = biome.is(HAUNTED) ? 32f : 56f;
+        }
         long now = System.currentTimeMillis();
         float step = Math.min(1f, (now - lastTime) / 2500f);                     // la brume tombe en deux secondes et demie
         lastTime = now;
@@ -37,7 +43,7 @@ public final class HauntedFog {
         }
         float far = event.getFarPlaneDistance();
         event.setNearPlaneDistance(Math.min(event.getNearPlaneDistance(), 2f));
-        event.setFarPlaneDistance(far + (Math.min(far, 32f) - far) * density);
+        event.setFarPlaneDistance(far + (Math.min(far, reach) - far) * density);
         event.setFogShape(FogShape.CYLINDER);
         event.setCanceled(true);
     }
