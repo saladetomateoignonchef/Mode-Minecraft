@@ -31,13 +31,13 @@ BIOMES = ["plains", "forest", "dark_forest", "taiga", "snowy_plains", "snowy_tai
           "windswept_hills", "badlands", "wooded_badlands", "desert", "jungle", "mangrove_swamp", "river", "frozen_river",
           "beach", "snowy_beach", "ocean", "deep_ocean", "frozen_ocean", "deep_frozen_ocean",
           # ajouter à la fin : les mondes déjà créés gardent leurs numéros
-          "sunflower_plains", "meadow", "birch_forest", "flower_forest", "haunted_mangrove"]
+          "sunflower_plains", "meadow", "birch_forest", "flower_forest", "haunted_mangrove", "great_war"]
 B = {name: i for i, name in enumerate(BIOMES)}
 
 
 def biome_id(name):
     """Identifiant complet : les biomes propres au mod sont dans son espace de noms."""
-    return ("modeminecraft:" if name == "haunted_mangrove" else "minecraft:") + name
+    return ("modeminecraft:" if name in ("haunted_mangrove", "great_war") else "minecraft:") + name
 
 # villes : variante du plan de ville, demi-taille en chunks (la même que CityStructure.radius)
 CITIES = [("metropolis", 15, -1950, -250), ("base", 9, -1150, -950), ("frontier", 6, -1550, 700),
@@ -387,7 +387,7 @@ def landmarks(h, biome, land):
 
 # ------------------------------------------------------------------ campagne
 # côté (en blocs) de chaque genre de lieu ; les genres à terre-plein sont construits à plat
-RURAL = {"farm": 72, "fields": 48, "hamlet": 48, "windmill": 16, "watertower": 12, "station_us": 24, "station_su": 24,
+RURAL = {"great_war": 224, "farm": 72, "fields": 48, "hamlet": 48, "windmill": 16, "watertower": 12, "station_us": 24, "station_su": 24,
          "battlefield": 48, "ruins": 20, "mast": 16, "pond": 24}
 FOLLOWS_RELIEF = ("fields", "battlefield")
 OPEN_PLAINS = [B[n] for n in ("plains", "sunflower_plains", "meadow")]
@@ -444,10 +444,12 @@ def countryside(h, biome, river, plan, roads_near, fixed):
         size = RURAL[kind]
         x0, z0 = int(x - size / 2), int(z - size / 2)
         if kind not in FOLLOWS_RELIEF:
-            h = pad(h, x0 + size / 2, z0 + size / 2, size / 2 + 4, size / 2 + 4, 18, float(y))
+            h = pad(h, x0 + size / 2, z0 + size / 2, size / 2 + 4, size / 2 + 4, 30 if kind == "great_war" else 18, float(y))
         sites.append({"kind": kind, "x": x0, "z": z0, "size": size, "y": y, "rot": rot})
         taken.append((x, z, size / 2))
         centers.add(((x0 + size // 2) >> 4, (z0 + size // 2) >> 4))
+
+    great_war(h, biome, river, front, roads_near, taken, sites, centers, add)
 
     # stations-service au bord des routes, une tous les 450 blocs environ
     for road in ROADS:
@@ -483,6 +485,34 @@ def countryside(h, biome, river, plan, roads_near, fixed):
                     add(str(kind), x, z, y, int(rng.integers(4)))
                     break
     return sites, h
+
+
+def great_war(h, biome, river, front, roads_near, taken, sites, centers, add):
+    """Le grand champ de bataille 14-18 (224 x 224, aplani, sous sa brume) : au plus près de la ligne de front."""
+    size, half = 224, 112
+    best = None
+    for z in range(-2400, 2400, 40):
+        for x in range(-2400, 2400, 40):
+            if any(abs(x - tx) < th + half and abs(z - tz) < th + half for tx, tz, th in taken):
+                continue
+            area = cells(x, z, half)
+            if river[area].mean() > 0.02 or np.isin(biome[area], [B["ocean"], B["deep_ocean"], B["desert"], B["jungle"]]).any():
+                continue
+            low, high = np.percentile(h[area], 3), np.percentile(h[area], 97)
+            if low < 63 or high - low > 22:
+                continue
+            d = float(front[int((z - MIN) // CELL), int((x - MIN) // CELL)])
+            score = d + (high - low) * 12 + (400 if roads_near[area].min() < 4 else 0)
+            if best is None or score < best[0]:
+                best = (score, x, z, int(round(float(np.median(h[area])))))
+    if best is None:
+        print("champ de bataille 14-18 : aucune place")
+        return
+    _, x, z, y = best
+    print("champ de bataille 14-18 en", x, y, z)
+    add("great_war", x, z, y, 0)
+    ellipse = ((XS - x) / 100.0) ** 2 + ((ZS - z) / 122.0) ** 2 < 1
+    biome[ellipse] = B["great_war"]
 
 
 # ------------------------------------------------------------------ routes
