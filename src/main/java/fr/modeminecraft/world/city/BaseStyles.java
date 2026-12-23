@@ -65,6 +65,9 @@ final class BaseStyles {
                 cot(b, x0 + 1, 0, z);
                 cot(b, x0 + 5, 0, z);
             }
+            HomeInteriors.locker(b, x0 + 2, 0, 3, Direction.SOUTH, false);
+            HomeInteriors.locker(b, x0 + 4, 0, 3, Direction.SOUTH, false);
+            HomeInteriors.squadCorner(b, x0 + 2, 0, 12, Direction.NORTH, false);
             Arch.lantern(b, x0 + 3, 2, 7);
         }
         guards(b, 7, 1);
@@ -77,6 +80,8 @@ final class BaseStyles {
             Shapes.hut(b, c[0], 0, c[1], 6, 6, wall);
             cot(b, c[0] + 1, 0, c[1] + 3);
             cot(b, c[0] + 4, 0, c[1] + 3);
+            HomeInteriors.locker(b, c[0] + 1, 0, c[1] + 1, Direction.SOUTH, false);
+            HomeInteriors.floor(b, "military_rucksack", c[0] + 4, 0, c[1] + 1, Direction.SOUTH);
         }
         b.set(7, 0, 7, Blocks.CAMPFIRE);
         b.set(6, 0, 7, B.stairs(Blocks.SPRUCE_STAIRS, Direction.WEST));
@@ -99,6 +104,8 @@ final class BaseStyles {
                 b.fill(x0 + 1, y + 1, 5, x0 + 1, y + 2, 5, Blocks.AIR.defaultBlockState());
                 b.set(x0 + 2, y + 2, 5, Blocks.GLASS);
                 cot(b, x0 + 2, y + 1, 11);
+                HomeInteriors.locker(b, x0 + 1, y + 1, 12, Direction.NORTH, false);
+                HomeInteriors.floor(b, "military_rucksack", x0 + 1, y + 1, 10, Direction.EAST);
                 Arch.lantern(b, x0 + 1, y + 3, 9);
             }
         }
@@ -118,6 +125,7 @@ final class BaseStyles {
             Arch.windows(b, 2, 3, 13, 12, f * 4 + 2, 1, 1, 2, Blocks.GLASS);
             for (int x = 3; x <= 9; x += 2) {
                 cot(b, x, f * 4 + 1, 10);
+                HomeInteriors.locker(b, x + 1, f * 4 + 1, 11, Direction.NORTH, false);
             }
         }
         Arch.entry(b, 7, 1, 3, Blocks.IRON_DOOR);
@@ -127,6 +135,8 @@ final class BaseStyles {
         Deco.sandbags(b, 3, 9, 4, 6, 4);
         Deco.armoryRack(b, 3, 1, 4, Direction.SOUTH);
         Deco.armoryRack(b, 12, 1, 4, Direction.SOUTH);
+        HomeInteriors.squadCorner(b, 6, 1, 7, Direction.NORTH, false);
+        HomeInteriors.officerCorner(b, 12, 5, 5, false);
         b.bot(5, 9, 7, Faction.GARRISON, BotRole.SNIPER, 2);
         guards(b, 7, 1);
     }

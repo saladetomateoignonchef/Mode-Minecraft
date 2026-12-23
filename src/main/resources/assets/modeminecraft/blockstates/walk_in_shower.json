@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "modeminecraft:block/walk_in_shower",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "modeminecraft:block/walk_in_shower",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "modeminecraft:block/walk_in_shower",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "modeminecraft:block/walk_in_shower",
+      "y": 270
+    }
+  }
+}

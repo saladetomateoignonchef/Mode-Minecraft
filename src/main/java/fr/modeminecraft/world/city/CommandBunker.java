@@ -503,7 +503,7 @@ final class CommandBunker {
         }
         for (int x = 60; x <= 69; x += 3) {                                      // lits superposés et casiers
             dec(b, soviet ? "military_bunk_bed_soviet" : "military_bunk_bed_us", x, L1, 2, Direction.SOUTH);
-            dec(b, "school_locker", x + 1, L1, 1, Direction.SOUTH);
+            dec(b, soviet ? "locker_su_metal" : "locker_us_metal", x + 1, L1, 1, Direction.SOUTH);
         }
         b.fill(62, L1, 11, 67, L1, 12, B.slab(Blocks.SPRUCE_SLAB, true));        // cantine de survie
         for (int x = 62; x <= 67; x += 2) {

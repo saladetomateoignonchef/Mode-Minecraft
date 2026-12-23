@@ -223,6 +223,36 @@ final class FutureCity {
         };
     }
 
+    /** Plus grand rectangle habitable {x0, x1, z0, z1} d'un étage (sans toucher la façade), ou null s'il est trop petit. */
+    private static int[] room(int kind, int f, int floors) {
+        boolean[][] free = new boolean[16][16];
+        for (int x = 1; x <= 14; x++) {
+            for (int z = 1; z <= 14; z++) {
+                free[x][z] = in(kind, x, z, f, floors) && in(kind, x - 1, z, f, floors) && in(kind, x + 1, z, f, floors)
+                        && in(kind, x, z - 1, f, floors) && in(kind, x, z + 1, f, floors);
+            }
+        }
+        int[] best = null;
+        int score = 0;
+        for (int x0 = 1; x0 <= 14; x0++) {
+            boolean[] row = new boolean[16];
+            java.util.Arrays.fill(row, true);
+            for (int x1 = x0; x1 <= 14; x1++) {
+                int run = 0;
+                for (int z = 1; z <= 14; z++) {
+                    row[z] &= free[x1][z];
+                    run = row[z] ? run + 1 : 0;
+                    int w = x1 - x0 + 1;
+                    if (w >= 5 && run >= 5 && Math.min(w, 10) * Math.min(run, 10) > score) {
+                        score = Math.min(w, 10) * Math.min(run, 10);
+                        best = new int[]{x0, x1, z - run + 1, z};
+                    }
+                }
+            }
+        }
+        return best;
+    }
+
     static void tower(B b, int height, double h) {
         int kind = (int) (h * 4) & 3;
         Block[] st = GLASS[(int) (h * 1000) % GLASS.length];
@@ -259,6 +289,12 @@ final class FutureCity {
             }
             if (f % 7 == 4 && in(kind, 4, 8, f, floors)) {
                 b.chest(4, y + 1, 8, Direction.EAST, "city_office", true);
+            }
+            if (f > 0 && f % 3 != 1) {
+                int[] room = room(kind, f, floors);                              // l'emprise change d'un étage à l'autre
+                if (room != null) {
+                    HomeInteriors.apartment(b, room[0], room[1], y + 1, room[2], room[3], f >= floors - 2);
+                }
             }
         }
         // cage d'échelle au centre
@@ -330,16 +366,19 @@ final class FutureCity {
                 b.fill(14, y + 1, 2, 14, y + 1, 13, leaves);
             }
             b.set(x0 + 2, y + 3, 7, Blocks.SEA_LANTERN);
-            if (f > 0) {
-                Deco.bed(b, x0 + 1, y + 1, 5, Direction.SOUTH, Blocks.LIGHT_BLUE_BED);
-                b.chest(x0 + 1, y + 1, 4, Direction.SOUTH, "city_house", false);
-            }
         }
         b.fill(1, 20, 2, 14, 20, 13, Blocks.SMOOTH_QUARTZ);
         b.fill(3, 21, 4, 12, 21, 11, leaves);
         b.fill(7, 1, 12, 8, 3, 12, Blocks.AIR.defaultBlockState());
         b.fill(8, 1, 10, 8, 20, 10, Blocks.WHITE_CONCRETE);
         b.fill(8, 1, 9, 8, 20, 9, B.facing(Blocks.LADDER, Direction.NORTH));
+        for (int f = 1; f < 5; f++) {                                          // un logement par étage, après l'échelle
+            int y = f * 4, x0 = 2 + (f % 2) * 2, x1 = 13 - ((f + 1) % 2) * 2;
+            HomeInteriors.apartment(b, x0 + 1, x1 - 1, y + 1, 4, 11, f == 4);
+            if (b.get(x1 - 1, y + 1, 7).isAir()) {
+                b.chest(x1 - 1, y + 1, 7, Direction.WEST, "city_house", false);
+            }
+        }
         if (b.chance(0.3f)) {
             b.bot(6, 1, 7, Faction.CIVILIAN, BotRole.CIVILIAN, 8);
         }
@@ -366,6 +405,9 @@ final class FutureCity {
         Deco.kitchen(b, 3, 1, 3);
         Deco.bed(b, 4, 5, 3, Direction.SOUTH, Blocks.WHITE_BED);
         b.chest(6, 5, 3, Direction.SOUTH, "city_house", false);
+        HomeInteriors.living(b, 6, 1, 3, true);
+        HomeInteriors.bedroom(b, 4, 11, 5, 9, true);
+        HomeInteriors.kitchen(b, 12, 5, 3);
         b.fill(3, -1, 12, 12, -1, 14, Blocks.SMOOTH_QUARTZ);
         b.fill(4, -1, 13, 9, -1, 13, Blocks.WATER);
         CityGen.tree(b, 13, 13, 4);

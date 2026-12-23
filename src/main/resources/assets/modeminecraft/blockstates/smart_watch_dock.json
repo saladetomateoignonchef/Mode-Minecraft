@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "modeminecraft:block/smart_watch_dock",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "modeminecraft:block/smart_watch_dock",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "modeminecraft:block/smart_watch_dock",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "modeminecraft:block/smart_watch_dock",
+      "y": 270
+    }
+  }
+}

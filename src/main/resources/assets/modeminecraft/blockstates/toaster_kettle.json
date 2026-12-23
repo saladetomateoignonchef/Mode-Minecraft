@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "modeminecraft:block/toaster_kettle",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "modeminecraft:block/toaster_kettle",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "modeminecraft:block/toaster_kettle",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "modeminecraft:block/toaster_kettle",
+      "y": 270
+    }
+  }
+}

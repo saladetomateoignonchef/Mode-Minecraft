@@ -409,6 +409,9 @@ final class CityGen {
                 Deco.kitchen(b, 8, y + 1, 3);
                 Deco.bed(b, 3, y + 1, 11, Direction.EAST, b.chance(0.5f) ? Blocks.LIGHT_GRAY_BED : Blocks.GREEN_BED);
                 b.chest(9, y + 1, 11, Direction.NORTH, "city_house", false);
+                HomeInteriors.living(b, 5, y + 1, 3, false);
+                HomeInteriors.kitchen(b, 12, y + 1, 4);
+                HomeInteriors.bedroom(b, 3, 11, y + 1, 12, false);
                 b.fill(5, y, 1, 10, y, 1, B.slab(Blocks.SMOOTH_STONE_SLAB, true));     // balcon
                 b.fill(5, y + 1, 1, 10, y + 1, 1, balcony);
             }
@@ -573,6 +576,9 @@ final class CityGen {
         b.set(10, 5, 4, B.facing(ModBlocks.realism("wardrobe"), Direction.SOUTH));
         b.set(7, 5, 5, B.facing(ModBlocks.realism("nightstand"), Direction.NORTH));
         b.set(11, 1, 4, B.facing(ModBlocks.realism("floor_plant"), Direction.NORTH));
+        HomeInteriors.floor(b, "console_dock", 5, 1, 7, Direction.EAST);
+        HomeInteriors.floor(b, "gaming_pc_desk", 10, 5, 7, Direction.NORTH);
+        HomeInteriors.floor(b, "digital_alarm_clock", 6, 5, 5, Direction.SOUTH);
         b.fill(0, 0, 12, 15, 0, 12, Blocks.OAK_FENCE);
         b.set(2, 0, 14, Blocks.ROSE_BUSH);
         b.set(13, 0, 14, Blocks.LILAC);
