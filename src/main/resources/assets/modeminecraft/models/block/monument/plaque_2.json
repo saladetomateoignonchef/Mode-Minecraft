@@ -1,0 +1,70 @@
+{
+ "parent": "minecraft:block/block",
+ "render_type": "minecraft:cutout",
+ "textures": {
+  "p": "modeminecraft:block/monument/plaque_2",
+  "e": "modeminecraft:block/monument/dark",
+  "particle": "modeminecraft:block/monument/bronze"
+ },
+ "elements": [
+  {
+   "from": [
+    1,
+    4,
+    15
+   ],
+   "to": [
+    15,
+    11,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#p",
+     "uv": [
+      1,
+      4.5,
+      15,
+      11.5
+     ]
+    },
+    "up": {
+     "texture": "#e",
+     "uv": [
+      0,
+      0,
+      14,
+      1
+     ]
+    },
+    "down": {
+     "texture": "#e",
+     "uv": [
+      0,
+      0,
+      14,
+      1
+     ]
+    },
+    "east": {
+     "texture": "#e",
+     "uv": [
+      0,
+      0,
+      1,
+      7
+     ]
+    },
+    "west": {
+     "texture": "#e",
+     "uv": [
+      0,
+      0,
+      1,
+      7
+     ]
+    }
+   }
+  }
+ ]
+}

@@ -525,7 +525,14 @@ final class CityGenRegions {
             case "mirador" -> BaseCompounds.mirador(b, dx > 0 ? 3 : 4, dz > 0 ? 3 : 4, false,
                     Math.abs(dz) >= Math.abs(dx) ? (dz < 0 ? Direction.NORTH : Direction.SOUTH) : (dx < 0 ? Direction.WEST : Direction.EAST));
             case "ammo_depot" -> BaseCompounds.ammoDepot(b, false);
-            case "parade" -> BaseCompounds.paradeGround(b);
+            case "parade" -> {
+                BaseCompounds.paradeGround(b);
+                if (dx == 0) {                                              // mémoriaux devant le quartier général
+                    Monuments.pedestal(b, 5, 0, 7, Monuments.US_SOLDIER, Direction.EAST);
+                } else {
+                    Monuments.pedestal(b, 5, 0, 7, Monuments.AVIATOR, Direction.EAST);
+                }
+            }
             case "hangar" -> {
                 for (int x = 2; x <= 29; x++) {
                     for (int i = 0; i <= 90; i++) {                                          // voûte pleine (sans jour)
@@ -911,13 +918,14 @@ final class CityGenRegions {
             case "plaza" -> {
                 b.ground(0, 0, 31, 31, Blocks.SNOW_BLOCK.defaultBlockState(), Blocks.STONE.defaultBlockState(), 20);
                 b.fill(10, -1, 10, 21, -1, 21, Blocks.POLISHED_ANDESITE);
-                // statue soviétique
-                b.fill(13, 0, 13, 18, 1, 18, Blocks.POLISHED_GRANITE);
-                b.fill(15, 2, 15, 16, 6, 16, Blocks.STONE);
-                b.fill(14, 7, 15, 17, 11, 16, Blocks.STONE);
-                b.fill(15, 12, 15, 16, 13, 16, Blocks.STONE);
-                b.fill(18, 10, 15, 19, 14, 15, Blocks.STONE);                                          // bras levé
-                b.set(15, 14, 15, Blocks.RED_WOOL);
+                // le soldat libérateur, sa flamme éternelle, deux lions et l'obélisque
+                b.fill(12, 0, 12, 19, 0, 19, Blocks.POLISHED_GRANITE);
+                Monuments.pedestal(b, 15, 1, 15, Monuments.USSR_SOLDIER, Direction.SOUTH);
+                b.set(15, -1, 21, Blocks.POLISHED_BLACKSTONE);
+                b.set(15, 0, 21, Blocks.CAMPFIRE);
+                Monuments.small(b, 11, 0, 21, Monuments.LION, Direction.SOUTH);
+                Monuments.small(b, 20, 0, 21, Monuments.LION, Direction.SOUTH);
+                Monuments.obelisk(b, 26, 0, 5);
                 for (int i = 10; i <= 21; i += 11) {
                     b.fill(i, 0, 10, i, 6, 10, Blocks.IRON_BARS);
                     b.set(i, 6, 11, Blocks.RED_BANNER);

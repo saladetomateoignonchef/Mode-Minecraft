@@ -85,7 +85,12 @@ final class UrbanLots {
         b.fill(7, -1, 0, 8, -1, 15, Blocks.GRAVEL);                                            // allées en croix
         b.fill(0, -1, 7, 15, -1, 8, Blocks.GRAVEL);
         b.fill(6, -1, 6, 9, -1, 9, Blocks.STONE_BRICKS);
-        b.set(7, 0, 7, ModBlocks.realism(h < 0.5 ? "statue" : "bird_bath").defaultBlockState());
+        if (h < 0.5) {
+            int[] subjects = {Monuments.DEER, Monuments.EAGLE, Monuments.LION, Monuments.FOUNTAIN};
+            Monuments.small(b, 7, 0, 7, subjects[(int) (h * 4000) % subjects.length], Direction.SOUTH);
+        } else {
+            b.set(7, 0, 7, ModBlocks.realism("bird_bath").defaultBlockState());
+        }
         b.set(3, 0, 3, B.facing(ModBlocks.realism("swing"), Direction.SOUTH));
         b.set(5, 0, 3, B.facing(ModBlocks.realism("swing"), Direction.SOUTH));
         b.set(12, 0, 3, B.facing(ModBlocks.realism("slide"), Direction.WEST));

@@ -3376,5 +3376,16 @@
   "block.modeminecraft.headstone": "Stèle érodée",
   "block.modeminecraft.rocking_chair": "Rocking-chair",
   "block.modeminecraft.hitching_post": "Barre d'attache",
-  "block.modeminecraft.bell_rope": "Corde de cloche"
+  "block.modeminecraft.bell_rope": "Corde de cloche",
+  "block.modeminecraft.monument": "Statue monumentale",
+  "block.modeminecraft.monument_plaque": "Plaque commémorative",
+  "block.modeminecraft.floor_spotlight": "Projecteur au sol",
+  "message.modeminecraft.plaque.0": "L'EXPLORATEUR 1832 - 1901",
+  "message.modeminecraft.plaque.1": "AUX FONDATEURS DE LA VILLE",
+  "message.modeminecraft.plaque.2": "IN MEMORY OF OUR HEROES",
+  "message.modeminecraft.plaque.3": "ВЕЧНАЯ СЛАВА",
+  "message.modeminecraft.plaque.4": "PAIX PEACE · МИР",
+  "message.modeminecraft.plaque.5": "AUX AVIATEURS DISPARUS",
+  "message.modeminecraft.plaque.6": "JARDIN PUBLIC",
+  "message.modeminecraft.plaque.7": "LA SOURCE 1887"
 }
