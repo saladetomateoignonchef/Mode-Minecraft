@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "modeminecraft:block/western/bell_rope"
+  },
+  "facing=east": {
+   "model": "modeminecraft:block/western/bell_rope",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "modeminecraft:block/western/bell_rope",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "modeminecraft:block/western/bell_rope",
+   "y": 270
+  }
+ }
+}

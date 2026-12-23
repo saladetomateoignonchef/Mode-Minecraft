@@ -3369,5 +3369,12 @@
   "message.modeminecraft.deco.weather_clear": "Temps : dégagé",
   "message.modeminecraft.deco.weather_rain": "Temps : pluie",
   "message.modeminecraft.deco.weather_storm": "Temps : orage",
-  "message.modeminecraft.deco.score": "Score : %s"
+  "message.modeminecraft.deco.score": "Score : %s",
+  "block.modeminecraft.western_sign": "Enseigne western",
+  "block.modeminecraft.sheriff_star": "Étoile de shérif",
+  "block.modeminecraft.grave_cross": "Croix de bois",
+  "block.modeminecraft.headstone": "Stèle érodée",
+  "block.modeminecraft.rocking_chair": "Rocking-chair",
+  "block.modeminecraft.hitching_post": "Barre d'attache",
+  "block.modeminecraft.bell_rope": "Corde de cloche"
 }

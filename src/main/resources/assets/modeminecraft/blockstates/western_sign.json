@@ -1,0 +1,604 @@
+{
+ "variants": {
+  "facing=north,name=saloon,part=0": {
+   "model": "modeminecraft:block/western/sign_saloon_0"
+  },
+  "facing=east,name=saloon,part=0": {
+   "model": "modeminecraft:block/western/sign_saloon_0",
+   "y": 90
+  },
+  "facing=south,name=saloon,part=0": {
+   "model": "modeminecraft:block/western/sign_saloon_0",
+   "y": 180
+  },
+  "facing=west,name=saloon,part=0": {
+   "model": "modeminecraft:block/western/sign_saloon_0",
+   "y": 270
+  },
+  "facing=north,name=saloon,part=1": {
+   "model": "modeminecraft:block/western/sign_saloon_1"
+  },
+  "facing=east,name=saloon,part=1": {
+   "model": "modeminecraft:block/western/sign_saloon_1",
+   "y": 90
+  },
+  "facing=south,name=saloon,part=1": {
+   "model": "modeminecraft:block/western/sign_saloon_1",
+   "y": 180
+  },
+  "facing=west,name=saloon,part=1": {
+   "model": "modeminecraft:block/western/sign_saloon_1",
+   "y": 270
+  },
+  "facing=north,name=saloon,part=2": {
+   "model": "modeminecraft:block/western/sign_saloon_2"
+  },
+  "facing=east,name=saloon,part=2": {
+   "model": "modeminecraft:block/western/sign_saloon_2",
+   "y": 90
+  },
+  "facing=south,name=saloon,part=2": {
+   "model": "modeminecraft:block/western/sign_saloon_2",
+   "y": 180
+  },
+  "facing=west,name=saloon,part=2": {
+   "model": "modeminecraft:block/western/sign_saloon_2",
+   "y": 270
+  },
+  "facing=north,name=saloon,part=3": {
+   "model": "modeminecraft:block/western/sign_saloon_3"
+  },
+  "facing=east,name=saloon,part=3": {
+   "model": "modeminecraft:block/western/sign_saloon_3",
+   "y": 90
+  },
+  "facing=south,name=saloon,part=3": {
+   "model": "modeminecraft:block/western/sign_saloon_3",
+   "y": 180
+  },
+  "facing=west,name=saloon,part=3": {
+   "model": "modeminecraft:block/western/sign_saloon_3",
+   "y": 270
+  },
+  "facing=north,name=meats,part=0": {
+   "model": "modeminecraft:block/western/sign_meats_0"
+  },
+  "facing=east,name=meats,part=0": {
+   "model": "modeminecraft:block/western/sign_meats_0",
+   "y": 90
+  },
+  "facing=south,name=meats,part=0": {
+   "model": "modeminecraft:block/western/sign_meats_0",
+   "y": 180
+  },
+  "facing=west,name=meats,part=0": {
+   "model": "modeminecraft:block/western/sign_meats_0",
+   "y": 270
+  },
+  "facing=north,name=meats,part=1": {
+   "model": "modeminecraft:block/western/sign_meats_1"
+  },
+  "facing=east,name=meats,part=1": {
+   "model": "modeminecraft:block/western/sign_meats_1",
+   "y": 90
+  },
+  "facing=south,name=meats,part=1": {
+   "model": "modeminecraft:block/western/sign_meats_1",
+   "y": 180
+  },
+  "facing=west,name=meats,part=1": {
+   "model": "modeminecraft:block/western/sign_meats_1",
+   "y": 270
+  },
+  "facing=north,name=meats,part=2": {
+   "model": "modeminecraft:block/western/sign_meats_2"
+  },
+  "facing=east,name=meats,part=2": {
+   "model": "modeminecraft:block/western/sign_meats_2",
+   "y": 90
+  },
+  "facing=south,name=meats,part=2": {
+   "model": "modeminecraft:block/western/sign_meats_2",
+   "y": 180
+  },
+  "facing=west,name=meats,part=2": {
+   "model": "modeminecraft:block/western/sign_meats_2",
+   "y": 270
+  },
+  "facing=north,name=meats,part=3": {
+   "model": "modeminecraft:block/western/sign_meats_3"
+  },
+  "facing=east,name=meats,part=3": {
+   "model": "modeminecraft:block/western/sign_meats_3",
+   "y": 90
+  },
+  "facing=south,name=meats,part=3": {
+   "model": "modeminecraft:block/western/sign_meats_3",
+   "y": 180
+  },
+  "facing=west,name=meats,part=3": {
+   "model": "modeminecraft:block/western/sign_meats_3",
+   "y": 270
+  },
+  "facing=north,name=general_store,part=0": {
+   "model": "modeminecraft:block/western/sign_general_store_0"
+  },
+  "facing=east,name=general_store,part=0": {
+   "model": "modeminecraft:block/western/sign_general_store_0",
+   "y": 90
+  },
+  "facing=south,name=general_store,part=0": {
+   "model": "modeminecraft:block/western/sign_general_store_0",
+   "y": 180
+  },
+  "facing=west,name=general_store,part=0": {
+   "model": "modeminecraft:block/western/sign_general_store_0",
+   "y": 270
+  },
+  "facing=north,name=general_store,part=1": {
+   "model": "modeminecraft:block/western/sign_general_store_1"
+  },
+  "facing=east,name=general_store,part=1": {
+   "model": "modeminecraft:block/western/sign_general_store_1",
+   "y": 90
+  },
+  "facing=south,name=general_store,part=1": {
+   "model": "modeminecraft:block/western/sign_general_store_1",
+   "y": 180
+  },
+  "facing=west,name=general_store,part=1": {
+   "model": "modeminecraft:block/western/sign_general_store_1",
+   "y": 270
+  },
+  "facing=north,name=general_store,part=2": {
+   "model": "modeminecraft:block/western/sign_general_store_2"
+  },
+  "facing=east,name=general_store,part=2": {
+   "model": "modeminecraft:block/western/sign_general_store_2",
+   "y": 90
+  },
+  "facing=south,name=general_store,part=2": {
+   "model": "modeminecraft:block/western/sign_general_store_2",
+   "y": 180
+  },
+  "facing=west,name=general_store,part=2": {
+   "model": "modeminecraft:block/western/sign_general_store_2",
+   "y": 270
+  },
+  "facing=north,name=general_store,part=3": {
+   "model": "modeminecraft:block/western/sign_general_store_3"
+  },
+  "facing=east,name=general_store,part=3": {
+   "model": "modeminecraft:block/western/sign_general_store_3",
+   "y": 90
+  },
+  "facing=south,name=general_store,part=3": {
+   "model": "modeminecraft:block/western/sign_general_store_3",
+   "y": 180
+  },
+  "facing=west,name=general_store,part=3": {
+   "model": "modeminecraft:block/western/sign_general_store_3",
+   "y": 270
+  },
+  "facing=north,name=sheriff,part=0": {
+   "model": "modeminecraft:block/western/sign_sheriff_0"
+  },
+  "facing=east,name=sheriff,part=0": {
+   "model": "modeminecraft:block/western/sign_sheriff_0",
+   "y": 90
+  },
+  "facing=south,name=sheriff,part=0": {
+   "model": "modeminecraft:block/western/sign_sheriff_0",
+   "y": 180
+  },
+  "facing=west,name=sheriff,part=0": {
+   "model": "modeminecraft:block/western/sign_sheriff_0",
+   "y": 270
+  },
+  "facing=north,name=sheriff,part=1": {
+   "model": "modeminecraft:block/western/sign_sheriff_1"
+  },
+  "facing=east,name=sheriff,part=1": {
+   "model": "modeminecraft:block/western/sign_sheriff_1",
+   "y": 90
+  },
+  "facing=south,name=sheriff,part=1": {
+   "model": "modeminecraft:block/western/sign_sheriff_1",
+   "y": 180
+  },
+  "facing=west,name=sheriff,part=1": {
+   "model": "modeminecraft:block/western/sign_sheriff_1",
+   "y": 270
+  },
+  "facing=north,name=sheriff,part=2": {
+   "model": "modeminecraft:block/western/sign_sheriff_2"
+  },
+  "facing=east,name=sheriff,part=2": {
+   "model": "modeminecraft:block/western/sign_sheriff_2",
+   "y": 90
+  },
+  "facing=south,name=sheriff,part=2": {
+   "model": "modeminecraft:block/western/sign_sheriff_2",
+   "y": 180
+  },
+  "facing=west,name=sheriff,part=2": {
+   "model": "modeminecraft:block/western/sign_sheriff_2",
+   "y": 270
+  },
+  "facing=north,name=sheriff,part=3": {
+   "model": "modeminecraft:block/western/sign_sheriff_3"
+  },
+  "facing=east,name=sheriff,part=3": {
+   "model": "modeminecraft:block/western/sign_sheriff_3",
+   "y": 90
+  },
+  "facing=south,name=sheriff,part=3": {
+   "model": "modeminecraft:block/western/sign_sheriff_3",
+   "y": 180
+  },
+  "facing=west,name=sheriff,part=3": {
+   "model": "modeminecraft:block/western/sign_sheriff_3",
+   "y": 270
+  },
+  "facing=north,name=bank,part=0": {
+   "model": "modeminecraft:block/western/sign_bank_0"
+  },
+  "facing=east,name=bank,part=0": {
+   "model": "modeminecraft:block/western/sign_bank_0",
+   "y": 90
+  },
+  "facing=south,name=bank,part=0": {
+   "model": "modeminecraft:block/western/sign_bank_0",
+   "y": 180
+  },
+  "facing=west,name=bank,part=0": {
+   "model": "modeminecraft:block/western/sign_bank_0",
+   "y": 270
+  },
+  "facing=north,name=bank,part=1": {
+   "model": "modeminecraft:block/western/sign_bank_1"
+  },
+  "facing=east,name=bank,part=1": {
+   "model": "modeminecraft:block/western/sign_bank_1",
+   "y": 90
+  },
+  "facing=south,name=bank,part=1": {
+   "model": "modeminecraft:block/western/sign_bank_1",
+   "y": 180
+  },
+  "facing=west,name=bank,part=1": {
+   "model": "modeminecraft:block/western/sign_bank_1",
+   "y": 270
+  },
+  "facing=north,name=bank,part=2": {
+   "model": "modeminecraft:block/western/sign_bank_2"
+  },
+  "facing=east,name=bank,part=2": {
+   "model": "modeminecraft:block/western/sign_bank_2",
+   "y": 90
+  },
+  "facing=south,name=bank,part=2": {
+   "model": "modeminecraft:block/western/sign_bank_2",
+   "y": 180
+  },
+  "facing=west,name=bank,part=2": {
+   "model": "modeminecraft:block/western/sign_bank_2",
+   "y": 270
+  },
+  "facing=north,name=bank,part=3": {
+   "model": "modeminecraft:block/western/sign_bank_3"
+  },
+  "facing=east,name=bank,part=3": {
+   "model": "modeminecraft:block/western/sign_bank_3",
+   "y": 90
+  },
+  "facing=south,name=bank,part=3": {
+   "model": "modeminecraft:block/western/sign_bank_3",
+   "y": 180
+  },
+  "facing=west,name=bank,part=3": {
+   "model": "modeminecraft:block/western/sign_bank_3",
+   "y": 270
+  },
+  "facing=north,name=hotel,part=0": {
+   "model": "modeminecraft:block/western/sign_hotel_0"
+  },
+  "facing=east,name=hotel,part=0": {
+   "model": "modeminecraft:block/western/sign_hotel_0",
+   "y": 90
+  },
+  "facing=south,name=hotel,part=0": {
+   "model": "modeminecraft:block/western/sign_hotel_0",
+   "y": 180
+  },
+  "facing=west,name=hotel,part=0": {
+   "model": "modeminecraft:block/western/sign_hotel_0",
+   "y": 270
+  },
+  "facing=north,name=hotel,part=1": {
+   "model": "modeminecraft:block/western/sign_hotel_1"
+  },
+  "facing=east,name=hotel,part=1": {
+   "model": "modeminecraft:block/western/sign_hotel_1",
+   "y": 90
+  },
+  "facing=south,name=hotel,part=1": {
+   "model": "modeminecraft:block/western/sign_hotel_1",
+   "y": 180
+  },
+  "facing=west,name=hotel,part=1": {
+   "model": "modeminecraft:block/western/sign_hotel_1",
+   "y": 270
+  },
+  "facing=north,name=hotel,part=2": {
+   "model": "modeminecraft:block/western/sign_hotel_2"
+  },
+  "facing=east,name=hotel,part=2": {
+   "model": "modeminecraft:block/western/sign_hotel_2",
+   "y": 90
+  },
+  "facing=south,name=hotel,part=2": {
+   "model": "modeminecraft:block/western/sign_hotel_2",
+   "y": 180
+  },
+  "facing=west,name=hotel,part=2": {
+   "model": "modeminecraft:block/western/sign_hotel_2",
+   "y": 270
+  },
+  "facing=north,name=hotel,part=3": {
+   "model": "modeminecraft:block/western/sign_hotel_3"
+  },
+  "facing=east,name=hotel,part=3": {
+   "model": "modeminecraft:block/western/sign_hotel_3",
+   "y": 90
+  },
+  "facing=south,name=hotel,part=3": {
+   "model": "modeminecraft:block/western/sign_hotel_3",
+   "y": 180
+  },
+  "facing=west,name=hotel,part=3": {
+   "model": "modeminecraft:block/western/sign_hotel_3",
+   "y": 270
+  },
+  "facing=north,name=blacksmith,part=0": {
+   "model": "modeminecraft:block/western/sign_blacksmith_0"
+  },
+  "facing=east,name=blacksmith,part=0": {
+   "model": "modeminecraft:block/western/sign_blacksmith_0",
+   "y": 90
+  },
+  "facing=south,name=blacksmith,part=0": {
+   "model": "modeminecraft:block/western/sign_blacksmith_0",
+   "y": 180
+  },
+  "facing=west,name=blacksmith,part=0": {
+   "model": "modeminecraft:block/western/sign_blacksmith_0",
+   "y": 270
+  },
+  "facing=north,name=blacksmith,part=1": {
+   "model": "modeminecraft:block/western/sign_blacksmith_1"
+  },
+  "facing=east,name=blacksmith,part=1": {
+   "model": "modeminecraft:block/western/sign_blacksmith_1",
+   "y": 90
+  },
+  "facing=south,name=blacksmith,part=1": {
+   "model": "modeminecraft:block/western/sign_blacksmith_1",
+   "y": 180
+  },
+  "facing=west,name=blacksmith,part=1": {
+   "model": "modeminecraft:block/western/sign_blacksmith_1",
+   "y": 270
+  },
+  "facing=north,name=blacksmith,part=2": {
+   "model": "modeminecraft:block/western/sign_blacksmith_2"
+  },
+  "facing=east,name=blacksmith,part=2": {
+   "model": "modeminecraft:block/western/sign_blacksmith_2",
+   "y": 90
+  },
+  "facing=south,name=blacksmith,part=2": {
+   "model": "modeminecraft:block/western/sign_blacksmith_2",
+   "y": 180
+  },
+  "facing=west,name=blacksmith,part=2": {
+   "model": "modeminecraft:block/western/sign_blacksmith_2",
+   "y": 270
+  },
+  "facing=north,name=blacksmith,part=3": {
+   "model": "modeminecraft:block/western/sign_blacksmith_3"
+  },
+  "facing=east,name=blacksmith,part=3": {
+   "model": "modeminecraft:block/western/sign_blacksmith_3",
+   "y": 90
+  },
+  "facing=south,name=blacksmith,part=3": {
+   "model": "modeminecraft:block/western/sign_blacksmith_3",
+   "y": 180
+  },
+  "facing=west,name=blacksmith,part=3": {
+   "model": "modeminecraft:block/western/sign_blacksmith_3",
+   "y": 270
+  },
+  "facing=north,name=stable,part=0": {
+   "model": "modeminecraft:block/western/sign_stable_0"
+  },
+  "facing=east,name=stable,part=0": {
+   "model": "modeminecraft:block/western/sign_stable_0",
+   "y": 90
+  },
+  "facing=south,name=stable,part=0": {
+   "model": "modeminecraft:block/western/sign_stable_0",
+   "y": 180
+  },
+  "facing=west,name=stable,part=0": {
+   "model": "modeminecraft:block/western/sign_stable_0",
+   "y": 270
+  },
+  "facing=north,name=stable,part=1": {
+   "model": "modeminecraft:block/western/sign_stable_1"
+  },
+  "facing=east,name=stable,part=1": {
+   "model": "modeminecraft:block/western/sign_stable_1",
+   "y": 90
+  },
+  "facing=south,name=stable,part=1": {
+   "model": "modeminecraft:block/western/sign_stable_1",
+   "y": 180
+  },
+  "facing=west,name=stable,part=1": {
+   "model": "modeminecraft:block/western/sign_stable_1",
+   "y": 270
+  },
+  "facing=north,name=stable,part=2": {
+   "model": "modeminecraft:block/western/sign_stable_2"
+  },
+  "facing=east,name=stable,part=2": {
+   "model": "modeminecraft:block/western/sign_stable_2",
+   "y": 90
+  },
+  "facing=south,name=stable,part=2": {
+   "model": "modeminecraft:block/western/sign_stable_2",
+   "y": 180
+  },
+  "facing=west,name=stable,part=2": {
+   "model": "modeminecraft:block/western/sign_stable_2",
+   "y": 270
+  },
+  "facing=north,name=stable,part=3": {
+   "model": "modeminecraft:block/western/sign_stable_3"
+  },
+  "facing=east,name=stable,part=3": {
+   "model": "modeminecraft:block/western/sign_stable_3",
+   "y": 90
+  },
+  "facing=south,name=stable,part=3": {
+   "model": "modeminecraft:block/western/sign_stable_3",
+   "y": 180
+  },
+  "facing=west,name=stable,part=3": {
+   "model": "modeminecraft:block/western/sign_stable_3",
+   "y": 270
+  },
+  "facing=north,name=boot_hill,part=0": {
+   "model": "modeminecraft:block/western/sign_boot_hill_0"
+  },
+  "facing=east,name=boot_hill,part=0": {
+   "model": "modeminecraft:block/western/sign_boot_hill_0",
+   "y": 90
+  },
+  "facing=south,name=boot_hill,part=0": {
+   "model": "modeminecraft:block/western/sign_boot_hill_0",
+   "y": 180
+  },
+  "facing=west,name=boot_hill,part=0": {
+   "model": "modeminecraft:block/western/sign_boot_hill_0",
+   "y": 270
+  },
+  "facing=north,name=boot_hill,part=1": {
+   "model": "modeminecraft:block/western/sign_boot_hill_1"
+  },
+  "facing=east,name=boot_hill,part=1": {
+   "model": "modeminecraft:block/western/sign_boot_hill_1",
+   "y": 90
+  },
+  "facing=south,name=boot_hill,part=1": {
+   "model": "modeminecraft:block/western/sign_boot_hill_1",
+   "y": 180
+  },
+  "facing=west,name=boot_hill,part=1": {
+   "model": "modeminecraft:block/western/sign_boot_hill_1",
+   "y": 270
+  },
+  "facing=north,name=boot_hill,part=2": {
+   "model": "modeminecraft:block/western/sign_boot_hill_2"
+  },
+  "facing=east,name=boot_hill,part=2": {
+   "model": "modeminecraft:block/western/sign_boot_hill_2",
+   "y": 90
+  },
+  "facing=south,name=boot_hill,part=2": {
+   "model": "modeminecraft:block/western/sign_boot_hill_2",
+   "y": 180
+  },
+  "facing=west,name=boot_hill,part=2": {
+   "model": "modeminecraft:block/western/sign_boot_hill_2",
+   "y": 270
+  },
+  "facing=north,name=boot_hill,part=3": {
+   "model": "modeminecraft:block/western/sign_boot_hill_3"
+  },
+  "facing=east,name=boot_hill,part=3": {
+   "model": "modeminecraft:block/western/sign_boot_hill_3",
+   "y": 90
+  },
+  "facing=south,name=boot_hill,part=3": {
+   "model": "modeminecraft:block/western/sign_boot_hill_3",
+   "y": 180
+  },
+  "facing=west,name=boot_hill,part=3": {
+   "model": "modeminecraft:block/western/sign_boot_hill_3",
+   "y": 270
+  },
+  "facing=north,name=cemetery,part=0": {
+   "model": "modeminecraft:block/western/sign_cemetery_0"
+  },
+  "facing=east,name=cemetery,part=0": {
+   "model": "modeminecraft:block/western/sign_cemetery_0",
+   "y": 90
+  },
+  "facing=south,name=cemetery,part=0": {
+   "model": "modeminecraft:block/western/sign_cemetery_0",
+   "y": 180
+  },
+  "facing=west,name=cemetery,part=0": {
+   "model": "modeminecraft:block/western/sign_cemetery_0",
+   "y": 270
+  },
+  "facing=north,name=cemetery,part=1": {
+   "model": "modeminecraft:block/western/sign_cemetery_1"
+  },
+  "facing=east,name=cemetery,part=1": {
+   "model": "modeminecraft:block/western/sign_cemetery_1",
+   "y": 90
+  },
+  "facing=south,name=cemetery,part=1": {
+   "model": "modeminecraft:block/western/sign_cemetery_1",
+   "y": 180
+  },
+  "facing=west,name=cemetery,part=1": {
+   "model": "modeminecraft:block/western/sign_cemetery_1",
+   "y": 270
+  },
+  "facing=north,name=cemetery,part=2": {
+   "model": "modeminecraft:block/western/sign_cemetery_2"
+  },
+  "facing=east,name=cemetery,part=2": {
+   "model": "modeminecraft:block/western/sign_cemetery_2",
+   "y": 90
+  },
+  "facing=south,name=cemetery,part=2": {
+   "model": "modeminecraft:block/western/sign_cemetery_2",
+   "y": 180
+  },
+  "facing=west,name=cemetery,part=2": {
+   "model": "modeminecraft:block/western/sign_cemetery_2",
+   "y": 270
+  },
+  "facing=north,name=cemetery,part=3": {
+   "model": "modeminecraft:block/western/sign_cemetery_3"
+  },
+  "facing=east,name=cemetery,part=3": {
+   "model": "modeminecraft:block/western/sign_cemetery_3",
+   "y": 90
+  },
+  "facing=south,name=cemetery,part=3": {
+   "model": "modeminecraft:block/western/sign_cemetery_3",
+   "y": 180
+  },
+  "facing=west,name=cemetery,part=3": {
+   "model": "modeminecraft:block/western/sign_cemetery_3",
+   "y": 270
+  }
+ }
+}

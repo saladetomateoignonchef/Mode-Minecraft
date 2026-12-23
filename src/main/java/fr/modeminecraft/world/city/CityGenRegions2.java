@@ -422,10 +422,7 @@ final class CityGenRegions2 {
                     b.bot(10, 0, 5, Faction.CIVILIAN, BotRole.CIVILIAN, 20);
                 }
             }
-            case "saloon" -> westernBuilding(b, dz, h, "saloon");
-            case "bank" -> westernBuilding(b, dz, h, "bank");
-            case "sheriff" -> westernBuilding(b, dz, h, "sheriff");
-            case "store", "hotel", "house_west" -> westernBuilding(b, dz, h, type);
+            case "saloon", "bank", "sheriff", "store", "hotel", "house_west" -> Western.building(b, dx, dz, h, type);
             case "railway", "station_west" -> {
                 // voie du train des villes du Mesa (rails est-ouest à z = 7), ballast et gare ferroviaire (mesa_train_station)
                 b.fill(0, -1, 6, 15, -1, 9, Blocks.GRAVEL);
@@ -495,105 +492,6 @@ final class CityGenRegions2 {
                     b.set(8, 0, 12, Blocks.DEAD_BUSH);
                 }
             }
-        }
-    }
-
-    /** Bâtiment western : fausse façade haute, porche, intérieur selon le type. */
-    private static void westernBuilding(B b, int dz, double h, String kind) {
-        boolean southFacing = dz < 0;               // la façade donne sur la rue principale (dz = 0)
-        int front = southFacing ? 15 : 0, back = southFacing ? 2 : 13;
-        int zf = southFacing ? 13 : 2;              // mur de façade
-        Block wall = kind.equals("bank") ? Blocks.BRICKS : (h < 0.5 ? Blocks.SPRUCE_PLANKS : Blocks.STRIPPED_SPRUCE_LOG);
-        int x0 = 2, x1 = 13, z0 = Math.min(zf, back), z1 = Math.max(zf, back);
-        int floors = kind.equals("saloon") || kind.equals("hotel") ? 2 : 1;
-        for (int f = 0; f < floors; f++) {
-            int y = f * 5;
-            b.fill(x0, y, z0, x1, y, z1, Blocks.SPRUCE_PLANKS);
-            b.walls(x0, y, z0, x1, y + 4, z1, wall.defaultBlockState());
-            b.set(7, y + 4, (z0 + z1) / 2, Blocks.LANTERN.defaultBlockState().setValue(BlockStateProperties.HANGING, true));
-        }
-        int roof = floors * 5;
-        b.fill(x0, roof, z0, x1, roof, z1, B.slab(Blocks.SPRUCE_SLAB, false));
-        b.fill(x0, roof, zf, x1, roof + 3, zf, wall.defaultBlockState());                    // fausse façade
-        b.fill(x0 + 1, roof + 1, zf, x1 - 1, roof + 2, zf, (kind.equals("saloon") ? Blocks.RED_TERRACOTTA : kind.equals("bank") ? Blocks.YELLOW_TERRACOTTA
-                : kind.equals("sheriff") ? Blocks.BLACK_TERRACOTTA : Blocks.WHITE_TERRACOTTA).defaultBlockState());
-        // porche
-        int pz = southFacing ? 14 : 1;
-        b.fill(x0, 0, pz, x1, 0, pz, B.slab(Blocks.SPRUCE_SLAB, true));
-        b.fill(x0, 1, pz, x0, 3, pz, Blocks.SPRUCE_FENCE);
-        b.fill(x1, 1, pz, x1, 3, pz, Blocks.SPRUCE_FENCE);
-        b.fill(x0, 4, pz, x1, 4, pz, B.slab(Blocks.SPRUCE_SLAB, false));
-        b.fill(4, 2, zf, 5, 3, zf, Blocks.GLASS_PANE.defaultBlockState());
-        b.fill(10, 2, zf, 11, 3, zf, Blocks.GLASS_PANE.defaultBlockState());
-        b.fill(7, 1, zf, 8, 2, zf, Blocks.AIR.defaultBlockState());
-        int in = southFacing ? -1 : 1;                                                     // vers l'intérieur
-        switch (kind) {
-            case "saloon" -> {
-                // portes battantes, bar, piano, tables de poker, marchand clandestin
-                b.set(7, 1, zf, B.facing(Blocks.SPRUCE_TRAPDOOR, southFacing ? Direction.SOUTH : Direction.NORTH).setValue(BlockStateProperties.OPEN, true));
-                b.set(8, 1, zf, B.facing(Blocks.SPRUCE_TRAPDOOR, southFacing ? Direction.SOUTH : Direction.NORTH).setValue(BlockStateProperties.OPEN, true));
-                b.fill(3, 1, back + in * -1, 12, 1, back + in * -1, B.slab(Blocks.DARK_OAK_SLAB, true));
-                b.set(3, 1, zf + in * 2, Blocks.NOTE_BLOCK);
-                b.set(3, 2, zf + in * 2, Blocks.DARK_OAK_SLAB);
-                b.set(4, 1, zf + in * 2, Blocks.NOTE_BLOCK);
-                b.set(4, 2, zf + in * 2, fr.modeminecraft.registry.ModBlocks.AMBIENT_SPEAKER.get().defaultBlockState()           // piano du saloon
-                        .setValue(fr.modeminecraft.block.city.AmbientSpeakerBlock.KIND, fr.modeminecraft.block.city.AmbientSpeakerBlock.Kind.SALOON));
-                for (int x = 6; x <= 10; x += 4) {
-                    b.set(x, 1, (z0 + z1) / 2, Blocks.SPRUCE_FENCE);
-                    b.set(x, 2, (z0 + z1) / 2, Blocks.GREEN_CARPET);
-                    b.set(x - 1, 1, (z0 + z1) / 2, B.stairs(Blocks.SPRUCE_STAIRS, Direction.EAST));
-                    b.set(x + 1, 1, (z0 + z1) / 2, B.stairs(Blocks.SPRUCE_STAIRS, Direction.WEST));
-                }
-                b.fill(12, 1, zf + in, 12, 5, zf + in, B.facing(Blocks.LADDER, Direction.WEST));
-                Deco.bed(b, 4, 6, (z0 + z1) / 2, Direction.SOUTH, Blocks.RED_BED);
-                b.bot(8, 1, back - in * -1 + in, Faction.TRADER, BotRole.TRADER, 3);
-                b.bot(9, 1, (z0 + z1) / 2, Faction.CIVILIAN, BotRole.CIVILIAN, 6);
-            }
-            case "bank" -> {
-                b.fill(3, 1, (z0 + z1) / 2, 12, 1, (z0 + z1) / 2, B.slab(Blocks.SMOOTH_STONE_SLAB, true));
-                b.fill(3, 3, (z0 + z1) / 2, 12, 3, (z0 + z1) / 2, Blocks.IRON_BARS);
-                b.fill(7, 1, (z0 + z1) / 2, 7, 3, (z0 + z1) / 2, Blocks.AIR.defaultBlockState());
-                Deco.door(b, 7, 1, (z0 + z1) / 2, southFacing ? Direction.SOUTH : Direction.NORTH, fr.modeminecraft.registry.ModBlocks.LOCKED_WOODEN_DOOR.get());
-                CityGen.cashRegister(b, 5, 2, (z0 + z1) / 2, southFacing ? Direction.SOUTH : Direction.NORTH);
-                CityGen.cashRegister(b, 10, 2, (z0 + z1) / 2, southFacing ? Direction.SOUTH : Direction.NORTH);
-                int vz = back + (southFacing ? 1 : -4);
-                b.walls(3, 1, Math.min(vz, vz + 3), 7, 4, Math.max(vz, vz + 3), Blocks.IRON_BLOCK.defaultBlockState());
-                CityGen.vaultDoor(b, 7, 1, vz + 1, Direction.EAST, 1);
-                b.chest(4, 1, vz + 1, Direction.EAST, "bank_vault", false);
-                b.chest(4, 1, vz + 2, Direction.EAST, "bank_vault", false);
-                b.set(5, 1, vz + 1, Blocks.GOLD_BLOCK);
-                b.bot(10, 1, back + in * -2, Faction.SHERIFF, BotRole.SOLDIER, 5);
-            }
-            case "sheriff" -> {
-                Deco.desk(b, 9, 1, (z0 + z1) / 2, southFacing ? Direction.NORTH : Direction.SOUTH);
-                b.walls(3, 1, back + (southFacing ? 1 : -4), 6, 3, back + (southFacing ? 4 : -1), Blocks.IRON_BARS.defaultBlockState());
-                b.fill(4, 1, back + (southFacing ? 2 : -3), 5, 3, back + (southFacing ? 3 : -2), Blocks.AIR.defaultBlockState());
-                Deco.armoryRack(b, 12, 2, (z0 + z1) / 2, Direction.WEST);
-                b.set(2, 2, (z0 + z1) / 2 + 1, Blocks.WHITE_BANNER);                         // affiche WANTED
-                b.chest(12, 1, back + in * -1, Direction.WEST, "city_armory", false);
-                b.bot(9, 1, (z0 + z1) / 2 + in, Faction.SHERIFF, BotRole.OFFICER, 10);
-                b.bot(5, 1, (z0 + z1) / 2, Faction.SHERIFF, BotRole.CONTRACTOR, 2);
-            }
-            case "store" -> {
-                for (int x = 3; x <= 12; x++) {
-                    b.chest(x, 1, back + in * -1, Direction.NORTH, "city_shop", true);
-                }
-                b.fill(4, 1, (z0 + z1) / 2, 11, 1, (z0 + z1) / 2, B.slab(Blocks.SPRUCE_SLAB, true));
-                b.bot(7, 1, back + in * -2, Faction.CIVILIAN, BotRole.CIVILIAN, 4);
-            }
-            default -> {
-                Deco.bed(b, 4, 1, back + in * -2, Direction.EAST, Blocks.BROWN_BED);
-                b.chest(11, 1, back + in * -1, Direction.NORTH, "city_house", false);
-                b.set(10, 1, (z0 + z1) / 2, B.lit(Blocks.FURNACE));
-                if (kind.equals("hotel")) {
-                    b.fill(12, 1, zf + in, 12, 5, zf + in, B.facing(Blocks.LADDER, Direction.WEST));
-                    Deco.bed(b, 4, 6, (z0 + z1) / 2, Direction.EAST, Blocks.WHITE_BED);
-                    Deco.bed(b, 9, 6, (z0 + z1) / 2, Direction.EAST, Blocks.WHITE_BED);
-                }
-            }
-        }
-        if (front == 15 || front == 0) {
-            b.set(x0 - 1, 0, pz, Blocks.SPRUCE_FENCE);
         }
     }
 
