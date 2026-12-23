@@ -310,12 +310,21 @@ public final class B {
     }
 
     /** Véhicule garé (posé seulement par le chunk qui contient sa position). */
-    void vehicle(int x, int y, int z, fr.modeminecraft.entity.VehicleEntity.Type type, float yaw) {
+    fr.modeminecraft.entity.VehicleEntity vehicle(int x, int y, int z, fr.modeminecraft.entity.VehicleEntity.Type type, float yaw) {
+        return vehicle(x, y, z, type, yaw, v -> {
+        });
+    }
+
+    fr.modeminecraft.entity.VehicleEntity vehicle(int x, int y, int z, fr.modeminecraft.entity.VehicleEntity.Type type, float yaw,
+                                                  java.util.function.Consumer<fr.modeminecraft.entity.VehicleEntity> setup) {
         if (!inside(x, y, z)) {
-            return;
+            return null;
         }
         BlockPos p = pos(x, y, z);
-        level.addFreshEntity(fr.modeminecraft.entity.VehicleEntity.create(level.getLevel(), type, p.getX() + 0.5, p.getY(), p.getZ() + 0.5, yaw));
+        fr.modeminecraft.entity.VehicleEntity v = fr.modeminecraft.entity.VehicleEntity.create(level.getLevel(), type, p.getX() + 0.5, p.getY(), p.getZ() + 0.5, yaw);
+        setup.accept(v);                                   // avant l'ajout : la génération enregistre l'entité aussitôt
+        level.addFreshEntity(v);
+        return v;
     }
 
     /** Véhicule militaire garé (réservoir partiellement rempli, soutes à moitié pleines). */

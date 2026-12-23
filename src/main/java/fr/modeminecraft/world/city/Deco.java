@@ -114,11 +114,10 @@ final class Deco {
         b.set(x, y + 1, z, Blocks.POLISHED_DEEPSLATE_WALL);
     }
 
-    /** Borne de recharge électrique. */
-    static void chargingStation(B b, int x, int y, int z) {
-        b.set(x, y, z, Blocks.WHITE_CONCRETE);
-        b.set(x, y + 1, z, Blocks.LIME_STAINED_GLASS);
-        b.set(x, y + 2, z, Blocks.WHITE_CONCRETE);
+    /** Borne de recharge (standard ou rapide), écran tourné vers « facing ». */
+    static void charger(B b, int x, int y, int z, Direction facing, boolean fast) {
+        b.set(x, y, z, B.facing(fast ? fr.modeminecraft.registry.ModBlocks.EV_FAST_CHARGER.get()
+                : fr.modeminecraft.registry.ModBlocks.EV_CHARGER.get(), facing));
     }
 
     /** Panneau publicitaire. */

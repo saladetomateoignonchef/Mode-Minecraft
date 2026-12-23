@@ -148,7 +148,7 @@ final class CityGen {
                 case 3 -> Deco.kiosk(b, sx, 0, sz);
                 case 4 -> Deco.dumpster(b, sx, 0, sz);
                 case 5 -> Deco.vendingMachine(b, sx, 0, sz, ns ? Direction.EAST : Direction.SOUTH);
-                case 6 -> Deco.chargingStation(b, sx, 0, sz);
+                case 6 -> Deco.charger(b, sx, 0, sz, ns ? (sx < 8 ? Direction.EAST : Direction.WEST) : (sz < 8 ? Direction.SOUTH : Direction.NORTH), false);
                 case 7 -> Deco.billboard(b, sx, 0, sz, ns ? Direction.SOUTH : Direction.EAST);
                 default -> Deco.trashBin(b, sx, 0, sz);
             }

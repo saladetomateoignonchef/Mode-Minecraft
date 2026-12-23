@@ -90,7 +90,11 @@ public final class FireSpray {
                 return;
             }
             if (k % 2 == 0) {
-                for (Entity e : level.getEntities(shooter, new AABB(p, p).inflate(1.2), e -> e.isOnFire() || mode == Mode.MONITOR && e instanceof LivingEntity)) {
+                for (Entity e : level.getEntities(shooter, new AABB(p, p).inflate(1.2), e -> e.isOnFire() || mode == Mode.MONITOR && e instanceof LivingEntity
+                        || e instanceof fr.modeminecraft.entity.ElectricCarEntity car && car.burning())) {
+                    if (e instanceof fr.modeminecraft.entity.ElectricCarEntity car && car.burning() && mode.foam()) {
+                        car.quench();
+                    }
                     if (e.isOnFire()) {
                         e.clearFire();
                         level.sendParticles(ParticleTypes.CLOUD, e.getX(), e.getY() + 1, e.getZ(), 6, 0.3, 0.4, 0.3, 0.02);

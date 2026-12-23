@@ -1345,6 +1345,14 @@ public final class ModItems {
             () -> new net.minecraft.world.item.BlockItem(ModBlocks.FIRE_ALARM.get(), new Item.Properties()));
     public static final DeferredItem<Item> ALARM_LAMP = ITEMS.register("alarm_lamp",
             () -> new net.minecraft.world.item.BlockItem(ModBlocks.ALARM_LAMP.get(), new Item.Properties()));
+    public static final DeferredItem<Item> EV_SEDAN = ITEMS.register("ev_sedan",
+            () -> new fr.modeminecraft.item.VehicleItem(fr.modeminecraft.entity.VehicleEntity.Type.EV_SEDAN, new Item.Properties()));
+    public static final DeferredItem<Item> EV_CITY = ITEMS.register("ev_city",
+            () -> new fr.modeminecraft.item.VehicleItem(fr.modeminecraft.entity.VehicleEntity.Type.EV_CITY, new Item.Properties()));
+    public static final DeferredItem<Item> EV_CHARGER = ITEMS.register("ev_charger",
+            () -> new net.minecraft.world.item.BlockItem(ModBlocks.EV_CHARGER.get(), new Item.Properties()));
+    public static final DeferredItem<Item> EV_FAST_CHARGER = ITEMS.register("ev_fast_charger",
+            () -> new net.minecraft.world.item.BlockItem(ModBlocks.EV_FAST_CHARGER.get(), new Item.Properties()));
     public static final DeferredItem<Item> AMBULANCE = ITEMS.register("ambulance",
             () -> new fr.modeminecraft.item.VehicleItem(fr.modeminecraft.entity.VehicleEntity.Type.AMBULANCE, new Item.Properties().rarity(Rarity.UNCOMMON)));
     /** Sac à dos tactique : 18 cases, porté dans la case « sac à dos » de l'inventaire. */

@@ -57,7 +57,8 @@ public final class VehicleSounds {
         private final float base;
 
         Engine(VehicleEntity v) {
-            super(ModSounds.VEHICLE_ENGINE.get(), SoundSource.NEUTRAL, RandomSource.create());
+            super(v instanceof fr.modeminecraft.entity.ElectricCarEntity ? ModSounds.EV_WHINE.get() : ModSounds.VEHICLE_ENGINE.get(),
+                    SoundSource.NEUTRAL, RandomSource.create());
             this.vehicle = v;
             this.looping = true;
             this.delay = 0;
@@ -71,6 +72,7 @@ public final class VehicleSounds {
                 case BUS -> 0.7f;
                 case AMBULANCE, VSAV -> 0.9f;
                 case FPT, EPA -> 0.66f;
+                case EV_SEDAN, EV_CITY -> 1f;
             };
             this.volume = 0.5f;
             this.pitch = base;
@@ -89,6 +91,15 @@ public final class VehicleSounds {
             y = vehicle.getY();
             z = vehicle.getZ();
             float speed = Mth.clamp(Math.abs(vehicle.speed()) / vehicle.type().maxSpeed, 0, 1);
+            if (vehicle instanceof fr.modeminecraft.entity.ElectricCarEntity) {
+                pitch = 0.6f + speed * 1.2f;                       // silencieuse à l'arrêt, sifflement avec la vitesse
+                volume = speed < 0.03f ? 0.01f : 0.12f + speed * 0.3f;
+                float v = Math.abs(vehicle.speed());
+                if (v > 0.02f && v < 0.35f && vehicle.tickCount % 24 == 0) {     // avertisseur piéton sous 25 km/h
+                    Minecraft.getInstance().level.playLocalSound(x, y, z, ModSounds.EV_AVAS.get(), SoundSource.NEUTRAL, 0.5f, 1f, false);
+                }
+                return;
+            }
             pitch = base * (0.8f + speed * 0.75f);
             volume = 0.45f + speed * 0.75f;
         }

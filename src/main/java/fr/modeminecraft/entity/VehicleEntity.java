@@ -52,7 +52,10 @@ public class VehicleEntity extends Entity {
         // sapeurs-pompiers (entité FireVehicleEntity)
         FPT("fire_engine", 0.58f, 0.018f, 2.6f, 170, 0.4f, 6, true, 2.6f, 3.0f),
         EPA("ladder_truck", 0.52f, 0.015f, 2.3f, 170, 0.4f, 5, true, 2.6f, 3.2f),
-        VSAV("vsav", 0.74f, 0.024f, 3.2f, 100, 0.5f, 4, true, 2.2f, 2.3f);
+        VSAV("vsav", 0.74f, 0.024f, 3.2f, 100, 0.5f, 4, true, 2.2f, 2.3f),
+        // voitures électriques (entité ElectricCarEntity) : couple immédiat, meilleure tenue de route
+        EV_SEDAN("ev_sedan", 0.90f, 0.070f, 4.2f, 60, 0.8f, 4, false, 2.0f, 1.45f),
+        EV_CITY("ev_city", 0.72f, 0.065f, 4.6f, 45, 0.9f, 4, false, 1.8f, 1.55f);
 
         public final String id;
         public final float maxSpeed, accel, turn, health, armor;
@@ -86,6 +89,8 @@ public class VehicleEntity extends Entity {
                 case FPT -> ModItems.FIRE_ENGINE.get();
                 case EPA -> ModItems.LADDER_TRUCK.get();
                 case VSAV -> ModItems.VSAV.get();
+                case EV_SEDAN -> ModItems.EV_SEDAN.get();
+                case EV_CITY -> ModItems.EV_CITY.get();
             };
         }
 
@@ -93,7 +98,7 @@ public class VehicleEntity extends Entity {
         public Vec3 seat(int i) {
             return switch (this) {
                 case QUAD -> i == 0 ? new Vec3(-0.05, 0.55, 0) : new Vec3(-0.6, 0.62, 0);
-                case POLICE_CAR, JEEP, SEDAN, TAXI -> new Vec3(i < 2 ? 0.25 : -0.65, 0.35, i % 2 == 0 ? -0.42 : 0.42);
+                case POLICE_CAR, JEEP, SEDAN, TAXI, EV_SEDAN, EV_CITY -> new Vec3(i < 2 ? 0.25 : -0.65, 0.35, i % 2 == 0 ? -0.42 : 0.42);
                 case BUS -> i == 0 ? new Vec3(2.0, 0.9, -0.5) : new Vec3(1.0 - (i - 1) / 2 * 1.1, 0.9, (i - 1) % 2 == 0 ? -0.55 : 0.55);
                 case ARMORED_TRUCK -> new Vec3(i < 2 ? 1.6 : -0.8, 0.95, i % 2 == 0 ? -0.5 : 0.5);
                 case AMBULANCE, VSAV -> new Vec3(i < 2 ? 0.9 : -0.9, 0.55, i % 2 == 0 ? -0.45 : 0.45);
@@ -146,9 +151,11 @@ public class VehicleEntity extends Entity {
 
     /** Crée le bon genre d'entité pour ce type (les engins de pompiers ont leur propre classe). */
     public static VehicleEntity create(Level level, Type type, double x, double y, double z, float yaw) {
-        return type == Type.FPT || type == Type.EPA || type == Type.VSAV
-                ? new FireVehicleEntity(level, type, x, y, z, yaw)
-                : new VehicleEntity(level, type, x, y, z, yaw);
+        return switch (type) {
+            case FPT, EPA, VSAV -> new FireVehicleEntity(level, type, x, y, z, yaw);
+            case EV_SEDAN, EV_CITY -> new ElectricCarEntity(level, type, x, y, z, yaw);
+            default -> new VehicleEntity(level, type, x, y, z, yaw);
+        };
     }
 
     protected net.minecraft.sounds.SoundEvent sirenSound() {
@@ -157,6 +164,26 @@ public class VehicleEntity extends Entity {
 
     /** Éclats rouges et bleus de la rampe (les pompiers ont les leurs). */
     protected boolean sirenDust() {
+        return true;
+    }
+
+    /** Vitesse maximale du moment (mode éco d'une électrique presque vide). */
+    protected float topSpeed() {
+        return type().maxSpeed;
+    }
+
+    /** Part de la vitesse conservée à chaque tick pied levé (freinage régénératif des électriques). */
+    protected float coast() {
+        return 0.94f;
+    }
+
+    /** Batterie à plat : le moteur ne répond plus. */
+    protected boolean powered() {
+        return true;
+    }
+
+    /** Fumée d'échappement. */
+    protected boolean exhaust() {
         return true;
     }
 
@@ -257,7 +284,7 @@ public class VehicleEntity extends Entity {
             level().addParticle(new net.minecraft.core.particles.DustParticleOptions(red ? new org.joml.Vector3f(1, 0.1f, 0.1f) : new org.joml.Vector3f(0.15f, 0.3f, 1), 1.2f),
                     getX() - Math.sin(rad) * 0.1 + Math.cos(rad) * side, getY() + 1.55, getZ() + Math.cos(rad) * 0.1 + Math.sin(rad) * side, 0, 0, 0);
         }
-        if (Math.abs(speed()) > 0.05 && tickCount % 10 == 0 && level().isClientSide) {
+        if (exhaust() && Math.abs(speed()) > 0.05 && tickCount % 10 == 0 && level().isClientSide) {
             level().addParticle(ParticleTypes.SMOKE, getX() - Math.cos(Math.toRadians(getYRot() + 90)) * type().width, getY() + 0.3,
                     getZ() - Math.sin(Math.toRadians(getYRot() + 90)) * type().width, 0, 0.02, 0);
         }
@@ -282,12 +309,15 @@ public class VehicleEntity extends Entity {
             side = 0;
             speed = 0;
         }
+        if (!powered()) {
+            forward = 0;
+        }
         if (forward > 0) {
-            speed = Math.min(t.maxSpeed * (water ? 0.3f : 1f), speed + t.accel);
+            speed = Math.min(topSpeed() * (water ? 0.3f : 1f), speed + t.accel);
         } else if (forward < 0) {
             speed = speed > 0 ? Math.max(0, speed - t.accel * 3) : Math.max(-t.maxSpeed * 0.35f, speed - t.accel * 0.6f);
         } else {
-            speed *= onGround() ? 0.94f : 0.99f;
+            speed *= onGround() ? coast() : 0.99f;
             if (Math.abs(speed) < 0.003f) {
                 speed = 0;
             }

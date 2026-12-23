@@ -109,6 +109,22 @@ public final class ModBlocks {
                     .mapColor(net.minecraft.world.level.material.MapColor.COLOR_ORANGE).strength(1f, 2f).noOcclusion()
                     .lightLevel(s -> fr.modeminecraft.fire.AlarmLampBlock.lit(s) ? 14 : 0)
                     .sound(net.minecraft.world.level.block.SoundType.GLASS)));
+    public static final DeferredBlock<Block> EV_CHARGER = BLOCKS.register("ev_charger",
+            () -> new fr.modeminecraft.block.city.ChargerBlock(false, charger()));
+    public static final DeferredBlock<Block> EV_FAST_CHARGER = BLOCKS.register("ev_fast_charger",
+            () -> new fr.modeminecraft.block.city.ChargerBlock(true, charger()));
+
+    /** Place de recharge : éclair peint au sol. */
+    public static final DeferredBlock<Block> EV_MARKING = BLOCKS.register("ev_marking",
+            () -> new Block(net.minecraft.world.level.block.state.BlockBehaviour.Properties.of()
+                    .mapColor(net.minecraft.world.level.material.MapColor.COLOR_BLUE).strength(1.8f, 6f)));
+
+    private static net.minecraft.world.level.block.state.BlockBehaviour.Properties charger() {
+        return net.minecraft.world.level.block.state.BlockBehaviour.Properties.of().mapColor(net.minecraft.world.level.material.MapColor.SNOW)
+                .strength(2f, 4f).noOcclusion().lightLevel(s -> s.getValue(fr.modeminecraft.block.city.ChargerBlock.STATUS) > 0 ? 9 : 4)
+                .sound(net.minecraft.world.level.block.SoundType.METAL);
+    }
+
     public static final DeferredBlock<Block> FIRE_HYDRANT = BLOCKS.register("fire_hydrant",
             () -> new fr.modeminecraft.block.city.BreakableDecoBlock(fr.modeminecraft.block.city.BreakableDecoBlock.Kind.HYDRANT,
                     net.minecraft.world.level.block.state.BlockBehaviour.Properties.of().mapColor(net.minecraft.world.level.material.MapColor.COLOR_RED)
