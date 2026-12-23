@@ -47,6 +47,29 @@ def material(k):
     return MATERIAL.get(k, "paint" if k in PAINTS else "metal")
 
 
+# Échelle 1:1 : facteurs (longueur, hauteur, largeur) qui portent chaque modèle aux cotes réelles. Le dessin reste le
+# même ; la longueur est obtenue en agrandissant l'échelle de rendu, la hauteur et la largeur en comprimant le modèle.
+# Les pièces tournantes et les roues gardent des proportions uniformes.
+REAL = {
+    # navires (Ford 333 x 78 m, Kouznetsov 306 x 72 m, Kirov 252 m, Arleigh Burke 155 m, Ohio 170 m...)
+    "uss_gerald_r_ford": (2.5, 1.15, 2.3), "admiral_kuznetsov": (2.49, 1.1, 2.4),
+    "kirov_cruiser": (2.65, 1.5, 1.78), "admiral_gorshkov": (2.45, 1.6, 1.78), "slava_cruiser": (2.48, 1.6, 1.6),
+    "udaloy_destroyer": (2.5, 1.6, 1.7), "buyan_corvette": (2.31, 1.4, 1.6), "arleigh_burke": (2.5, 1.6, 1.9),
+    "ticonderoga_cruiser": (2.37, 1.6, 1.47), "zumwalt_destroyer": (2.5, 1.7, 2.05),
+    "ohio_submarine": (2.4, 1.45, 1.8), "virginia_submarine": (2.25, 1.45, 1.8),
+    # avions et hélicoptères trop petits
+    "b29_superfortress": (1.43, 1.43, 1.54), "tu95_bear": (1.4, 1.4, 1.43), "b2_spirit": (1.4, 1.4, 1.53),
+    "f117_nighthawk": (1.32, 1.32, 1.0), "regional_airliner": (1.35, 1.35, 1.0), "light_civil_plane": (1.28, 1.28, 1.375),
+    "uh_60_black_hawk": (1.19, 1.19, 1.0), "ah_64e_apache": (1.2, 1.1, 1.0), "mi_24": (1.22, 1.22, 1.0),
+    # trains (motrice ~18 m, TGV 22 m et voitures 18,7 m, caisses de 2,9 m de large)
+    "mesa_locomotive": (1.95, 1.0, 1.0), "mesa_wagon": (1.45, 1.0, 1.0), "mesa_tank": (1.5, 1.0, 1.0),
+    "mesa_container": (1.5, 1.0, 1.0), "mesa_armored": (1.5, 1.0, 1.0),
+    "tgv_power_car": (2.0, 0.9, 0.78), "tgv_coach": (1.87, 0.9, 0.78), "tgv_bar_coach": (1.87, 0.9, 0.78),
+    "monorail_car": (1.4, 1.0, 1.0), "monorail_head": (1.4, 1.0, 1.0),
+}
+UNIFORM_PARTS = ("rotor", "tail", "prop", "wheel", "radar")
+
+
 class V:
     """Un véhicule en construction : pièces (listes de pavés en pixels de modèle) + données de géométrie."""
 
@@ -69,14 +92,20 @@ class V:
         # origine du modèle (pixels) : recentrée sur la longueur réelle (canon compris), voir main()
         self.ox = OX.get(name, 8.0)
         self.xmin, self.xmax = 1e9, -1e9
+        self.real = REAL.get(name, (1.0, 1.0, 1.0))
+        self.grow = max(self.real[0], self.real[2])  # agrandissement de l'échelle de rendu
+        self.squash = (1.0, 1.0, 1.0)    # compression (x, y, z) de la pièce en cours de dessin
 
     def px(self, x, y, z):
         k = 16 / self.S
         self.xmin, self.xmax = min(self.xmin, x), max(self.xmax, x)
         self.zmax = max(self.zmax, abs(z))
-        return [round(self.ox + x * k, 3), round(y * k, 3), round(8 + z * k, 3)]
+        sx, sy, sz = self.squash
+        return [round(self.ox + x * k * sx, 3), round(y * k * sy, 3), round(8 + z * k * sz, 3)]
 
     def box(self, part, x0, x1, y0, y1, z0, z1, key, rot=None):
+        kx, ky, kz = self.real
+        self.squash = (1.0, 1.0, 1.0) if part in UNIFORM_PARTS else (kx / self.grow, ky / self.grow, kz / self.grow)
         a, b = self.px(min(x0, x1), min(y0, y1), min(z0, z1)), self.px(max(x0, x1), max(y0, y1), max(z0, z1))
         e = {"from": a, "to": b, "faces": {f: {"uv": [0, 0, 1, 1], "texture": "#p"} for f in vb.FACES}, "__key": key}
         if rot:
@@ -1290,20 +1319,24 @@ def main():
     for fn in VEHICLES:
         v = fn()
         # 2e passage : origine choisie pour centrer le véhicule dans les 48 pixels autorisés
-        OX[v.name] = round((8 - (v.xmin + v.xmax) / 2 * 16 / v.S) * 2) / 2
+        OX[v.name] = round((8 - (v.xmin + v.xmax) / 2 * 16 / v.S * v.real[0] / v.grow) * 2) / 2
         v = fn()
         geo.append(v)
         if only and v.name not in only:
             continue
         check(v)
         groups = dict(v.parts)
-        groups["wheel"] = wheel_model(v, v.wheel_r, v.wheel_w)
+        kx = v.grow
+        rail = v.name.startswith(("mesa_", "tgv_", "monorail_"))
+        groups["wheel"] = wheel_model(v, v.wheel_r / (kx if rail else 1), v.wheel_w / (kx if rail else 1))
         if v.props:
             groups["prop"] = prop_model(v, PROP_R.get(v.name, 1.85))
         if v.name in PLANES:
             for part in ("prop", "bay", "bay_open", "gear"):
                 groups.setdefault(part, [])                                          # pièce vide (avion à réaction, sans soute)
         d = 2 if v.S >= 4 else 3
+        if v.grow > 1.3:                                   # échelle 1:1 : plus de texels pour les grands bâtiments
+            d = max(d, min(10, round(v.S * v.grow / 9)))
         baked = vb.bake(groups, d=d, skip_chamfer=("glass", "light", "ir", "track", "rotor", "radar", "canvas", "canvas_us", "dark"))
         vb.paint(baked, painter).save(os.path.join(ASSETS, f"textures/item/vehicle/{v.name}.png"))
         tex = {"p": f"{MOD}:item/vehicle/{v.name}", "particle": f"{MOD}:item/vehicle/{v.name}"}
@@ -1330,13 +1363,21 @@ def main():
     # données de géométrie (Java)
     lines = []
     for v in geo:
-        wheels = ", ".join(f"{{{w[0]}f, {w[1]}f, {w[2]}f, {w[3]}f}}" for w in v.wheels)
-        seats = ", ".join(f"{{{s[0]}f, {s[1]}f, {s[2]}f}}" for s in v.seats)
-        muz = ", ".join(f"{{{m[0]}f, {m[1]}f, {m[2]}f, {m[3]}f}}" for m in v.muzzles)
-        props = ", ".join(f"{{{q[0]}f, {q[1]}f, {q[2]}f}}" for q in v.props)
-        lines.append(f'        put("{v.name}", new Geo({v.S}f, {v.ox}f, {java_vec(v.turret)}, {java_vec(v.gunp)}, {java_vec(v.rotor)}, '
-                     f'{java_vec(v.tail)}, {java_vec(v.radar)},\n                new float[][]{{{wheels}}},\n'
-                     f'                new float[][]{{{seats}}},\n                new float[][]{{{muz}}},\n                new float[][]{{{props}}}, {round(v.zmax, 2)}f));')
+        kx, ky, kz = v.real
+        rail = v.name.startswith(("mesa_", "tgv_", "monorail_"))
+        r = lambda a: round(a, 3)
+
+        def world(p):
+            return None if p is None else (r(p[0] * kx), r(p[1] * ky), r(p[2] * kz))
+
+        wk = 1 if rail else v.grow
+        wheels = ", ".join(f"{{{r(w[0] * kx)}f, {r(w[1] * wk)}f, {r(w[2] * kz)}f, {r(w[3] * wk)}f}}" for w in v.wheels)
+        seats = ", ".join(f"{{{r(q[0] * kx)}f, {r(q[1] * ky)}f, {r(q[2] * kz)}f}}" for q in v.seats)
+        muz = ", ".join(f"{{{r(m[0] * kx)}f, {r(m[1] * ky)}f, {r(m[2] * kz)}f, {m[3]}f}}" for m in v.muzzles)
+        props = ", ".join(f"{{{r(q[0] * kx)}f, {r(q[1] * ky)}f, {r(q[2] * kz)}f}}" for q in v.props)
+        lines.append(f'        put("{v.name}", new Geo({r(v.S * v.grow)}f, {v.ox}f, {java_vec(world(v.turret))}, {java_vec(world(v.gunp))}, '
+                     f'{java_vec(world(v.rotor))}, {java_vec(world(v.tail))}, {java_vec(world(v.radar))},\n                new float[][]{{{wheels}}},\n'
+                     f'                new float[][]{{{seats}}},\n                new float[][]{{{muz}}},\n                new float[][]{{{props}}}, {r(v.zmax * kz)}f));')
     os.makedirs(os.path.dirname(JAVA), exist_ok=True)
     with open(JAVA, "w", encoding="utf-8") as f:
         f.write("""package fr.modeminecraft.entity.military;

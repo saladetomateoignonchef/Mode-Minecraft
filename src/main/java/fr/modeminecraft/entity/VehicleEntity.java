@@ -76,6 +76,16 @@ public class VehicleEntity extends Entity {
             this.height = height;
         }
 
+        /** Allongement pour atteindre la longueur réelle (échelle 1:1) : bus 12 m, FPT 7,8 m, échelle aérienne 10,4 m. */
+        public float stretch() {
+            return switch (this) {
+                case BUS -> 2.1f;
+                case FPT -> 1.32f;
+                case EPA -> 1.75f;
+                default -> 1f;
+            };
+        }
+
         public Item item() {
             return switch (this) {
                 case QUAD -> ModItems.QUAD.get();
@@ -99,11 +109,11 @@ public class VehicleEntity extends Entity {
             return switch (this) {
                 case QUAD -> i == 0 ? new Vec3(-0.05, 0.55, 0) : new Vec3(-0.6, 0.62, 0);
                 case POLICE_CAR, JEEP, SEDAN, TAXI, EV_SEDAN, EV_CITY -> new Vec3(i < 2 ? 0.25 : -0.65, 0.35, i % 2 == 0 ? -0.42 : 0.42);
-                case BUS -> i == 0 ? new Vec3(2.0, 0.9, -0.5) : new Vec3(1.0 - (i - 1) / 2 * 1.1, 0.9, (i - 1) % 2 == 0 ? -0.55 : 0.55);
+                case BUS -> i == 0 ? new Vec3(4.2, 0.9, -0.5) : new Vec3(2.1 - (i - 1) / 2 * 2.0, 0.9, (i - 1) % 2 == 0 ? -0.55 : 0.55);
                 case ARMORED_TRUCK -> new Vec3(i < 2 ? 1.6 : -0.8, 0.95, i % 2 == 0 ? -0.5 : 0.5);
                 case AMBULANCE, VSAV -> new Vec3(i < 2 ? 0.9 : -0.9, 0.55, i % 2 == 0 ? -0.45 : 0.45);
-                case FPT -> new Vec3(i < 2 ? 2.1 : (i < 4 ? 1.0 : 0.0), 0.55, i % 2 == 0 ? -0.55 : 0.55);
-                case EPA -> new Vec3(2.1, 0.5, i % 3 == 0 ? -0.6 : (i % 3 == 1 ? 0 : 0.6));
+                case FPT -> new Vec3(i < 2 ? 2.77 : (i < 4 ? 1.32 : 0.0), 0.55, i % 2 == 0 ? -0.55 : 0.55);
+                case EPA -> new Vec3(3.68, 0.5, i % 3 == 0 ? -0.6 : (i % 3 == 1 ? 0 : 0.6));
             };
         }
     }

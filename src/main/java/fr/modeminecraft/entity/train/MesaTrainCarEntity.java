@@ -60,7 +60,8 @@ public class MesaTrainCarEntity extends Entity {
             TGV_BAR_MODEL = "tgv_bar_coach";
     /** TGV : 144 km/h (2 blocs par tick), accélération et freinage plus puissants. */
     public static final double TGV_V_MAX = 2.0, TGV_ACCEL = 0.016, TGV_DECEL = 0.03;
-    public static final float LOCO_HALF = 4.4f, WAGON_LEN = 11.4f;
+    /** Longueurs à l'échelle 1:1 : locomotive 18 m, wagon 15 m, motrice TGV 22 m, voiture TGV 18,7 m ; attelage de 0,8 m. */
+    public static final float LOCO_HALF = 8.95f, WAGON_LEN = 15.2f, TGV_POWER_HALF = 10.85f, TGV_COACH_LEN = 18.7f, COUPLING = 0.8f;
     public static final double V_MAX = 0.7, ACCEL = 0.008, DECEL = 0.012;
     public static final int STOP_TICKS = 500;                  // 25 secondes en gare
 
@@ -353,7 +354,7 @@ public class MesaTrainCarEntity extends Entity {
         if (now - carsAt >= 10) {
             carsAt = now;
             List<MesaTrainCarEntity> list = new ArrayList<>(level().getEntitiesOfClass(MesaTrainCarEntity.class,
-                    getBoundingBox().inflate(70, 20, 70), c -> c.trainId.equals(trainId)));
+                    getBoundingBox().inflate(120, 20, 120), c -> c.trainId.equals(trainId)));
             list.sort((a, b) -> Integer.compare(a.index, b.index));
             cars = list;
         }
@@ -450,13 +451,20 @@ public class MesaTrainCarEntity extends Entity {
             c.from = x;
             c.stop = stopX;
             c.caller = caller;
-            c.moveTo(x - offset(i), y + 0.0625, z, -90, 0);
+            c.moveTo(x - offset(kinds[i], i), y + 0.0625, z, -90, 0);
             level.addFreshEntity(c);
         }
     }
 
-    private static double offset(int index) {
-        return index == 0 ? LOCO_HALF : 9.8 + 5.2 + (index - 1) * WAGON_LEN;
+    /** Distance entre le nez de la rame et le centre de la voiture n° `index` (la tête est la voiture 0). */
+    private static double offset(int kind, int index) {
+        boolean tgv = kind >= TGV_FRONT;
+        double head = tgv ? TGV_POWER_HALF : LOCO_HALF, len = tgv ? TGV_COACH_LEN : WAGON_LEN;
+        if (index == 0) {
+            return head;
+        }
+        double own = kind == TGV_REAR ? TGV_POWER_HALF : len / 2;
+        return 2 * head + COUPLING + (index - 1) * (len + COUPLING) + own;
     }
 
     private void sidingTick(ServerLevel sl) {
@@ -490,7 +498,7 @@ public class MesaTrainCarEntity extends Entity {
             }
         }
         for (MesaTrainCarEntity c : cars) {
-            c.setPos(nose - offset(c.index), getY(), getZ());
+            c.setPos(nose - offset(c.kind(), c.index), getY(), getZ());
             c.setYRot(-90);
             c.nose = nose;
             c.entityData.set(SPEED, speed);
@@ -666,7 +674,7 @@ public class MesaTrainCarEntity extends Entity {
     /** Positionne la locomotive et les wagons le long de la ligne. */
     private void place(List<MesaTrainCarEntity> cars) {
         for (MesaTrainCarEntity c : cars) {
-            double off = c.index == 0 ? LOCO_HALF : 9.8 + 5.2 + (c.index - 1) * WAGON_LEN;
+            double off = offset(c.kind(), c.index);
             double sc = s - sigma * off;
             double[] p = line.at(sc);
             float yaw = line.yaw(sc) + (sigma < 0 ? 180 : 0);
@@ -690,7 +698,7 @@ public class MesaTrainCarEntity extends Entity {
 
     /** Le nez de la locomotive blesse (sans tuer d'un coup) ce qu'il percute. */
     private void hitAhead(ServerLevel sl) {
-        Vec3 nose = toWorld(LOCO_HALF + 1.2, 1.2, 0);
+        Vec3 nose = toWorld((isTgv() ? TGV_POWER_HALF : LOCO_HALF) + 1.2, 1.2, 0);
         for (LivingEntity e : sl.getEntitiesOfClass(LivingEntity.class, new net.minecraft.world.phys.AABB(nose, nose).inflate(1.4, 1.2, 1.4))) {
             if (e.getVehicle() instanceof MesaTrainCarEntity || e instanceof HumanBotEntity hb && hb.role().rail()) {
                 continue;

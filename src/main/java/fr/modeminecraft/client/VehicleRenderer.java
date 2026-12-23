@@ -57,7 +57,8 @@ public class VehicleRenderer extends EntityRenderer<VehicleEntity> {
         float bodyYaw = Mth.rotLerp(partial, v.yRotO, v.getYRot());
         pose.pushPose();
         pose.mulPose(Axis.YP.rotationDegrees(-90 - bodyYaw));
-        pose.scale(SCALE, SCALE, SCALE);
+        float k = t.stretch(), scale = SCALE * k;                          // longueur réelle (modèle comprimé puis agrandi)
+        pose.scale(scale, scale, scale);
         // carrosserie (légère suspension avec la vitesse)
         pose.pushPose();
         pose.translate(0, 0.5 + Math.abs(v.speed()) * 0.01 * Mth.sin((v.tickCount + partial) * 0.9f), 0);
@@ -71,7 +72,7 @@ public class VehicleRenderer extends EntityRenderer<VehicleEntity> {
         for (int i = 0; i < w.axles().length; i++) {
             for (float z : new float[]{w.zl(), w.zr()}) {
                 pose.pushPose();
-                pose.translate((w.axles()[i] - 8) / 16f, w.r() / 16f, (z - 8) / 16f);
+                pose.translate((w.axles()[i] - 8) / 16f, w.r() / 16f / k, (z - 8) / 16f / k);
                 if (i == 0) {
                     pose.mulPose(Axis.YP.rotationDegrees(v.steering() * 28));
                 }

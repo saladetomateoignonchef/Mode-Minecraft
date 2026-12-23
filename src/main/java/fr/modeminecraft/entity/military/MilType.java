@@ -509,21 +509,21 @@ public enum MilType {
 
     /** Hauteur du pont d'envol au-dessus de la quille (blocs). */
     public float deckHeight() {
-        return this == GERALD_FORD ? 18.5f : 17.5f;
+        return this == GERALD_FORD ? 21.3f : 19.25f;
     }
 
     /** Demi-longueur et demi-largeur du pont d'envol (centré sur le navire). */
     public float deckHalfLength() {
-        return this == GERALD_FORD ? 65f : 60f;
+        return this == GERALD_FORD ? 164f : 151f;
     }
 
     public float deckHalfWidth() {
-        return this == GERALD_FORD ? 17f : 15f;
+        return this == GERALD_FORD ? 39f : 36f;
     }
 
     /** Eau minimale sous la quille pour naviguer (blocs de profondeur). */
     public int minDepth() {
-        return carrier() ? 6 : 0;
+        return carrier() ? 8 : 0;
     }
 
     public boolean submarine() {
@@ -533,14 +533,15 @@ public enum MilType {
     /** Tirant d'eau (blocs sous la ligne de flottaison, en surface). */
     public float draft() {
         return switch (this) {
-            case GERALD_FORD, KUZNETSOV -> 6.5f;
-            case KIROV, ZUMWALT -> 3.0f;
-            case SLAVA, TICONDEROGA -> 2.7f;
-            case UDALOY, ARLEIGH_BURKE -> 2.5f;
-            case GORSHKOV -> 2.2f;
-            case BUYAN -> 1.4f;
-            case OHIO -> 6.4f;
-            case VIRGINIA -> 4.9f;
+            case GERALD_FORD, KUZNETSOV -> 7.5f;
+            case ZUMWALT -> 5.1f;
+            case KIROV -> 4.5f;
+            case SLAVA, TICONDEROGA -> 4.3f;
+            case UDALOY, ARLEIGH_BURKE -> 4.0f;
+            case GORSHKOV -> 3.5f;
+            case BUYAN -> 2.0f;
+            case OHIO -> 9.3f;
+            case VIRGINIA -> 7.1f;
             case INTERCEPTOR_BOAT -> 0.5f;
             default -> 0.35f;
         };
