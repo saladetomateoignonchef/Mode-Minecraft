@@ -153,6 +153,11 @@ public final class ModBlocks {
             () -> new fr.modeminecraft.scenario.MilitaryBunkBedBlock(steel()));
     public static final DeferredBlock<Block> RANK_SECURITY_DOOR = BLOCKS.register("rank_security_door",
             () -> new fr.modeminecraft.scenario.RankDoorBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_DOOR).strength(-1f, 1200f)));
+    public static final DeferredBlock<Block> KEYCARD_BLAST_DOOR = BLOCKS.register("keycard_blast_door",
+            () -> new fr.modeminecraft.scenario.KeycardDoorBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_DOOR)
+                    .strength(-1f, 3600000f).pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK)));
+    public static final DeferredBlock<Block> KEYCARD_TERMINAL = BLOCKS.register("keycard_terminal",
+            () -> new fr.modeminecraft.scenario.KeycardTerminalBlock(steel().strength(-1f, 3600000f)));
     public static final DeferredBlock<Block> PLANS_TERMINAL = BLOCKS.register("plans_terminal",
             () -> new fr.modeminecraft.scenario.PlansTerminalBlock(steel()));
     public static final DeferredBlock<Block> BARRACKS_LOCKER = BLOCKS.register("barracks_locker",

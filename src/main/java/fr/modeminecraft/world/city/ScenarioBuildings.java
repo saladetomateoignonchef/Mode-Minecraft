@@ -185,7 +185,13 @@ public final class ScenarioBuildings {
             case OFFICERS_CLUB -> club(b, side);
             case WAR_ROOM -> warRoom(b, side);
             case COMMAND_RESIDENCE -> residence(b, side);
-            case GENERAL_BUNKER -> generalBunker(b, side);
+            case GENERAL_BUNKER -> {
+                if (b.w > 16) {
+                    CommandBunker.generalSurface(b, side);             // carte : complexe 2 x 2 relié au commandement
+                } else {
+                    generalBunker(b, side);
+                }
+            }
             case OFFICERS_PARKING -> parking(b, side);
             case SHOOTING_RANGE -> range(b, side);
             case PRISON -> PrisonBuilder.prison(b, side);

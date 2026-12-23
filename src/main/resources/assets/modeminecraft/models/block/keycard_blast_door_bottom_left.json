@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/door_bottom_left",
+  "textures": {
+    "bottom": "modeminecraft:block/keycard_blast_door_bottom",
+    "top": "modeminecraft:block/keycard_blast_door_top"
+  }
+}

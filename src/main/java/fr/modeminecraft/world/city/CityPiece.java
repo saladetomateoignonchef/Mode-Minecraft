@@ -43,6 +43,14 @@ public class CityPiece extends StructurePiece {
         map = tag.getBoolean("Map");
     }
 
+    static final String UNDERGROUND = "m_underground";
+
+    /** Chunk (relatif à la ville) du coin du complexe de commandement : celui du bunker du Général. */
+    static int[] complexAnchor(String variant) {
+        return fr.modeminecraft.scenario.ScenarioSites.Site.GENERAL_BUNKER.anchor(
+                variant.equals("soviet") ? fr.modeminecraft.scenario.Side.SOVIET : fr.modeminecraft.scenario.Side.US, true);
+    }
+
     public String variant() {
         return variant;
     }
@@ -62,6 +70,13 @@ public class CityPiece extends StructurePiece {
     @Override
     public void postProcess(WorldGenLevel level, StructureManager structures, ChunkGenerator generator, RandomSource random,
                             BoundingBox chunkBox, ChunkPos chunkPos, BlockPos pivot) {
+        if (type.equals(UNDERGROUND)) {
+            int[] a = complexAnchor(variant);
+            B under = new B(level, chunkBox, getBoundingBox().minX() - (dx - a[0]) * 16, baseY, getBoundingBox().minZ() - (dz - a[1]) * 16,
+                    RandomSource.create(seed ^ type.hashCode()), generator.getSeaLevel());
+            CommandBunker.underground(under, variant.equals("soviet"));
+            return;
+        }
         CityLayout layout = new CityLayout(variant, rad, seed, map);
         CityLayout.Plot plot = layout.plot(dx, dz);
         if (plot == null) {

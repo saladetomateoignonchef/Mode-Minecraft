@@ -102,6 +102,9 @@ public final class FactionBosses {
             bot.spawnAtLocation(new ItemStack(ModItems.GOLDEN_MACHETE.get()));
         }
         bot.spawnAtLocation(new ItemStack(net.minecraft.world.item.Items.EMERALD, 24));
+        if (bot.faction() == Faction.GARRISON || bot.faction() == Faction.SOVIET) {
+            bot.spawnAtLocation(new ItemStack(ModItems.GENERAL_ACCESS_CARD.get()));   // le général porte sa carte Niveau 5
+        }
         // carte d'accès nominative : ouvre la chambre forte du bâtiment principal de sa ville
         var vault = switch (bot.faction()) {
             case SWAT, POLICE -> fr.modeminecraft.item.BossCardItem.VaultType.SWAT_HQ;

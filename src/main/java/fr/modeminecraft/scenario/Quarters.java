@@ -30,7 +30,7 @@ public final class Quarters {
             return;
         }
         ServerLevel level = p.serverLevel();
-        BlockPos bed = ScenarioSites.at(c, r.side, site, site.bed), locker = ScenarioSites.at(c, r.side, site, site.locker);
+        BlockPos bed = ScenarioSites.at(c, r.side, site, site.bed(c.map())), locker = ScenarioSites.at(c, r.side, site, site.locker(c.map()));
         level.getChunk(bed.getX() >> 4, bed.getZ() >> 4);
         p.setRespawnPosition(level.dimension(), bed, 0, false, false);
         BarracksLockerBlock.assign(level, locker, p);

@@ -58,14 +58,31 @@ public final class ScenarioSites {
             return name().toLowerCase();
         }
 
-        public int[] anchor(Side s) {
+        /** Sur la carte « Guerre froide », le bunker du Général (2 x 2) rejoint le complexe de commandement. */
+        private boolean complex(boolean map) {
+            return map && this == GENERAL_BUNKER;
+        }
+
+        public int[] anchor(Side s, boolean map) {
+            if (complex(map)) {
+                return s == Side.US ? new int[]{-3, -7} : new int[]{-7, 1};
+            }
             return s == Side.US ? new int[]{usX, usZ} : new int[]{sovX, sovZ};
         }
 
+        public int[] bed(boolean map) {
+            return complex(map) ? new int[]{21, -7, 6} : bed;
+        }
+
+        public int[] locker(boolean map) {
+            return complex(map) ? new int[]{26, -7, 4} : locker;
+        }
+
         /** Cette parcelle (dx, dz) appartient-elle au bâtiment dans la base de ce camp ? */
-        public boolean covers(Side s, int dx, int dz) {
-            int[] a = anchor(s);
-            return dx >= a[0] && dx < a[0] + w && dz >= a[1] && dz < a[1] + h;
+        public boolean covers(Side s, boolean map, int dx, int dz) {
+            int[] a = anchor(s, map);
+            int width = complex(map) ? 2 : w, depth = complex(map) ? 2 : h;
+            return dx >= a[0] && dx < a[0] + width && dz >= a[1] && dz < a[1] + depth;
         }
     }
 
@@ -79,9 +96,9 @@ public final class ScenarioSites {
     }
 
     /** Bâtiment du scénario sur cette parcelle de la base du camp, ou null. */
-    public static Site siteAt(Side s, int dx, int dz) {
+    public static Site siteAt(Side s, boolean map, int dx, int dz) {
         for (Site site : Site.values()) {
-            if (site.covers(s, dx, dz)) {
+            if (site.covers(s, map, dx, dz)) {
                 return site;
             }
         }
@@ -107,7 +124,7 @@ public final class ScenarioSites {
     }
 
     public static BlockPos at(CityPlanner.City c, Side side, Site site, int[] local) {
-        return at(c, site.anchor(side), local);
+        return at(c, site.anchor(side, c.map()), local);
     }
 
     public record Dorm(BlockPos spawn, BlockPos bed, BlockPos locker, float yaw) {}
