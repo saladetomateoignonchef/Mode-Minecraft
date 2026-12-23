@@ -162,7 +162,7 @@ final class UsDecor {
         put(b, "campfire_us", 6, 0, 10, Direction.EAST);
         put(b, "folding_cot", 7, 0, 12, Direction.NORTH);
         put(b, "camo_net", 6, 0, 3, Direction.EAST);
-        put(b, "field_tent_us", 5, 0, 13, Direction.NORTH);
+        put(b, "ammo_crate_stack", 5, 0, 13, Direction.NORTH);
         put(b, "site_generator", 5, 0, 2, Direction.SOUTH);
         put(b, "watchtower_post", 28, 0, 13, Direction.WEST);
         put(b, "field_antenna_mast", 28, 0, 2, Direction.WEST);

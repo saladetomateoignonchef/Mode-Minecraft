@@ -150,11 +150,11 @@ public final class CityLayout {
             new Weighted("soviet_brick", 24, 0.14), new Weighted("soviet_izba", 16, 0.12), new Weighted("soviet_culture", 20, 0.05),
             new Weighted("soviet_shop", 12, 0.09), new Weighted("soviet_school", 16, 0.06), new Weighted("soviet_yard", 12, 0.08)};
     private static final Weighted[] BASE_POOL = {
-            new Weighted("barracks", 14, 0.12), new Weighted("barracks_quonset", 12, 0.12), new Weighted("barracks_tents", 10, 0.09),
+            new Weighted("barracks", 14, 0.12), new Weighted("barracks_quonset", 12, 0.12), new Weighted("barracks_huts", 10, 0.09),
             new Weighted("barracks_containers", 12, 0.10), new Weighted("barracks_block", 16, 0.10), new Weighted("tanks", 14, 0.06),
             new Weighted("motorpool", 10, 0.09), new Weighted("training", 10, 0.08), new Weighted("helipad", 10, 0.05),
             new Weighted("ammo_igloos", 10, 0.07), new Weighted("sports", 10, 0.05), new Weighted("antenna_farm", 20, 0.04),
-            new Weighted("mess_tent", 10, 0.06)};
+            new Weighted("mess_hall", 10, 0.06)};
     private static final Weighted[][] POOLS = {DESERT_POOL, COMMERCE_POOL, RESIDENTIAL_POOL, INDUSTRIAL_POOL, SOVIET_POOL, BASE_POOL};
 
     /** Couleurs et matériaux dominants de la ville (les styles choisissent leur palette à partir de ce nombre). */

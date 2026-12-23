@@ -277,7 +277,7 @@ final class Landmarks {
             fill(60, 0, z + 3, 60, 1, z + 4, Blocks.AIR);
             b.turret(mx(54), 0, z + 3, MountedGunEntity.Kind.MG42, mirror ? -90 : 90, mirror ? Faction.SOVIET : Faction.GARRISON);
         }
-        Shapes.tent(b, mx(70) - (mirror ? 0 : 2), 0, 30, 10, Blocks.GREEN_WOOL);
+        Shapes.hut(b, mx(70) - (mirror ? 0 : 2), 0, 30, 5, 10, Blocks.LIGHT_GRAY_CONCRETE);
         b.pair(mx(66), 0, 45, mirror ? Faction.SOVIET : Faction.GARRISON, 14);
         b.chest(mx(72), 0, 48, Direction.NORTH, "camp_supplies", false);
     }
@@ -446,7 +446,7 @@ final class Landmarks {
             Deco.sandbags(b, x - 6, 0, z + 8, x + 6, z + 8);
         }
         b.milVehicle(40, 0, 36, soviet ? MilType.KAMAZ : MilType.M939, 0);
-        Shapes.tent(b, 3, 0, 32, 9, Blocks.GREEN_WOOL);
+        Shapes.hut(b, 3, 0, 32, 5, 9, soviet ? Blocks.GRAY_CONCRETE : Blocks.LIGHT_GRAY_CONCRETE);
         Shapes.crates(b, 9, 0, 42);
         b.chest(5, 0, 36, Direction.SOUTH, "camp_supplies", false);
         b.pair(23, 0, 20, f, 20);
