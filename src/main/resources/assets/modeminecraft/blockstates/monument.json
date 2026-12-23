@@ -1,0 +1,664 @@
+{
+ "variants": {
+  "facing=north,part=0,variant=0": {
+   "model": "modeminecraft:block/monument/explorer_0"
+  },
+  "facing=east,part=0,variant=0": {
+   "model": "modeminecraft:block/monument/explorer_0",
+   "y": 90
+  },
+  "facing=south,part=0,variant=0": {
+   "model": "modeminecraft:block/monument/explorer_0",
+   "y": 180
+  },
+  "facing=west,part=0,variant=0": {
+   "model": "modeminecraft:block/monument/explorer_0",
+   "y": 270
+  },
+  "facing=north,part=1,variant=0": {
+   "model": "modeminecraft:block/monument/explorer_1"
+  },
+  "facing=east,part=1,variant=0": {
+   "model": "modeminecraft:block/monument/explorer_1",
+   "y": 90
+  },
+  "facing=south,part=1,variant=0": {
+   "model": "modeminecraft:block/monument/explorer_1",
+   "y": 180
+  },
+  "facing=west,part=1,variant=0": {
+   "model": "modeminecraft:block/monument/explorer_1",
+   "y": 270
+  },
+  "facing=north,part=2,variant=0": {
+   "model": "modeminecraft:block/monument/explorer_2"
+  },
+  "facing=east,part=2,variant=0": {
+   "model": "modeminecraft:block/monument/explorer_2",
+   "y": 90
+  },
+  "facing=south,part=2,variant=0": {
+   "model": "modeminecraft:block/monument/explorer_2",
+   "y": 180
+  },
+  "facing=west,part=2,variant=0": {
+   "model": "modeminecraft:block/monument/explorer_2",
+   "y": 270
+  },
+  "facing=north,part=3,variant=0": {
+   "model": "modeminecraft:block/monument/explorer_3"
+  },
+  "facing=east,part=3,variant=0": {
+   "model": "modeminecraft:block/monument/explorer_3",
+   "y": 90
+  },
+  "facing=south,part=3,variant=0": {
+   "model": "modeminecraft:block/monument/explorer_3",
+   "y": 180
+  },
+  "facing=west,part=3,variant=0": {
+   "model": "modeminecraft:block/monument/explorer_3",
+   "y": 270
+  },
+  "facing=north,part=0,variant=1": {
+   "model": "modeminecraft:block/monument/founder_0"
+  },
+  "facing=east,part=0,variant=1": {
+   "model": "modeminecraft:block/monument/founder_0",
+   "y": 90
+  },
+  "facing=south,part=0,variant=1": {
+   "model": "modeminecraft:block/monument/founder_0",
+   "y": 180
+  },
+  "facing=west,part=0,variant=1": {
+   "model": "modeminecraft:block/monument/founder_0",
+   "y": 270
+  },
+  "facing=north,part=1,variant=1": {
+   "model": "modeminecraft:block/monument/founder_1"
+  },
+  "facing=east,part=1,variant=1": {
+   "model": "modeminecraft:block/monument/founder_1",
+   "y": 90
+  },
+  "facing=south,part=1,variant=1": {
+   "model": "modeminecraft:block/monument/founder_1",
+   "y": 180
+  },
+  "facing=west,part=1,variant=1": {
+   "model": "modeminecraft:block/monument/founder_1",
+   "y": 270
+  },
+  "facing=north,part=2,variant=1": {
+   "model": "modeminecraft:block/monument/founder_2"
+  },
+  "facing=east,part=2,variant=1": {
+   "model": "modeminecraft:block/monument/founder_2",
+   "y": 90
+  },
+  "facing=south,part=2,variant=1": {
+   "model": "modeminecraft:block/monument/founder_2",
+   "y": 180
+  },
+  "facing=west,part=2,variant=1": {
+   "model": "modeminecraft:block/monument/founder_2",
+   "y": 270
+  },
+  "facing=north,part=3,variant=1": {
+   "model": "modeminecraft:block/monument/founder_3"
+  },
+  "facing=east,part=3,variant=1": {
+   "model": "modeminecraft:block/monument/founder_3",
+   "y": 90
+  },
+  "facing=south,part=3,variant=1": {
+   "model": "modeminecraft:block/monument/founder_3",
+   "y": 180
+  },
+  "facing=west,part=3,variant=1": {
+   "model": "modeminecraft:block/monument/founder_3",
+   "y": 270
+  },
+  "facing=north,part=0,variant=2": {
+   "model": "modeminecraft:block/monument/us_soldier_0"
+  },
+  "facing=east,part=0,variant=2": {
+   "model": "modeminecraft:block/monument/us_soldier_0",
+   "y": 90
+  },
+  "facing=south,part=0,variant=2": {
+   "model": "modeminecraft:block/monument/us_soldier_0",
+   "y": 180
+  },
+  "facing=west,part=0,variant=2": {
+   "model": "modeminecraft:block/monument/us_soldier_0",
+   "y": 270
+  },
+  "facing=north,part=1,variant=2": {
+   "model": "modeminecraft:block/monument/us_soldier_1"
+  },
+  "facing=east,part=1,variant=2": {
+   "model": "modeminecraft:block/monument/us_soldier_1",
+   "y": 90
+  },
+  "facing=south,part=1,variant=2": {
+   "model": "modeminecraft:block/monument/us_soldier_1",
+   "y": 180
+  },
+  "facing=west,part=1,variant=2": {
+   "model": "modeminecraft:block/monument/us_soldier_1",
+   "y": 270
+  },
+  "facing=north,part=2,variant=2": {
+   "model": "modeminecraft:block/monument/us_soldier_2"
+  },
+  "facing=east,part=2,variant=2": {
+   "model": "modeminecraft:block/monument/us_soldier_2",
+   "y": 90
+  },
+  "facing=south,part=2,variant=2": {
+   "model": "modeminecraft:block/monument/us_soldier_2",
+   "y": 180
+  },
+  "facing=west,part=2,variant=2": {
+   "model": "modeminecraft:block/monument/us_soldier_2",
+   "y": 270
+  },
+  "facing=north,part=3,variant=2": {
+   "model": "modeminecraft:block/monument/us_soldier_3"
+  },
+  "facing=east,part=3,variant=2": {
+   "model": "modeminecraft:block/monument/us_soldier_3",
+   "y": 90
+  },
+  "facing=south,part=3,variant=2": {
+   "model": "modeminecraft:block/monument/us_soldier_3",
+   "y": 180
+  },
+  "facing=west,part=3,variant=2": {
+   "model": "modeminecraft:block/monument/us_soldier_3",
+   "y": 270
+  },
+  "facing=north,part=0,variant=3": {
+   "model": "modeminecraft:block/monument/ussr_soldier_0"
+  },
+  "facing=east,part=0,variant=3": {
+   "model": "modeminecraft:block/monument/ussr_soldier_0",
+   "y": 90
+  },
+  "facing=south,part=0,variant=3": {
+   "model": "modeminecraft:block/monument/ussr_soldier_0",
+   "y": 180
+  },
+  "facing=west,part=0,variant=3": {
+   "model": "modeminecraft:block/monument/ussr_soldier_0",
+   "y": 270
+  },
+  "facing=north,part=1,variant=3": {
+   "model": "modeminecraft:block/monument/ussr_soldier_1"
+  },
+  "facing=east,part=1,variant=3": {
+   "model": "modeminecraft:block/monument/ussr_soldier_1",
+   "y": 90
+  },
+  "facing=south,part=1,variant=3": {
+   "model": "modeminecraft:block/monument/ussr_soldier_1",
+   "y": 180
+  },
+  "facing=west,part=1,variant=3": {
+   "model": "modeminecraft:block/monument/ussr_soldier_1",
+   "y": 270
+  },
+  "facing=north,part=2,variant=3": {
+   "model": "modeminecraft:block/monument/ussr_soldier_2"
+  },
+  "facing=east,part=2,variant=3": {
+   "model": "modeminecraft:block/monument/ussr_soldier_2",
+   "y": 90
+  },
+  "facing=south,part=2,variant=3": {
+   "model": "modeminecraft:block/monument/ussr_soldier_2",
+   "y": 180
+  },
+  "facing=west,part=2,variant=3": {
+   "model": "modeminecraft:block/monument/ussr_soldier_2",
+   "y": 270
+  },
+  "facing=north,part=3,variant=3": {
+   "model": "modeminecraft:block/monument/ussr_soldier_3"
+  },
+  "facing=east,part=3,variant=3": {
+   "model": "modeminecraft:block/monument/ussr_soldier_3",
+   "y": 90
+  },
+  "facing=south,part=3,variant=3": {
+   "model": "modeminecraft:block/monument/ussr_soldier_3",
+   "y": 180
+  },
+  "facing=west,part=3,variant=3": {
+   "model": "modeminecraft:block/monument/ussr_soldier_3",
+   "y": 270
+  },
+  "facing=north,part=0,variant=4": {
+   "model": "modeminecraft:block/monument/dove_0"
+  },
+  "facing=east,part=0,variant=4": {
+   "model": "modeminecraft:block/monument/dove_0",
+   "y": 90
+  },
+  "facing=south,part=0,variant=4": {
+   "model": "modeminecraft:block/monument/dove_0",
+   "y": 180
+  },
+  "facing=west,part=0,variant=4": {
+   "model": "modeminecraft:block/monument/dove_0",
+   "y": 270
+  },
+  "facing=north,part=1,variant=4": {
+   "model": "modeminecraft:block/monument/dove_1"
+  },
+  "facing=east,part=1,variant=4": {
+   "model": "modeminecraft:block/monument/dove_1",
+   "y": 90
+  },
+  "facing=south,part=1,variant=4": {
+   "model": "modeminecraft:block/monument/dove_1",
+   "y": 180
+  },
+  "facing=west,part=1,variant=4": {
+   "model": "modeminecraft:block/monument/dove_1",
+   "y": 270
+  },
+  "facing=north,part=2,variant=4": {
+   "model": "modeminecraft:block/monument/dove_2"
+  },
+  "facing=east,part=2,variant=4": {
+   "model": "modeminecraft:block/monument/dove_2",
+   "y": 90
+  },
+  "facing=south,part=2,variant=4": {
+   "model": "modeminecraft:block/monument/dove_2",
+   "y": 180
+  },
+  "facing=west,part=2,variant=4": {
+   "model": "modeminecraft:block/monument/dove_2",
+   "y": 270
+  },
+  "facing=north,part=3,variant=4": {
+   "model": "modeminecraft:block/monument/dove_3"
+  },
+  "facing=east,part=3,variant=4": {
+   "model": "modeminecraft:block/monument/dove_3",
+   "y": 90
+  },
+  "facing=south,part=3,variant=4": {
+   "model": "modeminecraft:block/monument/dove_3",
+   "y": 180
+  },
+  "facing=west,part=3,variant=4": {
+   "model": "modeminecraft:block/monument/dove_3",
+   "y": 270
+  },
+  "facing=north,part=0,variant=5": {
+   "model": "modeminecraft:block/monument/lion_0"
+  },
+  "facing=east,part=0,variant=5": {
+   "model": "modeminecraft:block/monument/lion_0",
+   "y": 90
+  },
+  "facing=south,part=0,variant=5": {
+   "model": "modeminecraft:block/monument/lion_0",
+   "y": 180
+  },
+  "facing=west,part=0,variant=5": {
+   "model": "modeminecraft:block/monument/lion_0",
+   "y": 270
+  },
+  "facing=north,part=1,variant=5": {
+   "model": "modeminecraft:block/monument/lion_1"
+  },
+  "facing=east,part=1,variant=5": {
+   "model": "modeminecraft:block/monument/lion_1",
+   "y": 90
+  },
+  "facing=south,part=1,variant=5": {
+   "model": "modeminecraft:block/monument/lion_1",
+   "y": 180
+  },
+  "facing=west,part=1,variant=5": {
+   "model": "modeminecraft:block/monument/lion_1",
+   "y": 270
+  },
+  "facing=north,part=2,variant=5": {
+   "model": "modeminecraft:block/monument/lion_2"
+  },
+  "facing=east,part=2,variant=5": {
+   "model": "modeminecraft:block/monument/lion_2",
+   "y": 90
+  },
+  "facing=south,part=2,variant=5": {
+   "model": "modeminecraft:block/monument/lion_2",
+   "y": 180
+  },
+  "facing=west,part=2,variant=5": {
+   "model": "modeminecraft:block/monument/lion_2",
+   "y": 270
+  },
+  "facing=north,part=3,variant=5": {
+   "model": "modeminecraft:block/monument/lion_3"
+  },
+  "facing=east,part=3,variant=5": {
+   "model": "modeminecraft:block/monument/lion_3",
+   "y": 90
+  },
+  "facing=south,part=3,variant=5": {
+   "model": "modeminecraft:block/monument/lion_3",
+   "y": 180
+  },
+  "facing=west,part=3,variant=5": {
+   "model": "modeminecraft:block/monument/lion_3",
+   "y": 270
+  },
+  "facing=north,part=0,variant=6": {
+   "model": "modeminecraft:block/monument/deer_0"
+  },
+  "facing=east,part=0,variant=6": {
+   "model": "modeminecraft:block/monument/deer_0",
+   "y": 90
+  },
+  "facing=south,part=0,variant=6": {
+   "model": "modeminecraft:block/monument/deer_0",
+   "y": 180
+  },
+  "facing=west,part=0,variant=6": {
+   "model": "modeminecraft:block/monument/deer_0",
+   "y": 270
+  },
+  "facing=north,part=1,variant=6": {
+   "model": "modeminecraft:block/monument/deer_1"
+  },
+  "facing=east,part=1,variant=6": {
+   "model": "modeminecraft:block/monument/deer_1",
+   "y": 90
+  },
+  "facing=south,part=1,variant=6": {
+   "model": "modeminecraft:block/monument/deer_1",
+   "y": 180
+  },
+  "facing=west,part=1,variant=6": {
+   "model": "modeminecraft:block/monument/deer_1",
+   "y": 270
+  },
+  "facing=north,part=2,variant=6": {
+   "model": "modeminecraft:block/monument/deer_2"
+  },
+  "facing=east,part=2,variant=6": {
+   "model": "modeminecraft:block/monument/deer_2",
+   "y": 90
+  },
+  "facing=south,part=2,variant=6": {
+   "model": "modeminecraft:block/monument/deer_2",
+   "y": 180
+  },
+  "facing=west,part=2,variant=6": {
+   "model": "modeminecraft:block/monument/deer_2",
+   "y": 270
+  },
+  "facing=north,part=3,variant=6": {
+   "model": "modeminecraft:block/monument/deer_3"
+  },
+  "facing=east,part=3,variant=6": {
+   "model": "modeminecraft:block/monument/deer_3",
+   "y": 90
+  },
+  "facing=south,part=3,variant=6": {
+   "model": "modeminecraft:block/monument/deer_3",
+   "y": 180
+  },
+  "facing=west,part=3,variant=6": {
+   "model": "modeminecraft:block/monument/deer_3",
+   "y": 270
+  },
+  "facing=north,part=0,variant=7": {
+   "model": "modeminecraft:block/monument/eagle_0"
+  },
+  "facing=east,part=0,variant=7": {
+   "model": "modeminecraft:block/monument/eagle_0",
+   "y": 90
+  },
+  "facing=south,part=0,variant=7": {
+   "model": "modeminecraft:block/monument/eagle_0",
+   "y": 180
+  },
+  "facing=west,part=0,variant=7": {
+   "model": "modeminecraft:block/monument/eagle_0",
+   "y": 270
+  },
+  "facing=north,part=1,variant=7": {
+   "model": "modeminecraft:block/monument/eagle_1"
+  },
+  "facing=east,part=1,variant=7": {
+   "model": "modeminecraft:block/monument/eagle_1",
+   "y": 90
+  },
+  "facing=south,part=1,variant=7": {
+   "model": "modeminecraft:block/monument/eagle_1",
+   "y": 180
+  },
+  "facing=west,part=1,variant=7": {
+   "model": "modeminecraft:block/monument/eagle_1",
+   "y": 270
+  },
+  "facing=north,part=2,variant=7": {
+   "model": "modeminecraft:block/monument/eagle_2"
+  },
+  "facing=east,part=2,variant=7": {
+   "model": "modeminecraft:block/monument/eagle_2",
+   "y": 90
+  },
+  "facing=south,part=2,variant=7": {
+   "model": "modeminecraft:block/monument/eagle_2",
+   "y": 180
+  },
+  "facing=west,part=2,variant=7": {
+   "model": "modeminecraft:block/monument/eagle_2",
+   "y": 270
+  },
+  "facing=north,part=3,variant=7": {
+   "model": "modeminecraft:block/monument/eagle_3"
+  },
+  "facing=east,part=3,variant=7": {
+   "model": "modeminecraft:block/monument/eagle_3",
+   "y": 90
+  },
+  "facing=south,part=3,variant=7": {
+   "model": "modeminecraft:block/monument/eagle_3",
+   "y": 180
+  },
+  "facing=west,part=3,variant=7": {
+   "model": "modeminecraft:block/monument/eagle_3",
+   "y": 270
+  },
+  "facing=north,part=0,variant=8": {
+   "model": "modeminecraft:block/monument/armillary_0"
+  },
+  "facing=east,part=0,variant=8": {
+   "model": "modeminecraft:block/monument/armillary_0",
+   "y": 90
+  },
+  "facing=south,part=0,variant=8": {
+   "model": "modeminecraft:block/monument/armillary_0",
+   "y": 180
+  },
+  "facing=west,part=0,variant=8": {
+   "model": "modeminecraft:block/monument/armillary_0",
+   "y": 270
+  },
+  "facing=north,part=1,variant=8": {
+   "model": "modeminecraft:block/monument/armillary_1"
+  },
+  "facing=east,part=1,variant=8": {
+   "model": "modeminecraft:block/monument/armillary_1",
+   "y": 90
+  },
+  "facing=south,part=1,variant=8": {
+   "model": "modeminecraft:block/monument/armillary_1",
+   "y": 180
+  },
+  "facing=west,part=1,variant=8": {
+   "model": "modeminecraft:block/monument/armillary_1",
+   "y": 270
+  },
+  "facing=north,part=2,variant=8": {
+   "model": "modeminecraft:block/monument/armillary_2"
+  },
+  "facing=east,part=2,variant=8": {
+   "model": "modeminecraft:block/monument/armillary_2",
+   "y": 90
+  },
+  "facing=south,part=2,variant=8": {
+   "model": "modeminecraft:block/monument/armillary_2",
+   "y": 180
+  },
+  "facing=west,part=2,variant=8": {
+   "model": "modeminecraft:block/monument/armillary_2",
+   "y": 270
+  },
+  "facing=north,part=3,variant=8": {
+   "model": "modeminecraft:block/monument/armillary_3"
+  },
+  "facing=east,part=3,variant=8": {
+   "model": "modeminecraft:block/monument/armillary_3",
+   "y": 90
+  },
+  "facing=south,part=3,variant=8": {
+   "model": "modeminecraft:block/monument/armillary_3",
+   "y": 180
+  },
+  "facing=west,part=3,variant=8": {
+   "model": "modeminecraft:block/monument/armillary_3",
+   "y": 270
+  },
+  "facing=north,part=0,variant=9": {
+   "model": "modeminecraft:block/monument/fountain_0"
+  },
+  "facing=east,part=0,variant=9": {
+   "model": "modeminecraft:block/monument/fountain_0",
+   "y": 90
+  },
+  "facing=south,part=0,variant=9": {
+   "model": "modeminecraft:block/monument/fountain_0",
+   "y": 180
+  },
+  "facing=west,part=0,variant=9": {
+   "model": "modeminecraft:block/monument/fountain_0",
+   "y": 270
+  },
+  "facing=north,part=1,variant=9": {
+   "model": "modeminecraft:block/monument/fountain_1"
+  },
+  "facing=east,part=1,variant=9": {
+   "model": "modeminecraft:block/monument/fountain_1",
+   "y": 90
+  },
+  "facing=south,part=1,variant=9": {
+   "model": "modeminecraft:block/monument/fountain_1",
+   "y": 180
+  },
+  "facing=west,part=1,variant=9": {
+   "model": "modeminecraft:block/monument/fountain_1",
+   "y": 270
+  },
+  "facing=north,part=2,variant=9": {
+   "model": "modeminecraft:block/monument/fountain_2"
+  },
+  "facing=east,part=2,variant=9": {
+   "model": "modeminecraft:block/monument/fountain_2",
+   "y": 90
+  },
+  "facing=south,part=2,variant=9": {
+   "model": "modeminecraft:block/monument/fountain_2",
+   "y": 180
+  },
+  "facing=west,part=2,variant=9": {
+   "model": "modeminecraft:block/monument/fountain_2",
+   "y": 270
+  },
+  "facing=north,part=3,variant=9": {
+   "model": "modeminecraft:block/monument/fountain_3"
+  },
+  "facing=east,part=3,variant=9": {
+   "model": "modeminecraft:block/monument/fountain_3",
+   "y": 90
+  },
+  "facing=south,part=3,variant=9": {
+   "model": "modeminecraft:block/monument/fountain_3",
+   "y": 180
+  },
+  "facing=west,part=3,variant=9": {
+   "model": "modeminecraft:block/monument/fountain_3",
+   "y": 270
+  },
+  "facing=north,part=0,variant=10": {
+   "model": "modeminecraft:block/monument/aviator_0"
+  },
+  "facing=east,part=0,variant=10": {
+   "model": "modeminecraft:block/monument/aviator_0",
+   "y": 90
+  },
+  "facing=south,part=0,variant=10": {
+   "model": "modeminecraft:block/monument/aviator_0",
+   "y": 180
+  },
+  "facing=west,part=0,variant=10": {
+   "model": "modeminecraft:block/monument/aviator_0",
+   "y": 270
+  },
+  "facing=north,part=1,variant=10": {
+   "model": "modeminecraft:block/monument/aviator_1"
+  },
+  "facing=east,part=1,variant=10": {
+   "model": "modeminecraft:block/monument/aviator_1",
+   "y": 90
+  },
+  "facing=south,part=1,variant=10": {
+   "model": "modeminecraft:block/monument/aviator_1",
+   "y": 180
+  },
+  "facing=west,part=1,variant=10": {
+   "model": "modeminecraft:block/monument/aviator_1",
+   "y": 270
+  },
+  "facing=north,part=2,variant=10": {
+   "model": "modeminecraft:block/monument/aviator_2"
+  },
+  "facing=east,part=2,variant=10": {
+   "model": "modeminecraft:block/monument/aviator_2",
+   "y": 90
+  },
+  "facing=south,part=2,variant=10": {
+   "model": "modeminecraft:block/monument/aviator_2",
+   "y": 180
+  },
+  "facing=west,part=2,variant=10": {
+   "model": "modeminecraft:block/monument/aviator_2",
+   "y": 270
+  },
+  "facing=north,part=3,variant=10": {
+   "model": "modeminecraft:block/monument/aviator_3"
+  },
+  "facing=east,part=3,variant=10": {
+   "model": "modeminecraft:block/monument/aviator_3",
+   "y": 90
+  },
+  "facing=south,part=3,variant=10": {
+   "model": "modeminecraft:block/monument/aviator_3",
+   "y": 180
+  },
+  "facing=west,part=3,variant=10": {
+   "model": "modeminecraft:block/monument/aviator_3",
+   "y": 270
+  }
+ }
+}

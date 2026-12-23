@@ -329,6 +329,20 @@ public final class ModBlocks {
             () -> new fr.modeminecraft.block.police.FacingDecoBlock(timber(), Block.box(2, 0, 2, 14, 15, 14)));
     public static final DeferredBlock<Block> HITCHING_POST = BLOCKS.register("hitching_post",
             () -> new fr.modeminecraft.block.police.FacingDecoBlock(timber(), Block.box(0, 0, 7, 16, 14, 9)));
+    public static final DeferredBlock<Block> MONUMENT = BLOCKS.register("monument",
+            () -> new fr.modeminecraft.block.city.MonumentBlock(timber().mapColor(net.minecraft.world.level.material.MapColor.TERRACOTTA_BROWN)
+                    .strength(3f, 9f).sound(net.minecraft.world.level.block.SoundType.COPPER)));
+    public static final DeferredBlock<Block> MONUMENT_PLAQUE = BLOCKS.register("monument_plaque",
+            () -> new fr.modeminecraft.block.city.PlaqueBlock(timber().noCollission().sound(net.minecraft.world.level.block.SoundType.COPPER)));
+    public static final DeferredBlock<Block> FLOOR_SPOTLIGHT = BLOCKS.register("floor_spotlight",
+            () -> new Block(timber().noCollission().lightLevel(s -> 14).sound(net.minecraft.world.level.block.SoundType.METAL)) {
+                @Override
+                protected net.minecraft.world.phys.shapes.VoxelShape getShape(net.minecraft.world.level.block.state.BlockState state,
+                        net.minecraft.world.level.BlockGetter level, net.minecraft.core.BlockPos pos,
+                        net.minecraft.world.phys.shapes.CollisionContext ctx) {
+                    return Block.box(5, 0, 5, 11, 2, 11);
+                }
+            });
     public static final DeferredBlock<Block> BELL_ROPE = BLOCKS.register("bell_rope",
             () -> new fr.modeminecraft.block.police.FacingDecoBlock(timber().noCollission(), Block.box(6, 0, 6, 10, 16, 10)));
 

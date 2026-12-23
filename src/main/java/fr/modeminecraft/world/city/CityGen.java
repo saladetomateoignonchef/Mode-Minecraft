@@ -493,6 +493,13 @@ final class CityGen {
         Deco.bench(b, 11, 0, 8, Direction.WEST);
         Deco.lampPost(b, 7, 0, 3, Direction.SOUTH);
         Deco.lampPost(b, 8, 0, 12, Direction.NORTH);
+        double choice = h * 997 % 1;
+        if (choice < 0.55) {                                                                     // une statue à la place du bassin
+            int[] subjects = {Monuments.FOUNDER, Monuments.ARMILLARY, Monuments.DOVE, Monuments.EXPLORER, Monuments.AVIATOR};
+            b.fill(6, 0, 6, 9, 0, 9, Blocks.AIR);
+            b.fill(6, -1, 6, 9, -1, 9, Blocks.STONE_BRICKS);
+            Monuments.pedestal(b, 7, 0, 7, subjects[(int) (choice * 1000) % subjects.length], Direction.SOUTH);
+        }
         if (h < 0.5) {
             Deco.kiosk(b, 12, 0, 5);
         }
@@ -722,14 +729,14 @@ final class CityGen {
         b.fill(15, -1, 15, 16, 2, 16, Blocks.CHISELED_STONE_BRICKS);
         b.set(15, 3, 15, fr.modeminecraft.registry.ModBlocks.FOUNTAIN_SPOUT.get());                          // jet d'eau animé
         b.set(16, 3, 16, Blocks.WATER);
-        // statue
-        b.fill(4, 0, 4, 5, 0, 5, Blocks.POLISHED_ANDESITE);
-        b.fill(4, 1, 4, 5, 3, 5, Blocks.ANDESITE_WALL);
-        b.fill(4, 4, 4, 5, 5, 5, Blocks.POLISHED_ANDESITE);
         // arbres, bancs, lampadaires, fleurs
-        for (int[] t : new int[][]{{4, 24}, {9, 7}, {24, 5}, {26, 22}, {8, 27}, {22, 27}, {27, 11}, {5, 12}}) {
+        for (int[] t : new int[][]{{4, 24}, {9, 22}, {24, 5}, {28, 10}, {8, 28}, {22, 8}, {27, 13}, {3, 20}}) {
             tree(b, t[0], t[1], 5 + (t[0] + t[1]) % 3);
         }
+        Monuments.pedestal(b, 5, 0, 5, Monuments.EXPLORER, Direction.SOUTH);                       // statues secondaires
+        Monuments.pedestal(b, 26, 0, 26, Monuments.FOUNDER, Direction.NORTH);
+        Monuments.small(b, 12, 0, 12, Monuments.LION, Direction.NORTH);
+        Monuments.small(b, 19, 0, 12, Monuments.LION, Direction.NORTH);
         for (int i = 3; i <= 28; i += 8) {
             Deco.bench(b, 13, 0, i, Direction.EAST);
             Deco.lampPost(b, 18, 0, i + 2, Direction.WEST);
