@@ -39,6 +39,12 @@ public class MapBiomeSource extends BiomeSource {
 
     private volatile Holder<Biome>[] byIndex;
 
+    /** Le biome de ce nom s'il fait partie du monde (les mondes anciens n'ont pas les biomes ajoutés depuis). */
+    private Holder<Biome> find(String name, Holder<Biome> fallback) {
+        return biomes.stream().filter(b -> b.unwrapKey().map(k -> k.location().getPath().equals(name)).orElse(false))
+                .findFirst().orElse(fallback);
+    }
+
     /** Biomes dans l'ordre des numéros de la carte, retrouvés par leur nom (absent de la liste : le premier). */
     @SuppressWarnings("unchecked")
     private Holder<Biome>[] byIndex() {
@@ -47,9 +53,7 @@ public class MapBiomeSource extends BiomeSource {
             List<String> names = MapPlan.get().biomeNames;
             got = new Holder[names.size()];
             for (int i = 0; i < got.length; i++) {
-                String name = names.get(i);
-                got[i] = biomes.stream().filter(b -> b.unwrapKey().map(k -> k.location().getPath().equals(name)).orElse(false))
-                        .findFirst().orElse(biomes.get(0));
+                got[i] = find(names.get(i), find(names.get(i).equals("haunted_mangrove") ? "mangrove_swamp" : "plains", biomes.get(0)));
             }
             byIndex = got;
         }

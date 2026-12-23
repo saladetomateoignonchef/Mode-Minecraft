@@ -33,7 +33,8 @@
             "minecraft:sunflower_plains",
             "minecraft:meadow",
             "minecraft:birch_forest",
-            "minecraft:flower_forest"
+            "minecraft:flower_forest",
+            "modeminecraft:haunted_mangrove"
           ]
         }
       }

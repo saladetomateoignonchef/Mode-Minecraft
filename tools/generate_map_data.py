@@ -31,8 +31,13 @@ BIOMES = ["plains", "forest", "dark_forest", "taiga", "snowy_plains", "snowy_tai
           "windswept_hills", "badlands", "wooded_badlands", "desert", "jungle", "mangrove_swamp", "river", "frozen_river",
           "beach", "snowy_beach", "ocean", "deep_ocean", "frozen_ocean", "deep_frozen_ocean",
           # ajouter à la fin : les mondes déjà créés gardent leurs numéros
-          "sunflower_plains", "meadow", "birch_forest", "flower_forest"]
+          "sunflower_plains", "meadow", "birch_forest", "flower_forest", "haunted_mangrove"]
 B = {name: i for i, name in enumerate(BIOMES)}
+
+
+def biome_id(name):
+    """Identifiant complet : les biomes propres au mod sont dans son espace de noms."""
+    return ("modeminecraft:" if name == "haunted_mangrove" else "minecraft:") + name
 
 # villes : variante du plan de ville, demi-taille en chunks (la même que CityStructure.radius)
 CITIES = [("metropolis", 15, -1950, -250), ("base", 9, -1150, -950), ("frontier", 6, -1550, 700),
@@ -262,6 +267,9 @@ def build():
             footprint = (np.abs(XS - cx) < half) & (np.abs(ZS - cz) < half) & ~river
             biome[footprint] = B["plains"]
     sea = ~land & (top < SEA - 1)
+    # le quartier hanté du village sur pilotis (parcelles « m_ghost » au sud), avec sa marge de brume
+    gx, gz = (stilts_water[0] - 8) >> 4, (stilts_water[1] - 8) >> 4
+    haunted = (XS >= (gx - 1) * 16 - 24) & (XS < (gx + 6) * 16 + 24) & (ZS >= (gz + 2) * 16 - 12) & (ZS < (gz + 6) * 16 + 28)
     biome[sea] = B["ocean"]
     biome[sea & (top <= 45)] = B["deep_ocean"]
     biome[sea & north & (XS + noise(240, 420) > 1400)] = B["frozen_ocean"]
@@ -273,6 +281,7 @@ def build():
     for a, v in ((top, 30), (biome, B["deep_ocean"])):
         a[:2, :] = a[-2:, :] = v
         a[:, :2] = a[:, -2:] = v
+    biome[haunted] = B["haunted_mangrove"]
     return top, biome, plan
 
 
@@ -536,7 +545,7 @@ def main():
     preset = {"dimensions": {
         "minecraft:overworld": {"type": "minecraft:overworld", "generator": {
             "type": "modeminecraft:map", "settings": "modeminecraft:map",
-            "biome_source": {"type": "modeminecraft:map", "biomes": ["minecraft:" + b for b in BIOMES]}}},
+            "biome_source": {"type": "modeminecraft:map", "biomes": [biome_id(b) for b in BIOMES]}}},
         "minecraft:the_nether": {"type": "minecraft:the_nether", "generator": {
             "type": "minecraft:noise", "settings": "minecraft:nether",
             "biome_source": {"type": "minecraft:multi_noise", "preset": "minecraft:nether"}}},
@@ -547,7 +556,7 @@ def main():
     with open(os.path.join(path, "guerre_froide.json"), "w") as f:
         json.dump(preset, f, indent=2)
     with open(os.path.join(DATA, "tags", "worldgen", "biome", "map_land.json"), "w") as f:
-        json.dump({"values": ["minecraft:" + b for b in BIOMES]}, f, indent=2)
+        json.dump({"values": [biome_id(b) for b in BIOMES]}, f, indent=2)
 
     for c in plan["cities"]:
         print(c)
