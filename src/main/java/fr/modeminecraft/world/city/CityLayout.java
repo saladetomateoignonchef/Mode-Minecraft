@@ -56,8 +56,11 @@ public final class CityLayout {
     }
 
     /** Parcelle d'un bâtiment du scénario dans la base de ce camp, ou null. */
-    private static Plot scenario(fr.modeminecraft.scenario.Side side, int dx, int dz) {
+    private Plot scenario(fr.modeminecraft.scenario.Side side, int dx, int dz) {
         var site = fr.modeminecraft.scenario.ScenarioSites.siteAt(side, dx, dz);
+        if (map && site == fr.modeminecraft.scenario.ScenarioSites.Site.INFIRMARY) {
+            return null;                                   // sur la carte, l'infirmerie est devenue un hôpital (parcelle à part)
+        }
         if (site == null) {
             return null;
         }
@@ -269,6 +272,9 @@ public final class CityLayout {
     /** Parcelle d'une ville : plan de base, contour irrégulier et quartiers variés. */
     public Plot plot(int dx, int dz) {
         Plot p = rawPlot(dx, dz);
+        if (map && p != null && variant.equals("base") && p.type().equals("helipad")) {
+            p = Plot.of("training", 10, dx, dz);              // les hélicoptères ont leur héliport surélevé
+        }
         if (p == null || Math.abs(dx) > rad || Math.abs(dz) > rad) {
             return p;                                              // hors du plan (voisines interrogées par les bâtiments)
         }
@@ -277,6 +283,9 @@ public final class CityLayout {
         }
         if (filler(p)) {
             String type = kinds()[(dz + rad) * (2 * rad + 1) + (dx + rad)];
+            if (map && variant.equals("base") && "helipad".equals(type)) {
+                type = "training";
+            }
             if (type != null && !type.equals(p.type())) {
                 for (Weighted[] pool : POOLS) {
                     for (Weighted w : pool) {
@@ -383,6 +392,9 @@ public final class CityLayout {
                 if (dx == -1 && dz == 0) {
                     return Plot.of("parade", 12, dx, dz);                          // parvis dégagé devant le QG
                 }
+                if (map && in(dx, dz, -4, 3, 1, 4)) {
+                    return Plot.of("m_taxi", 10, dx, dz);                          // la grande piste est au sud
+                }
                 if (in(dx, dz, -4, 3, 1, 4)) {
                     return multi("airstrip", 16, -4, 3, 6, 2);                     // piste d'atterrissage (96 m)
                 }
@@ -424,18 +436,38 @@ public final class CityLayout {
                         }
                     }
                 }
+                if (map) {                                                          // base aérienne soviétique
+                    if (in(dx, dz, -12, -12, -2, -10)) {
+                        return multi("m_runway_su", 24, -12, -12, 11, 3);
+                    }
+                    if (in(dx, dz, 1, -12, 3, -10)) {
+                        return multi("aircraft_hangar", 18, 1, -12, 3, 3);
+                    }
+                    if (dx == -1 && dz >= -12 && dz <= -10) {
+                        return Plot.of("m_taxi", 10, dx, dz);
+                    }
+                    if (in(dx, dz, -7, -8, -6, -7)) {
+                        return multi("m_ctower_su", 48, -7, -8, 2, 2);
+                    }
+                    if (in(dx, dz, -12, -6, -10, -5)) {
+                        return multi("m_hospital_su", 24, -12, -6, 3, 2);
+                    }
+                    if (in(dx, dz, -12, -3, -10, -2)) {
+                        return multi("m_heliport_su", 20, -12, -3, 3, 2);
+                    }
+                }
                 // aérodrome militaire en bordure nord de la ville : piste de 112 m, méga-hangar dans son axe (sa porte
                 // donne sur le seuil de piste : les avions sortent du hangar et décollent tout droit)
-                if (in(dx, dz, -12, -11, -6, -10)) {
+                if (!map && in(dx, dz, -12, -11, -6, -10)) {
                     return multi("airstrip", 16, -12, -11, 7, 2);                  // jusqu'au bord ouest : dégagé au bout
                 }
-                if (in(dx, dz, -5, -12, -3, -10)) {
+                if (!map && in(dx, dz, -5, -12, -3, -10)) {
                     return multi("aircraft_hangar", 18, -5, -12, 3, 3);
                 }
                 if (map && in(dx, dz, -12, 1, -9, 3)) {
                     return multi("ammo_depot", 26, -12, 1, 4, 3);                   // dépôt de munitions, en périphérie
                 }
-                if (map && (dx == -12 && (dz == -12 || dz == -9) || dz == -12 && (dx == -9 || dx == -2))) {
+                if (map && (dz == -9 && (dx == -12 || dx == -6) || dx == 4 && (dz == -12 || dz == -10))) {
                     return Plot.of("mirador", 26, dx, dz);                          // miradors de l'aérodrome
                 }
                 if (in(dx, dz, 4, -5, 5, -4)) {

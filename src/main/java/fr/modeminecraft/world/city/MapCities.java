@@ -66,9 +66,15 @@ public final class MapCities {
             return true;
         }
         switch (type) {
-            case "m_runway" -> Airfields.airstrip(b, 17 * 16, Faction.GARRISON);
+            case "m_runway" -> AirFacilities.runway(b, 17 * 16, false);
+            case "m_runway_su" -> AirFacilities.runway(b, 11 * 16, true);
+            case "m_ctower" -> AirFacilities.controlTower(b, false);
+            case "m_ctower_su" -> AirFacilities.controlTower(b, true);
+            case "m_hospital" -> AirFacilities.hospital(b, false);
+            case "m_hospital_su" -> AirFacilities.hospital(b, true);
+            case "m_heliport" -> AirFacilities.heliport(b, false);
+            case "m_heliport_su" -> AirFacilities.heliport(b, true);
             case "m_hq" -> headquarters(b);
-            case "m_tower" -> controlTower(b);
             case "m_taxi" -> taxiway(b, dx);
             case "m_apron" -> apron(b, dx);
             case "m_wall" -> {
@@ -137,13 +143,13 @@ public final class MapCities {
 
     // ------------------------------------------------------------------ base aérienne géante et QG (lot 3)
     private static CityLayout.Plot airBase(CityLayout layout, int rad, int dx, int dz) {
-        if (in(dx, dz, -8, 7, 8, 8)) {
-            return multi("m_runway", 24, -8, 7, 17, 2);
+        if (in(dx, dz, -8, 6, 8, 8)) {
+            return multi("m_runway", 24, -8, 6, 17, 3);
         }
         if (Math.abs(dx) == rad || Math.abs(dz) == rad) {
             // miradors aux angles puis tous les 48 à 64 blocs le long de l'enceinte
             int along = Math.abs(dx) == rad ? Math.abs(dz) : Math.abs(dx);
-            boolean tower = Math.abs(dx) == Math.abs(dz) || along == 2 || along == 6;
+            boolean tower = Math.abs(dx) == Math.abs(dz) || along == 2 || along == 6 && !(Math.abs(dx) == rad && dz > 0);
             return CityLayout.Plot.of(tower ? "mirador" : "perimeter", tower ? 26 : 16, dx, dz);
         }
         if (in(dx, dz, -8, -8, -5, -6)) {
@@ -158,16 +164,19 @@ public final class MapCities {
         if (in(dx, dz, -8, -3, -6, -1)) {
             return multi("aircraft_hangar", 18, -8, -3, 3, 3);
         }
-        if (dx == 6 && dz == 5) {
-            return CityLayout.Plot.of("m_tower", 40, dx, dz);
+        if (in(dx, dz, 6, 3, 7, 4)) {
+            return multi("m_ctower", 48, 6, 3, 2, 2);
+        }
+        if (in(dx, dz, -8, 1, -6, 2)) {
+            return multi("m_hospital", 24, -8, 1, 3, 2);
+        }
+        if (in(dx, dz, 5, -8, 7, -7)) {
+            return multi("m_heliport", 20, 5, -8, 3, 2);
         }
         if (dz == 5 && dx >= -5 && dx <= 5) {
-            return CityLayout.Plot.of("m_taxi", 10, dx, dz);
-        }
-        if (dz == 6) {
             return CityLayout.Plot.of("m_apron", 14, dx, dz);
         }
-        String[] pool = {"motorpool", "antenna_farm", "helipad", "barracks_block", "barracks_quonset", "training", "barracks_containers"};
+        String[] pool = {"motorpool", "antenna_farm", "barracks_block", "barracks_quonset", "training", "barracks_containers"};
         return CityLayout.Plot.of(pool[(int) (layout.hash(dx, dz, 52) * pool.length)], 20, dx, dz);
     }
 
@@ -252,24 +261,6 @@ public final class MapCities {
         for (int x : new int[]{14, 33}) {
             Shapes.flag(b, x, 0, 45, 10, Blocks.BLUE_WOOL, Blocks.RED_WOOL);
         }
-    }
-
-    private static void controlTower(B b) {
-        b.ground(0, 0, 15, 15, s(Blocks.LIGHT_GRAY_CONCRETE), s(Blocks.STONE), 44);
-        b.fill(5, 0, 5, 10, 28, 10, Blocks.WHITE_CONCRETE);
-        b.fill(6, 0, 6, 9, 31, 9, Blocks.AIR);
-        b.fill(6, 0, 6, 6, 30, 6, B.facing(Blocks.LADDER, Direction.EAST));
-        b.fill(7, 0, 10, 8, 1, 10, Blocks.AIR);
-        for (int y = 4; y < 28; y += 6) {
-            b.fill(7, y, 5, 8, y + 1, 5, Blocks.LIGHT_BLUE_STAINED_GLASS);
-        }
-        b.fill(2, 29, 2, 13, 29, 13, Blocks.GRAY_CONCRETE);
-        b.set(6, 29, 6, B.facing(Blocks.LADDER, Direction.EAST));
-        b.walls(2, 30, 2, 13, 33, 13, Blocks.LIGHT_BLUE_STAINED_GLASS);
-        b.fill(1, 34, 1, 14, 34, 14, Blocks.WHITE_CONCRETE);
-        b.fill(4, 30, 3, 11, 30, 3, Blocks.OBSERVER);
-        Shapes.mast(b, 8, 35, 8, 4);
-        b.bot(8, 30, 8, Faction.GARRISON, BotRole.OFFICER, 3);
     }
 
     // ------------------------------------------------------------------ médina orientale (lot 4)

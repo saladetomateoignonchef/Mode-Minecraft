@@ -25,9 +25,9 @@ final class BaseCompounds {
     private BaseCompounds() {}
 
     /** Matériaux d'un camp : mur, soubassement, sombre, bande de sécurité (deux couleurs), vitrage. */
-    private record Skin(Block wall, Block base, Block dark, Block trim, Block bandA, Block bandB, Block glass, Block floor) {}
+    record Skin(Block wall, Block base, Block dark, Block trim, Block bandA, Block bandB, Block glass, Block floor) {}
 
-    private static Skin skin(boolean soviet) {
+    static Skin skin(boolean soviet) {
         return soviet
                 ? new Skin(Blocks.GRAY_CONCRETE, Blocks.BRICKS, Blocks.DEEPSLATE_TILES, Blocks.RED_CONCRETE,
                         Blocks.RED_CONCRETE, Blocks.WHITE_CONCRETE, Blocks.GRAY_STAINED_GLASS, Blocks.POLISHED_DEEPSLATE)
@@ -36,19 +36,19 @@ final class BaseCompounds {
     }
 
     // ================================================================ aides
-    private static void dec(B b, String id, int x, int y, int z, Direction facing) {
+    static void dec(B b, String id, int x, int y, int z, Direction facing) {
         Block block = BuiltInRegistries.BLOCK.get(ResourceLocation.fromNamespaceAndPath(ModeMinecraft.MODID, id));
         b.set(x, y, z, B.facing(block, facing));
     }
 
     /** Barreaux raccordés le long de l'axe x (est-ouest), z (nord-sud) ou les deux. */
-    private static void bars(B b, int x, int y, int z, boolean alongX, boolean alongZ) {
+    static void bars(B b, int x, int y, int z, boolean alongX, boolean alongZ) {
         b.set(x, y, z, Blocks.IRON_BARS.defaultBlockState()
                 .setValue(BlockStateProperties.EAST, alongX).setValue(BlockStateProperties.WEST, alongX)
                 .setValue(BlockStateProperties.NORTH, alongZ).setValue(BlockStateProperties.SOUTH, alongZ));
     }
 
-    private static void door(B b, int x, int y, int z, Direction facing, boolean rightHinge) {
+    static void door(B b, int x, int y, int z, Direction facing, boolean rightHinge) {
         BlockState s = Blocks.IRON_DOOR.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING, facing)
                 .setValue(BlockStateProperties.DOOR_HINGE, rightHinge ? DoorHingeSide.RIGHT : DoorHingeSide.LEFT);
         b.set(x, y, z, s);
@@ -56,20 +56,20 @@ final class BaseCompounds {
                 net.minecraft.world.level.block.state.properties.DoubleBlockHalf.UPPER));
     }
 
-    private static void button(B b, int x, int y, int z, Direction facing) {
+    static void button(B b, int x, int y, int z, Direction facing) {
         b.set(x, y, z, B.facing(Blocks.STONE_BUTTON, facing));
     }
 
-    private static void sign(B b, int x, int y, int z, Direction facing, String... lines) {
+    static void sign(B b, int x, int y, int z, Direction facing, String... lines) {
         ScenarioBuildings.sign(b, x, y, z, facing, lines);
     }
 
-    private static boolean band(int i) {
+    static boolean band(int i) {
         return Math.floorMod(i, 2) == 0;
     }
 
     /** Éclairage invisible : interdit toute zone sombre (et donc les monstres) dans un volume intérieur. */
-    private static void lightGrid(B b, int x0, int y, int z0, int x1, int z1) {
+    static void lightGrid(B b, int x0, int y, int z0, int x1, int z1) {
         for (int x = x0 + 1; x <= x1; x += 3) {
             for (int z = z0 + 1; z <= z1; z += 3) {
                 if (b.inside(x, y, z) && b.get(x, y, z).isAir()) {
@@ -79,22 +79,22 @@ final class BaseCompounds {
         }
     }
 
-    private interface Foot {
+    interface Foot {
         boolean in(int x, int z);
     }
 
-    private static Foot rect(int x0, int z0, int x1, int z1, int cut) {
+    static Foot rect(int x0, int z0, int x1, int z1, int cut) {
         return (x, z) -> x >= x0 && x <= x1 && z >= z0 && z <= z1
                 && Math.min(x - x0, x1 - x) + Math.min(z - z0, z1 - z) >= cut;
     }
 
-    private static boolean edge(Foot f, int x, int z) {
+    static boolean edge(Foot f, int x, int z) {
         return f.in(x, z) && !(f.in(x - 1, z) && f.in(x + 1, z) && f.in(x, z - 1) && f.in(x, z + 1)
                 && f.in(x - 1, z - 1) && f.in(x + 1, z + 1) && f.in(x - 1, z + 1) && f.in(x + 1, z - 1));
     }
 
     /** Murs (sur le contour), sol et volume vide d'un plan de forme libre, du niveau y0 au niveau y1. */
-    private static void shell(B b, Foot f, int w, int d, int y0, int y1, Block wall, Block floor) {
+    static void shell(B b, Foot f, int w, int d, int y0, int y1, Block wall, Block floor) {
         for (int x = 0; x < w; x++) {
             for (int z = 0; z < d; z++) {
                 if (!f.in(x, z)) {
@@ -111,7 +111,7 @@ final class BaseCompounds {
         }
     }
 
-    private static void cover(B b, Foot f, int w, int d, int y, Block block) {
+    static void cover(B b, Foot f, int w, int d, int y, Block block) {
         for (int x = 0; x < w; x++) {
             for (int z = 0; z < d; z++) {
                 if (f.in(x, z)) {
@@ -131,7 +131,7 @@ final class BaseCompounds {
             ".##.##.",
             ".#...#."};
 
-    private static void star(B b, int cx, int yTop, int z, Block star, Block back) {
+    static void star(B b, int cx, int yTop, int z, Block star, Block back) {
         for (int r = -1; r <= 7; r++) {
             for (int c = -4; c <= 4; c++) {
                 boolean on = r >= 0 && r < 7 && c >= -3 && c <= 3 && STAR[r].charAt(c + 3) == '#';
