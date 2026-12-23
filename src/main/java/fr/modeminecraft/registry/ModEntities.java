@@ -52,10 +52,20 @@ public final class ModEntities {
         }
     }
 
+    /** Zèbre (domaine du baron). */
+    public static final DeferredHolder<EntityType<?>, EntityType<fr.modeminecraft.entity.animal.ZebraEntity>> ZEBRA = ENTITY_TYPES.register("zebra",
+            () -> EntityType.Builder.<fr.modeminecraft.entity.animal.ZebraEntity>of(fr.modeminecraft.entity.animal.ZebraEntity::new, MobCategory.CREATURE)
+                    .sized(1.3965f, 1.6f).eyeHeight(1.52f).passengerAttachments(1.44375f).clientTrackingRange(10).build("zebra"));
+
     /** Locomotive et wagons du train des villes du Mesa. */
     public static final DeferredHolder<EntityType<?>, EntityType<fr.modeminecraft.entity.train.MesaTrainCarEntity>> MESA_TRAIN_CAR = ENTITY_TYPES.register("mesa_train_car",
             () -> EntityType.Builder.<fr.modeminecraft.entity.train.MesaTrainCarEntity>of(fr.modeminecraft.entity.train.MesaTrainCarEntity::new, MobCategory.MISC)
                     .sized(2.8f, 3.6f).clientTrackingRange(16).updateInterval(1).fireImmune().build("mesa_train_car"));
+
+    /** Voiture du monorail de la métropole. */
+    public static final DeferredHolder<EntityType<?>, EntityType<fr.modeminecraft.entity.monorail.MonorailCarEntity>> MONORAIL_CAR = ENTITY_TYPES.register("monorail_car",
+            () -> EntityType.Builder.<fr.modeminecraft.entity.monorail.MonorailCarEntity>of(fr.modeminecraft.entity.monorail.MonorailCarEntity::new, MobCategory.MISC)
+                    .sized(3.2f, 3.2f).clientTrackingRange(16).updateInterval(20).fireImmune().noSave().build("monorail_car"));
 
     /** Obus, roquettes et missiles des véhicules. */
     public static final DeferredHolder<EntityType<?>, EntityType<fr.modeminecraft.entity.military.ShellEntity>> SHELL = ENTITY_TYPES.register("heavy_shell",

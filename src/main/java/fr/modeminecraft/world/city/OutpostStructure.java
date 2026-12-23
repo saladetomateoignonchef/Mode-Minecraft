@@ -82,8 +82,9 @@ public class OutpostStructure extends Structure {
     private Optional<GenerationStub> stub(GenerationContext ctx, int cx, int baseY, int cz) {
         long seed = ctx.random().nextLong();
         int ox = cx - SIZE / 2, oz = cz - SIZE / 2;
+        int wide = map && kind.equals("secret_lab") ? 40 : 0;                // laboratoire agrandi vers l'est
         return Optional.of(new GenerationStub(new BlockPos(cx, baseY, cz), b ->
-                b.addPiece(new OutpostPiece(new BoundingBox(ox, baseY - DEPTH, oz, ox + SIZE - 1, baseY + 24, oz + SIZE - 1),
+                b.addPiece(new OutpostPiece(new BoundingBox(ox, baseY - DEPTH, oz, ox + SIZE - 1 + wide, baseY + 24, oz + SIZE - 1),
                         kind, ox, baseY, oz, seed))));
     }
 

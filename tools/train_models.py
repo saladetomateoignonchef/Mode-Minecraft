@@ -16,6 +16,9 @@ TRAIN_COLORS = {
     # wagons de marchandises
     "tank_gray": ["#4a4e52", "#44484c", "#505458"], "tank_rust": ["#6b3a22", "#64361f", "#74402a"], "hazard": "#e8b81e",
     "cont_blue": ["#1f4f8a", "#1b4880", "#245794"], "cont_red": ["#9a2a1f", "#92271c", "#a22f24"], "cont_green": ["#2f6a3a", "#2a6235", "#357442"],
+    # monorail
+    "mono_white": ["#eef2f6", "#e6ebf0", "#f4f7fa"], "mono_dark": ["#20262e", "#1c2229", "#262c35"], "mono_cyan": "#2fd0e6",
+    "mono_seat": ["#1d5f8a", "#1a577f", "#216894"],
     "cont_rib": "#14161a", "armor_olive": ["#4b5a2a", "#455326", "#52622f"], "armor_dark": ["#2d3519", "#293115", "#323b1d"],
 }
 
@@ -315,6 +318,69 @@ def make(V0):
                     v.seat(x, 1.0, z)
         for x in (-3.0, 0.0, 3.0):
             v.box("hull", x - 0.1, x + 0.1, 3.3, 3.4, -0.1, 0.1, "lamp_yellow")
+        return v
+
+    # ------------------------------------------------------------------ monorail (à cheval sur la poutre : y = 0 au dessus de la poutre)
+    def mono_body(v, x0, x1):
+        """Caisse : plancher, jupes qui descendent de part et d'autre de la poutre, baies, toit."""
+        v.box("hull", x0, x1, 0.0, 0.2, -1.6, 1.6, "mono_dark")
+        for s in (-1, 1):
+            z0, z1 = (1.5, 1.6) if s > 0 else (-1.6, -1.5)
+            sk0, sk1 = (1.1, 1.45) if s > 0 else (-1.45, -1.1)
+            v.box("hull", x0 + 0.2, x1 - 0.2, -0.9, 0.0, sk0, sk1, "mono_white")            # jupe
+            v.box("hull", x0 + 0.4, x1 - 0.4, -0.55, -0.4, sk0 + 0.03 * s, sk1 + 0.03 * s, "mono_cyan")
+            v.box("hull", x0, x1, 0.2, 1.05, z0, z1, "mono_white")                          # allège
+            v.box("hull", x0, x1, 0.85, 1.0, z0 - 0.01, z1 + 0.01, "mono_cyan")             # filet lumineux
+            v.box("hull", x0, x1, 2.35, 2.75, z0, z1, "mono_white")                         # linteau
+            for a, b in ((x0 + 0.25, -0.95), (0.95, x1 - 0.25)):
+                v.box("hull", a, b, 1.05, 2.35, z0 + 0.03, z1 - 0.03, "glass")
+            for a, b in ((x0, x0 + 0.25), (-0.95, -0.8), (0.8, 0.95), (x1 - 0.25, x1)):     # montants
+                v.box("hull", a, b, 1.05, 2.35, z0, z1, "mono_white")
+            v.box("doors", -0.8, 0.0, 0.2, 2.35, z0 - 0.02 * s, z1 + 0.02 * s, "mono_dark")
+            v.box("doors_f", 0.0, 0.8, 0.2, 2.35, z0 - 0.02 * s, z1 + 0.02 * s, "mono_dark")
+        v.box("hull", x0, x1, 2.75, 2.95, -1.55, 1.55, "mono_white")
+        v.box("hull", x0 + 0.2, x1 - 0.2, 2.95, 3.1, -1.2, 1.2, "mono_white")
+        v.box("hull", x0 + 0.8, x1 - 0.8, 3.1, 3.25, -0.7, 0.7, "mono_dark")                # climatisation
+        for x in (x0 + 1.2, x1 - 1.2):
+            v.box("hull", x - 0.15, x + 0.15, 2.68, 2.75, -0.15, 0.15, "lamp_yellow")
+
+    @reg
+    def monorail_car():
+        v = V("monorail_car", 3.0)
+        L2 = 3.6
+        mono_body(v, -L2, L2)
+        for x in (-L2, L2 - 0.1):                                                           # soufflets d'intercirculation
+            v.box("hull", x, x + 0.1, 0.2, 2.75, -1.5, -0.6, "mono_dark")
+            v.box("hull", x, x + 0.1, 0.2, 2.75, 0.6, 1.5, "mono_dark")
+        for x in (-2.6, -1.6, 1.6, 2.6):
+            for s in (-1, 1):
+                v.box("hull", x - 0.3, x + 0.3, 0.2, 0.55, s * 1.0 - 0.3, s * 1.0 + 0.3, "mono_seat")
+                v.box("hull", x - 0.35, x - 0.25, 0.55, 1.25, s * 1.0 - 0.3, s * 1.0 + 0.3, "mono_seat")
+                v.seat(x, 0.2, s * 0.9)
+        return v
+
+    @reg
+    def monorail_head():
+        """Voiture de tête (ou de queue, retournée) : nez profilé vers +X, pare-brise et phares."""
+        v = V("monorail_head", 3.0)
+        mono_body(v, -3.6, 2.0)
+        for i in range(8):                                                                  # nez en marches
+            x0, x1 = 2.0 + i * 0.2, 2.2 + i * 0.2
+            w, top = 1.6 - i * i * 0.016, 2.95 - i * i * 0.038
+            v.box("hull", x0, x1, -0.9 + i * 0.09, 0.0, -w * 0.9, w * 0.9, "mono_white")
+            v.box("hull", x0, x1, 0.0, 1.2, -w, w, "mono_white")
+            v.box("hull", x0, x1, 1.2, top - 0.2, -w, w, "glass")
+            v.box("hull", x0, x1, top - 0.2, top, -w, w, "mono_white")
+        v.box("hull", 3.6, 3.68, 0.55, 0.8, -0.75, -0.35, "lamp_yellow")
+        v.box("hull", 3.6, 3.68, 0.55, 0.8, 0.35, 0.75, "lamp_yellow")
+        v.box("hull", 3.6, 3.66, 0.85, 1.0, -0.8, 0.8, "mono_cyan")
+        v.box("hull", -3.6, -3.5, 0.2, 2.75, -1.5, -0.6, "mono_dark")
+        v.box("hull", -3.6, -3.5, 0.2, 2.75, 0.6, 1.5, "mono_dark")
+        for x in (-2.6, -1.6, 1.2):
+            for s in (-1, 1):
+                v.box("hull", x - 0.3, x + 0.3, 0.2, 0.55, s * 1.0 - 0.3, s * 1.0 + 0.3, "mono_seat")
+                v.box("hull", x - 0.35, x - 0.25, 0.55, 1.25, s * 1.0 - 0.3, s * 1.0 + 0.3, "mono_seat")
+                v.seat(x, 0.2, s * 0.9)
         return v
 
     return trains

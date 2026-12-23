@@ -400,6 +400,16 @@ public final class MilGeometry {
                 new float[][]{{-3.8f, 1.0f, -1.1f}, {-3.8f, 1.0f, 1.1f}, {3.8f, 1.0f, -1.1f}, {3.8f, 1.0f, 1.1f}, {-1.5f, 1.0f, -1.1f}, {-1.5f, 1.0f, 1.1f}, {1.5f, 1.0f, -1.1f}, {1.5f, 1.0f, 1.1f}},
                 new float[][]{},
                 new float[][]{}, 1.88f));
+        put("monorail_car", new Geo(3.0f, 8.0f, null, null, null, null, null,
+                new float[][]{},
+                new float[][]{{-2.6f, 0.2f, -0.9f}, {-2.6f, 0.2f, 0.9f}, {-1.6f, 0.2f, -0.9f}, {-1.6f, 0.2f, 0.9f}, {1.6f, 0.2f, -0.9f}, {1.6f, 0.2f, 0.9f}, {2.6f, 0.2f, -0.9f}, {2.6f, 0.2f, 0.9f}},
+                new float[][]{},
+                new float[][]{}, 1.62f));
+        put("monorail_head", new Geo(3.0f, 8.0f, null, null, null, null, null,
+                new float[][]{},
+                new float[][]{{-2.6f, 0.2f, -0.9f}, {-2.6f, 0.2f, 0.9f}, {-1.6f, 0.2f, -0.9f}, {-1.6f, 0.2f, 0.9f}, {1.2f, 0.2f, -0.9f}, {1.2f, 0.2f, 0.9f}},
+                new float[][]{},
+                new float[][]{}, 1.62f));
     }
 
     private MilGeometry() {}

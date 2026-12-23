@@ -35,9 +35,9 @@ BIOMES = ["plains", "forest", "dark_forest", "taiga", "snowy_plains", "snowy_tai
 B = {name: i for i, name in enumerate(BIOMES)}
 
 # villes : variante du plan de ville, demi-taille en chunks (la même que CityStructure.radius)
-CITIES = [("metropolis", 15, -1950, -250), ("base", 5, -1150, -950), ("frontier", 5, -1550, 700),
-          ("refinery", 4, -2150, 1150), ("mine", 3, -750, 340), ("cartel", 3, -1900, 1900), ("stilts", 3, -900, 1975),
-          ("soviet", 12, 1900, -450), ("rebels", 4, 1350, 550), ("desert", 12, 1500, 1800), ("polar", 3, -450, -2150)]
+CITIES = [("metropolis", 15, -1950, -250), ("base", 9, -1150, -950), ("frontier", 6, -1550, 700),
+          ("refinery", 6, -2150, 1150), ("mine", 5, -750, 340), ("cartel", 5, -1900, 1900), ("stilts", 5, -900, 1975),
+          ("soviet", 12, 1900, -450), ("rebels", 5, 1350, 550), ("desert", 12, 1500, 1800), ("polar", 3, -450, -2150)]
 OUTPOSTS = [("silo_us", -820, -1590), ("silo_soviet", 830, -1530), ("bunker_us", -520, -520),
             ("bunker_soviet", 540, 100), ("secret_lab", 850, 900)]
 NAVAL = [("naval_base", False, -2330, 610), ("naval_base", True, 2330, 560), ("carrier", False, -2850, -1550),
@@ -257,7 +257,7 @@ def build():
     biome[river & north] = B["frozen_river"]
     # sous la métropole et la capitale : plaines, pour qu'aucun arbre (ni neige) ne recouvre les rues et la place rouge
     for variant, rad, cx, cz in CITIES:
-        if variant in ("metropolis", "soviet"):
+        if variant in ("metropolis", "soviet", "base"):
             half = rad * 16 + 40
             footprint = (np.abs(XS - cx) < half) & (np.abs(ZS - cz) < half) & ~river
             biome[footprint] = B["plains"]
@@ -266,13 +266,114 @@ def build():
     biome[sea & (top <= 45)] = B["deep_ocean"]
     biome[sea & north & (XS + noise(240, 420) > 1400)] = B["frozen_ocean"]
     biome[sea & north & (XS + noise(240, 420) > 1400) & (top <= 45)] = B["deep_frozen_ocean"]
-    plan["rural"], h = countryside(h, biome, river, plan, roads_near)
+    sites, h = landmarks(h, biome, land)
+    plan["rural"], h = countryside(h, biome, river, plan, roads_near, sites)
     top = np.clip(np.floor(h), 1, 250).astype(np.uint8)
     # les bords de la grille : haute mer, prolongée à l'infini par le jeu
     for a, v in ((top, 30), (biome, B["deep_ocean"])):
         a[:2, :] = a[-2:, :] = v
         a[:, :2] = a[:, -2:] = v
     return top, biome, plan
+
+
+# ------------------------------------------------------------------ lieux à position fixe (front, grand nord, côtes...)
+BARE = {"forest": "plains", "dark_forest": "plains", "birch_forest": "plains", "flower_forest": "plains",
+        "sunflower_plains": "plains", "taiga": "plains", "windswept_hills": "plains", "snowy_taiga": "snowy_plains",
+        "snowy_slopes": "snowy_plains", "wooded_badlands": "badlands", "jungle": "plains"}
+
+
+def landmarks(h, biome, land):
+    """Forteresse, tunnel, pont, checkpoint, mur, sites polaires, ports, plateformes, silos, bunkers et laboratoires."""
+    sites = []
+
+    def site(kind, x0, z0, size, y, rot=0):
+        sites.append({"kind": kind, "x": int(x0), "z": int(z0), "size": size, "y": int(y), "rot": rot})
+
+    def clear(cx, cz, half):
+        """Pas d'arbres qui traversent les bâtiments."""
+        area = (np.abs(XS - cx) <= half) & (np.abs(ZS - cz) <= half)
+        for wooded, bare in BARE.items():
+            biome[area & (biome == B[wooded])] = B[bare]
+
+    def flat(x, z, half, y, blend=30, rows=None):
+        nonlocal h
+        h = pad(h, x, z, half, rows or half, blend, float(y))
+        clear(x, z, max(half, rows or half) + 8)
+
+    def on_ground(kind, x, z, size, rot=0, lowest=65, highest=120):
+        y = ground_level(h, x, z, size // 2, lowest, highest)
+        flat(x, z, size // 2 + 3, y, 36)
+        site(kind, x - size // 2, z - size // 2, size, y, rot)
+
+    # -- le front : forteresse, tunnel sous la montagne, pont, checkpoint, mur
+    on_ground("fortress", 1040, -730, 128)
+    for i in range(9):                                      # le tunnel comble la coupure de la route sous la crête
+        site("tunnel_w" if i == 0 else "tunnel_e" if i == 8 else "tunnel", -24 + 32 * i, -1404, 32, 139)
+    flat(-36, -1396, 11, 139, 18)
+    flat(276, -1382, 11, 139, 18, 16)
+    for i in range(7):                                      # pont fortifié sur la route de la métropole
+        site("bridge_w" if i == 0 else "bridge_e" if i == 6 else "bridge", -192 + 32 * i, -286, 32, 65)
+    flat(-204, -270, 11, 65, 30, 14)
+    flat(42, -270, 9, 65, 16, 14)
+    for i in range(5):                                      # pont puis Checkpoint Charlie
+        site("bridge_w" if i == 0 else "bridge_e" if i == 4 else "bridge", -10 + 32 * i, 427, 32, 69)
+    flat(-22, 443, 11, 69, 24, 14)
+    flat(182, 443, 32, 69, 30)
+    site("checkpoint", 150, 411, 64, 69)
+    for i in range(10):
+        z = 1340 + 32 * i
+        site("frontwall", 124, z, 32, ground_level(h, 148, z + 16, 8, 63, 70))
+        clear(140, z + 16, 24)
+
+    # -- grand nord
+    on_ground("ice_base", 720, -2260, 64)
+    on_ground("arctic_radar", 1640, -2270, 64)
+    site("icebreaker", 2350 - 48, -2450 - 48, 96, 62)
+
+    # -- côtes : alvéoles à sous-marins, plage de débarquement et arsenal près de chaque base navale
+    for soviet, bz in ((False, 616), (True, 568)):
+        step = -1 if soviet else 1
+        start = 2830 if soviet else -2830
+        for kind, size, water, dz in (("sub_pen", 80, 66, -190), ("landing", 80, 32, 150)):
+            z = bz + dz
+            shore = coast_x(land, z + 40, start, step)
+            x0 = shore - (size - water) if soviet else shore - water
+            # eau profonde côté mer, terre-plein côté terre
+            sea_x = x0 + (size - water) + water / 2 if soviet else x0 + water / 2
+            land_x = x0 + (size - water) / 2 if soviet else x0 + water + (size - water) / 2
+            h_sea = 50.0 if kind == "sub_pen" else 56.0
+            h_ = pad(h, sea_x, z + 40, water / 2 + 4, 44, 18, h_sea)
+            h_ = pad(h_, land_x, z + 40, (size - water) / 2, 40, 24, 63.0)
+            h[:] = h_
+            clear(land_x, z + 40, 48)
+            site(kind, x0, z, size, 63, 2 if soviet else 0)
+        shore = coast_x(land, bz, start, step)
+        on_ground("arsenal", shore + step * 150, bz, 64, 2 if soviet else 0, highest=72)
+
+    # -- plateformes
+    site("rig_annex", -866, 2792, 64, 62)
+    site("pirates", 2520, 2464, 80, 62)
+
+    # -- silos, lanceurs mobiles, lignes fortifiées, abris
+    on_ground("silo_mount_us", -960, -1580, 48)
+    on_ground("silo_mount_su", 970, -1520, 48)
+    on_ground("launchers_us", -900, -1420, 48)
+    on_ground("launchers_su", 900, -1350, 48)
+    on_ground("line_us", -190, -600, 48)
+    on_ground("line_su", 150, 60, 48, 2)
+    on_ground("shelter_us", -900, -720, 32)
+    on_ground("shelter_su", 2150, -150, 32)
+
+    # -- laboratoires
+    on_ground("experiments", -1380, -1950, 64)
+    on_ground("fake_factory", -600, 1070, 64, highest=84)
+
+    for i, a in enumerate(sites):                           # aucun chevauchement entre lieux
+        for b in sites[i + 1:]:
+            if a["x"] < b["x"] + b["size"] and b["x"] < a["x"] + a["size"] \
+                    and a["z"] < b["z"] + b["size"] and b["z"] < a["z"] + a["size"]:
+                print("CHEVAUCHEMENT", a["kind"], b["kind"])
+    return sites, h
 
 
 # ------------------------------------------------------------------ campagne
@@ -296,7 +397,7 @@ def cells(cx, cz, half):
     return slice(max(j0, 0), min(j1, SIZE)), slice(max(i0, 0), min(i1, SIZE))
 
 
-def countryside(h, biome, river, plan, roads_near):
+def countryside(h, biome, river, plan, roads_near, fixed):
     """Fermes, champs, hameaux, stations-service, champs de bataille... dans les plaines encore vides."""
     taken = []                                          # (x, z, demi-côté réservé)
     for c in plan["cities"]:
@@ -306,7 +407,10 @@ def countryside(h, biome, river, plan, roads_near):
         taken.append((c["cx"] * 16 + 8, c["cz"] * 16 + 8, 45))
     for c in plan["naval"]:
         taken.append((c["cx"] * 16 + 8, c["cz"] * 16 + 8, 220))
-    sites, centers = [], set()
+    for c in fixed:
+        taken.append((c["x"] + c["size"] / 2, c["z"] + c["size"] / 2, c["size"] / 2))
+    sites = list(fixed)
+    centers = {((c["x"] + c["size"] // 2) >> 4, (c["z"] + c["size"] // 2) >> 4) for c in fixed}
     front = distance(FRONT, XS, ZS)
 
     def fits(kind, x, z, road_gap):

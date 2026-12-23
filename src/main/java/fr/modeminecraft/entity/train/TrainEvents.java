@@ -22,6 +22,14 @@ public final class TrainEvents {
         if (!event.isDismounting() || TrainStaff.forced() || !(event.getEntityMounting() instanceof Player p)) {
             return;
         }
+        if (event.getEntityBeingMounted() instanceof fr.modeminecraft.entity.monorail.MonorailCarEntity mono && !mono.isRemoved() && mono.moving()
+                && p.isAlive()) {
+            event.setCanceled(true);
+            if (!p.level().isClientSide) {
+                p.displayClientMessage(Component.translatable("message.modeminecraft.train.no_jump"), true);
+            }
+            return;
+        }
         if (event.getEntityBeingMounted() instanceof MesaTrainCarEntity car && !car.isRemoved() && Math.abs(car.trainSpeed()) > 0.08f) {
             event.setCanceled(true);
             if (!p.level().isClientSide) {

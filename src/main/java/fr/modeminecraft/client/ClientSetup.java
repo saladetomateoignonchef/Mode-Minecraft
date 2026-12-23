@@ -93,6 +93,7 @@ public final class ClientSetup {
         event.registerEntityRenderer(ModEntities.NUKE_CLOUD.get(), NukeCloudRenderer::new);
         event.registerEntityRenderer(ModEntities.HUMAN_BOT.get(), HumanBotRenderer::new);
         event.registerEntityRenderer(ModEntities.PIGEON.get(), PigeonRenderer::new);
+        event.registerEntityRenderer(ModEntities.ZEBRA.get(), ZebraRenderer::new);
         for (fr.modeminecraft.entity.wild.WildlifeEntity.Kind k : fr.modeminecraft.entity.wild.WildlifeEntity.Kind.values()) {
             event.registerEntityRenderer(ModEntities.WILD.get(k).get(), ctx -> new WildlifeRenderer(ctx, k));
         }
@@ -103,6 +104,7 @@ public final class ClientSetup {
             event.registerEntityRenderer(h.get(), MilVehicleRenderer::new);
         }
         event.registerEntityRenderer(ModEntities.MESA_TRAIN_CAR.get(), MesaTrainRenderer::new);
+        event.registerEntityRenderer(ModEntities.MONORAIL_CAR.get(), MonorailRenderer::new);
         event.registerEntityRenderer(ModEntities.SHELL.get(), ShellRenderer::new);
         event.registerEntityRenderer(ModEntities.DRONE.get(), DroneRenderer::new);
         event.registerEntityRenderer(ModEntities.THROWN_GRENADE.get(), ExplosiveRenderers.Grenade::new);

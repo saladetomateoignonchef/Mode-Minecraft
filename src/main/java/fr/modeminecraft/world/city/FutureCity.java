@@ -143,11 +143,19 @@ final class FutureCity {
 
     private static void monorail(B b, int dx, int dz, boolean crossing) {
         boolean corner = Math.abs(dx) == MONORAIL && Math.abs(dz) == MONORAIL;
-        if (corner) {                                                          // virage : deux demi-poutres vers l'intérieur
-            int zFrom = dz > 0 ? 0 : 7, xFrom = dx > 0 ? 0 : 7;
-            b.fill(7, 13, zFrom, 8, 13, zFrom + 8, Blocks.WHITE_CONCRETE.defaultBlockState());
-            b.fill(xFrom, 13, 7, xFrom + 8, 13, 8, Blocks.WHITE_CONCRETE.defaultBlockState());
-            b.set(7, 12, 7, Blocks.SEA_LANTERN);
+        if (corner) {                                                          // virage arrondi (rayon 8), sur son pilier
+            int ax = dx > 0 ? 0 : 16, az = dz > 0 ? 0 : 16;
+            for (int x = 0; x < 16; x++) {
+                for (int z = 0; z < 16; z++) {
+                    double d = Math.hypot(x + 0.5 - ax, z + 0.5 - az);
+                    if (d >= 7 && d <= 9) {
+                        b.set(x, 13, z, Blocks.WHITE_CONCRETE);
+                    }
+                }
+            }
+            int px = dx > 0 ? 5 : 10, pz = dz > 0 ? 5 : 10;
+            b.fill(px, 0, pz, px, 12, pz, Blocks.QUARTZ_PILLAR.defaultBlockState());
+            b.set(px, 12, pz, Blocks.SEA_LANTERN);
             return;
         }
         boolean ns = Math.abs(dx) == MONORAIL;
@@ -158,41 +166,36 @@ final class FutureCity {
         if (!crossing) {
             fill(b, ns, 7, 0, 4, 8, 12, 4, Blocks.QUARTZ_PILLAR);
         }
-        if (!crossing && Math.abs(ns ? dz : dx) == 1) {
-            monorailStation(b, ns);
+        int along = ns ? dz : dx;
+        if (Math.abs(along) <= 1) {
+            monorailStation(b, ns, along);
         }
     }
 
-    /** Station : quai à 13 blocs, verrière, échelle depuis le trottoir, rame à quai (on peut monter dedans). */
-    private static void monorailStation(B b, boolean ns) {
-        fill(b, ns, 2, 13, 1, 5, 13, 14, Blocks.SMOOTH_QUARTZ);
-        fill(b, ns, 2, 14, 1, 2, 14, 14, Blocks.IRON_BARS);
-        for (int a : new int[]{1, 14}) {
+    /** Station de 46 blocs au milieu de chaque côté : quai à hauteur de la poutre, verrière, échelles depuis le trottoir. */
+    private static void monorailStation(B b, boolean ns, int along) {
+        int a0 = along < 0 ? 1 : 0, a1 = along > 0 ? 14 : 15;
+        fill(b, ns, 2, 13, a0, 5, 13, a1, Blocks.SMOOTH_QUARTZ);
+        fill(b, ns, 5, 13, a0, 5, 13, a1, Blocks.YELLOW_CONCRETE);             // bord du quai
+        fill(b, ns, 2, 14, a0, 2, 14, a1, Blocks.IRON_BARS);
+        fill(b, ns, 2, 18, a0, 6, 18, a1, Blocks.LIGHT_BLUE_STAINED_GLASS);
+        for (int a = 3; a <= 12; a += 9) {
             fill(b, ns, 2, 14, a, 2, 17, a, Blocks.IRON_BARS);
+            set(b, ns, 3, 17, a, Blocks.LANTERN.defaultBlockState().setValue(LanternBlock.HANGING, true));
         }
-        fill(b, ns, 2, 18, 1, 6, 18, 14, Blocks.LIGHT_BLUE_STAINED_GLASS);
+        if (along == 0) {
+            return;                                                            // au-dessus du carrefour : pas d'échelle
+        }
+        int end = along < 0 ? a0 : a1;
+        fill(b, ns, 2, 14, end, 5, 14, end, Blocks.IRON_BARS);
+        fill(b, ns, 2, 15, end, 2, 17, end, Blocks.IRON_BARS);
         // échelle
         fill(b, ns, 1, 0, 8, 1, 13, 8, Blocks.SMOOTH_QUARTZ);
         BlockState ladder = B.facing(Blocks.LADDER, ns ? Direction.EAST : Direction.SOUTH);
         fill(b, ns, 2, 0, 8, 2, 13, 8, ladder);
         fill(b, ns, 2, 14, 8, 2, 15, 8, Blocks.AIR);
-        // rame
-        fill(b, ns, 6, 13, 1, 9, 13, 14, Blocks.WHITE_CONCRETE);
-        fill(b, ns, 6, 14, 1, 9, 16, 14, Blocks.WHITE_CONCRETE);
-        fill(b, ns, 7, 14, 2, 8, 16, 13, Blocks.AIR);
-        for (int c : new int[]{6, 9}) {
-            fill(b, ns, c, 15, 2, c, 15, 13, Blocks.LIGHT_BLUE_STAINED_GLASS);
-            fill(b, ns, c, 14, 1, c, 14, 14, Blocks.CYAN_CONCRETE);
-        }
-        fill(b, ns, 6, 14, 7, 6, 16, 8, Blocks.AIR);                           // portes côté quai
-        fill(b, ns, 6, 17, 2, 9, 17, 13, B.slab(Blocks.SMOOTH_STONE_SLAB, false));
-        for (int a = 3; a <= 12; a += 3) {
-            set(b, ns, 8, 14, a, B.stairs(Blocks.QUARTZ_STAIRS, ns ? Direction.EAST : Direction.SOUTH));
-        }
-        set(b, ns, 3, 17, 4, Blocks.LANTERN.defaultBlockState().setValue(LanternBlock.HANGING, true));
-        set(b, ns, 3, 17, 11, Blocks.LANTERN.defaultBlockState().setValue(LanternBlock.HANGING, true));
         if (b.chance(0.5f)) {
-            b.bot(ns ? 4 : 5, 14, ns ? 5 : 4, Faction.CIVILIAN, BotRole.CIVILIAN, 4);
+            b.bot(ns ? 3 : 5, 14, ns ? 5 : 3, Faction.CIVILIAN, BotRole.CIVILIAN, 3);
         }
     }
 

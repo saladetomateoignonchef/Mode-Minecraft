@@ -65,6 +65,9 @@ public class OutpostPiece extends StructurePiece {
             OutpostBuildings.bunker(b, soviet);
         } else {
             OutpostBuildings.lab(b);
+            if (generator instanceof fr.modeminecraft.world.map.MapChunkGenerator) {
+                Landmarks.labWing(b);
+            }
         }
     }
 }

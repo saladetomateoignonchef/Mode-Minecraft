@@ -16,6 +16,9 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
  */
 final class CityGen {
     static void build(B b, CityLayout layout, CityLayout.Plot plot, String variant, int dx, int dz, int rad) {
+        if (layout.map() && MapCities.build(b, layout, plot, variant, dx, dz, rad)) {
+            return;
+        }
         switch (variant) {
             case "metropolis" -> metropolis(b, layout, plot, dx, dz, rad);
             default -> CityGenRegions.build(b, layout, plot, variant, dx, dz, rad);

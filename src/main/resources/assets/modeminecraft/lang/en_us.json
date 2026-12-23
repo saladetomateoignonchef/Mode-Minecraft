@@ -3222,5 +3222,7 @@
   "generator.modeminecraft.guerre_froide": "Cold War (hand-drawn map)",
   "hud.modeminecraft.quest.ready.title": "Objective complete!",
   "hud.modeminecraft.quest.ready.see": "Report back to: %s",
-  "hud.modeminecraft.quest.ready.where": "In your base · X %s  Z %s · %s m"
+  "hud.modeminecraft.quest.ready.where": "In your base · X %s  Z %s · %s m",
+  "entity.modeminecraft.zebra": "Zebra",
+  "entity.modeminecraft.monorail_car": "Monorail"
 }

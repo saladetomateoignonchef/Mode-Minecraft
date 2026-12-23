@@ -266,6 +266,21 @@ public final class B {
         return bot;
     }
 
+    /** Animal persistant (chien de garde, zèbre...), posé seulement par le chunk qui contient sa position. */
+    void animal(int x, int y, int z, net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.Mob> type) {
+        if (!inside(x, y, z)) {
+            return;
+        }
+        var mob = type.create(level.getLevel());
+        if (mob == null) {
+            return;
+        }
+        BlockPos p = pos(x, y, z);
+        mob.moveTo(p.getX() + 0.5, p.getY(), p.getZ() + 0.5, er.nextFloat() * 360, 0);
+        mob.setPersistenceRequired();
+        level.addFreshEntityWithPassengers(mob);
+    }
+
     /** Patrouille en binôme : le second suit le premier. */
     void pair(int x, int y, int z, Faction f, int homeRadius) {
         HumanBotEntity a = bot(x, y, z, f, r.nextFloat() < 0.3f ? BotRole.OFFICER : BotRole.SOLDIER, homeRadius);
