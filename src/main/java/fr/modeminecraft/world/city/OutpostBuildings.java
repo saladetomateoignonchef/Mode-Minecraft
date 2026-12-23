@@ -75,8 +75,8 @@ public final class OutpostBuildings {
         b.fill(21, 0, 45, 21, 3, 45, soviet ? Blocks.RED_CONCRETE : Blocks.BLUE_CONCRETE);
         b.fill(27, 0, 45, 27, 3, 45, soviet ? Blocks.RED_CONCRETE : Blocks.BLUE_CONCRETE);
         b.fill(22, -1, 33, 26, -1, 45, Blocks.LIGHT_GRAY_CONCRETE);
-        Deco.watchtower(b, 4, 4, 7, Blocks.SPRUCE_LOG, Blocks.SPRUCE_PLANKS);
-        Deco.watchtower(b, 38, 38, 7, Blocks.SPRUCE_LOG, Blocks.SPRUCE_PLANKS);
+        BaseCompounds.compactTower(b, 4, 4, 7, soviet);
+        BaseCompounds.compactTower(b, 38, 38, 7, soviet);
         b.bot(5, 8, 5, f, BotRole.SNIPER, 2);
         b.bot(39, 8, 39, f, BotRole.SNIPER, 2);
 

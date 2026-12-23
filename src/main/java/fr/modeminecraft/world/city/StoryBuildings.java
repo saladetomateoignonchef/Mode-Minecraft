@@ -37,44 +37,6 @@ final class StoryBuildings {
         }
     }
 
-    // ------------------------------------------------------------------ quartier général des missions
-    static void hq(B b, Side side) {
-        boolean us = side == Side.US;
-        Block wall = us ? Blocks.WHITE_CONCRETE : Blocks.BRICKS, trim = us ? Blocks.BLUE_CONCRETE : Blocks.RED_CONCRETE;
-        ScenarioBuildings.box(b, 1, 1, 14, 13, 7, wall, us ? Blocks.POLISHED_ANDESITE : Blocks.SPRUCE_PLANKS, Blocks.GRAY_CONCRETE);
-        b.fill(1, 6, 13, 14, 6, 13, trim);
-        ScenarioBuildings.windows(b, 3, 12, 13, 2, 3);
-        door(b);
-        ScenarioBuildings.sign(b, 7, 3, 14, Direction.SOUTH, "", us ? "MISSION HQ" : "ШТАБ", "QG des missions", "");
-        ScenarioBuildings.flag(b, 3, 4, 14, Direction.SOUTH, side);
-        ScenarioBuildings.flag(b, 12, 4, 14, Direction.SOUTH, side);
-        // grand tableau des quêtes en relief : un panneau par chapitre, la frise de l'histoire
-        b.fill(2, 1, 1, 13, 5, 1, Blocks.DARK_OAK_PLANKS);
-        for (int i = 0; i < 8; i++) {
-            int x = 2 + (i % 4) * 3, y = i < 4 ? 4 : 2;
-            Block paper = i % 2 == 0 ? Blocks.WHITE_WOOL : Blocks.YELLOW_WOOL;
-            b.fill(x, y, 2, x + 1, y, 2, paper);
-            ScenarioBuildings.sign(b, x + 2 > 13 ? x + 1 : x + 2, y, 2, Direction.SOUTH, "", us ? "CHAPTER " + (i + 1) : "ГЛАВА " + (i + 1), "", "");
-        }
-        // pierre de repère au centre : le quartier général est bien construit (les officiers s'y installent)
-        b.set(7, -1, 7, Blocks.LODESTONE);
-        b.fill(8, -1, 7, 8, -1, 11, trim);
-        b.fill(7, -1, 8, 7, -1, 11, trim);
-        // les deux bureaux bien visibles : officier des tâches à l'ouest, officier recruteur à l'est
-        Block desk = us ? Blocks.SMOOTH_QUARTZ_SLAB : Blocks.DARK_OAK_SLAB;
-        for (int x0 : new int[]{3, 10}) {
-            b.fill(x0, 0, 6, x0 + 2, 0, 6, B.slab(desk, false));
-            b.set(x0, 0, 3, Blocks.BOOKSHELF);
-            b.set(x0 + 2, 0, 3, Blocks.BOOKSHELF);
-        }
-        put(b, "mission_board", 2, 1, 8, Direction.EAST);
-        put(b, "mission_board", 13, 1, 8, Direction.WEST);
-        put(b, us ? "golden_eagle" : "leader_bust", 2, 0, 11, Direction.EAST);
-        put(b, us ? "folded_flag_case" : "medal_case", 13, 0, 11, Direction.WEST);
-        lamps(b, 6);
-        b.bot(11, 0, 11, side.ally, BotRole.SOLDIER, 1);
-    }
-
     // ------------------------------------------------------------------ salle de briefing : grand écran et sièges
     static void briefing(B b, Side side) {
         boolean us = side == Side.US;

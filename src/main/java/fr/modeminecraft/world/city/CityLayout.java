@@ -63,7 +63,12 @@ public final class CityLayout {
         }
         int[] a = site.anchor(side);
         int below = site == fr.modeminecraft.scenario.ScenarioSites.Site.GENERAL_BUNKER ? 10 : 2;
-        int above = site == fr.modeminecraft.scenario.ScenarioSites.Site.MONUMENT || site == fr.modeminecraft.scenario.ScenarioSites.Site.RADAR_STATION ? 24 : 14;
+        int above = switch (site) {
+            case MONUMENT, RADAR_STATION -> 24;
+            case MISSION_HQ -> 32;
+            case ARMORY -> 20;
+            default -> 14;
+        };
         return new Plot(site.plot(), above, below, a[0], a[1], site.w, site.h);
     }
 
@@ -153,7 +158,7 @@ public final class CityLayout {
             new Weighted("barracks", 14, 0.12), new Weighted("barracks_quonset", 12, 0.12), new Weighted("barracks_huts", 10, 0.09),
             new Weighted("barracks_containers", 12, 0.10), new Weighted("barracks_block", 16, 0.10), new Weighted("tanks", 14, 0.06),
             new Weighted("motorpool", 10, 0.09), new Weighted("training", 10, 0.08), new Weighted("helipad", 10, 0.05),
-            new Weighted("ammo_igloos", 10, 0.07), new Weighted("sports", 10, 0.05), new Weighted("antenna_farm", 20, 0.04),
+            new Weighted("sports", 10, 0.05), new Weighted("antenna_farm", 20, 0.04),
             new Weighted("mess_hall", 10, 0.06)};
     private static final Weighted[][] POOLS = {DESERT_POOL, COMMERCE_POOL, RESIDENTIAL_POOL, INDUSTRIAL_POOL, SOVIET_POOL, BASE_POOL};
 
@@ -375,6 +380,9 @@ public final class CityLayout {
                 if (sc != null) {
                     return sc;
                 }
+                if (dx == -1 && dz == 0) {
+                    return Plot.of("parade", 12, dx, dz);                          // parvis dégagé devant le QG
+                }
                 if (in(dx, dz, -4, 3, 1, 4)) {
                     return multi("airstrip", 16, -4, 3, 6, 2);                     // piste d'atterrissage (96 m)
                 }
@@ -423,6 +431,12 @@ public final class CityLayout {
                 }
                 if (in(dx, dz, -5, -12, -3, -10)) {
                     return multi("aircraft_hangar", 18, -5, -12, 3, 3);
+                }
+                if (map && in(dx, dz, -12, 1, -9, 3)) {
+                    return multi("ammo_depot", 26, -12, 1, 4, 3);                   // dépôt de munitions, en périphérie
+                }
+                if (map && (dx == -12 && (dz == -12 || dz == -9) || dz == -12 && (dx == -9 || dx == -2))) {
+                    return Plot.of("mirador", 26, dx, dz);                          // miradors de l'aérodrome
                 }
                 if (in(dx, dz, 4, -5, 5, -4)) {
                     return multi("factory", 28, 4, -5, 2, 2);

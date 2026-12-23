@@ -84,8 +84,8 @@ final class PrisonBuilder {
         b.fill(14, -1, 24, 17, -1, 30, Blocks.GRAY_CONCRETE);
 
         // ---------------------------------------------------------- miradors, projecteurs
-        Deco.watchtower(b, 0, 0, 7, Blocks.SPRUCE_LOG, Blocks.SPRUCE_PLANKS);
-        Deco.watchtower(b, 28, 0, 7, Blocks.SPRUCE_LOG, Blocks.SPRUCE_PLANKS);
+        BaseCompounds.compactTower(b, 0, 0, 7, side == fr.modeminecraft.scenario.Side.SOVIET);
+        BaseCompounds.compactTower(b, 28, 0, 7, side == fr.modeminecraft.scenario.Side.SOVIET);
         Deco.searchlight(b, 2, 8, 2);
         Deco.searchlight(b, 29, 8, 2);
         Deco.searchlight(b, 0, 4, 31);

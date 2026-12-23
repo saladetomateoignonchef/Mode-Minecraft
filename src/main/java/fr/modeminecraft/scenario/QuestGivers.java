@@ -38,7 +38,7 @@ public final class QuestGivers {
     private static final int[][] RECRUITER_POSTS = {{15, 0, 5}, {7, 0, 5}, {23, 0, 5}};
     private static final int[] OFFICER_POST = {12, 0, 20};
     /** Bureaux du quartier général des missions (mondes où il est construit). */
-    private static final int[] HQ_OFFICER = {4, 0, 4}, HQ_RECRUITER = {11, 0, 4}, HQ_MARK = {7, -1, 7};
+    private static final int[] HQ_OFFICER = {12, 0, 7}, HQ_RECRUITER = {19, 0, 7}, HQ_MARK = {15, -1, 12};
     private static final Map<Long, Boolean> HQ = new HashMap<>();
 
     private static final Map<UUID, CompoundTag> SENT = new HashMap<>();
