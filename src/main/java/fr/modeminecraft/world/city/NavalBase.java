@@ -69,6 +69,7 @@ final class NavalBase {
         n.perimeter();
         n.lighting();
         n.forces();
+        n.operations();
         InteriorLights.apply(r.b, r.b.sea + 1, r.b.sea + 34);
     }
 
@@ -1226,6 +1227,39 @@ final class NavalBase {
                         set(u, 3, v, Blocks.LIGHT);
                     }
                 }
+            }
+        }
+    }
+
+    // ------------------------------------------------------------------ exploitation : filet, pompes, vedettes, engins
+    private void operations() {
+        float sea = r.yaw(0, 1);
+        for (int u = 60; u <= 102; u++) {                                  // filet anti-sous-marin, passe au milieu
+            if (u >= 76 && u <= 86) {
+                continue;
+            }
+            fill(u, -9, 108, u, -1, 108, Blocks.CHAIN);
+            if (u % 4 == 0 || u == 75 || u == 87) {
+                set(u, 0, 108, Blocks.BARREL);
+                prop("buoy", u, 1, 108, 0, 1);
+            }
+        }
+        for (int u0 : JETTIES) {                                           // poste de ravitaillement et incendie
+            prop(soviet ? "soviet_fuel_pump" : "retro_gas_pump", u0 + 5, Q + 1, 40, -1, 0);
+            set(u0 + 1, Q + 1, 44, Blocks.RED_NETHER_BRICK_WALL);
+            prop("wall_extinguisher", u0 + 2, Q + 1, 44, 1, 0);
+        }
+        r.ship(34, 24, soviet ? MilType.RHIB : MilType.INTERCEPTOR_BOAT, sea, f, 0, true, 34, 24);
+        r.ship(74, 30, MilType.RHIB, sea, f, 0, true, 74, 30);
+        int[] tug = r.d(48, -12);
+        r.b.vehicle(tug[0], Q + 1, tug[1], fr.modeminecraft.entity.VehicleEntity.Type.TRACTOR, r.yaw(1, 0));
+        if (r.inside(50, Q + 1, -4)) {                                     // grue de quai pilotable
+            var crane = fr.modeminecraft.registry.ModEntities.OFFSHORE_CRANE.get().create(r.b.level.getLevel());
+            if (crane != null) {
+                var p = r.pos(50, Q + 1, -4);
+                crane.moveTo(p.getX() + 0.5, p.getY(), p.getZ() + 0.5, sea, 0);
+                crane.setTurret(sea);
+                r.b.level.addFreshEntity(crane);
             }
         }
     }

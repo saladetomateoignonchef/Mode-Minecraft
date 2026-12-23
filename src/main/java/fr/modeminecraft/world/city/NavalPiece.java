@@ -88,7 +88,7 @@ public class NavalPiece extends StructurePiece {
         R r = new R(b);
         switch (kind) {
             case "oil_rig" -> oilRig(r);
-            case "carrier" -> carrier(r);
+            case "carrier" -> CarrierShip.build(r, soviet);
             default -> NavalBase.build(r, soviet);
         }
     }
@@ -555,114 +555,5 @@ public class NavalPiece extends StructurePiece {
         r.fill(21, 28, 55, 21, 30, 55, st(Blocks.IRON_BLOCK));
         r.set(21, 31, 54, Blocks.AIR);
         r.set(22, 27, 54, Blocks.AIR);
-    }
-
-    // ================================================================== porte-avions au mouillage
-    private void carrier(R r) {
-        boolean kuz = soviet;
-        int L = kuz ? 120 : 130, W = kuz ? 30 : 34, c = 17;
-        Faction f = kuz ? Faction.SOVIET : Faction.GARRISON;
-        BlockState hull = st(Blocks.GRAY_CONCRETE), red = st(Blocks.RED_CONCRETE), black = st(Blocks.BLACK_CONCRETE);
-        BlockState deck = st(kuz ? Blocks.GRAY_CONCRETE : Blocks.CYAN_TERRACOTTA), air = st(Blocks.AIR);
-        for (int x = 0; x < L; x++) {
-            double bow = x > L - 28 ? Math.sqrt(Math.max(0.02, (L - x) / 28.0)) : 1;
-            int dw = Math.max(1, (int) Math.round(W / 2.0 * Math.min(1, bow * 1.15)));     // pont d'envol (débordant)
-            int hw = Math.max(1, (int) Math.round((W / 2.0 - 4) * bow));                    // coque
-            if (ox + x < r.b.clip.minX() || ox + x > r.b.clip.maxX()) {
-                continue;
-            }
-            // œuvres vives (rouge antifouling), flottaison noire, coque grise ; intérieur vidé de l'eau
-            r.fill(x, -9, c - hw, x, -9, c + hw, red);
-            r.fill(x, -8, c - hw, x, -2, c - hw, red);
-            r.fill(x, -8, c + hw, x, -2, c + hw, red);
-            r.fill(x, -1, c - hw, x, 0, c - hw, black);
-            r.fill(x, -1, c + hw, x, 0, c + hw, black);
-            r.fill(x, 1, c - hw, x, 3, c - hw, hull);
-            r.fill(x, 1, c + hw, x, 3, c + hw, hull);
-            r.fill(x, -8, c - hw + 1, x, 3, c + hw - 1, air);
-            r.fill(x, 4, c - hw, x, 4, c + hw, hull);                       // pont du hangar
-            r.fill(x, 4, c - dw, x, 11, c - dw, hull);
-            r.fill(x, 4, c + dw, x, 11, c + dw, hull);
-            r.fill(x, 5, c - dw + 1, x, 11, c + dw - 1, air);
-            if (x == 0 || x == L - 1) {
-                r.fill(x, 4, c - dw, x, 11, c + dw, hull);
-            }
-            r.fill(x, 4, c - dw, x, 4, c - hw, hull);
-            r.fill(x, 4, c + hw, x, 4, c + dw, hull);
-            int top = 12;
-            if (kuz && x > L - 24) {
-                // tremplin du Kouznetsov : un demi-bloc tous les 2 blocs (l'avion monte sans heurter de marche)
-                int half = (x - (L - 24)) / 2;
-                top = 12 + half / 2;
-                r.fill(x, 12, c - dw, x, top, c + dw, hull);
-                if (half % 2 == 1) {
-                    r.fill(x, top + 1, c - dw, x, top + 1, c + dw, B.slab(Blocks.SMOOTH_STONE_SLAB, false));
-                }
-            }
-            r.fill(x, top, c - dw, x, top, c + dw, deck);
-            if (x % 6 < 3) {
-                r.set(x, top, c, Blocks.WHITE_CONCRETE);                    // axe du pont
-            }
-        }
-        // marquages : piste oblique, catapultes (Ford) ou silos Granit (Kouznetsov), brins d'arrêt
-        for (int x = 4; x < L * 0.55; x++) {
-            int z = c - 8 + (int) ((x - 4) * 0.14);
-            r.set(x, 12, z, Blocks.YELLOW_CONCRETE);
-        }
-        for (int x = 8; x <= 26; x += 6) {
-            r.fill(x, 12, c - 8, x, 12, c + 4, Blocks.BLACK_CONCRETE);
-        }
-        if (!kuz) {
-            for (int z : new int[]{c - 5, c + 3}) {
-                r.fill(L - 70, 12, z, L - 6, 12, z, Blocks.POLISHED_BLACKSTONE);   // catapultes EMALS
-            }
-        } else {
-            for (int x = L - 40; x < L - 28; x += 2) {
-                for (int z = c - 4; z <= c + 4; z += 4) {
-                    r.set(x, 12, z, Blocks.IRON_TRAPDOOR.defaultBlockState()          // trappes des 12 P-700 Granit, à fleur du pont
-                            .setValue(net.minecraft.world.level.block.TrapDoorBlock.HALF, net.minecraft.world.level.block.state.properties.Half.TOP));
-                }
-            }
-        }
-        // îlot à tribord : passerelle vitrée, radars, mât
-        int ix = (int) (L * (kuz ? 0.52 : 0.6)), il = kuz ? 20 : 15, iz = c + (W / 2) - 7;
-        r.fill(ix, 13, iz, ix + il, 28, iz + 5, Blocks.LIGHT_GRAY_CONCRETE);
-        r.fill(ix + 1, 13, iz + 1, ix + il - 1, 27, iz + 4, Blocks.AIR);
-        for (int y = 15; y <= 27; y += 4) {
-            r.fill(ix, y, iz, ix + il, y, iz, Blocks.GLASS);
-            r.fill(ix, y, iz + 5, ix + il, y, iz + 5, Blocks.GLASS);
-            r.fill(ix + 1, y - 2, iz + 1, ix + il - 1, y - 2, iz + 4, Blocks.LIGHT_GRAY_CONCRETE);
-        }
-        r.fill(ix + 2, 13, iz, ix + 3, 14, iz, Blocks.AIR);
-        r.fill(ix + 4, 13, iz + 2, ix + 4, 27, iz + 2, Blocks.SCAFFOLDING);
-        r.fill(ix + il / 2, 29, iz + 2, ix + il / 2, 38, iz + 2, Blocks.IRON_BARS);
-        r.fill(ix + il / 2 - 2, 33, iz + 1, ix + il / 2 + 2, 33, iz + 3, Blocks.GRAY_CONCRETE);
-        r.fill(ix + 1, 24, iz - 1, ix + 3, 26, iz - 1, Blocks.GRAY_CONCRETE);      // panneaux radar
-        r.fill(ix + il - 3, 24, iz - 1, ix + il - 1, 26, iz - 1, Blocks.GRAY_CONCRETE);
-        r.chest(ix + 2, 13, iz + 3, "military_base");
-        // défense rapprochée (Phalanx / Kortik) aux quatre coins du pont
-        float out = r.yaw(0, 1);
-        r.turret(4, 13, c - 14, MountedGunEntity.Kind.FLAK, r.yaw(0, -1), f);
-        r.turret(4, 13, c + 14, MountedGunEntity.Kind.FLAK, out, f);
-        r.turret(L - 34, 13, c - 12, MountedGunEntity.Kind.FLAK, r.yaw(0, -1), f);
-        r.turret(L - 34, 13, c + 12, MountedGunEntity.Kind.FLAK, out, f);
-        // chasseurs sur le pont (côté bâbord), nez vers l'étrave
-        float bowYaw = r.yaw(1, 0);
-        int n = 4 + r.b.r.nextInt(3);
-        MilType[] pool = kuz ? new MilType[]{MilType.MIG_29, MilType.SU_57} : new MilType[]{MilType.F_16C, MilType.F_22};
-        // garés en épi le long du bord bâbord ; catapultes sur l'axe dégagé du pont
-        for (int i = 0; i < n; i++) {
-            int x = 10 + i * 14;
-            int launchX = kuz ? L - 64 : L - 72, launchZ = kuz ? c + (i % 2 == 0 ? -3 : 3) : (i % 2 == 0 ? c - 5 : c + 3);
-            r.jet(x, 13, c - (W / 2) + 5, pool[i % 2], bowYaw, launchX - (i / 2) * 2, launchZ);
-        }
-        // équipage de pont, escorte
-        r.pair(30, 13, c, f, 30);
-        r.pair(70, 13, c + 4, f, 30);
-        r.bot(ix + 2, 17, iz + 2, f, BotRole.OFFICER, 4);
-        r.bot(ix + 6, 21, iz + 2, f, BotRole.SOLDIER, 4);
-        MilType esc1 = kuz ? MilType.SLAVA : MilType.TICONDEROGA, esc2 = kuz ? MilType.UDALOY : MilType.ARLEIGH_BURKE;
-        r.ship(L / 2, c - 60, esc1, bowYaw, f, 5, false, L / 2, c);
-        r.ship(L / 2 - 20, c + 60, esc2, bowYaw, f, 5, false, L / 2, c);
     }
 }

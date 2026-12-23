@@ -352,6 +352,14 @@ public final class ModBlocks {
             () -> new fr.modeminecraft.block.parking.PlateBlock(metalwork().noCollission(), fr.modeminecraft.block.parking.PlateBlock.Kind.FIXTURE));
     public static final DeferredBlock<Block> PARKING_BARRIER = BLOCKS.register("parking_barrier",
             () -> new fr.modeminecraft.block.parking.BoomBarrierBlock(metalwork()));
+    public static final DeferredBlock<Block> CARRIER_LIFT_PLATFORM = BLOCKS.register("carrier_lift_platform",
+            () -> new fr.modeminecraft.block.naval.CarrierLiftPlatformBlock(metalwork().strength(20f, 30f)));
+    public static final DeferredBlock<Block> CARRIER_LIFT_PANEL = BLOCKS.register("carrier_lift_panel",
+            () -> new fr.modeminecraft.block.naval.CarrierLiftPanelBlock(metalwork().noCollission()));
+    public static final DeferredBlock<Block> CATAPULT_RAIL = BLOCKS.register("catapult_rail",
+            () -> new fr.modeminecraft.block.naval.DeckMarkBlock(metalwork().noCollission()));
+    public static final DeferredBlock<Block> ARRESTING_WIRE = BLOCKS.register("arresting_wire",
+            () -> new fr.modeminecraft.block.naval.DeckMarkBlock(metalwork().noCollission()));
     public static final DeferredBlock<Block> RIG_SIGN = BLOCKS.register("rig_sign",
             () -> new fr.modeminecraft.block.offshore.RigSignBlock(metalwork()));
     public static final DeferredBlock<Block> MISSILE_LETTER = BLOCKS.register("missile_letter",
