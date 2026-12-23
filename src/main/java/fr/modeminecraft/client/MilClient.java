@@ -114,7 +114,8 @@ public final class MilClient {
     public static void onTickPre(ClientTickEvent.Pre event) {
         Minecraft mc = Minecraft.getInstance();
         while (ModKeyMappings.JOURNAL.consumeClick()) {
-            if (mc.screen == null && fr.modeminecraft.scenario.ScenarioClientState.side != null) {
+            if (mc.screen == null && fr.modeminecraft.scenario.ScenarioClientState.side != null
+                    && !(mc.player.getVehicle() instanceof fr.modeminecraft.entity.FireVehicleEntity)) {   // J : mât du fourgon
                 mc.setScreen(new JournalScreen());
             }
         }

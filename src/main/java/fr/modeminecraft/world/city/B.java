@@ -315,7 +315,7 @@ public final class B {
             return;
         }
         BlockPos p = pos(x, y, z);
-        level.addFreshEntity(new fr.modeminecraft.entity.VehicleEntity(level.getLevel(), type, p.getX() + 0.5, p.getY(), p.getZ() + 0.5, yaw));
+        level.addFreshEntity(fr.modeminecraft.entity.VehicleEntity.create(level.getLevel(), type, p.getX() + 0.5, p.getY(), p.getZ() + 0.5, yaw));
     }
 
     /** Véhicule militaire garé (réservoir partiellement rempli, soutes à moitié pleines). */

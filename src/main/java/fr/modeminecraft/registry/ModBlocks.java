@@ -96,6 +96,19 @@ public final class ModBlocks {
                     .mapColor(net.minecraft.world.level.material.MapColor.COLOR_BLACK).strength(3f).noOcclusion().lightLevel(s -> 7)));
     public static final DeferredBlock<Block> ROTATING_RADAR = BLOCKS.register("rotating_radar",
             () -> new fr.modeminecraft.block.city.RotatingRadarBlock(steel().noOcclusion()));
+    public static final DeferredBlock<Block> SECTIONAL_DOOR = BLOCKS.register("sectional_door",
+            () -> new fr.modeminecraft.fire.SectionalDoorBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties.of()
+                    .mapColor(net.minecraft.world.level.material.MapColor.COLOR_BLACK).strength(3f, 6f).noOcclusion()
+                    .sound(net.minecraft.world.level.block.SoundType.METAL)));
+    public static final DeferredBlock<Block> FIRE_ALARM = BLOCKS.register("fire_alarm",
+            () -> new fr.modeminecraft.fire.FireAlarmBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties.of()
+                    .mapColor(net.minecraft.world.level.material.MapColor.COLOR_RED).strength(2f, 4f).noOcclusion().randomTicks()
+                    .sound(net.minecraft.world.level.block.SoundType.METAL)));
+    public static final DeferredBlock<Block> ALARM_LAMP = BLOCKS.register("alarm_lamp",
+            () -> new fr.modeminecraft.fire.AlarmLampBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties.of()
+                    .mapColor(net.minecraft.world.level.material.MapColor.COLOR_ORANGE).strength(1f, 2f).noOcclusion()
+                    .lightLevel(s -> fr.modeminecraft.fire.AlarmLampBlock.lit(s) ? 14 : 0)
+                    .sound(net.minecraft.world.level.block.SoundType.GLASS)));
     public static final DeferredBlock<Block> FIRE_HYDRANT = BLOCKS.register("fire_hydrant",
             () -> new fr.modeminecraft.block.city.BreakableDecoBlock(fr.modeminecraft.block.city.BreakableDecoBlock.Kind.HYDRANT,
                     net.minecraft.world.level.block.state.BlockBehaviour.Properties.of().mapColor(net.minecraft.world.level.material.MapColor.COLOR_RED)

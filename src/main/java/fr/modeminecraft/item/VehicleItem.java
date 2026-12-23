@@ -26,7 +26,7 @@ public class VehicleItem extends Item {
         if (!ctx.getLevel().isClientSide) {
             BlockPos p = ctx.getClickedPos().relative(ctx.getClickedFace());
             float yaw = ctx.getPlayer() != null ? ctx.getPlayer().getYRot() : 0;
-            VehicleEntity v = new VehicleEntity(ctx.getLevel(), type, p.getX() + 0.5, p.getY(), p.getZ() + 0.5, yaw);
+            VehicleEntity v = VehicleEntity.create(ctx.getLevel(), type, p.getX() + 0.5, p.getY(), p.getZ() + 0.5, yaw);
             if (!ctx.getLevel().noCollision(v, v.getBoundingBox())) {
                 return InteractionResult.FAIL;
             }

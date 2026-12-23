@@ -67,7 +67,7 @@ public final class Traffic {
         }
 
         boolean crossing(int x, int z) {
-            return Math.floorMod(x + city.rad(), 3) == 0 && Math.floorMod(z + city.rad(), 3) == 0;
+            return Math.floorMod(x + city.rad(), 3) == 0 && Math.floorMod(z + city.rad(), 3) == 0 && road(x, z);
         }
 
         /** Fin de poursuite (suspect mort ou disparu). */

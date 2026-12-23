@@ -77,12 +77,14 @@ public final class FlashlightClient {
         }
         // touche H au volant : sirène et gyrophares (L marche aussi)
         while (ModKeyMappings.SIREN.consumeClick()) {
-            if (mc.player != null && mc.player.getVehicle() instanceof fr.modeminecraft.entity.VehicleEntity) {
+            if (mc.player != null && mc.player.getVehicle() instanceof fr.modeminecraft.entity.VehicleEntity v
+                    && !(v instanceof fr.modeminecraft.entity.FireVehicleEntity)) {                  // pompiers : voir FireClient
                 PacketDistributor.sendToServer(new FlashlightPayload(false));
             }
         }
         if (presses == 0 || mc.player == null || !(mc.player.getMainHandItem().getItem() instanceof GunItem
-                || mc.player.getVehicle() instanceof fr.modeminecraft.entity.VehicleEntity)) {
+                || mc.player.getVehicle() instanceof fr.modeminecraft.entity.VehicleEntity
+                && !(mc.player.getVehicle() instanceof fr.modeminecraft.entity.FireVehicleEntity))) {
             return;
         }
         PacketDistributor.sendToServer(new FlashlightPayload(Screen.hasShiftDown()));

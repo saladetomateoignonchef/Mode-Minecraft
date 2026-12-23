@@ -124,6 +124,9 @@ public final class GunModels {
             event.register(fr.modeminecraft.client.VehicleRenderer.part(vt.id, "body"));
             event.register(fr.modeminecraft.client.VehicleRenderer.part(vt.id, "wheel"));
         }
+        for (String[] p : fr.modeminecraft.client.FireVehicleRenderer.EXTRA_PARTS) {       // échelle, stabilisateurs, mât, tuyau
+            event.register(fr.modeminecraft.client.VehicleRenderer.part(p[0], p[1]));
+        }
         for (var mt : fr.modeminecraft.entity.military.MilType.values()) {
             var g = mt.geo();
             event.register(fr.modeminecraft.client.MilVehicleRenderer.part(mt.id, "hull"));

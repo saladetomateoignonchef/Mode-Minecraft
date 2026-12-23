@@ -809,5 +809,11 @@
     "sounds": [
       "modeminecraft:nature/surf"
     ]
+  },
+  "bot.fire_siren": {
+    "subtitle": "subtitles.modeminecraft.fire_siren",
+    "sounds": [
+      "modeminecraft:bot/fire_siren"
+    ]
   }
 }

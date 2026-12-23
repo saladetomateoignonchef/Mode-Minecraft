@@ -19,6 +19,11 @@ public class CityPiece extends StructurePiece {
     private final long seed;
     private final boolean map;
 
+    /** Genre de parcelle (« hospital », « cis »...). */
+    public String plotType() {
+        return type;
+    }
+
     public CityPiece(BoundingBox box, String variant, String type, int dx, int dz, int rad, int baseY, long seed, boolean map) {
         super(ModStructures.CITY_PIECE.get(), 0, box);
         this.variant = variant;

@@ -21,7 +21,6 @@ final class MetroStyles {
             case "glass_round" -> glassRound(b, above - 4, theme, h);
             case "artdeco" -> artDeco(b, above - 6, theme, h);
             case "church" -> church(b, theme, h);
-            case "firehouse" -> firehouse(b, theme, h);
             case "library" -> library(b, theme, h);
             case "cinema" -> cinema(b, theme, h);
             case "diner" -> diner(b, theme, h);
@@ -269,30 +268,6 @@ final class MetroStyles {
         b.fill(7, 1, 13, 8, 1, 13, Blocks.QUARTZ_BLOCK);
         b.set(7, 2, 13, Blocks.CANDLE);
         civilian(b, 7, 1, 9);
-    }
-
-    /** Caserne de pompiers : trois grandes portes, tour de séchage et camion. */
-    private static void firehouse(B b, int theme, double h) {
-        Arch.ground(b, Blocks.SMOOTH_STONE, 20);
-        Block wall = theme % 2 == 0 ? Blocks.BRICKS : Blocks.RED_CONCRETE;
-        Arch.body(b, 1, 5, 14, 14, 0, 2, 5, wall, Blocks.SMOOTH_STONE);
-        for (int x : new int[]{2, 6, 10}) {
-            b.fill(x, 1, 5, x + 2, 3, 5, Blocks.AIR.defaultBlockState());
-            b.fill(x, 4, 5, x + 2, 4, 5, Blocks.IRON_BLOCK);
-            b.fill(x, 6, 5, x + 2, 8, 5, Blocks.GLASS);
-        }
-        b.walls(1, 11, 5, 14, 11, 14, Blocks.SMOOTH_STONE_SLAB);
-        b.walls(11, 11, 11, 14, 17, 14, wall.defaultBlockState());
-        b.fill(11, 18, 11, 14, 18, 14, B.slab(Blocks.BRICK_SLAB, false));
-        b.fill(12, 15, 11, 13, 16, 11, Blocks.GLASS);
-        b.fill(8, 1, 9, 8, 9, 9, Blocks.IRON_BARS);                              // perche
-        ScenarioBuildings.sign(b, 9, 4, 4, Direction.NORTH, "", "FIRE DEPT.", "Pompiers");
-        for (int x = 3; x <= 11; x += 4) {
-            home(b, x, 6, 11);
-        }
-        Deco.extinguisher(b, 2, 1, 13);
-        Deco.hydrant(b, 0, 0, 2);
-        civilian(b, 7, 1, 10);
     }
 
     /** Bibliothèque : façade à colonnes, rayonnages sur deux niveaux et coupole de verre. */

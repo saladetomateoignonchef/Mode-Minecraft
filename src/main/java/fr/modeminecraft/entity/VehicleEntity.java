@@ -47,8 +47,12 @@ public class VehicleEntity extends Entity {
         SEDAN("sedan", 0.72f, 0.026f, 3.6f, 50, 0.9f, 4, false, 2.0f, 1.5f),
         TAXI("taxi", 0.72f, 0.026f, 3.6f, 50, 0.9f, 4, false, 2.0f, 1.5f),
         BUS("bus", 0.48f, 0.014f, 2.2f, 140, 0.6f, 8, false, 2.6f, 2.9f),
-        /** Ambulance de l'hôpital (gyrophares et sirène comme la voiture de police). À garder en dernier : le type est stocké par numéro. */
-        AMBULANCE("ambulance", 0.74f, 0.024f, 3.2f, 90, 0.5f, 4, true, 2.2f, 2.2f);
+        /** Ambulance de l'hôpital (gyrophares et sirène comme la voiture de police). Le type est stocké par numéro : ajouter à la fin. */
+        AMBULANCE("ambulance", 0.74f, 0.024f, 3.2f, 90, 0.5f, 4, true, 2.2f, 2.2f),
+        // sapeurs-pompiers (entité FireVehicleEntity)
+        FPT("fire_engine", 0.58f, 0.018f, 2.6f, 170, 0.4f, 6, true, 2.6f, 3.0f),
+        EPA("ladder_truck", 0.52f, 0.015f, 2.3f, 170, 0.4f, 5, true, 2.6f, 3.2f),
+        VSAV("vsav", 0.74f, 0.024f, 3.2f, 100, 0.5f, 4, true, 2.2f, 2.3f);
 
         public final String id;
         public final float maxSpeed, accel, turn, health, armor;
@@ -79,6 +83,9 @@ public class VehicleEntity extends Entity {
                 case TAXI -> ModItems.TAXI.get();
                 case BUS -> ModItems.BUS.get();
                 case AMBULANCE -> ModItems.AMBULANCE.get();
+                case FPT -> ModItems.FIRE_ENGINE.get();
+                case EPA -> ModItems.LADDER_TRUCK.get();
+                case VSAV -> ModItems.VSAV.get();
             };
         }
 
@@ -89,7 +96,9 @@ public class VehicleEntity extends Entity {
                 case POLICE_CAR, JEEP, SEDAN, TAXI -> new Vec3(i < 2 ? 0.25 : -0.65, 0.35, i % 2 == 0 ? -0.42 : 0.42);
                 case BUS -> i == 0 ? new Vec3(2.0, 0.9, -0.5) : new Vec3(1.0 - (i - 1) / 2 * 1.1, 0.9, (i - 1) % 2 == 0 ? -0.55 : 0.55);
                 case ARMORED_TRUCK -> new Vec3(i < 2 ? 1.6 : -0.8, 0.95, i % 2 == 0 ? -0.5 : 0.5);
-                case AMBULANCE -> new Vec3(i < 2 ? 0.9 : -0.9, 0.55, i % 2 == 0 ? -0.45 : 0.45);
+                case AMBULANCE, VSAV -> new Vec3(i < 2 ? 0.9 : -0.9, 0.55, i % 2 == 0 ? -0.45 : 0.45);
+                case FPT -> new Vec3(i < 2 ? 2.1 : (i < 4 ? 1.0 : 0.0), 0.55, i % 2 == 0 ? -0.55 : 0.55);
+                case EPA -> new Vec3(2.1, 0.5, i % 3 == 0 ? -0.6 : (i % 3 == 1 ? 0 : 0.6));
             };
         }
     }
@@ -122,13 +131,38 @@ public class VehicleEntity extends Entity {
     }
 
     public VehicleEntity(Level level, Type type, double x, double y, double z, float yaw) {
-        this(ModEntities.VEHICLE.get(), level);
+        this(ModEntities.VEHICLE.get(), level, type, x, y, z, yaw);
+    }
+
+    protected VehicleEntity(EntityType<? extends VehicleEntity> entity, Level level, Type type, double x, double y, double z, float yaw) {
+        this(entity, level);
         entityData.set(TYPE, type.ordinal());
         entityData.set(HEALTH, type.health);
         setPos(x, y, z);
         setYRot(yaw);
         yRotO = yaw;
         refreshDimensions();
+    }
+
+    /** Crée le bon genre d'entité pour ce type (les engins de pompiers ont leur propre classe). */
+    public static VehicleEntity create(Level level, Type type, double x, double y, double z, float yaw) {
+        return type == Type.FPT || type == Type.EPA || type == Type.VSAV
+                ? new FireVehicleEntity(level, type, x, y, z, yaw)
+                : new VehicleEntity(level, type, x, y, z, yaw);
+    }
+
+    protected net.minecraft.sounds.SoundEvent sirenSound() {
+        return fr.modeminecraft.registry.ModSounds.POLICE_SIREN.get();
+    }
+
+    /** Éclats rouges et bleus de la rampe (les pompiers ont les leurs). */
+    protected boolean sirenDust() {
+        return true;
+    }
+
+    /** Véhicule cloué sur place (stabilisateurs déployés). */
+    protected boolean immobile() {
+        return false;
     }
 
     @Override
@@ -210,13 +244,13 @@ public class VehicleEntity extends Entity {
             }
             if (sirenOn() && tickCount % 40 == 0) {
                 // sirène (entendue à 80 blocs)
-                level().playSound(null, getX(), getY(), getZ(), fr.modeminecraft.registry.ModSounds.POLICE_SIREN.get(), SoundSource.NEUTRAL, 1.6f, 1f);
+                level().playSound(null, getX(), getY(), getZ(), sirenSound(), SoundSource.NEUTRAL, 1.6f, 1f);
             }
             if (sirenOn() && tickCount % 10 == 0) {
                 clearTheWay();
             }
         }
-        if (level().isClientSide && sirenOn() && tickCount % 2 == 0) {
+        if (level().isClientSide && sirenOn() && sirenDust() && tickCount % 2 == 0) {
             boolean red = (tickCount / 4) % 2 == 0;
             double rad = Math.toRadians(getYRot());
             double side = red ? -0.35 : 0.35;
@@ -243,6 +277,11 @@ public class VehicleEntity extends Entity {
             side = in[1];
         }
         boolean water = isInWater();
+        if (immobile()) {
+            forward = 0;
+            side = 0;
+            speed = 0;
+        }
         if (forward > 0) {
             speed = Math.min(t.maxSpeed * (water ? 0.3f : 1f), speed + t.accel);
         } else if (forward < 0) {
