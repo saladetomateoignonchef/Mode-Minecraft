@@ -189,7 +189,7 @@ public final class ScenarioBuildings {
             case OFFICERS_PARKING -> parking(b, side);
             case SHOOTING_RANGE -> range(b, side);
             case PRISON -> PrisonBuilder.prison(b, side);
-            case MISSION_HQ -> StoryBuildings.hq(b, side);
+            case MISSION_HQ -> BaseCompounds.headquarters(b, side);
             case BRIEFING_ROOM -> StoryBuildings.briefing(b, side);
             case INTEL_OFFICE -> StoryBuildings.intel(b, side);
             case MONUMENT -> StoryBuildings.monument(b, side);
@@ -285,39 +285,9 @@ public final class ScenarioBuildings {
         CommandCenter.build(b, side);
     }
 
-    // ------------------------------------------------------------------ armurerie fortifiée
+    // ------------------------------------------------------------------ armurerie fortifiée (32 x 32, en L)
     static void armory(B b, Side side) {
-        Faction f = side.ally;
-        box(b, 2, 2, 13, 13, 5, Blocks.STONE_BRICKS, Blocks.POLISHED_ANDESITE, Blocks.STONE_BRICKS);
-        b.fill(2, 0, 2, 13, 0, 13, Blocks.CHISELED_STONE_BRICKS);
-        b.fill(3, 0, 3, 12, 0, 12, Blocks.AIR);
-        Deco.door(b, 7, 0, 13, Direction.SOUTH, Blocks.IRON_DOOR);
-        b.set(6, 1, 14, B.facing(Blocks.STONE_BUTTON, Direction.SOUTH));
-        b.set(8, 1, 12, B.facing(Blocks.STONE_BUTTON, Direction.NORTH));
-        sign(b, 9, 3, 14, Direction.SOUTH, label(side, "ARMORY", "ОРУЖЕЙНАЯ", "Armurerie"));
-        // comptoir grillagé
-        b.fill(3, 0, 8, 12, 0, 8, Blocks.POLISHED_ANDESITE);
-        b.fill(3, 1, 8, 12, 2, 8, Blocks.IRON_BARS);
-        b.set(7, 1, 8, Blocks.AIR);
-        b.set(7, 0, 8, B.slab(Blocks.SMOOTH_STONE_SLAB, true));
-        b.bot(7, 0, 6, f, BotRole.ARMORER, 2);
-        for (int x = 3; x <= 12; x += 2) {
-            Deco.armoryRack(b, x, 1, 3, Direction.SOUTH);
-        }
-        b.set(3, 0, 5, ModBlocks.ARMAMENT_TABLE.get());
-        b.set(12, 0, 5, ModBlocks.AVIATION_AMMO_CRATE.get());
-        b.set(12, 1, 5, ModBlocks.AVIATION_AMMO_CRATE.get());
-        b.set(11, 0, 4, Blocks.BARREL.defaultBlockState());
-        b.fill(3, 4, 3, 12, 4, 12, Blocks.AIR);
-        b.set(5, 4, 5, Blocks.SEA_LANTERN);
-        b.set(10, 4, 10, Blocks.SEA_LANTERN);
-        b.bot(4, 0, 11, f, BotRole.SOLDIER, 3);
-        if (side == Side.SOVIET) {
-            SovietDecor.armory(b);
-        }
-        if (side == Side.US) {
-            UsDecor.armory(b);
-        }
+        BaseCompounds.armory(b, side);
     }
 
     // ------------------------------------------------------------------ cantine

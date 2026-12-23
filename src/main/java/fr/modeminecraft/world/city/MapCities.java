@@ -57,7 +57,7 @@ public final class MapCities {
     static boolean build(B b, CityLayout layout, CityLayout.Plot plot, String variant, int dx, int dz, int rad) {
         String type = plot.type();
         double h = layout.hash(dx, dz, 51);
-        if (variant.equals("base") && type.equals("perimeter") && roadThrough(b)) {
+        if (variant.equals("base") && (type.equals("perimeter") || type.equals("mirador")) && roadThrough(b)) {
             gate(b, Faction.GARRISON);
             return true;
         }
@@ -141,7 +141,13 @@ public final class MapCities {
             return multi("m_runway", 24, -8, 7, 17, 2);
         }
         if (Math.abs(dx) == rad || Math.abs(dz) == rad) {
-            return CityLayout.Plot.of(Math.abs(dx) == rad && Math.abs(dz) == rad ? "mirador" : "perimeter", 16, dx, dz);
+            // miradors aux angles puis tous les 48 à 64 blocs le long de l'enceinte
+            int along = Math.abs(dx) == rad ? Math.abs(dz) : Math.abs(dx);
+            boolean tower = Math.abs(dx) == Math.abs(dz) || along == 2 || along == 6;
+            return CityLayout.Plot.of(tower ? "mirador" : "perimeter", tower ? 26 : 16, dx, dz);
+        }
+        if (in(dx, dz, -8, -8, -5, -6)) {
+            return multi("ammo_depot", 26, -8, -8, 4, 3);
         }
         if (in(dx, dz, 6, -4, 8, -2)) {
             return multi("m_hq", 34, 6, -4, 3, 3);
@@ -161,7 +167,7 @@ public final class MapCities {
         if (dz == 6) {
             return CityLayout.Plot.of("m_apron", 14, dx, dz);
         }
-        String[] pool = {"motorpool", "ammo_igloos", "antenna_farm", "helipad", "barracks_block", "barracks_quonset", "training", "barracks_containers"};
+        String[] pool = {"motorpool", "antenna_farm", "helipad", "barracks_block", "barracks_quonset", "training", "barracks_containers"};
         return CityLayout.Plot.of(pool[(int) (layout.hash(dx, dz, 52) * pool.length)], 20, dx, dz);
     }
 

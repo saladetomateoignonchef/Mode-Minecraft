@@ -519,11 +519,10 @@ final class CityGenRegions {
         switch (type) {
             case "airstrip" -> Airfields.airstrip(b, 96, Faction.GARRISON);
             case "aircraft_hangar" -> Airfields.megaHangar(b, Faction.GARRISON, 0.45f);
-            case "mirador" -> {
-                Deco.watchtower(b, 6, 6, 9, Blocks.SPRUCE_LOG, Blocks.SPRUCE_PLANKS);
-                b.turret(8, 10, 8, MountedGunEntity.Kind.MG42, dz < 0 ? 180 : 0, Faction.GARRISON);
-                Deco.searchlight(b, 6, 10, 9);
-            }
+            case "mirador" -> BaseCompounds.mirador(b, dx > 0 ? 3 : 4, dz > 0 ? 3 : 4, false,
+                    Math.abs(dz) >= Math.abs(dx) ? (dz < 0 ? Direction.NORTH : Direction.SOUTH) : (dx < 0 ? Direction.WEST : Direction.EAST));
+            case "ammo_depot" -> BaseCompounds.ammoDepot(b, false);
+            case "parade" -> BaseCompounds.paradeGround(b);
             case "hangar" -> {
                 for (int x = 2; x <= 29; x++) {
                     for (int i = 0; i <= 90; i++) {                                          // voûte pleine (sans jour)
@@ -774,6 +773,11 @@ final class CityGenRegions {
             return;
         }
         switch (type) {
+            case "ammo_depot" -> BaseCompounds.ammoDepot(b, true);
+            case "mirador" -> {
+                b.ground(0, 0, 15, 15, Blocks.GRAY_CONCRETE.defaultBlockState(), Blocks.STONE.defaultBlockState(), 26);
+                BaseCompounds.mirador(b, 3, 3, true, dx <= -12 ? Direction.WEST : Direction.NORTH);
+            }
             case "red_square" -> StalinCity.redSquare(b);
             case "stalin_tower" -> StalinCity.monumentalTower(b, layout.hash(dx, dz, 28));
             case "road" -> {

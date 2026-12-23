@@ -14,9 +14,9 @@ public final class ScenarioSites {
     public enum Site {
         DORMITORY(-4, -1, -5, -8, 2, 1, new int[]{7, 0, 2}, new int[]{7, 0, 3}, Grade.SOLDIER),
         RECRUITMENT(-3, -3, -5, -7, 2, 2, null, null, Grade.SOLDIER),
-        ARMORY(-4, -3, -2, -8, 1, 1, null, null, Grade.SOLDIER),
+        ARMORY(-4, 1, -3, -7, 2, 2, null, null, Grade.SOLDIER),
         CANTEEN(-1, -3, -1, -8, 1, 1, null, null, Grade.SOLDIER),
-        INFIRMARY(0, -3, -2, -7, 1, 1, null, null, Grade.SOLDIER),
+        INFIRMARY(0, -3, -2, -8, 1, 1, null, null, Grade.SOLDIER),
         CORPORAL_BARRACKS(1, -3, -1, -7, 1, 1, new int[]{3, 0, 2}, new int[]{3, 0, 3}, Grade.CORPORAL),
         NCO_QUARTERS(-4, -4, -5, -5, 1, 1, new int[]{3, 0, 3}, new int[]{5, 0, 2}, Grade.SERGEANT),
         OFFICER_PAVILION(-3, -4, -4, -5, 1, 1, new int[]{3, 0, 3}, new int[]{7, 0, 2}, Grade.LIEUTENANT),
@@ -28,13 +28,13 @@ public final class ScenarioSites {
         SHOOTING_RANGE(2, -3, 1, -5, 2, 1, null, null, Grade.SOLDIER),
         PRISON(2, -2, 1, -8, 2, 2, null, null, Grade.SOLDIER),
         // bâtiments des quêtes (ajoutés en fin de liste)
-        MISSION_HQ(-2, -1, -2, -2, 1, 1, null, null, Grade.SOLDIER),
-        BRIEFING_ROOM(-1, -1, -1, -2, 1, 1, null, null, Grade.SOLDIER),
-        INTEL_OFFICE(0, -1, -2, -1, 1, 1, null, null, Grade.SOLDIER),
-        MONUMENT(-1, 0, -1, -1, 1, 1, null, null, Grade.SOLDIER),
+        MISSION_HQ(-1, -2, -2, -2, 2, 2, null, null, Grade.SOLDIER),
+        BRIEFING_ROOM(-2, -1, -3, -2, 1, 1, null, null, Grade.SOLDIER),
+        INTEL_OFFICE(-2, 0, -3, -1, 1, 1, null, null, Grade.SOLDIER),
+        MONUMENT(0, 1, 1, -1, 1, 1, null, null, Grade.SOLDIER),
         // logistique
         REPAIR_HANGAR(-4, 0, -5, -2, 2, 1, null, null, Grade.SOLDIER),
-        FUEL_DEPOT(-4, 1, -5, -1, 2, 1, null, null, Grade.SOLDIER),
+        FUEL_DEPOT(0, 2, -5, -1, 2, 1, null, null, Grade.SOLDIER),
         MILITARY_STATION(1, 0, 1, -2, 4, 1, null, null, Grade.SOLDIER),
         RADAR_STATION(4, -2, -2, 1, 1, 1, null, null, Grade.SOLDIER);
 

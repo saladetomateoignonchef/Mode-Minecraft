@@ -212,7 +212,7 @@ final class FrontLine {
             Faction f = end < 0 ? Faction.GARRISON : Faction.SOVIET;
             b.turret(end < 0 ? x - 2 : x + 2, 0, 20, MountedGunEntity.Kind.MG42, end < 0 ? -90 : 90, f);
             b.pair(end < 0 ? 2 : 28, 0, 12, f, 5);
-            Deco.watchtower(b, end < 0 ? 2 : 26, 2, 7, Blocks.SPRUCE_LOG, Blocks.SPRUCE_PLANKS);
+            BaseCompounds.compactTower(b, end < 0 ? 2 : 26, 2, 7, end > 0);
         } else {
             // barrage central : la ligne de front, au milieu du fleuve
             if (b.chance(0.25f)) {
@@ -268,7 +268,7 @@ final class FrontLine {
             }
             int tx = us ? 10 : 50;
             for (int tz : new int[]{8, 52}) {
-                Deco.watchtower(b, tx, tz, 4, Blocks.SPRUCE_LOG, Blocks.SPRUCE_PLANKS);
+                BaseCompounds.compactTower(b, tx, tz, 4, !us);
                 b.turret(tx + 2, 5, tz + 2, MountedGunEntity.Kind.MG42, us ? -90 : 90, f);
             }
             b.pair(us ? 18 : 44, 0, 24, f, 8);
@@ -300,7 +300,7 @@ final class FrontLine {
         Deco.czechHedgehog(b, 8, 0, 14);
         // côté est : chemin de ronde, mirador, patrouille et chiens
         b.fill(22, -1, 0, 25, -1, 31, Blocks.GRAVEL);
-        Deco.watchtower(b, 26, 14, 6, Blocks.SPRUCE_LOG, Blocks.SPRUCE_PLANKS);
+        BaseCompounds.compactTower(b, 26, 14, 6, true);
         b.turret(28, 7, 16, MountedGunEntity.Kind.MG42, 90, Faction.SOVIET);
         Deco.searchlight(b, 26, 7, 14);
         Deco.lampPost(b, 20, 0, 4, Direction.EAST);
