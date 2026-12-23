@@ -160,5 +160,15 @@ public class CityStructure extends Structure {
                 builder.addPiece(new CityPiece(box, variant, plot.type(), dx, dz, rad, baseY, seed, map));
             }
         }
+        // complexe de commandement souterrain : ajouté en dernier pour être creusé après les parcelles de surface
+        if (map && (variant.equals("base") || variant.equals("soviet"))) {
+            int[] a = CityPiece.complexAnchor(variant);
+            int ux0 = Math.max(x0, a[0]), ux1 = Math.min(x1, a[0] + 5), uz0 = Math.max(z0, a[1]), uz1 = Math.min(z1, a[1] + 1);
+            if (ux0 <= ux1 && uz0 <= uz1) {
+                BoundingBox box = new BoundingBox((center.x + ux0) * 16, baseY - 24, (center.z + uz0) * 16,
+                        (center.x + ux1) * 16 + 15, baseY + 1, (center.z + uz1) * 16 + 15);
+                builder.addPiece(new CityPiece(box, variant, CityPiece.UNDERGROUND, ux0, uz0, rad, baseY, seed, map));
+            }
+        }
     }
 }

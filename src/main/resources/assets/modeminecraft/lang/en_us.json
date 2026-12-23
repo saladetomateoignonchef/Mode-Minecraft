@@ -3224,5 +3224,13 @@
   "hud.modeminecraft.quest.ready.see": "Report back to: %s",
   "hud.modeminecraft.quest.ready.where": "In your base · X %s  Z %s · %s m",
   "entity.modeminecraft.zebra": "Zebra",
-  "entity.modeminecraft.monorail_car": "Monorail"
+  "entity.modeminecraft.monorail_car": "Monorail",
+  "block.modeminecraft.keycard_blast_door": "General's keycard blast door",
+  "block.modeminecraft.keycard_terminal": "Security terminal",
+  "item.modeminecraft.general_access_card": "Level 5 Access Card — High Command",
+  "item.modeminecraft.military_crypto_chip": "Military encryption chip",
+  "item.modeminecraft.general_access_card.tip": "Opens the airlock and the General's bunker",
+  "item.modeminecraft.military_crypto_chip.tip": "With a blue access card and 2 gold ingots: Level 5 Card",
+  "message.modeminecraft.keycard.denied": "[ACCESS DENIED] General's keycard required",
+  "message.modeminecraft.keycard.granted": "[ACCESS GRANTED] Closing in 8 seconds"
 }

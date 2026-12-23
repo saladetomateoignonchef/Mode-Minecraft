@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "modeminecraft:blue_access_card"
+    },
+    {
+      "item": "minecraft:gold_ingot"
+    },
+    {
+      "item": "minecraft:gold_ingot"
+    },
+    {
+      "item": "modeminecraft:military_crypto_chip"
+    }
+  ],
+  "result": {
+    "id": "modeminecraft:general_access_card",
+    "count": 1
+  }
+}

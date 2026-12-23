@@ -42,6 +42,8 @@ public final class Reputation {
             gift(p, r, up && after.atLeast(Grade.LIEUTENANT), "GiftRadio", fr.modeminecraft.registry.ModItems.COMMAND_RADIO.get());
             gift(p, r, up && after == Grade.GENERAL, "GiftBriefcase", fr.modeminecraft.registry.ModItems.STRATEGIC_BRIEFCASE.get());
         }
+        // puce de cryptage de la Carte Niveau 5 : remise à tout Général (y compris promu avant son arrivée)
+        gift(p, r, after == Grade.GENERAL, "GiftChip", fr.modeminecraft.registry.ModItems.MILITARY_CRYPTO_CHIP.get());
         Scenario.sync(p);
     }
 

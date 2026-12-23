@@ -3224,5 +3224,13 @@
   "hud.modeminecraft.quest.ready.see": "Retourne voir : %s",
   "hud.modeminecraft.quest.ready.where": "Dans ta base · X %s  Z %s · %s m",
   "entity.modeminecraft.zebra": "Zèbre",
-  "entity.modeminecraft.monorail_car": "Monorail"
+  "entity.modeminecraft.monorail_car": "Monorail",
+  "block.modeminecraft.keycard_blast_door": "Porte blindée à carte du Général",
+  "block.modeminecraft.keycard_terminal": "Terminal de sécurité",
+  "item.modeminecraft.general_access_card": "Carte d'accès Niveau 5 — Haut-Commandement",
+  "item.modeminecraft.military_crypto_chip": "Puce de cryptage militaire",
+  "item.modeminecraft.general_access_card.tip": "Ouvre le sas et le bunker du Général",
+  "item.modeminecraft.military_crypto_chip.tip": "Avec une carte d'accès bleue et 2 lingots d'or : Carte Niveau 5",
+  "message.modeminecraft.keycard.denied": "[ACCÈS REFUSÉ] Carte du Général requise",
+  "message.modeminecraft.keycard.granted": "[ACCÈS AUTORISÉ] Fermeture dans 8 secondes"
 }

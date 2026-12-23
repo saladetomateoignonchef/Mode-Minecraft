@@ -56,7 +56,7 @@ public final class ModCreativeTabs {
         if (item instanceof fr.modeminecraft.item.military.MilVehicleItem mv) {
             return mv.type.naval() ? Tab.SEA : mv.type.heli() ? Tab.AIR : Tab.GROUND;
         }
-        if (path.equals("mesa_train_ticket")) {
+        if (path.equals("mesa_train_ticket") || path.equals("general_access_card") || path.equals("military_crypto_chip")) {
             return Tab.BLOCKS;                                         // billets et clés
         }
         if (path.equals("light_civil_plane")) {

@@ -72,6 +72,27 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> MILITARY_BUNK_BED_SOVIET = ITEMS.registerSimpleBlockItem(ModBlocks.MILITARY_BUNK_BED_SOVIET);
     public static final DeferredItem<BlockItem> BARRACKS_LOCKER = ITEMS.registerSimpleBlockItem(ModBlocks.BARRACKS_LOCKER);
     public static final DeferredItem<BlockItem> PLANS_TERMINAL = ITEMS.registerSimpleBlockItem(ModBlocks.PLANS_TERMINAL);
+    public static final DeferredItem<BlockItem> KEYCARD_TERMINAL = ITEMS.registerSimpleBlockItem(ModBlocks.KEYCARD_TERMINAL);
+    public static final DeferredItem<Item> KEYCARD_BLAST_DOOR = ITEMS.register("keycard_blast_door",
+            () -> new net.minecraft.world.item.DoubleHighBlockItem(ModBlocks.KEYCARD_BLAST_DOOR.get(), new Item.Properties()));
+    public static final DeferredItem<Item> GENERAL_ACCESS_CARD = ITEMS.register("general_access_card",
+            () -> new Item(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant()) {
+                @Override
+                public void appendHoverText(net.minecraft.world.item.ItemStack stack, TooltipContext ctx,
+                                            java.util.List<net.minecraft.network.chat.Component> tip, net.minecraft.world.item.TooltipFlag flag) {
+                    tip.add(net.minecraft.network.chat.Component.translatable(getDescriptionId() + ".tip")
+                            .withStyle(net.minecraft.ChatFormatting.GRAY));
+                }
+            });
+    public static final DeferredItem<Item> MILITARY_CRYPTO_CHIP = ITEMS.register("military_crypto_chip",
+            () -> new Item(new Item.Properties().rarity(Rarity.RARE)) {
+                @Override
+                public void appendHoverText(net.minecraft.world.item.ItemStack stack, TooltipContext ctx,
+                                            java.util.List<net.minecraft.network.chat.Component> tip, net.minecraft.world.item.TooltipFlag flag) {
+                    tip.add(net.minecraft.network.chat.Component.translatable(getDescriptionId() + ".tip")
+                            .withStyle(net.minecraft.ChatFormatting.GRAY));
+                }
+            });
     public static final DeferredItem<Item> RANK_SECURITY_DOOR = ITEMS.register("rank_security_door",
             () -> new net.minecraft.world.item.DoubleHighBlockItem(ModBlocks.RANK_SECURITY_DOOR.get(), new Item.Properties()));
     /** Scénario « Course à l'arme nucléaire » : uranium des milices du désert, 4 composants de la bombe, plans volés. */

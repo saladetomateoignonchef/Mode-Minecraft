@@ -68,6 +68,8 @@ public final class MapCities {
         switch (type) {
             case "m_runway" -> AirFacilities.runway(b, 17 * 16, false);
             case "m_runway_su" -> AirFacilities.runway(b, 11 * 16, true);
+            case "m_cbunker" -> CommandBunker.surface(b, false);
+            case "m_cbunker_su" -> CommandBunker.surface(b, true);
             case "m_ctower" -> AirFacilities.controlTower(b, false);
             case "m_ctower_su" -> AirFacilities.controlTower(b, true);
             case "m_hospital" -> AirFacilities.hospital(b, false);
@@ -166,6 +168,12 @@ public final class MapCities {
         }
         if (in(dx, dz, 6, 3, 7, 4)) {
             return multi("m_ctower", 48, 6, 3, 2, 2);
+        }
+        if (in(dx, dz, -3, -7, -2, -6)) {
+            return multi("general_bunker", 24, -3, -7, 2, 2);                // complexe de commandement
+        }
+        if (in(dx, dz, 1, -7, 2, -6)) {
+            return multi("m_cbunker", 24, 1, -7, 2, 2);
         }
         if (in(dx, dz, -8, 1, -6, 2)) {
             return multi("m_hospital", 24, -8, 1, 3, 2);

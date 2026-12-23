@@ -57,14 +57,14 @@ public final class CityLayout {
 
     /** Parcelle d'un bâtiment du scénario dans la base de ce camp, ou null. */
     private Plot scenario(fr.modeminecraft.scenario.Side side, int dx, int dz) {
-        var site = fr.modeminecraft.scenario.ScenarioSites.siteAt(side, dx, dz);
+        var site = fr.modeminecraft.scenario.ScenarioSites.siteAt(side, map, dx, dz);
         if (map && site == fr.modeminecraft.scenario.ScenarioSites.Site.INFIRMARY) {
             return null;                                   // sur la carte, l'infirmerie est devenue un hôpital (parcelle à part)
         }
         if (site == null) {
             return null;
         }
-        int[] a = site.anchor(side);
+        int[] a = site.anchor(side, map);
         int below = site == fr.modeminecraft.scenario.ScenarioSites.Site.GENERAL_BUNKER ? 10 : 2;
         int above = switch (site) {
             case MONUMENT, RADAR_STATION -> 24;
@@ -72,6 +72,9 @@ public final class CityLayout {
             case ARMORY -> 20;
             default -> 14;
         };
+        if (map && site == fr.modeminecraft.scenario.ScenarioSites.Site.GENERAL_BUNKER) {
+            return multi(site.plot(), 24, a[0], a[1], 2, 2);
+        }
         return new Plot(site.plot(), above, below, a[0], a[1], site.w, site.h);
     }
 
@@ -382,7 +385,7 @@ public final class CityLayout {
             }
             case "base" -> {
                 if (dx == 0 && dz == 0) {
-                    return Plot.of("bunker", 10, dx, dz);
+                    return map ? Plot.of("parade", 12, dx, dz) : Plot.of("bunker", 10, dx, dz);   // sur la carte : bunker à part
                 }
                 // scénario « Course à l'arme nucléaire » : bâtiments de la base (parcelles réservées)
                 Plot sc = scenario(fr.modeminecraft.scenario.Side.US, dx, dz);
@@ -454,6 +457,9 @@ public final class CityLayout {
                     }
                     if (in(dx, dz, -12, -3, -10, -2)) {
                         return multi("m_heliport_su", 20, -12, -3, 3, 2);
+                    }
+                    if (in(dx, dz, -3, 1, -2, 2)) {
+                        return multi("m_cbunker_su", 24, -3, 1, 2, 2);
                     }
                 }
                 // aérodrome militaire en bordure nord de la ville : piste de 112 m, méga-hangar dans son axe (sa porte
