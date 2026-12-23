@@ -20,6 +20,7 @@ public final class MapRegistry {
 
     static {
         GENERATORS.register("map", () -> MapChunkGenerator.CODEC);
+        GENERATORS.register("moon", () -> fr.modeminecraft.world.moon.MoonChunkGenerator.CODEC);
         BIOME_SOURCES.register("map", () -> MapBiomeSource.CODEC);
         DENSITIES.register("map_height", () -> MapDensity.CODEC.codec());
     }

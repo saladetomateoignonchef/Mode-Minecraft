@@ -60,7 +60,7 @@ public final class CityAmbience {
     @SubscribeEvent
     public static void onTick(ClientTickEvent.Post event) {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.level == null || mc.player == null) {
+        if (mc.level == null || mc.player == null || mc.level.dimension() == fr.modeminecraft.world.moon.MoonPhysics.MOON) {
             variant = "";
             BED.clear();
             SPOTS.clear();

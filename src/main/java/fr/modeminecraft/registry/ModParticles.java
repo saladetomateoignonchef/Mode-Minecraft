@@ -38,6 +38,10 @@ public final class ModParticles {
     /** Trace de pneu posée à plat sur le sol. */
     public static final DeferredHolder<ParticleType<?>, SimpleParticleType> TIRE_TRACK = PARTICLES.register("tire_track", () -> new SimpleParticleType(true));
 
+    /** Poussière lunaire : retombe en parabole sèche, sans jamais former de nuage. */
+    public static final DeferredHolder<ParticleType<?>, SimpleParticleType> LUNAR_DUST =
+            PARTICLES.register("lunar_dust", () -> new SimpleParticleType(false));
+
     /** Point lumineux de la traînée des balles traçantes. */
     public static final DeferredHolder<ParticleType<?>, SimpleParticleType> TRACER =
             PARTICLES.register("tracer", () -> new SimpleParticleType(true));

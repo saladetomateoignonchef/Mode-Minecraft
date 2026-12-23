@@ -146,6 +146,46 @@ public final class ModBlocks {
             () -> new fr.modeminecraft.space.EvaLampBlock(BlockBehaviour.Properties.of().replaceable().noCollission().noOcclusion()
                     .noLootTable().lightLevel(s -> 14)));
 
+    // ---------- La Lune ----------
+    private static BlockBehaviour.Properties moonSoil(float strength) {
+        return BlockBehaviour.Properties.of().mapColor(net.minecraft.world.level.material.MapColor.COLOR_LIGHT_GRAY)
+                .strength(strength).sound(net.minecraft.world.level.block.SoundType.SAND);
+    }
+
+    private static BlockBehaviour.Properties moonRock(float strength) {
+        return BlockBehaviour.Properties.of().mapColor(net.minecraft.world.level.material.MapColor.STONE)
+                .strength(strength, 6f).requiresCorrectToolForDrops().sound(net.minecraft.world.level.block.SoundType.BASALT);
+    }
+
+    public static final DeferredBlock<Block> LUNAR_REGOLITH_DUST = BLOCKS.register("lunar_regolith_dust",
+            () -> new Block(moonSoil(0.6f)));
+    public static final DeferredBlock<Block> LUNAR_DUST_LAYER = BLOCKS.register("lunar_dust_layer",
+            () -> new fr.modeminecraft.world.moon.LunarDustLayerBlock(moonSoil(0.2f).forceSolidOff()
+                    .isViewBlocking((s, l, p) -> s.getValue(net.minecraft.world.level.block.SnowLayerBlock.LAYERS) >= 8)));
+    public static final DeferredBlock<Block> LUNAR_REGOLITH_PACKED = BLOCKS.register("lunar_regolith_packed",
+            () -> new Block(moonSoil(0.9f)));
+    public static final DeferredBlock<Block> LUNAR_MARE_BASALT = BLOCKS.register("lunar_mare_basalt",
+            () -> new Block(moonRock(1.8f)));
+    public static final DeferredBlock<Block> LUNAR_ANORTHOSITE = BLOCKS.register("lunar_anorthosite",
+            () -> new Block(moonRock(1.8f)));
+    public static final DeferredBlock<Block> LUNAR_HELIUM3_REGOLITH = BLOCKS.register("lunar_helium3_regolith",
+            () -> new Block(moonRock(2.4f)));
+    public static final DeferredBlock<Block> LUNAR_BOULDER_SMALL = BLOCKS.register("lunar_boulder_small",
+            () -> new fr.modeminecraft.world.moon.LunarBoulderBlock(Block.box(4, 0, 4, 12, 5, 12), moonRock(1.5f).noOcclusion()));
+    public static final DeferredBlock<Block> LUNAR_BOULDER_MEDIUM = BLOCKS.register("lunar_boulder_medium",
+            () -> new fr.modeminecraft.world.moon.LunarBoulderBlock(Block.box(2, 0, 2, 14, 10, 14), moonRock(2f).noOcclusion()));
+    public static final DeferredBlock<Block> LUNAR_BOULDER_LARGE = BLOCKS.register("lunar_boulder_large",
+            () -> new fr.modeminecraft.world.moon.LunarBoulderBlock(Block.box(0, 0, 0, 16, 16, 16), moonRock(2.5f).noOcclusion()));
+    public static final DeferredBlock<Block> LUNAR_FLAG_US = BLOCKS.register("lunar_flag_us",
+            () -> new fr.modeminecraft.world.moon.LunarPropBlock(false, BlockBehaviour.Properties.of().strength(1f).noOcclusion()
+                    .sound(net.minecraft.world.level.block.SoundType.METAL)));
+    public static final DeferredBlock<Block> LUNAR_FLAG_URSS = BLOCKS.register("lunar_flag_urss",
+            () -> new fr.modeminecraft.world.moon.LunarPropBlock(false, BlockBehaviour.Properties.of().strength(1f).noOcclusion()
+                    .sound(net.minecraft.world.level.block.SoundType.METAL)));
+    public static final DeferredBlock<Block> LUNAR_BEACON = BLOCKS.register("lunar_beacon",
+            () -> new fr.modeminecraft.world.moon.LunarPropBlock(true, BlockBehaviour.Properties.of().strength(1f).noOcclusion()
+                    .lightLevel(s -> 4).sound(net.minecraft.world.level.block.SoundType.METAL)));
+
     /** Éclairage de ville (allumé la nuit, éteint par les pannes de secteur) et transformateur haute tension. */
     public static final DeferredBlock<Block> CITY_LAMP = BLOCKS.register("city_lamp",
             () -> new fr.modeminecraft.world.night.CityLightBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.REDSTONE_LAMP)));

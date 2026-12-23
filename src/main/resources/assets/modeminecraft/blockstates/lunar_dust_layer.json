@@ -1,0 +1,28 @@
+{
+ "variants": {
+  "layers=1": {
+   "model": "modeminecraft:block/lunar/dust_height2"
+  },
+  "layers=2": {
+   "model": "modeminecraft:block/lunar/dust_height4"
+  },
+  "layers=3": {
+   "model": "modeminecraft:block/lunar/dust_height6"
+  },
+  "layers=4": {
+   "model": "modeminecraft:block/lunar/dust_height8"
+  },
+  "layers=5": {
+   "model": "modeminecraft:block/lunar/dust_height10"
+  },
+  "layers=6": {
+   "model": "modeminecraft:block/lunar/dust_height12"
+  },
+  "layers=7": {
+   "model": "modeminecraft:block/lunar/dust_height14"
+  },
+  "layers=8": {
+   "model": "modeminecraft:block/lunar/lunar_regolith_dust"
+  }
+ }
+}

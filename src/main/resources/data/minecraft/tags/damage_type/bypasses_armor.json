@@ -1,7 +1,8 @@
 {
-  "replace": false,
-  "values": [
-    "modeminecraft:bullet_ap",
-    "modeminecraft:radiation"
-  ]
+ "replace": false,
+ "values": [
+  "modeminecraft:bullet_ap",
+  "modeminecraft:radiation",
+  "modeminecraft:vacuum"
+ ]
 }

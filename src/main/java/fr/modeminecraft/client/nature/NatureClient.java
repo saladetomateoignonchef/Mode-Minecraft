@@ -84,6 +84,10 @@ public final class NatureClient {
         if (level == null || p == null || mc.isPaused()) {
             return;
         }
+        if (level.dimension() == fr.modeminecraft.world.moon.MoonPhysics.MOON) {
+            sand = fog = blizzard = haze = aurora = 0;                  // ni vent, ni brume, ni aurore dans le vide
+            return;
+        }
         BlockPos pos = p.blockPosition();
         Holder<Biome> biome = level.getBiome(pos);
         long dt = level.getDayTime();

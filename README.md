@@ -214,6 +214,15 @@ Hors des villes (uniquement dans les zones pas encore explorées) :
 - À la première personne : cadre du casque, teinte dorée, jauges O₂ / batterie / température / radio, respiration.
 - La poussière s'accroche aux bottes et aux gants ; l'eau ou la borne les nettoient.
 
+### La Lune, à pied
+- Une vraie dimension : **mers de basalte** pour alunir, **hauts plateaux** jusqu'à +100 blocs, **cratères** de 4 à 90
+  blocs (rebord surélevé, pic central), **rilles**, rochers anguleux, couches de poussière et gisements d'**hélium-3**.
+- **Ciel noir** même à midi, étoiles, Soleil blanc et **Terre** (avec ses villes la nuit) ; ombres très sombres.
+- **Pesanteur 1/6** (saut de 2,8 blocs, pas de dégâts de chute avant 12 blocs), **vide mortel** sans scaphandre,
+  **silence** (seuls les sons du casque et les vibrations du sol), **empreintes de bottes** qui restent.
+- **Drapeaux** US / URSS, **balise radio** affichée sur le casque, foreuse de prélèvement.
+- En attendant la fusée (lot suivant), un opérateur peut y aller avec `/mmmoon` (et revenir avec la même commande).
+
 ## Installation et mises à jour automatiques
 1. **Une seule fois** : télécharge le dernier `.jar` sur la page
    [Releases](https://github.com/saladetomateoignonchef/Mode-Minecraft/releases/latest) et mets-le dans le dossier `mods`
