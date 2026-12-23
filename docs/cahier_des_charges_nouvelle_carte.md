@@ -44,6 +44,8 @@ Porte-avions, gares, trains et aéroports : pas de nouveau thème demandé, ils 
 - **Est :** capitale stalinienne, base soviétique, forêt du château rebelle, grand nord (stations polaires).
 - **Sud :** désert (médina), jungle (domaine du baron, village sur pilotis).
 - **Centre :** la ligne de front et ses postes frontière.
+- **Camps ennemis :** les bases ne sont pas reliées. Aucune route ne traverse le front ; les passages sont fermés et
+  se franchissent à pied, par la ruse ou par la force.
 - **En mer :** plateformes pétrolières et porte-avions.
 - **Compatibilité :** la carte ne concerne que les nouveaux mondes ; les mondes actuels restent jouables.
 

@@ -73,9 +73,9 @@ SITES = [
         ("Brise-glace piégé", "navire pris dans les glaces", 2350, -2450, 120),
     ]),
     ("Ligne de front", FRONTC, [
-        ("Tunnel de montagne", "passage sous la chaîne", 140, -1400, 90),
-        ("Pont fortifié", "gardé aux deux bouts, destructible", -110, -270, 90),
-        ("Checkpoint Charlie", "guérite, fouilles", 85, 450, 90),
+        ("Tunnel de montagne", "passage à pied sous la chaîne", 140, -1400, 90),
+        ("Pont fortifié", "barré des deux côtés, destructible", -110, -270, 90),
+        ("Checkpoint Charlie", "fermé, guérites face à face", 85, 450, 90),
         ("Mur et zone interdite", "miradors, mines, chiens", 80, 1500, 90),
     ]),
     ("Silos, bunkers, labos", (112, 60, 150), [
@@ -94,6 +94,9 @@ SITES = [
         ("Porte-avions soviétique", "comme aujourd'hui", 2800, -950, 90),
     ]),
 ]
+# les deux camps sont ennemis : aucune route ne traverse le front, elles s'arrêtent à cette distance (en blocs)
+NO_MANS_LAND = 130
+
 AIRPORTS = [(-1650, -620), (1600, -120)]
 CAMPS = [(-2250, -1300), (-1650, -1600), (-500, -1150), (-1250, -100), (-2100, 300), (-1100, 1700), (-300, 2150),
          (450, -600), (2200, -1100), (900, 250), (2100, 900), (700, 1900), (2200, 1600), (-1300, 1150)]
@@ -114,6 +117,22 @@ RAILS = [
     [(-1780, -160), (-1600, 250), (-1480, 620), (-1150, 430), (-850, 260)],
     [(1760, -350), (1500, 50), (1800, 420), (2200, 500)],
 ]
+
+
+def front_distance(x, z):
+    best = 1e9
+    for (ax, az), (bx, bz) in zip(FRONT, FRONT[1:]):
+        dx, dz = bx - ax, bz - az
+        t = max(0.0, min(1.0, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz)))
+        best = min(best, math.hypot(x - ax - t * dx, z - az - t * dz))
+    return best
+
+
+def east_of_front(x, z):
+    for (ax, az), (bx, bz) in zip(FRONT, FRONT[1:]):
+        if az <= z <= bz:
+            return x > ax + (bx - ax) * (z - az) / (bz - az)
+    return x > 0
 
 
 # ------------------------------------------------------------------ rendu du terrain
@@ -225,6 +244,22 @@ def smooth(line, n=14):
     return [px(*q) for q in out]
 
 
+def road_pieces(line):
+    """Tronçons d'une route (en pixels), coupée dans la zone interdite autour du front."""
+    pieces, piece = [], []
+    for point in smooth(line, 80):
+        x, z = point[0] / PX - HALF, point[1] / PX - HALF
+        if front_distance(x, z) > NO_MANS_LAND:
+            piece.append((point, east_of_front(x, z)))
+        elif piece:
+            pieces.append(piece)
+            piece = []
+    pieces.append(piece)
+    for piece in pieces:
+        assert len({east for _, east in piece}) <= 1, "une route traverse le front"
+    return [[point for point, _ in piece] for piece in pieces if len(piece) > 1]
+
+
 def label(d, x, y, text, size, fill=(255, 255, 255), anchor="mm"):
     d.text((x, y), text, font=font(size, True), fill=fill, anchor=anchor, stroke_width=3, stroke_fill=(20, 24, 30))
 
@@ -236,9 +271,9 @@ def render():
         pts = smooth(river)
         d.line(pts, fill=(58, 118, 176), width=13 if i == 0 else 8, joint="curve")
     for road in ROADS:
-        pts = smooth(road)
-        d.line(pts, fill=(60, 48, 36), width=8, joint="curve")
-        d.line(pts, fill=(236, 222, 190), width=4, joint="curve")
+        for pts in road_pieces(road):
+            d.line(pts, fill=(60, 48, 36), width=8, joint="curve")
+            d.line(pts, fill=(236, 222, 190), width=4, joint="curve")
     for rail in RAILS:
         pts = smooth(rail)
         d.line(pts, fill=(20, 20, 20), width=7, joint="curve")
@@ -293,7 +328,7 @@ def render():
 
     # légende
     W = 760
-    height = max(N + 90, 100 + len(SITES) * 46 + sum(len(g[2]) for g in SITES) * 44 + 130)
+    height = max(N + 90, 100 + len(SITES) * 46 + sum(len(g[2]) for g in SITES) * 44 + 170)
     page = Image.new("RGB", (N + W, height), (24, 28, 36))
     page.paste(base, (0, 90))
     p = ImageDraw.Draw(page)
@@ -330,6 +365,7 @@ def render():
         else:
             p.polygon([(cx + 19, cy + 8), (cx + 30, cy - 11), (cx + 41, cy + 8)], fill=(250, 236, 170))
         p.text((cx + 76, cy), text, font=font(20), fill=(230, 230, 230), anchor="lm")
+    p.text((N + 30, y + 112), "Aucune route ne traverse le front.", font=font(20, True), fill=(255, 196, 60), anchor="lm")
 
     out = os.path.join(ROOT, "docs", "plan_carte.png")
     page.save(out, optimize=True)
