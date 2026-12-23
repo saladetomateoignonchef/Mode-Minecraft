@@ -13,6 +13,12 @@ public final class ModEntities {
     public static final DeferredRegister<EntityType<?>> ENTITY_TYPES =
             DeferredRegister.create(Registries.ENTITY_TYPE, ModeMinecraft.MODID);
 
+    public static final DeferredHolder<EntityType<?>, EntityType<fr.modeminecraft.entity.SeatEntity>> SEAT = ENTITY_TYPES.register("seat",
+            () -> EntityType.Builder.<fr.modeminecraft.entity.SeatEntity>of(fr.modeminecraft.entity.SeatEntity::new, MobCategory.MISC)
+                    .sized(0.01f, 0.01f)
+                    .clientTrackingRange(8)
+                    .build("seat"));
+
     public static final DeferredHolder<EntityType<?>, EntityType<BulletEntity>> BULLET = ENTITY_TYPES.register("bullet",
             () -> EntityType.Builder.<BulletEntity>of(BulletEntity::new, MobCategory.MISC)
                     .sized(0.2f, 0.2f)

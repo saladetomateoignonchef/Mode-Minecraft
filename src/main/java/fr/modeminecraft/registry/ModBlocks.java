@@ -276,6 +276,15 @@ public final class ModBlocks {
                     props = props.noCollission();
                 }
                 net.minecraft.world.phys.shapes.VoxelShape shape = Block.box(d.x0(), d.y0(), d.z0(), d.x1(), d.y1(), d.z1());
+                String loot = fr.modeminecraft.block.city.StorageDecoBlock.lootFor(d.id());
+                if (loot != null) {
+                    return new fr.modeminecraft.block.city.StorageDecoBlock(props, shape, loot);
+                }
+                if (fr.modeminecraft.block.city.LampDecoBlock.IDS.contains(d.id())) {
+                    int light = d.light() > 0 ? d.light() : 12;
+                    return new fr.modeminecraft.block.city.LampDecoBlock(
+                            props.lightLevel(s -> s.getValue(fr.modeminecraft.block.city.LampDecoBlock.LIT) ? light : 0), shape);
+                }
                 return d.id().equals("water_puddle") ? new fr.modeminecraft.block.nature.PuddleBlock(props, shape)
                         : d.id().equals("hot_spring_vent") ? new fr.modeminecraft.block.nature.SteamVentBlock(props, shape)
                         : new fr.modeminecraft.block.police.FacingDecoBlock(props, shape);

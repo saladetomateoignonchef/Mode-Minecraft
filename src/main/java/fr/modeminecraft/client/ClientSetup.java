@@ -80,6 +80,7 @@ public final class ClientSetup {
         event.registerBlockEntityRenderer(fr.modeminecraft.registry.ModBlockEntities.ROTATING_RADAR.get(), RotatingRadarRenderer::new);
         event.registerBlockEntityRenderer(fr.modeminecraft.registry.ModBlockEntities.JAIL_DOOR.get(), JailDoorRenderer::new);
         event.registerBlockEntityRenderer(fr.modeminecraft.registry.ModBlockEntities.WALL_CLOCK.get(), WallClockRenderer::new);
+        event.registerEntityRenderer(ModEntities.SEAT.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);
         event.registerEntityRenderer(ModEntities.BULLET.get(), BulletRenderer::new);
         event.registerEntityRenderer(ModEntities.ROCKET.get(), ctx -> new ProjectileRenderer(ctx, ProjectileRenderer.Model.ROCKET));
         event.registerEntityRenderer(ModEntities.GRENADE.get(), ctx -> new ProjectileRenderer(ctx, ProjectileRenderer.Model.GRENADE));

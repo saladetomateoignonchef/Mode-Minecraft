@@ -48,5 +48,11 @@ public final class ModBlockEntities {
             BLOCK_ENTITIES.register("security_gate", () -> BlockEntityType.Builder.of(fr.modeminecraft.block.security.SecurityGateBlockEntity::new,
                     ModBlocks.SECURITY_GATE.get()).build(null));
 
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<fr.modeminecraft.block.city.StorageDecoBlockEntity>> STORAGE_DECO =
+            BLOCK_ENTITIES.register("storage_deco", () -> BlockEntityType.Builder.of(fr.modeminecraft.block.city.StorageDecoBlockEntity::new,
+                    ModBlocks.REALISM.values().stream().map(h -> h.get())
+                            .filter(b -> b instanceof fr.modeminecraft.block.city.StorageDecoBlock)
+                            .toArray(net.minecraft.world.level.block.Block[]::new)).build(null));
+
     private ModBlockEntities() {}
 }
