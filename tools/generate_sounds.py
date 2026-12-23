@@ -509,6 +509,8 @@ def main():
 
     import military_sounds  # sons de la mise à jour 0.4 (générés par military_sounds.py)
     military_sounds.register(add)
+    import eva_sounds  # combinaison spatiale (eva_sounds.py)
+    eva_sounds.register(add)
     with open(os.path.join(ASSETS, "sounds.json"), "w", encoding="utf-8") as f:
         json.dump(events, f, indent=2)
         f.write("\n")

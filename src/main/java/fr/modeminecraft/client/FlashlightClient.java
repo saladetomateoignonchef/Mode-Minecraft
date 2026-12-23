@@ -82,6 +82,16 @@ public final class FlashlightClient {
                 PacketDistributor.sendToServer(new FlashlightPayload(false));
             }
         }
+        if (presses > 0 && mc.player != null && fr.modeminecraft.space.EvaSuitItem.isEva(mc.player, EquipmentSlot.HEAD)
+                && !(mc.player.getMainHandItem().getItem() instanceof GunItem)) {
+            PacketDistributor.sendToServer(new fr.modeminecraft.network.EvaActionPayload(1));      // lampes du casque EVA
+            if (ModKeyMappings.FLASHLIGHT.same(mc.options.keyAdvancements)) {
+                while (mc.options.keyAdvancements.consumeClick()) {
+                    // L sert aux lampes du casque : pas d'écran des progrès
+                }
+            }
+            return;
+        }
         if (presses == 0 || mc.player == null || !(mc.player.getMainHandItem().getItem() instanceof GunItem
                 || mc.player.getVehicle() instanceof fr.modeminecraft.entity.VehicleEntity
                 && !(mc.player.getVehicle() instanceof fr.modeminecraft.entity.FireVehicleEntity))) {

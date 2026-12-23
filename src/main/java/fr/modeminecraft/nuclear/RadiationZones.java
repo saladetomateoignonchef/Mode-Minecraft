@@ -165,6 +165,9 @@ public class RadiationZones extends SavedData {
         if (e instanceof Player p && (p.isCreative() || p.isSpectator())) {
             return;
         }
+        if (fr.modeminecraft.space.EvaSuitItem.sealed(e)) {
+            return;                                                             // scaphandre spatial : étanche
+        }
         boolean protectedSuit = RadiationSuitItem.fullyProtected(e);
         if (protectedSuit) {
             RadiationSuitItem.wear(e, k > 0.7 ? 2 : 1);                        // saturation de la tenue

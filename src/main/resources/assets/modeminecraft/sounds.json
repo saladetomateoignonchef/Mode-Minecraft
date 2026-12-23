@@ -827,5 +827,41 @@
     "sounds": [
       "modeminecraft:city/ev_avas"
     ]
+  },
+  "eva.breath": {
+    "subtitle": "subtitles.modeminecraft.eva_breath",
+    "sounds": [
+      "modeminecraft:eva/breath"
+    ]
+  },
+  "eva.visor": {
+    "subtitle": "subtitles.modeminecraft.eva_visor",
+    "sounds": [
+      "modeminecraft:eva/visor"
+    ]
+  },
+  "eva.alarm": {
+    "subtitle": "subtitles.modeminecraft.eva_alarm",
+    "sounds": [
+      "modeminecraft:eva/alarm"
+    ]
+  },
+  "eva.step": {
+    "subtitle": "subtitles.modeminecraft.eva_step",
+    "sounds": [
+      "modeminecraft:eva/step"
+    ]
+  },
+  "eva.hiss": {
+    "subtitle": "subtitles.modeminecraft.eva_hiss",
+    "sounds": [
+      "modeminecraft:eva/hiss"
+    ]
+  },
+  "eva.quindar": {
+    "subtitle": "subtitles.modeminecraft.eva_quindar",
+    "sounds": [
+      "modeminecraft:eva/quindar"
+    ]
   }
 }

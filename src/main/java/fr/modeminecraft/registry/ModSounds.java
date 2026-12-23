@@ -162,6 +162,14 @@ public final class ModSounds {
     public static final DeferredHolder<SoundEvent, SoundEvent> BALLAST_BLOW = register("mil.ballast_blow");
     public static final DeferredHolder<SoundEvent, SoundEvent> ENGINE_DRY_CRANK = register("mil.engine_dry_crank");
 
+    // Combinaison spatiale EVA (tools/eva_sounds.py)
+    public static final DeferredHolder<SoundEvent, SoundEvent> EVA_BREATH = register("eva.breath");
+    public static final DeferredHolder<SoundEvent, SoundEvent> EVA_VISOR = register("eva.visor");
+    public static final DeferredHolder<SoundEvent, SoundEvent> EVA_ALARM = register("eva.alarm");
+    public static final DeferredHolder<SoundEvent, SoundEvent> EVA_STEP = register("eva.step");
+    public static final DeferredHolder<SoundEvent, SoundEvent> EVA_HISS = register("eva.hiss");
+    public static final DeferredHolder<SoundEvent, SoundEvent> EVA_QUINDAR = register("eva.quindar");
+
     private static DeferredHolder<SoundEvent, SoundEvent> register(String name) {
         return SOUNDS.register(name, () -> SoundEvent.createVariableRangeEvent(ModeMinecraft.id(name)));
     }

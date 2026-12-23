@@ -156,6 +156,7 @@ public final class ClientSetup {
         event.register(ModKeyMappings.MELEE);
         event.register(ModKeyMappings.QUICK_ATTACH);
         event.register(ModKeyMappings.HELMET_MODULE);
+        event.register(ModKeyMappings.EVA_VISOR);
         event.register(ModKeyMappings.BACKPACK);
         event.register(ModKeyMappings.SIREN);
         event.register(ModKeyMappings.FIRE_STABILIZERS);
@@ -199,6 +200,7 @@ public final class ClientSetup {
 
     @SubscribeEvent
     public static void registerGuiLayers(RegisterGuiLayersEvent event) {
+        event.registerAbove(VanillaGuiLayers.CAMERA_OVERLAYS, ModeMinecraft.id("eva_overlay"), fr.modeminecraft.client.space.EvaClient::renderHud);
         event.registerAbove(VanillaGuiLayers.HOTBAR, ModeMinecraft.id("gun_ammo"), GunHudLayer.AMMO);
         event.registerBelow(VanillaGuiLayers.HOTBAR, ModeMinecraft.id("gun_sight"), GunHudLayer.SIGHT_OVERLAY);
         event.registerAbove(VanillaGuiLayers.CAMERA_OVERLAYS, ModeMinecraft.id("helmet_overlay"), HelmetClient::renderOverlay);
@@ -229,6 +231,7 @@ public final class ClientSetup {
                 player.addLayer(new BackpackLayer(player));
                 player.addLayer(new VestLayer<>(player));
                 player.addLayer(new GearLayer<>(player));
+                player.addLayer(new fr.modeminecraft.client.space.EvaLayer<>(player));
             }
         }
         // Gilets pare-balles 3D aussi sur les zombies, squelettes, supports d'armure...
@@ -242,6 +245,7 @@ public final class ClientSetup {
         if (renderer instanceof net.minecraft.client.renderer.entity.LivingEntityRenderer lr && lr.getModel() instanceof HumanoidModel) {
             lr.addLayer(new VestLayer(lr));
             lr.addLayer(new GearLayer(lr));
+            lr.addLayer(new fr.modeminecraft.client.space.EvaLayer(lr));
         }
     }
 

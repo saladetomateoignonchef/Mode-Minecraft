@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"modeminecraft:block/eva_station"},"facing=east":{"model":"modeminecraft:block/eva_station","y":90},"facing=south":{"model":"modeminecraft:block/eva_station","y":180},"facing=west":{"model":"modeminecraft:block/eva_station","y":270}}}
