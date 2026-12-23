@@ -3399,5 +3399,19 @@
   "item.modeminecraft.farm_trailer": "Remorque agricole",
   "tooltip.modeminecraft.farm_trailer": "Clic droit sur un tracteur pour l'atteler ; accroupi, main vide, pour la dételer",
   "container.modeminecraft.foreman": "Bureau du contremaître",
-  "block.modeminecraft.missile_letter": "Inscription de missile"
+  "block.modeminecraft.missile_letter": "Inscription de missile",
+  "item.modeminecraft.item_offshore_crane": "Grue Offshore Hydraulique",
+  "entity.modeminecraft.offshore_crane": "Grue offshore",
+  "block.modeminecraft.rig_sign": "Panneau de plateforme",
+  "key.modeminecraft.crane_up": "Grue : monter le treuil",
+  "key.modeminecraft.crane_down": "Grue : descendre le treuil",
+  "tooltip.modeminecraft.crane": "Clic droit : monter. Q/D tourner, Z/S flèche, Espace ou R / F treuil, E ou clic gauche saisir. Accroupi main vide : replier.",
+  "message.modeminecraft.crane.status": "Flèche %s°  |  câble %s  |  %s",
+  "message.modeminecraft.crane.loaded": "charge au crochet",
+  "message.modeminecraft.crane.empty": "crochet libre",
+  "message.modeminecraft.crane.grabbed": "Charge saisie",
+  "message.modeminecraft.crane.released": "Charge posée",
+  "message.modeminecraft.crane.blocked": "Pas la place de poser la charge",
+  "message.modeminecraft.crane.nothing": "Rien à saisir sous le crochet",
+  "message.modeminecraft.crane.noroom": "Il faut un socle libre de 3 x 3"
 }

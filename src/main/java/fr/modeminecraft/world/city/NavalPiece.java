@@ -309,143 +309,252 @@ public class NavalPiece extends StructurePiece {
     }
 
     // ================================================================== plateforme pétrolière offshore (64 x 64)
+    /** Pont principal à 15 blocs au-dessus de la mer, pont des puits à 10 ; 4 caissons octogonaux jusqu'au fond. */
     private void oilRig(R r) {
         Faction f = Faction.OFFSHORE;
         BlockState deck = st(Blocks.GRAY_CONCRETE), grate = st(Blocks.IRON_TRAPDOOR), rail = st(Blocks.IRON_BARS);
-        BlockState leg = st(Blocks.IRON_BLOCK), band = st(Blocks.YELLOW_CONCRETE);
-        // 4 piles en treillis jusqu'au fond, bande jaune à la ligne de flottaison, entretoises
-        int[][] legs = {{4, 4}, {56, 4}, {4, 56}, {56, 56}};
-        for (int[] l : legs) {
-            for (int du = 0; du < 4; du++) {
-                for (int dv = 0; dv < 4; dv++) {
-                    r.pillar(l[0] + du, l[1] + dv, 11, leg);
+        BlockState steel = st(Blocks.IRON_BLOCK), yellow = st(Blocks.YELLOW_CONCRETE), white = st(Blocks.WHITE_CONCRETE);
+        BlockState lantern = st(Blocks.SEA_LANTERN);
+        // caissons jaunes de 9 de diamètre, rouillés sous l'eau
+        int[][] caissons = {{12, 12}, {51, 12}, {12, 51}, {51, 51}};
+        for (int[] l : caissons) {
+            for (int du = -4; du <= 4; du++) {
+                for (int dv = -4; dv <= 4; dv++) {
+                    int sum = Math.abs(du) + Math.abs(dv);
+                    if (sum > 6) {
+                        continue;
+                    }
+                    int u = l[0] + du, v = l[1] + dv;
+                    boolean shell = Math.abs(du) == 4 || Math.abs(dv) == 4 || sum == 6;
+                    r.pillar(u, v, -4, shell ? st(Math.floorMod(du * 3 + dv, 4) == 0 ? Blocks.BROWN_TERRACOTTA : Blocks.WAXED_EXPOSED_COPPER) : steel);
+                    r.fill(u, -3, v, u, 14, v, shell ? yellow : st(Blocks.AIR));
+                    r.set(u, -3, v, steel);
                 }
             }
-            r.fill(l[0], -3, l[1], l[0] + 3, 3, l[1] + 3, band);
         }
-        for (int y : new int[]{-12, -4, 6}) {
-            r.fill(8, y, 5, 55, y, 6, rail);
-            r.fill(8, y, 57, 55, y, 58, rail);
-            r.fill(5, y, 8, 6, y, 55, rail);
-            r.fill(57, y, 8, 58, y, 55, rail);
+        for (int y : new int[]{-6, 5}) {                                     // entretoises
+            r.fill(17, y, 12, 46, y, 12, steel);
+            r.fill(17, y, 51, 46, y, 51, steel);
+            r.fill(12, y, 17, 12, y, 46, steel);
+            r.fill(51, y, 17, 51, y, 46, steel);
         }
-        // quai inférieur (embarcations) côté sud, à 2 blocs au-dessus de l'eau
-        r.fill(0, 1, 60, 63, 1, 70, deck);
-        r.fill(0, 2, 70, 63, 2, 70, rail);
-        for (int u = 2; u < 64; u += 10) {
-            r.pillar(u, 70, 0, leg);
-            r.set(u, 2, 70, Blocks.OAK_FENCE);                              // bittes d'amarrage
-        }
-        r.fill(31, 2, 61, 31, 12, 61, Blocks.SCAFFOLDING);                // échelle vers le pont principal
-        // pont principal y = 12 : béton gris, caillebotis, ligne de sécurité jaune, garde-corps
-        r.fill(0, 12, 0, 63, 12, 63, deck);
-        for (int u = 10; u < 54; u += 6) {
-            r.fill(u, 12, 10, u + 1, 12, 53, grate);
-        }
-        r.walls(1, 12, 1, 62, 12, 62, Blocks.YELLOW_CONCRETE);
-        r.walls(0, 13, 0, 63, 13, 63, Blocks.IRON_BARS);
-        r.set(31, 12, 61, Blocks.SCAFFOLDING);
-        r.set(31, 13, 63, Blocks.AIR);
-        // derrick : tour en treillis de 8 x 8 qui s'affine jusqu'à 45 blocs, tige de forage jusqu'à l'eau
-        for (int y = 13; y <= 45; y++) {
-            int h = Math.max(1, 4 - (y - 13) / 9);
-            int c = 32;
-            for (int[] k : new int[][]{{-h, -h}, {h, -h}, {-h, h}, {h, h}}) {
-                r.set(c + k[0], y, c + k[1], Blocks.RED_CONCRETE);
-            }
-            if (y % 4 == 1) {
-                r.walls(c - h, y, c - h, c + h, y, c + h, Blocks.IRON_BARS);
+        for (int u = 28; u <= 36; u += 4) {                                  // tubes conducteurs jusqu'au fond
+            for (int v = 28; v <= 36; v += 4) {
+                r.pillar(u, v, 9, rail);
+                r.set(u, 11, v, Blocks.WAXED_EXPOSED_CUT_COPPER);             // têtes de puits
+                r.set(u, 12, v, Blocks.LIGHTNING_ROD);
             }
         }
-        r.fill(31, 46, 31, 33, 47, 33, Blocks.IRON_BLOCK);                  // moufle
-        r.fill(32, 0, 32, 32, 45, 32, Blocks.CHAIN);
-        // torchère : bras en porte-à-faux, flamme permanente
-        r.fill(-16, 22, 3, 0, 22, 4, Blocks.IRON_BLOCK);
-        r.fill(-16, 23, 3, 0, 23, 4, Blocks.IRON_BARS);
-        r.fill(1, 13, 3, 2, 22, 4, Blocks.IRON_BLOCK);
-        r.set(-17, 23, 3, Blocks.NETHERRACK);
-        r.set(-17, 24, 3, Blocks.FIRE);
-        r.set(-17, 23, 4, Blocks.CAMPFIRE);
-        // cuves
-        tank(r, 50, 12, 13, 8, 3, Blocks.WHITE_CONCRETE, Blocks.LIGHT_GRAY_CONCRETE);
-        tank(r, 50, 22, 13, 8, 3, Blocks.WHITE_CONCRETE, Blocks.LIGHT_GRAY_CONCRETE);
-        tank(r, 14, 14, 13, 6, 3, Blocks.ORANGE_CONCRETE, Blocks.GRAY_CONCRETE);
-        // grues sur piédestal (2)
-        for (int[] c : new int[][]{{58, 34, 1}, {8, 30, -1}}) {
-            r.fill(c[0], 13, c[1], c[0] + 1, 24, c[1] + 1, Blocks.YELLOW_CONCRETE);
-            for (int k = 0; k < 16; k++) {
-                r.set(c[0] + c[2] * k, 25 + k / 3, c[1], Blocks.YELLOW_CONCRETE);
+        // pont des puits (y = 10) : passerelles en caillebotis
+        r.fill(10, 10, 10, 53, 10, 53, grate);
+        r.fill(26, 10, 26, 38, 10, 38, deck);
+        r.walls(9, 11, 9, 54, 11, 54, Blocks.IRON_BARS);
+        // quai d'embarquement au ras de l'eau, échelle jusqu'au pont principal
+        r.fill(14, 1, 59, 49, 1, 68, deck);
+        r.fill(14, 2, 68, 49, 2, 68, rail);
+        for (int u = 16; u <= 48; u += 8) {
+            r.pillar(u, 68, 0, steel);
+            r.set(u, 2, 68, Blocks.OAK_FENCE);
+        }
+        r.fill(31, 2, 58, 31, 15, 58, steel);
+        // pont principal y = 15 : béton, caillebotis, ligne jaune, garde-corps, puits de lumière
+        r.fill(6, 15, 6, 57, 15, 57, deck);
+        for (int u = 14; u < 50; u += 8) {
+            r.fill(u, 15, 10, u + 1, 15, 53, grate);
+        }
+        r.walls(7, 15, 7, 56, 15, 56, Blocks.YELLOW_CONCRETE);
+        r.walls(6, 16, 6, 57, 16, 57, Blocks.IRON_BARS);
+        for (int u = 10; u <= 54; u += 8) {
+            for (int v = 10; v <= 54; v += 8) {
+                r.set(u, 15, v, lantern);
+                r.set(u + 3, 14, v + 3, lantern);                            // sous le pont, pour les passerelles
             }
-            r.fill(c[0] + c[2] * 15, 14, c[1], c[0] + c[2] * 15, 29, c[1], Blocks.CHAIN);
         }
-        // quartiers d'habitation (2 étages) surmontés de l'hélipad
-        r.fill(6, 13, 40, 27, 20, 59, Blocks.WHITE_CONCRETE);
-        r.fill(7, 13, 41, 26, 15, 58, Blocks.AIR);
-        r.fill(7, 17, 41, 26, 19, 58, Blocks.AIR);
-        r.fill(7, 16, 41, 26, 16, 58, Blocks.LIGHT_GRAY_CONCRETE);
-        for (int v = 42; v <= 57; v += 3) {
-            r.set(6, 14, v, Blocks.GLASS);
-            r.set(6, 18, v, Blocks.GLASS);
-            r.set(27, 14, v, Blocks.GLASS);
-            r.set(27, 18, v, Blocks.GLASS);
+        r.fill(31, 2, 59, 31, 15, 59, Blocks.LADDER.defaultBlockState().setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING, Direction.SOUTH));
+        r.set(31, 16, 57, Blocks.AIR);
+        for (int[] c : new int[][]{{8, 8}, {55, 8}, {8, 55}, {55, 55}, {32, 8}, {55, 32}}) {   // projecteurs
+            r.fill(c[0], 16, c[1], c[0], 18, c[1], rail);
+            r.set(c[0], 19, c[1], lantern);
         }
-        r.fill(16, 13, 40, 17, 14, 40, Blocks.AIR);                        // porte
-        r.fill(25, 13, 50, 25, 20, 50, Blocks.SCAFFOLDING);                // accès étage et hélipad
-        r.set(25, 16, 50, Blocks.SCAFFOLDING);
-        for (int u = 8; u <= 22; u += 3) {
-            r.set(u, 17, 57, Blocks.RED_BED);
-            r.set(u, 13, 57, Blocks.WHITE_BED);
+        // derrick en treillis de 28 blocs, tige de forage à travers le pont jusqu'à la mer
+        r.fill(31, 11, 31, 32, 15, 32, st(Blocks.AIR));
+        for (int y = 16; y <= 43; y++) {
+            int h = Math.max(1, 5 - (y - 16) / 6);
+            for (int[] k : new int[][]{{-h, -h}, {h + 1, -h}, {-h, h + 1}, {h + 1, h + 1}}) {
+                r.set(31 + k[0], y, 31 + k[1], Blocks.RED_CONCRETE);
+            }
+            if (y % 4 == 3) {
+                r.walls(31 - h, y, 31 - h, 32 + h, y, 32 + h, Blocks.IRON_BARS);
+            }
         }
-        r.chest(9, 13, 42, "offshore_supplies");
-        r.chest(22, 17, 42, "military_crate");
-        // hélipad (22 x 20) : H blanc, bordure jaune, balises
-        r.fill(5, 21, 39, 28, 21, 60, Blocks.GREEN_CONCRETE);
-        r.walls(5, 21, 39, 28, 21, 60, Blocks.YELLOW_CONCRETE);
-        r.fill(12, 21, 44, 13, 21, 55, Blocks.WHITE_CONCRETE);
-        r.fill(20, 21, 44, 21, 21, 55, Blocks.WHITE_CONCRETE);
-        r.fill(14, 21, 49, 19, 21, 50, Blocks.WHITE_CONCRETE);
-        r.set(25, 21, 50, Blocks.SCAFFOLDING);
-        for (int[] c : new int[][]{{5, 39}, {28, 39}, {5, 60}, {28, 60}}) {
-            r.set(c[0], 22, c[1], Blocks.REDSTONE_LAMP);
+        r.fill(30, 44, 30, 33, 44, 33, steel);
+        r.set(31, 45, 31, lantern);
+        r.fill(32, 0, 32, 32, 43, 32, Blocks.CHAIN);
+        // torchère inclinée et sa flamme
+        for (int k = 0; k <= 14; k++) {
+            r.fill(56 + k, 15 + k, 8 - k, 57 + k, 15 + k, 8 - k, steel);
+            r.set(56 + k, 16 + k, 8 - k, rail);
+        }
+        r.set(71, 30, -6, Blocks.NETHERRACK);
+        r.set(71, 31, -6, Blocks.FIRE);
+        r.set(70, 30, -6, Blocks.CAMPFIRE);
+        // cuves et conteneurs à manutentionner
+        tank(r, 50, 16, 16, 8, 3, Blocks.WHITE_CONCRETE, Blocks.LIGHT_GRAY_CONCRETE);
+        tank(r, 50, 26, 16, 8, 3, Blocks.WHITE_CONCRETE, Blocks.LIGHT_GRAY_CONCRETE);
+        tank(r, 14, 16, 16, 6, 3, Blocks.ORANGE_CONCRETE, Blocks.GRAY_CONCRETE);
+        for (int[] c : new int[][]{{41, 10, 0}, {43, 10, 1}, {41, 13, 1}, {22, 8, 0}, {24, 8, 1}}) {
+            r.set(c[0], 16, c[1], fr.modeminecraft.registry.ModBlocks.realism(c[2] == 0 ? "crate_stack" : "oil_drum").defaultBlockState());
+        }
+        quarters(r);
+        lifeboats(r);
+        helideck(r);
+        // deux grues hydrauliques pilotables, sur piédestal, flèche vers la mer
+        for (int[] c : new int[][]{{54, 36, -90}, {9, 24, 90}}) {
+            r.fill(c[0] - 1, 16, c[1] - 1, c[0] + 1, 16, c[1] + 1, deck);
+            r.fill(c[0] - 1, 17, c[1] - 1, c[0] + 1, 20, c[1] + 1, st(Blocks.AIR));
+            if (r.inside(c[0], 17, c[1])) {
+                var crane = ModEntities.OFFSHORE_CRANE.get().create(r.b.level.getLevel());
+                if (crane != null) {
+                    BlockPos p = r.pos(c[0], 17, c[1]);
+                    crane.moveTo(p.getX() + 0.5, p.getY(), p.getZ() + 0.5, c[2], 0);
+                    crane.setTurret(c[2]);
+                    r.b.level.addFreshEntity(crane);
+                }
+            }
         }
         // salle de commandement (boss) et salle des serveurs
-        r.fill(36, 13, 40, 50, 17, 52, Blocks.GRAY_CONCRETE);
-        r.fill(37, 13, 41, 49, 16, 51, Blocks.AIR);
-        r.fill(43, 13, 40, 44, 14, 40, Blocks.AIR);
+        r.fill(36, 16, 40, 50, 20, 52, st(Blocks.GRAY_CONCRETE));
+        r.fill(37, 16, 41, 49, 19, 51, st(Blocks.AIR));
+        r.fill(43, 16, 40, 44, 17, 40, st(Blocks.AIR));
         for (int u = 38; u <= 48; u += 2) {
-            r.set(u, 15, 52, Blocks.GLASS);
+            r.set(u, 18, 52, Blocks.GLASS);
         }
-        r.set(40, 13, 49, Blocks.CARTOGRAPHY_TABLE);
-        r.set(46, 13, 49, Blocks.LECTERN);
-        r.fill(36, 13, 54, 50, 17, 60, Blocks.BLACK_CONCRETE);
-        r.fill(37, 13, 55, 49, 16, 59, Blocks.AIR);
+        for (int u = 39; u <= 47; u += 4) {
+            r.set(u, 20, 44, lantern);
+            r.set(u, 20, 49, lantern);
+        }
+        r.set(40, 16, 49, Blocks.CARTOGRAPHY_TABLE);
+        r.set(46, 16, 49, Blocks.LECTERN);
+        r.fill(36, 16, 53, 50, 20, 57, st(Blocks.BLACK_CONCRETE));
+        r.fill(37, 16, 54, 49, 19, 56, st(Blocks.AIR));
         for (int u = 38; u <= 48; u += 2) {
-            r.fill(u, 13, 56, u, 15, 58, Blocks.POLISHED_BLACKSTONE);       // baies de serveurs
-            r.set(u, 16, 57, Blocks.SEA_LANTERN);
+            r.fill(u, 16, 56, u, 18, 56, st(Blocks.POLISHED_BLACKSTONE));       // baies de serveurs
+            r.set(u, 20, 55, lantern);
         }
-        r.fill(43, 13, 53, 44, 14, 54, Blocks.AIR);
-        r.bot(42, 13, 46, f, BotRole.OFFICER, 6);
-        r.bot(42, 13, 46, f, BotRole.BOSS, 6);                              // Blackwater-01
+        r.fill(43, 16, 52, 44, 17, 53, st(Blocks.AIR));
+        r.bot(42, 16, 46, f, BotRole.OFFICER, 6);
+        r.bot(42, 16, 46, f, BotRole.BOSS, 6);                              // Blackwater-01
         int[] vault = r.d(43, 46);
-        BossVaults.build(r.b, vault[0], 13, vault[1], 8, false, BossCardItem.VaultType.OFFSHORE_VAULT);
+        BossVaults.build(r.b, vault[0], 16, vault[1], 8, false, BossCardItem.VaultType.OFFSHORE_VAULT);
         // défense : M2 aux quatre coins, gardes, tireurs d'élite sur l'hélipad
-        r.turret(3, 13, 3, MountedGunEntity.Kind.M2, 135, f);
-        r.turret(60, 13, 3, MountedGunEntity.Kind.M2, -135, f);
-        r.turret(3, 13, 60, MountedGunEntity.Kind.M2, 45, f);
-        r.turret(60, 13, 60, MountedGunEntity.Kind.M2, -45, f);
-        r.pair(20, 13, 20, f, 16);
-        r.pair(44, 13, 28, f, 16);
-        r.pair(30, 13, 50, f, 12);
-        r.pair(20, 2, 64, f, 10);
-        r.bot(10, 22, 45, f, BotRole.SNIPER, 4);
-        r.bot(24, 22, 56, f, BotRole.SNIPER, 4);
-        r.chest(60, 13, 30, "offshore_supplies");
-        r.chest(2, 2, 62, "offshore_supplies");
+        r.turret(8, 16, 10, MountedGunEntity.Kind.M2, 135, f);
+        r.turret(55, 16, 10, MountedGunEntity.Kind.M2, -135, f);
+        r.turret(8, 16, 34, MountedGunEntity.Kind.M2, 90, f);
+        r.turret(55, 16, 55, MountedGunEntity.Kind.M2, -45, f);
+        r.pair(22, 16, 22, f, 14);
+        r.pair(44, 16, 34, f, 14);
+        r.pair(30, 16, 50, f, 10);
+        r.pair(24, 2, 63, f, 10);
+        r.bot(6, 31, 44, f, BotRole.SNIPER, 4);
+        r.bot(12, 31, 52, f, BotRole.SNIPER, 4);
+        r.chest(55, 16, 30, "offshore_supplies");
+        r.chest(16, 11, 16, "offshore_supplies");
         // embarcations au quai sud : semi-rigide en patrouille, intercepteur et drone explosif amarrés
         float east = r.yaw(1, 0);
         r.ship(14, 76, MilType.RHIB, east, f, 2, false, 32, 32);
         r.ship(34, 76, MilType.INTERCEPTOR_BOAT, east, f, 0, true, 32, 32);
         r.ship(52, 75, MilType.EXPLOSIVE_USV, east, f, 0, true, 32, 32);
+    }
+
+    /** Quartiers d'habitation sur trois étages (mess, dortoir, radio) et leur enseigne. */
+    private void quarters(R r) {
+        BlockState white = st(Blocks.WHITE_CONCRETE), floor = st(Blocks.LIGHT_GRAY_CONCRETE), lantern = st(Blocks.SEA_LANTERN);
+        r.fill(9, 16, 36, 23, 27, 55, white);
+        for (int level = 0; level < 3; level++) {
+            int y = 16 + level * 4;
+            r.fill(10, y, 37, 22, y + 2, 54, st(Blocks.AIR));
+            if (level > 0) {
+                r.fill(10, y - 1, 37, 22, y - 1, 54, floor);
+            }
+            for (int v = 39; v <= 52; v += 3) {
+                r.fill(9, y + 1, v, 9, y + 1, v + 1, st(Blocks.GLASS));
+                r.fill(23, y + 1, v, 23, y + 1, v + 1, st(Blocks.GLASS));
+            }
+            for (int u = 13; u <= 19; u += 6) {
+                for (int v = 40; v <= 52; v += 6) {
+                    r.set(u, y + 3, v, lantern);
+                }
+            }
+        }
+        r.fill(23, 16, 45, 23, 17, 46, st(Blocks.AIR));                       // porte est
+        r.fill(22, 16, 54, 22, 25, 54, Blocks.LADDER.defaultBlockState().setValue(
+                net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING, Direction.NORTH));
+        for (int u = 12; u <= 18; u += 3) {
+            r.set(u, 16, 40, Blocks.SPRUCE_FENCE);                            // tables du mess
+            r.set(u, 17, 40, Blocks.SPRUCE_PRESSURE_PLATE);
+            r.set(u, 20, 40, Blocks.RED_BED);
+            r.set(u, 20, 48, Blocks.WHITE_BED);
+        }
+        r.set(12, 24, 40, Blocks.CARTOGRAPHY_TABLE);
+        r.set(15, 24, 40, fr.modeminecraft.registry.ModBlocks.realism("radio_console_us").defaultBlockState());
+        r.chest(10, 16, 52, "offshore_supplies");
+        r.chest(10, 24, 52, "military_crate");
+        for (int part = 0; part < 4; part++) {                                // « PLATFORM ALPHA-01 », lu depuis l'est
+            r.set(23, 26, 47 - part, fr.modeminecraft.registry.ModBlocks.RIG_SIGN.get().defaultBlockState()
+                    .setValue(fr.modeminecraft.block.offshore.RigSignBlock.PART, part));
+        }
+    }
+
+    /** Trois canots de sauvetage orange sur leurs rampes de mise à l'eau. */
+    private void lifeboats(R r) {
+        for (int u : new int[]{39, 45, 51}) {
+            for (int k = 0; k < 7; k++) {
+                int v = 59 + k, y = 16 - (k + 1) / 2;
+                boolean tip = k == 0 || k == 6;
+                r.fill(tip ? u : u - 1, y, v, tip ? u : u + 1, y, v, st(Blocks.ORANGE_CONCRETE));
+                if (!tip) {
+                    r.fill(u - 1, y + 1, v, u + 1, y + 1, v, st(k == 5 ? Blocks.BLACK_STAINED_GLASS : Blocks.ORANGE_CONCRETE));
+                    r.set(u, y + 2, v, Blocks.ORANGE_TERRACOTTA);
+                }
+                r.set(u - 1, y - 1, v, Blocks.IRON_BARS);
+                r.set(u + 1, y - 1, v, Blocks.IRON_BARS);
+            }
+            r.fill(u - 1, 15, 57, u + 1, 15, 58, st(Blocks.GRAY_CONCRETE));
+        }
+    }
+
+    /** Héliport octogonal de 19 blocs en porte-à-faux : H, filets, feux verts et manche à air. */
+    private void helideck(R r) {
+        int cu = 8, cv = 48, y = 30;
+        for (int du = -10; du <= 10; du++) {
+            for (int dv = -10; dv <= 10; dv++) {
+                int a = Math.abs(du), c = Math.abs(dv), sum = a + c;
+                if (a <= 9 && c <= 9 && sum <= 13) {
+                    boolean edge = a == 9 || c == 9 || sum == 13;
+                    boolean h = (a >= 3 && a <= 4 && c <= 5) || (a <= 2 && c == 0);
+                    r.set(cu + du, y, cv + dv, edge ? (Math.floorMod(du + dv, 4) == 0 ? Blocks.VERDANT_FROGLIGHT : Blocks.YELLOW_CONCRETE)
+                            : h ? Blocks.WHITE_CONCRETE : Blocks.GREEN_CONCRETE);
+                } else if (a <= 10 && c <= 10 && sum <= 15) {
+                    r.set(cu + du, y, cv + dv, Blocks.IRON_TRAPDOOR);          // filets de sécurité
+                }
+            }
+        }
+        for (int[] p : new int[][]{{10, 42}, {10, 54}, {16, 42}, {16, 54}}) {
+            r.fill(p[0], 28, p[1], p[0], 29, p[1], st(Blocks.IRON_BLOCK));
+        }
+        for (int k = 0; k < 6; k++) {                                          // jambes de force sous le porte-à-faux
+            r.set(8 - k, 29 - (5 - k), 44, Blocks.IRON_BLOCK);
+            r.set(8 - k, 29 - (5 - k), 52, Blocks.IRON_BLOCK);
+        }
+        r.fill(17, y + 1, 40, 17, y + 4, 40, st(Blocks.IRON_BARS));
+        r.set(18, y + 4, 40, Blocks.ORANGE_WOOL);
+        r.set(19, y + 4, 40, Blocks.WHITE_WOOL);
+        r.set(20, y + 4, 40, Blocks.ORANGE_WOOL);
+        r.fill(21, 28, 54, 21, 30, 54, Blocks.LADDER.defaultBlockState().setValue(
+                net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING, Direction.NORTH));
+        r.fill(21, 28, 55, 21, 30, 55, st(Blocks.IRON_BLOCK));
+        r.set(21, 31, 54, Blocks.AIR);
+        r.set(22, 27, 54, Blocks.AIR);
     }
 
     // ================================================================== porte-avions au mouillage

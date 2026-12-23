@@ -3399,5 +3399,19 @@
   "item.modeminecraft.farm_trailer": "Farm trailer",
   "tooltip.modeminecraft.farm_trailer": "Right-click a tractor to hitch it; sneak with an empty hand to unhitch",
   "container.modeminecraft.foreman": "Foreman's locker",
-  "block.modeminecraft.missile_letter": "Missile lettering"
+  "block.modeminecraft.missile_letter": "Missile lettering",
+  "item.modeminecraft.item_offshore_crane": "Hydraulic Offshore Crane",
+  "entity.modeminecraft.offshore_crane": "Offshore crane",
+  "block.modeminecraft.rig_sign": "Platform sign",
+  "key.modeminecraft.crane_up": "Crane: winch up",
+  "key.modeminecraft.crane_down": "Crane: winch down",
+  "tooltip.modeminecraft.crane": "Right-click to operate. A/D rotate, W/S boom, Space or R / F winch, E or left-click grab. Sneak empty-handed to pack up.",
+  "message.modeminecraft.crane.status": "Boom %s°  |  cable %s  |  %s",
+  "message.modeminecraft.crane.loaded": "load on hook",
+  "message.modeminecraft.crane.empty": "hook free",
+  "message.modeminecraft.crane.grabbed": "Load grabbed",
+  "message.modeminecraft.crane.released": "Load released",
+  "message.modeminecraft.crane.blocked": "No room to release the load",
+  "message.modeminecraft.crane.nothing": "Nothing to grab under the hook",
+  "message.modeminecraft.crane.noroom": "A clear 3 x 3 footing is required"
 }
