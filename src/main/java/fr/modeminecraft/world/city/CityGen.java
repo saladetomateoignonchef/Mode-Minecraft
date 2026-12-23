@@ -26,8 +26,17 @@ final class CityGen {
     // MÉTROPOLE MODERNE (plaine) : gratte-ciel, Central Park, commissariat, égouts, police municipale / SWAT
     // =====================================================================================================
     private static void metropolis(B b, CityLayout layout, CityLayout.Plot plot, int dx, int dz, int rad) {
+        if (layout.map() && FutureCity.build(b, layout, plot, dx, dz)) {
+            return;
+        }
         switch (plot.type()) {
-            case "road" -> road(b, layout, dx, dz, rad);
+            case "road" -> {
+                road(b, layout, dx, dz, rad);
+                if (layout.map()) {
+                    FutureCity.roadExtras(b, layout, dx, dz, rad);
+                }
+            }
+            case "ramp" -> FutureCity.ramp(b, dx, dz);
             case "tower" -> {
                 double shape = layout.hash(dx, dz, 23);
                 if (shape < 0.25) {
@@ -152,7 +161,7 @@ final class CityGen {
         sewer(b, ns || !ew, ew || !ns, ns && ew);
         // métro sous l'avenue est-ouest centrale (voir Metro)
         if (Metro.onLine(dx, dz)) {
-            Metro.build(b, dx);
+            Metro.build(b, dx, false);
         } else if (dz == 0 && dx == Metro.FIRST - 1) {
             Metro.bunker(b);
         }

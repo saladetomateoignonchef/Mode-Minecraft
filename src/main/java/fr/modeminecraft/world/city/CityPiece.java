@@ -17,8 +17,9 @@ public class CityPiece extends StructurePiece {
     private final String variant, type;
     private final int dx, dz, rad, baseY;
     private final long seed;
+    private final boolean map;
 
-    public CityPiece(BoundingBox box, String variant, String type, int dx, int dz, int rad, int baseY, long seed) {
+    public CityPiece(BoundingBox box, String variant, String type, int dx, int dz, int rad, int baseY, long seed, boolean map) {
         super(ModStructures.CITY_PIECE.get(), 0, box);
         this.variant = variant;
         this.type = type;
@@ -27,6 +28,7 @@ public class CityPiece extends StructurePiece {
         this.rad = rad;
         this.baseY = baseY;
         this.seed = seed;
+        this.map = map;
     }
 
     public CityPiece(StructurePieceSerializationContext ctx, CompoundTag tag) {
@@ -38,6 +40,7 @@ public class CityPiece extends StructurePiece {
         rad = tag.getInt("Rad");
         baseY = tag.getInt("BaseY");
         seed = tag.getLong("Seed");
+        map = tag.getBoolean("Map");
     }
 
     public String variant() {
@@ -53,12 +56,13 @@ public class CityPiece extends StructurePiece {
         tag.putInt("Rad", rad);
         tag.putInt("BaseY", baseY);
         tag.putLong("Seed", seed);
+        tag.putBoolean("Map", map);
     }
 
     @Override
     public void postProcess(WorldGenLevel level, StructureManager structures, ChunkGenerator generator, RandomSource random,
                             BoundingBox chunkBox, ChunkPos chunkPos, BlockPos pivot) {
-        CityLayout layout = new CityLayout(variant, rad, seed);
+        CityLayout layout = new CityLayout(variant, rad, seed, map);
         CityLayout.Plot plot = layout.plot(dx, dz);
         if (plot == null) {
             return;
@@ -71,6 +75,15 @@ public class CityPiece extends StructurePiece {
         b.part(dx - plot.ax(), dz - plot.az(), plot.w() * 16, plot.h() * 16);
         CityGen.build(b, layout, plot, variant, dx, dz, rad);
         InteriorLights.apply(b, box.minY(), box.maxY());                    // aucun intérieur sombre : pas de monstres vanilla
+        // capitale stalinienne : métro luxueux sous l'avenue centrale, quelle que soit la parcelle au-dessus
+        if (map && variant.equals("soviet") && (Metro.onLine(dx, dz) || dz == 0 && dx == Metro.FIRST - 1)) {
+            B under = new B(level, chunkBox, box.minX(), baseY, box.minZ(), r, generator.getSeaLevel());
+            if (Metro.onLine(dx, dz)) {
+                Metro.build(under, dx, true);
+            } else {
+                Metro.bunker(under);
+            }
+        }
         // tour de brouillage sur le toit du palais du dictateur, de la base secrète (radar) et de la station polaire
         if (dx == plot.ax() && dz == plot.az() && (plot.type().equals("palace") || plot.type().equals("radar") || plot.type().equals("dome"))) {
             jammer(new B(level, chunkBox, box.minX(), baseY, box.minZ(), r, generator.getSeaLevel()));

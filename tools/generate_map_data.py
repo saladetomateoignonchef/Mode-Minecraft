@@ -255,6 +255,12 @@ def build():
     biome[beach & north] = B["snowy_beach"]
     biome[river] = B["river"]
     biome[river & north] = B["frozen_river"]
+    # sous la métropole et la capitale : plaines, pour qu'aucun arbre (ni neige) ne recouvre les rues et la place rouge
+    for variant, rad, cx, cz in CITIES:
+        if variant in ("metropolis", "soviet"):
+            half = rad * 16 + 40
+            footprint = (np.abs(XS - cx) < half) & (np.abs(ZS - cz) < half) & ~river
+            biome[footprint] = B["plains"]
     sea = ~land & (top < SEA - 1)
     biome[sea] = B["ocean"]
     biome[sea & (top <= 45)] = B["deep_ocean"]

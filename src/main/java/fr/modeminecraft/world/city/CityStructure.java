@@ -96,7 +96,7 @@ public class CityStructure extends Structure {
             int baseY = CityPlanner.baseY(env, variant, rad, cx, cz, center, true);
             long seed = ctx.random().nextLong();
             return Optional.of(new GenerationStub(new BlockPos(cx, center, cz),
-                    b -> pieces(b, variant, cp, rad, baseY, seed, -rad, rad, -rad, rad)));
+                    b -> pieces(b, variant, cp, rad, baseY, seed, false, -rad, rad, -rad, rad)));
         }
         if (kind.equals("map")) {
             return mapDistrict(ctx, env, cp);
@@ -121,7 +121,7 @@ public class CityStructure extends Structure {
         int center = ctx.chunkGenerator().getFirstOccupiedHeight(cx, cz, Heightmap.Types.WORLD_SURFACE_WG, ctx.heightAccessor(), ctx.randomState());
         // la position sert au contrôle du biome : celle du centre, pour que tous les districts soient d'accord
         return Optional.of(new GenerationStub(new BlockPos(cx, center, cz),
-                b -> pieces(b, city.variant(), city.center(), city.rad(), city.baseY(), city.seed(), x0, x1, z0, z1)));
+                b -> pieces(b, city.variant(), city.center(), city.rad(), city.baseY(), city.seed(), false, x0, x1, z0, z1)));
     }
 
     /** Carte dessinée : la part de la ville à position fixe dont ce chunk est le départ de district. */
@@ -141,14 +141,14 @@ public class CityStructure extends Structure {
                 return Optional.empty();
             }
             return Optional.of(new GenerationStub(new BlockPos(city.middleX(), city.baseY(), city.middleZ()),
-                    b -> pieces(b, city.variant(), city.center(), city.rad(), city.baseY(), city.seed(), x0, x1, z0, z1)));
+                    b -> pieces(b, city.variant(), city.center(), city.rad(), city.baseY(), city.seed(), true, x0, x1, z0, z1)));
         }
         return Optional.empty();
     }
 
     private static void pieces(StructurePiecesBuilder builder, String variant, ChunkPos center, int rad, int baseY, long seed,
-                               int x0, int x1, int z0, int z1) {
-        CityLayout layout = new CityLayout(variant, rad, seed);
+                               boolean map, int x0, int x1, int z0, int z1) {
+        CityLayout layout = new CityLayout(variant, rad, seed, map);
         for (int dx = x0; dx <= x1; dx++) {
             for (int dz = z0; dz <= z1; dz++) {
                 CityLayout.Plot plot = layout.plot(dx, dz);
@@ -157,7 +157,7 @@ public class CityStructure extends Structure {
                 }
                 int bx = (center.x + dx) * 16, bz = (center.z + dz) * 16;
                 BoundingBox box = new BoundingBox(bx, baseY - plot.below(), bz, bx + 15, baseY + plot.above(), bz + 15);
-                builder.addPiece(new CityPiece(box, variant, plot.type(), dx, dz, rad, baseY, seed));
+                builder.addPiece(new CityPiece(box, variant, plot.type(), dx, dz, rad, baseY, seed, map));
             }
         }
     }
