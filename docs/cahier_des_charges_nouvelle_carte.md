@@ -78,3 +78,6 @@ plateforme ordinaire.
 **Campagne (ajout demandé après le lot 1) :** plaines vallonnées avec bosquets, et environ 360 lieux à position fixe
 (liste `rural` de `plan.json`, construits par `Countryside.java`). Le carreau de la mine est rempli en surface ; son
 style définitif reste au lot 5.
+
+**Lot 2 fait :** métropole futuriste (`FutureCity.java`) et capitale stalinienne (`StalinCity.java`, métro luxueux dans
+`Metro.java`), seulement sur la carte « Guerre froide » ; les mondes ordinaires gardent les anciens styles.

@@ -16,6 +16,13 @@ ne traverse le front.
 - **En solo :** créer un monde, puis choisir le type de monde **Guerre froide (carte dessinée)**.
 - **Sur un serveur :** mettre `level-type=modeminecraft\:guerre_froide` dans `server.properties`, avec un monde neuf.
 
+Deux villes ont leur style propre sur cette carte :
+
+- **Métropole futuriste :** tours de verre torsadées, rondes ou effilées, écrans géants, monorail en boucle avec ses
+  stations, deux autoroutes surélevées avec rampes d'accès.
+- **Capitale stalinienne :** place rouge (mur à tours étoilées, mausolée, grands magasins, cathédrale à bulbes, colonne
+  de blindés), quatre tours monumentales, avenues de parade, métro luxueux sous l'avenue centrale.
+
 La campagne est habitée : plaines vallonnées avec bosquets, prairies et tournesols, et des lieux construits un peu
 partout (fermes, champs cultivés, hameaux et chapelles, moulins, châteaux d'eau, étangs, pylônes radio, ruines,
 stations-service au bord des routes, champs de bataille avec tranchées et épaves près du front). Il faut un monde neuf
@@ -24,7 +31,7 @@ pour voir le nouveau terrain.
 **Guidage :** la flèche vers les officiers s'affiche dans la base. Dehors, elle disparaît ; dès qu'un objectif est
 rempli, une fenêtre en haut de l'écran donne l'emplacement de l'officier à aller voir et la flèche revient.
 
-Le plan montre aussi des lieux à venir : les nouveaux styles des villes, les passages du front, les voies ferrées et
+Le plan montre aussi des lieux à venir : les nouveaux styles des autres villes, les passages du front, les voies ferrées et
 certains sites du grand nord.
 
 ## Vidéos de présentation

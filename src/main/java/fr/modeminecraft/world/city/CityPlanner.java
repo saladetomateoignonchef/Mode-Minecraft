@@ -35,7 +35,7 @@ public final class CityPlanner {
     public static final String[] KINDS = {"plains", "desert", "forest", "snow", "jungle", "mesa"};
 
     /** Une ville : centre (chunk), demi-taille `rad` en chunks, altitude des rues `baseY`, graine du plan. */
-    public record City(String kind, String variant, int rad, ChunkPos center, int baseY, long seed, int rx, int rz) {
+    public record City(String kind, String variant, int rad, ChunkPos center, int baseY, long seed, int rx, int rz, boolean map) {
         public int minX() { return (center.x - rad) * 16; }
         public int minZ() { return (center.z - rad) * 16; }
         public int maxX() { return (center.x + rad) * 16 + 15; }
@@ -48,7 +48,7 @@ public final class CityPlanner {
         }
 
         public CityLayout layout() {
-            return new CityLayout(variant, rad, seed);
+            return new CityLayout(variant, rad, seed, map);
         }
     }
 
@@ -92,7 +92,7 @@ public final class CityPlanner {
                     }
                     String kind = kindAt(e, cp.getMiddleBlockX(), site.y(), cp.getMiddleBlockZ());
                     out.add(new City(kind == null ? "plains" : kind, site.variant(), CityStructure.radius(site.variant()), cp, site.y(),
-                            seed ^ cp.toLong() * 0x9E3779B97F4A7C15L, rx, rz));
+                            seed ^ cp.toLong() * 0x9E3779B97F4A7C15L, rx, rz, true));
                 }
                 return List.copyOf(out);
             });
@@ -189,7 +189,7 @@ public final class CityPlanner {
         if (base == null) {
             return null;
         }
-        return new City(kind, variant, rad, cp, base, r.nextLong(), rx, rz);
+        return new City(kind, variant, rad, cp, base, r.nextLong(), rx, rz, false);
     }
 
     /** Altitude des rues, ou null si le terrain ne convient pas (trop accidenté, dans l'eau). */

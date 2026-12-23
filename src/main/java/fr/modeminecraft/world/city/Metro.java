@@ -26,9 +26,9 @@ final class Metro {
         return dz == 0 && dx >= FIRST && dx <= LAST;
     }
 
-    static void build(B b, int dx) {
+    static void build(B b, int dx, boolean luxe) {
         boolean station = Math.floorMod(dx, 6) == 0;
-        BlockState wall = Blocks.STONE_BRICKS.defaultBlockState();
+        BlockState wall = (luxe ? Blocks.POLISHED_DIORITE : Blocks.STONE_BRICKS).defaultBlockState();
         BlockState dark = Blocks.POLISHED_DEEPSLATE.defaultBlockState();
         int yf = -16, yc = -9;                                                           // sol et plafond de la caverne
         // coque et intérieur
@@ -53,6 +53,9 @@ final class Metro {
         b.set(14, yf + 1, 12, B.facing(ModBlocks.realism("electrical_cabinet"), Direction.NORTH));
         if (station) {
             station(b);
+            if (luxe) {
+                palace(b);
+            }
         } else {
             // refuge de service : niche avec armoire et groupe électrogène (une fois sur deux)
             if (Math.floorMod(dx, 2) == 1) {
@@ -124,6 +127,38 @@ final class Metro {
         // bouche de métro en surface : tampon et panneau
         b.set(1, -1, 14, Blocks.IRON_TRAPDOOR.defaultBlockState().setValue(BlockStateProperties.HALF, net.minecraft.world.level.block.state.properties.Half.TOP));
         b.set(1, 0, 15, B.facing(ModBlocks.NEON_SIGN_CYAN.get(), Direction.SOUTH));
+    }
+
+    /** Station « palais du peuple » : dallage de marbre, arches, lustres, mosaïques et statues. */
+    private static void palace(B b) {
+        int yf = -16, yc = -9;
+        for (int x = 0; x < 16; x++) {
+            for (int z = 7; z <= 8; z++) {
+                b.set(x, yf + 1, z, (x + z) % 2 == 0 ? Blocks.SMOOTH_QUARTZ : Blocks.RED_NETHER_BRICKS);
+            }
+        }
+        for (int x = 2; x <= 14; x += 4) {                                      // chapiteaux dorés et arches
+            b.fill(x, yf + 6, 7, x, yf + 6, 8, Blocks.GOLD_BLOCK);
+            b.fill(x, yc - 1, 3, x, yc - 1, 12, Blocks.QUARTZ_BRICKS);
+        }
+        for (int x = 4; x <= 12; x += 4) {                                      // lustres
+            b.set(x, yc - 1, 7, Blocks.CHAIN);
+            b.set(x, yc - 2, 7, Blocks.SEA_LANTERN);
+            b.set(x - 1, yc - 2, 7, Blocks.END_ROD);
+            b.set(x + 1, yc - 2, 7, Blocks.END_ROD);
+            b.set(x, yc - 2, 8, Blocks.GLOWSTONE);
+        }
+        for (int x = 0; x < 16; x++) {                                          // mosaïques des parois
+            BlockState tile = (x % 4 == 0 ? Blocks.GOLD_BLOCK : x % 2 == 0 ? Blocks.RED_GLAZED_TERRACOTTA : Blocks.SMOOTH_QUARTZ)
+                    .defaultBlockState();
+            b.set(x, yf + 4, 2, tile);
+            if (x > 3) {
+                b.set(x, yf + 4, 13, tile);
+            }
+        }
+        b.fill(15, yf + 2, 7, 15, yf + 2, 8, Blocks.POLISHED_BLACKSTONE);       // statue au bout du quai
+        b.fill(15, yf + 3, 7, 15, yf + 4, 7, Blocks.STONE);
+        b.set(15, yf + 5, 8, Blocks.RED_WOOL);
     }
 
     // ------------------------------------------------------------------ bunker de bout de ligne

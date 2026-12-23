@@ -17,10 +17,25 @@ public final class CityLayout {
     private final int rad;
     private final long seed;
 
-    public CityLayout(String variant, int rad, long seed) {
+    /** Ville de la carte « Guerre froide » : métropole futuriste, capitale stalinienne. */
+    private final boolean map;
+
+    public CityLayout(String variant, int rad, long seed, boolean map) {
         this.variant = variant;
         this.rad = rad;
         this.seed = seed;
+        this.map = map;
+    }
+
+    public boolean map() {
+        return map;
+    }
+
+    /** Rues qui portent un ouvrage (monorail, autoroute) : le contour irrégulier ne les retire pas. */
+    private boolean reserved(int dx, int dz) {
+        return map && variant.equals("metropolis")
+                && (FutureCity.onMonorail(dx, dz) || FutureCity.onViaduct(dx, dz) || FutureCity.onRamp(dx, dz)
+                || FutureCity.atRampFoot(dx, dz));
     }
 
     /** Hasard déterministe propre à un chunk de la ville (0 à 1). */
@@ -252,7 +267,7 @@ public final class CityLayout {
         if (p == null || Math.abs(dx) > rad || Math.abs(dz) > rad) {
             return p;                                              // hors du plan (voisines interrogées par les bâtiments)
         }
-        if (organic() && shapeable(p) && outside(p.ax(), p.az())) {
+        if (organic() && shapeable(p) && !reserved(dx, dz) && outside(p.ax(), p.az())) {
             return null;
         }
         if (filler(p)) {
@@ -294,13 +309,17 @@ public final class CityLayout {
                     int ax = dx < -6 ? -11 : -5, az = dz > 0 ? 7 : -5;
                     return multi("park", 12, ax, az, 2, 2);                        // parcs de quartier
                 }
+                if (map && FutureCity.onRamp(dx, dz)) {
+                    return Plot.of("ramp", 16, dx, dz);                             // rampe d'autoroute
+                }
                 if (gridRoad(dx, dz)) {
-                    return Plot.of("road", 10, dx, dz);
+                    return Plot.of("road", map ? 22 : 10, dx, dz);
                 }
                 int ring = Math.max(Math.abs(dx), Math.abs(dz));
                 double h = hash(dx, dz, 1);
                 if (ring <= 5) {
-                    return Plot.of("tower", 36 + (int) (h * 40) + 6, dx, dz);       // centre d'affaires : 35 à 75 blocs
+                    // centre d'affaires : 35 à 75 blocs (tours de la ville futuriste : 50 à 100)
+                    return Plot.of("tower", map ? 64 + (int) (h * 50) : 36 + (int) (h * 40) + 6, dx, dz);
                 }
                 if (dx >= 7 && dz <= -7) {
                     return Plot.of(h < 0.55 ? "warehouse" : "factory_m", 18, dx, dz); // zone industrielle
@@ -380,6 +399,16 @@ public final class CityLayout {
                 Plot sc = scenario(fr.modeminecraft.scenario.Side.SOVIET, dx, dz);  // scénario : bâtiments de la base
                 if (sc != null) {
                     return sc;
+                }
+                if (map) {                                                          // capitale stalinienne
+                    if (in(dx, dz, -2, 3, 2, 7)) {
+                        return multi("red_square", 44, -2, 3, 5, 5);
+                    }
+                    for (int[] t : new int[][]{{-9, -5}, {6, 1}, {-7, 7}, {5, -8}}) {
+                        if (in(dx, dz, t[0], t[1], t[0] + 2, t[1] + 2)) {
+                            return multi("stalin_tower", 96, t[0], t[1], 3, 3);
+                        }
+                    }
                 }
                 // aérodrome militaire en bordure nord de la ville : piste de 112 m, méga-hangar dans son axe (sa porte
                 // donne sur le seuil de piste : les avions sortent du hangar et décollent tout droit)

@@ -774,7 +774,13 @@ final class CityGenRegions {
             return;
         }
         switch (type) {
+            case "red_square" -> StalinCity.redSquare(b);
+            case "stalin_tower" -> StalinCity.monumentalTower(b, layout.hash(dx, dz, 28));
             case "road" -> {
+                if (layout.map() && (dx == 0 || dz == 0)) {
+                    StalinCity.paradeRoad(b, Math.floorMod(dx + rad, 3) == 0, Math.floorMod(dz + rad, 3) == 0, dx, dz);
+                    return;
+                }
                 b.ground(0, 0, 15, 15, Blocks.GRAY_CONCRETE.defaultBlockState(), Blocks.STONE.defaultBlockState(), 10);
                 if ((Math.abs(dx) == rad || Math.abs(dz) == rad) && h > 0.6) {
                     // batterie de 122 mm en lisière de ville
