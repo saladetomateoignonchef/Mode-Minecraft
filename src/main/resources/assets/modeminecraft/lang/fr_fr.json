@@ -3363,5 +3363,11 @@
   "block.modeminecraft.security_wicket": "Portillon sécurisé à badge",
   "message.modeminecraft.security.sign_us": "RESTRICTED AREA — STOP — NO PHOTOGRAPHY",
   "message.modeminecraft.security.sign_ussr": "ЗАПРЕТНАЯ ЗОНА — СТОЙ! СТРЕЛЯЮТ",
-  "message.modeminecraft.security.sign_civil": "ZONE RÉGLEMENTÉE — ACCÈS INTERDIT"
+  "message.modeminecraft.security.sign_civil": "ZONE RÉGLEMENTÉE — ACCÈS INTERDIT",
+  "message.modeminecraft.deco.time": "Il est %s",
+  "message.modeminecraft.deco.day": "Jour %s",
+  "message.modeminecraft.deco.weather_clear": "Temps : dégagé",
+  "message.modeminecraft.deco.weather_rain": "Temps : pluie",
+  "message.modeminecraft.deco.weather_storm": "Temps : orage",
+  "message.modeminecraft.deco.score": "Score : %s"
 }
