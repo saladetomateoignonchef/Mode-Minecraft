@@ -387,7 +387,7 @@ def landmarks(h, biome, land):
 
 # ------------------------------------------------------------------ campagne
 # côté (en blocs) de chaque genre de lieu ; les genres à terre-plein sont construits à plat
-RURAL = {"farm": 40, "fields": 48, "hamlet": 48, "windmill": 16, "watertower": 12, "station_us": 24, "station_su": 24,
+RURAL = {"farm": 72, "fields": 48, "hamlet": 48, "windmill": 16, "watertower": 12, "station_us": 24, "station_su": 24,
          "battlefield": 48, "ruins": 20, "mast": 16, "pond": 24}
 FOLLOWS_RELIEF = ("fields", "battlefield")
 OPEN_PLAINS = [B[n] for n in ("plains", "sunflower_plains", "meadow")]

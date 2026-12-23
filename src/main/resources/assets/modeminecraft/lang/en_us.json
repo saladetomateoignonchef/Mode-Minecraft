@@ -3394,5 +3394,8 @@
   "block.modeminecraft.parking_barrier": "Boom barrier",
   "block.modeminecraft.lift_button": "Lift button",
   "message.modeminecraft.lift.floor": "Lift: floor %s",
-  "message.modeminecraft.lift.none": "No floor that way"
+  "message.modeminecraft.lift.none": "No floor that way",
+  "item.modeminecraft.tractor": "Tractor",
+  "item.modeminecraft.farm_trailer": "Farm trailer",
+  "tooltip.modeminecraft.farm_trailer": "Right-click a tractor to hitch it; sneak with an empty hand to unhitch"
 }

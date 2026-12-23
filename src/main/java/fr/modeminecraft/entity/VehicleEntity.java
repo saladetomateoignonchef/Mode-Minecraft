@@ -55,7 +55,9 @@ public class VehicleEntity extends Entity {
         VSAV("vsav", 0.74f, 0.024f, 3.2f, 100, 0.5f, 4, true, 2.2f, 2.3f),
         // voitures électriques (entité ElectricCarEntity) : couple immédiat, meilleure tenue de route
         EV_SEDAN("ev_sedan", 0.90f, 0.070f, 4.2f, 60, 0.8f, 4, false, 2.0f, 1.45f),
-        EV_CITY("ev_city", 0.72f, 0.065f, 4.6f, 45, 0.9f, 4, false, 1.8f, 1.55f);
+        EV_CITY("ev_city", 0.72f, 0.065f, 4.6f, 45, 0.9f, 4, false, 1.8f, 1.55f),
+        /** Tracteur agricole : lent, maniable, remorque attelable (trois places de plus). */
+        TRACTOR("tractor", 0.40f, 0.015f, 3.8f, 90, 0.7f, 1, false, 2.0f, 2.6f);
 
         public final String id;
         public final float maxSpeed, accel, turn, health, armor;
@@ -101,6 +103,7 @@ public class VehicleEntity extends Entity {
                 case VSAV -> ModItems.VSAV.get();
                 case EV_SEDAN -> ModItems.EV_SEDAN.get();
                 case EV_CITY -> ModItems.EV_CITY.get();
+                case TRACTOR -> ModItems.TRACTOR.get();
             };
         }
 
@@ -114,6 +117,7 @@ public class VehicleEntity extends Entity {
                 case AMBULANCE, VSAV -> new Vec3(i < 2 ? 0.9 : -0.9, 0.55, i % 2 == 0 ? -0.45 : 0.45);
                 case FPT -> new Vec3(i < 2 ? 2.77 : (i < 4 ? 1.32 : 0.0), 0.55, i % 2 == 0 ? -0.55 : 0.55);
                 case EPA -> new Vec3(3.68, 0.5, i % 3 == 0 ? -0.6 : (i % 3 == 1 ? 0 : 0.6));
+                case TRACTOR -> new Vec3(-1.1, 0.95, 0);
             };
         }
     }
@@ -123,6 +127,10 @@ public class VehicleEntity extends Entity {
     private static final EntityDataAccessor<Float> SPEED = SynchedEntityData.defineId(VehicleEntity.class, EntityDataSerializers.FLOAT);
     private static final EntityDataAccessor<Float> STEER = SynchedEntityData.defineId(VehicleEntity.class, EntityDataSerializers.FLOAT);
     private static final EntityDataAccessor<Boolean> SIREN = SynchedEntityData.defineId(VehicleEntity.class, EntityDataSerializers.BOOLEAN);
+
+    private static final EntityDataAccessor<Boolean> TRAILER = SynchedEntityData.defineId(VehicleEntity.class, EntityDataSerializers.BOOLEAN);
+    /** Places assises dans la remorque (avant / hauteur / côté). */
+    private static final Vec3[] TRAILER_SEATS = {new Vec3(-4.4, 0.85, -0.5), new Vec3(-4.4, 0.85, 0.5), new Vec3(-5.8, 0.85, 0)};
 
     /** Vitesse (blocs / tick, négative en marche arrière) et braquage (-1 à 1). */
     private float speed, steer;
@@ -204,7 +212,19 @@ public class VehicleEntity extends Entity {
 
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder b) {
-        b.define(TYPE, 0).define(HEALTH, 30f).define(SPEED, 0f).define(STEER, 0f).define(SIREN, false);
+        b.define(TYPE, 0).define(HEALTH, 30f).define(SPEED, 0f).define(STEER, 0f).define(SIREN, false).define(TRAILER, false);
+    }
+
+    public boolean trailer() {
+        return entityData.get(TRAILER);
+    }
+
+    public void setTrailer(boolean attached) {
+        entityData.set(TRAILER, attached);
+    }
+
+    private int capacity() {
+        return type().seats + (type() == Type.ARMORED_TRUCK ? 1 : 0) + (trailer() ? TRAILER_SEATS.length : 0);
     }
 
     public Type type() {
@@ -447,10 +467,34 @@ public class VehicleEntity extends Entity {
     // ------------------------------------------------------------------ passagers
     @Override
     public InteractionResult interact(Player player, InteractionHand hand) {
+        if (type() == Type.TRACTOR) {                                     // atteler / dételer la remorque
+            ItemStack held = player.getItemInHand(hand);
+            if (held.is(ModItems.FARM_TRAILER.get()) && !trailer()) {
+                if (!level().isClientSide) {
+                    setTrailer(true);
+                    if (!player.getAbilities().instabuild) {
+                        held.shrink(1);
+                    }
+                    level().playSound(null, getX(), getY(), getZ(), SoundEvents.ANVIL_PLACE, SoundSource.NEUTRAL, 0.4f, 1.4f);
+                }
+                return InteractionResult.sidedSuccess(level().isClientSide);
+            }
+            if (player.isSecondaryUseActive() && trailer() && held.isEmpty()) {
+                if (!level().isClientSide) {
+                    setTrailer(false);
+                    java.util.List<Entity> riders = java.util.List.copyOf(getPassengers());
+                    for (int i = type().seats; i < riders.size(); i++) {
+                        riders.get(i).stopRiding();
+                    }
+                    spawnAtLocation(new ItemStack(ModItems.FARM_TRAILER.get()));
+                }
+                return InteractionResult.sidedSuccess(level().isClientSide);
+            }
+        }
         if (player.isSecondaryUseActive() || hasPassenger(player)) {
             return InteractionResult.PASS;
         }
-        if (getPassengers().size() >= type().seats) {
+        if (getPassengers().size() >= capacity()) {
             return InteractionResult.PASS;
         }
         if (!level().isClientSide) {
@@ -461,7 +505,7 @@ public class VehicleEntity extends Entity {
 
     @Override
     protected boolean canAddPassenger(Entity passenger) {
-        return getPassengers().size() < type().seats + (type() == Type.ARMORED_TRUCK ? 1 : 0);
+        return getPassengers().size() < capacity();
     }
 
     @Override
@@ -474,6 +518,8 @@ public class VehicleEntity extends Entity {
         if (passenger instanceof MountedGunEntity) {
             off = new Vec3(-0.6, type().height - 0.05, 0);                 // tourelle sur le toit du camion
             passenger.setYRot(getYRot());
+        } else if (type() == Type.TRACTOR && i >= 1) {
+            off = TRAILER_SEATS[Math.min(i - 1, TRAILER_SEATS.length - 1)];
         } else {
             off = type().seat(Math.min(i, type().seats - 1));
         }
@@ -557,6 +603,9 @@ public class VehicleEntity extends Entity {
         if (hp <= 0) {
             level().explode(this, getX(), getY() + 1, getZ(), type() == Type.ARMORED_TRUCK ? 3.5f : 2.5f, Level.ExplosionInteraction.NONE);
             spawnAtLocation(new ItemStack(net.minecraft.world.item.Items.IRON_INGOT, 2 + random.nextInt(4)));
+            if (trailer()) {
+                spawnAtLocation(new ItemStack(ModItems.FARM_TRAILER.get()));
+            }
             discard();
         }
         return true;
@@ -572,6 +621,7 @@ public class VehicleEntity extends Entity {
     protected void readAdditionalSaveData(CompoundTag tag) {
         entityData.set(TYPE, tag.getInt("VehicleType"));
         convoy = tag.getBoolean("Convoy");
+        setTrailer(tag.getBoolean("Trailer"));
         trafficCar = tag.getBoolean("Traffic");
         entityData.set(HEALTH, tag.contains("Health") ? tag.getFloat("Health") : type().health);
         if (tag.contains("Dest")) {
@@ -587,6 +637,7 @@ public class VehicleEntity extends Entity {
     protected void addAdditionalSaveData(CompoundTag tag) {
         tag.putInt("VehicleType", type().ordinal());
         tag.putBoolean("Convoy", convoy);
+        tag.putBoolean("Trailer", trailer());
         tag.putBoolean("Traffic", trafficCar);
         tag.putFloat("Health", health());
         if (destination != null) {

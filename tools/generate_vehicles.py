@@ -265,7 +265,40 @@ def ev_cable():
     return [box([8, 7, 7], [24, 9, 9], "fyellow")]
 
 
-EXTRA = {"ev_sedan": {"cable": ev_cable}, "fire_engine": {"mast": fire_engine_mast, "hose": fire_engine_hose},
+def tractor():
+    """Tracteur classique des années 1970-90 : capot étroit, grands garde-boue, siège et toit sur arceaux."""
+    e = [zb(-4, 4, 22, 7, 5.5, 10.5, "metal"), zb(8, 7, 23, 11.5, 4.6, 11.4, "red"), zb(8, 11.5, 22, 12, 5.4, 10.6, "red"),
+         zb(23, 5, 23.8, 11, 5, 11, "black"), zb(23.6, 9, 24.2, 10.2, 5.4, 6.8, "light"), zb(23.6, 9, 24.2, 10.2, 9.2, 10.6, "light"),
+         zb(11, 12, 12.2, 19, 5, 6.2, "black"), zb(19, 4.2, 21, 5.4, 3, 13, "metal"),
+         zb(-6, 6.5, 8, 7.4, 3.6, 12.4, "metal"),
+         zb(-3, 9, 1, 10.4, 6, 10, "seat"), zb(-4.2, 10.4, -3, 14, 6, 10, "seat"), zb(-2, 7.4, -0.5, 9, 7, 9, "metal"),
+         zb(5.6, 9, 6.8, 13.4, 7.4, 8.6, "metal"), zb(4.6, 13.4, 7.4, 14.2, 6, 10, "black"),
+         zb(-8, 5, -4, 6.4, 7, 9, "metal"), zb(-7, 21, 9, 22.4, 1.5, 14.5, "white")]
+    for z0 in (0.6, 11.4):                                                            # garde-boue arrière
+        e += [zb(-6, 12, 5, 13.2, z0, z0 + 4, "red"), zb(-7.2, 9, -6, 12, z0, z0 + 4, "red"), zb(5, 9, 6.2, 12, z0, z0 + 4, "red"),
+              zb(-7.4, 10, -7, 11.5, z0 + 1.5, z0 + 2.5, "red_l")]
+    for z0 in (1.8, 13.2):                                                            # arceaux du toit
+        e += [zb(-5.5, 13, -4.5, 21, z0, z0 + 1, "black"), zb(7.5, 7, 8.5, 21, z0 + (2.4 if z0 < 8 else -2.4), z0 + (3.4 if z0 < 8 else -1.4), "black")]
+    return e
+
+
+def tractor_rear_wheel():
+    return wheel(6.6, 3.6)
+
+
+def tractor_trailer():
+    """Remorque agricole : plateau à ridelles et timon (les roues sont dessinées à part)."""
+    e = [zb(-12, 8, 24, 9.4, 1.5, 14.5, "olive_d"), zb(24, 6, 31.5, 7.4, 7.2, 8.8, "metal"), zb(24, 7.4, 25, 8, 4, 12, "metal"),
+         zb(0, 3.6, 12, 8, 6.5, 9.5, "metal")]
+    for z0 in (0.8, 14.2):
+        e += [zb(-12, 9.4, 24, 14, z0, z0 + 1, "olive"), zb(-12, 11.4, 24, 12, z0 - 0.15, z0 + 1.15, "metal")]
+        e += [zb(x, 9.4, x + 1, 14.4, z0 - 0.2, z0 + 1.2, "metal") for x in (-12, -0.5, 11, 23)]
+    for x0 in (-12.8, 23.6):
+        e.append(zb(x0, 9.4, x0 + 1, 13.4, 1.6, 14.4, "olive"))
+    return e
+
+
+EXTRA = {"tractor": {"rear_wheel": tractor_rear_wheel, "trailer": tractor_trailer}, "ev_sedan": {"cable": ev_cable}, "fire_engine": {"mast": fire_engine_mast, "hose": fire_engine_hose},
          "ladder_truck": {"turret": ladder_truck_turret, "ladder": ladder_truck_ladder, "basket": ladder_truck_basket, "jack": ladder_truck_jack}}
 
 
@@ -279,7 +312,7 @@ def squeeze_x(els, k):
 
 VEHICLES = {"quad": (quad, 2.6, 2.2), "police_car": (police_car, 3.0, 2.4), "jeep": (jeep, 3.4, 2.6), "armored_truck": (armored_truck, 4.0, 3.2),
             "sedan": (sedan, 2.8, 2.2), "taxi": (taxi, 2.8, 2.2), "bus": (bus, 3.6, 3.0), "ambulance": (ambulance, 3.2, 2.8),
-            "fire_engine": (fire_engine, 4.0, 3.2), "ladder_truck": (ladder_truck, 4.0, 3.2), "vsav": (vsav, 3.2, 2.8), "ev_sedan": (ev_sedan, 2.9, 2.2), "ev_city": (ev_city, 2.8, 2.2)}
+            "fire_engine": (fire_engine, 4.0, 3.2), "ladder_truck": (ladder_truck, 4.0, 3.2), "vsav": (vsav, 3.2, 2.8), "ev_sedan": (ev_sedan, 2.9, 2.2), "ev_city": (ev_city, 2.8, 2.2), "tractor": (tractor, 3.4, 2.4)}
 
 
 # Échelle 1:1 : bus de 12 m, FPT de 7,8 m, échelle de 10,4 m. La carrosserie et les roues sont dessinées comprimées en
@@ -325,6 +358,14 @@ def main():
                 "fixed": {"rotation": [0, 90, 0], "translation": [0, 0, 0], "scale": [0.45, 0.45, 0.45]},
                 "thirdperson_righthand": {"rotation": [0, 90, 0], "translation": [0, 2, 0], "scale": [0.25, 0.25, 0.25]},
                 "firstperson_righthand": {"rotation": [0, 100, 0], "translation": [0, 2, 0], "scale": [0.25, 0.25, 0.25]}}}, f, separators=(",", ":"))
+        if name == "tractor":                                                   # objet « remorque »
+            with open(os.path.join(ASSETS, "models/item/farm_trailer.json"), "w", encoding="utf-8") as f:
+                json.dump({"textures": tex, "elements": vb.elements(baked, "trailer"), "display": {
+                    "gui": {"rotation": [25, -135, 0], "translation": [0, -1, 0], "scale": [0.4, 0.4, 0.4]},
+                    "ground": {"translation": [0, 2, 0], "scale": [0.3, 0.3, 0.3]},
+                    "thirdperson_righthand": {"rotation": [0, 90, 0], "translation": [0, 2, 0], "scale": [0.25, 0.25, 0.25]},
+                    "firstperson_righthand": {"rotation": [0, 100, 0], "translation": [0, 2, 0], "scale": [0.25, 0.25, 0.25]}}},
+                    f, separators=(",", ":"))
         print(f"{name} : atlas {baked.w}x{baked.h}")
 
 

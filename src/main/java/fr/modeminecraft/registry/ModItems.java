@@ -1357,6 +1357,16 @@ public final class ModItems {
             () -> new net.minecraft.world.item.BlockItem(ModBlocks.ALARM_LAMP.get(), new Item.Properties()));
     public static final DeferredItem<Item> EV_SEDAN = ITEMS.register("ev_sedan",
             () -> new fr.modeminecraft.item.VehicleItem(fr.modeminecraft.entity.VehicleEntity.Type.EV_SEDAN, new Item.Properties()));
+    public static final DeferredItem<Item> TRACTOR = ITEMS.register("tractor",
+            () -> new fr.modeminecraft.item.VehicleItem(fr.modeminecraft.entity.VehicleEntity.Type.TRACTOR, new Item.Properties()));
+    public static final DeferredItem<Item> FARM_TRAILER = ITEMS.register("farm_trailer", () -> new Item(new Item.Properties().stacksTo(1)) {
+        @Override
+        public void appendHoverText(net.minecraft.world.item.ItemStack stack, TooltipContext c, java.util.List<net.minecraft.network.chat.Component> tooltip,
+                                    net.minecraft.world.item.TooltipFlag flag) {
+            tooltip.add(net.minecraft.network.chat.Component.translatable("tooltip.modeminecraft.farm_trailer")
+                    .withStyle(net.minecraft.ChatFormatting.GRAY));
+        }
+    });
     public static final DeferredItem<Item> EV_CITY = ITEMS.register("ev_city",
             () -> new fr.modeminecraft.item.VehicleItem(fr.modeminecraft.entity.VehicleEntity.Type.EV_CITY, new Item.Properties()));
     public static final DeferredItem<Item> EV_CHARGER = ITEMS.register("ev_charger",

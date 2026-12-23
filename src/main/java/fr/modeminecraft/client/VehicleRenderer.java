@@ -46,6 +46,7 @@ public class VehicleRenderer extends EntityRenderer<VehicleEntity> {
             case EV_CITY -> new Wheels(new float[]{18f, -2f}, 1.0f, 15.0f, 2.8f);
             case FPT -> new Wheels(new float[]{22f, -7f}, 0.4f, 15.6f, 4.0f);
             case EPA -> new Wheels(new float[]{23f, -5f, -11f}, 0.4f, 15.6f, 4.0f);
+            case TRACTOR -> new Wheels(new float[]{20f}, 3.0f, 13.0f, 3.4f);
         };
     }
 
@@ -81,8 +82,39 @@ public class VehicleRenderer extends EntityRenderer<VehicleEntity> {
                 pose.popPose();
             }
         }
+        if (t == VehicleEntity.Type.TRACTOR) {
+            float moved = Mth.lerp(partial, v.wheelRotO, v.wheelRot) * 57.3f / SCALE;
+            var rear = mc.getModelManager().getModel(part(t.id, "rear_wheel"));
+            for (float z : new float[]{1.6f, 14.4f}) {                                     // grandes roues arrière
+                rolling(pose, buffers, light, stack, rear, 0f, 6.6f, z, moved / (6.6f / 16f));
+            }
+            if (v.trailer()) {
+                pose.pushPose();
+                pose.translate(-38 / 16f, 0, 0);
+                pose.pushPose();
+                pose.translate(0, 0.5, 0);
+                mc.getItemRenderer().render(stack, ItemDisplayContext.NONE, false, pose, buffers, light, OverlayTexture.NO_OVERLAY,
+                        mc.getModelManager().getModel(part(t.id, "trailer")));
+                pose.popPose();
+                for (float z : new float[]{1f, 15f}) {
+                    rolling(pose, buffers, light, stack, wheelModel, 6f, 3.4f, z, moved / (3.4f / 16f));
+                }
+                pose.popPose();
+            }
+        }
         pose.popPose();
         super.render(v, yaw, partial, pose, buffers, light);
+    }
+
+    /** Une roue à l'abscisse x (pixels du modèle), de rayon r, tournée de « angle » degrés. */
+    private static void rolling(PoseStack pose, MultiBufferSource buffers, int light, ItemStack stack,
+                                net.minecraft.client.resources.model.BakedModel model, float x, float r, float z, float angle) {
+        pose.pushPose();
+        pose.translate((x - 8) / 16f, r / 16f, (z - 8) / 16f);
+        pose.mulPose(Axis.ZP.rotationDegrees(-angle));
+        Minecraft.getInstance().getItemRenderer().render(stack, ItemDisplayContext.NONE, false, pose, buffers, light, OverlayTexture.NO_OVERLAY,
+                model);
+        pose.popPose();
     }
 
     /** Câble ou tuyau souple : tronçons qui retombent vers le sol entre les deux raccords (pièce 3D d'un bloc de long). */
