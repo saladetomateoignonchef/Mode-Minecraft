@@ -89,7 +89,7 @@ public class NavalPiece extends StructurePiece {
         switch (kind) {
             case "oil_rig" -> oilRig(r);
             case "carrier" -> carrier(r);
-            default -> navalBase(r);
+            default -> NavalBase.build(r, soviet);
         }
     }
 
@@ -520,126 +520,5 @@ public class NavalPiece extends StructurePiece {
         MilType esc1 = kuz ? MilType.SLAVA : MilType.TICONDEROGA, esc2 = kuz ? MilType.UDALOY : MilType.ARLEIGH_BURKE;
         r.ship(L / 2, c - 45, esc1, bowYaw, f, 5, false, L / 2, c);
         r.ship(L / 2 - 20, c + 45, esc2, bowYaw, f, 5, false, L / 2, c);
-    }
-
-    // ================================================================== base navale côtière
-    private void navalBase(R r) {
-        Faction f = soviet ? Faction.SOVIET : Faction.GARRISON;
-        BlockState quay = st(Blocks.SMOOTH_STONE), fillS = st(Blocks.STONE), brick = st(Blocks.STONE_BRICKS);
-        MountedGunEntity.Kind mg = soviet ? MountedGunEntity.Kind.DSHK : MountedGunEntity.Kind.M2;
-        float sea = r.yaw(0, 1);
-        // terre-plein du quai (le relief est rasé, les creux comblés)
-        r.flatten(0, -60, 159, -1, 2, quay, fillS);
-        r.fill(0, 2, -1, 159, 2, -1, Blocks.POLISHED_ANDESITE);
-        for (int u = 4; u < 160; u += 8) {
-            r.set(u, 3, -2, Blocks.STONE_BRICK_WALL);                       // bittes d'amarrage
-        }
-        // allées
-        r.fill(0, 2, -30, 159, 2, -28, Blocks.GRAY_CONCRETE);
-        // 3 jetées sur pilotis
-        for (int u0 : new int[]{18, 58, 98}) {
-            r.fill(u0, 2, 0, u0 + 6, 2, 80, quay);
-            for (int v = 0; v <= 80; v += 6) {
-                r.pillar(u0, v, 1, brick);
-                r.pillar(u0 + 6, v, 1, brick);
-            }
-            for (int v = 4; v <= 80; v += 8) {
-                r.set(u0, 3, v, Blocks.STONE_BRICK_WALL);
-                r.set(u0 + 6, 3, v, Blocks.STONE_BRICK_WALL);
-            }
-            r.set(u0 + 3, 3, 80, Blocks.LANTERN);
-            r.turret(u0 + 3, 3, 78, mg, sea, f);
-        }
-        // cale sèche couverte (50 x 22 x 16) ouverte sur le port
-        int du0 = 128, du1 = 149, dv0 = -50, dv1 = 1;
-        r.fill(du0, -12, dv0, du1, 2, dv1, brick);
-        r.fill(du0 + 2, -10, dv0 + 2, du1 - 2, -1, dv1, Blocks.WATER);
-        r.fill(du0 + 2, 0, dv0 + 2, du1 - 2, 2, dv1, Blocks.AIR);
-        r.fill(du0, 3, dv0, du1, 16, dv0, Blocks.LIGHT_GRAY_CONCRETE);
-        r.fill(du0, 3, dv0, du0, 16, dv1, Blocks.LIGHT_GRAY_CONCRETE);
-        r.fill(du1, 3, dv0, du1, 16, dv1, Blocks.LIGHT_GRAY_CONCRETE);
-        r.fill(du0, 3, dv0 + 1, du1 - 1, 15, dv1 - 1, Blocks.AIR);
-        r.fill(du0, 3, dv0 + 1, du0, 15, dv1, Blocks.LIGHT_GRAY_CONCRETE);
-        r.fill(du0, 17, dv0, du1, 17, dv1, Blocks.GRAY_CONCRETE);
-        for (int v = dv0 + 4; v < dv1; v += 6) {
-            r.fill(du0 + 3, 17, v, du1 - 3, 17, v + 1, Blocks.GLASS);       // verrières
-        }
-        r.fill(du0, 13, dv1, du1, 16, dv1, Blocks.LIGHT_GRAY_CONCRETE);    // linteau de la porte
-        r.fill(du0 + 1, 3, dv0 + 1, du0 + 1, 3, dv1 - 1, Blocks.IRON_BARS);
-        r.fill(du1 - 1, 3, dv0 + 1, du1 - 1, 3, dv1 - 1, Blocks.IRON_BARS);
-        r.fill(du0 + 1, 2, dv0 + 1, du0 + 1, 2, dv1, quay);                // coursives
-        r.fill(du1 - 1, 2, dv0 + 1, du1 - 1, 2, dv1, quay);
-        for (int v = dv0 + 6; v < dv1; v += 10) {
-            r.set(du0 + 1, 14, v, Blocks.SEA_LANTERN);
-            r.set(du1 - 1, 14, v, Blocks.SEA_LANTERN);
-        }
-        r.ship((du0 + du1) / 2, -22, soviet ? MilType.BUYAN : MilType.VIRGINIA, sea, f, 3, true, 80, 70);
-        // portiques de manutention
-        for (int u0 : new int[]{32, 72}) {
-            for (int[] k : new int[][]{{0, -14}, {0, -4}, {10, -14}, {10, -4}}) {
-                r.fill(u0 + k[0], 3, k[1], u0 + k[0], 16, k[1], Blocks.YELLOW_CONCRETE);
-            }
-            r.fill(u0, 17, -14, u0 + 10, 17, -4, Blocks.YELLOW_CONCRETE);
-            r.fill(u0 + 1, 18, -9, u0 + 9, 18, 12, Blocks.YELLOW_CONCRETE); // flèche au-dessus de l'eau
-            r.fill(u0 + 5, 6, 10, u0 + 5, 17, 10, Blocks.CHAIN);
-        }
-        // dépôt de carburant (citernes + kérosène pour le ravitaillement des navires à quai)
-        tank(r, 64, -44, 3, 9, 4, Blocks.WHITE_CONCRETE, Blocks.LIGHT_GRAY_CONCRETE);
-        tank(r, 76, -44, 3, 9, 4, Blocks.WHITE_CONCRETE, Blocks.LIGHT_GRAY_CONCRETE);
-        tank(r, 88, -44, 3, 9, 4, Blocks.WHITE_CONCRETE, Blocks.LIGHT_GRAY_CONCRETE);
-        for (int u : new int[]{30, 70, 110}) {
-            r.set(u, 3, -3, ModBlocks.KEROSENE_TANK.get());
-            r.set(u + 2, 3, -3, ModBlocks.AVIATION_AMMO_CRATE.get());
-        }
-        // dépôt de torpilles et de munitions (bunker)
-        r.fill(100, 3, -48, 118, 8, -36, brick);
-        r.fill(101, 3, -47, 117, 7, -37, Blocks.AIR);
-        r.fill(108, 3, -36, 110, 5, -36, Blocks.AIR);
-        for (int u = 102; u <= 116; u += 2) {
-            r.chest(u, 3, -46, "naval_depot");
-        }
-        r.set(103, 7, -40, Blocks.LANTERN);
-        // QG et caserne
-        r.fill(4, 3, -56, 26, 10, -38, soviet ? Blocks.RED_TERRACOTTA : Blocks.WHITE_CONCRETE);
-        r.fill(5, 3, -55, 25, 9, -39, Blocks.AIR);
-        r.fill(5, 6, -55, 25, 6, -39, Blocks.SPRUCE_PLANKS);
-        r.fill(14, 3, -38, 16, 5, -38, Blocks.AIR);
-        for (int u = 6; u <= 24; u += 3) {
-            r.set(u, 4, -56, Blocks.GLASS);
-            r.set(u, 8, -56, Blocks.GLASS);
-            r.set(u, 7, -54, Blocks.RED_BED);
-        }
-        r.fill(24, 3, -40, 24, 6, -40, Blocks.SCAFFOLDING);
-        r.chest(6, 3, -54, "military_base");
-        r.chest(6, 7, -40, "military_crate");
-        r.bot(15, 3, -46, f, BotRole.OFFICER, 10);
-        // batteries côtières (lance-roquettes tournés vers le large) et défense aérienne
-        int[] o = r.d(0, 0), s1 = r.d(0, 1);
-        int outX = s1[0] - o[0], outZ = s1[1] - o[1];
-        for (int u : new int[]{3, 155}) {
-            int[] p = r.d(u, -6);
-            r.b.rocketBattery(p[0], 3, p[1], outX, outZ);
-        }
-        if (soviet) {
-            int[] p = r.d(140, -58);
-            r.b.strategic(p[0], 3, p[1], MilType.S_400, sea);
-        }
-        r.turret(1, 3, -2, mg, sea, f);
-        r.turret(158, 3, -2, mg, sea, f);
-        // garde
-        r.pair(40, 3, -20, f, 30);
-        r.pair(90, 3, -25, f, 30);
-        r.pair(120, 3, -10, f, 20);
-        r.pair(60, 3, 40, f, 20);
-        r.bot(10, 11, -47, f, BotRole.SNIPER, 4);
-        // navires à quai, étrave vers le large
-        if (soviet) {
-            r.ship(41, 44, MilType.UDALOY, sea, f, 4, true, 80, 70);
-            r.ship(81, 44, MilType.SLAVA, sea, f, 4, true, 80, 70);
-        } else {
-            r.ship(41, 44, MilType.ARLEIGH_BURKE, sea, f, 4, true, 80, 70);
-            r.ship(81, 44, MilType.TICONDEROGA, sea, f, 4, true, 80, 70);
-        }
-        r.ship(118, 45, soviet ? MilType.BUYAN : MilType.ZUMWALT, sea, f, 4, true, 80, 70);
     }
 }

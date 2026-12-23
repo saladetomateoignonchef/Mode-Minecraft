@@ -22,7 +22,8 @@ import java.util.Optional;
  * - « carrier » : groupe aéronaval (USS Gerald R. Ford ou Amiral Kouznetsov selon les eaux, chaudes ou froides) au
  *   mouillage en océan profond, avec ses chasseurs sur le pont et deux navires d'escorte ;
  * - « naval_base » : base navale côtière (américaine, ou soviétique en eaux froides) : quai, jetées, grues, dépôt de
- *   carburant et de torpilles, batteries côtières, cale sèche couverte (50 x 22 x 16), navires à quai.
+ *   carburant et de torpilles, batteries côtières, hangar voûté sur cale sèche, capitainerie, digue, navires à quai
+ *   (voir {@link NavalBase}).
  * Toutes exigent une étendue d'eau libre d'au moins 140 x 140 blocs et 12 de fond (sinon pas de génération).
  */
 public class NavalStructure extends Structure {
@@ -141,7 +142,7 @@ public class NavalStructure extends Structure {
                 boolean soviet = force ? imposed : cold(ctx, cx, cz);
                 int land = dir;
                 return Optional.of(new GenerationStub(new BlockPos(cx, sea, cz), b -> pieces(b, kind, soviet, cx, cz, land,
-                        0, -60, 160, 90, sea - 40, sea + 34, seed)));
+                        -8, -62, 168, 116, sea - 40, sea + 48, seed)));
             }
         }
     }

@@ -108,6 +108,27 @@ final class Shapes {
         }
     }
 
+    /**
+     * Baraquement en dur (les bases militaires n'ont pas de tentes) : murs maçonnés, fenêtres, porte à chaque bout,
+     * toit débordant et lampe ; w de large le long de x, len de long le long de z.
+     */
+    static void hut(B b, int x, int y, int z, int w, int len, Block wall) {
+        int x1 = x + w - 1;
+        int z1 = z + len - 1;
+        b.fill(x, y, z, x1, y + 2, z1, wall);
+        b.fill(x + 1, y, z + 1, x1 - 1, y + 2, z1 - 1, Blocks.AIR);
+        for (int end : new int[]{z, z1}) {
+            b.fill(x + (w - 1) / 2, y, end, x + w / 2, y + 1, end, Blocks.AIR);
+        }
+        for (int k = z + 2; k < z1 - 1; k += 3) {
+            b.set(x, y + 1, k, Blocks.GLASS_PANE);
+            b.set(x1, y + 1, k, Blocks.GLASS_PANE);
+        }
+        b.fill(x, y + 3, z, x1, y + 3, z1, Blocks.DEEPSLATE_TILES);
+        b.fill(x + 1, y + 4, z, x1 - 1, y + 4, z1, B.slab(Blocks.DEEPSLATE_TILE_SLAB, false));
+        b.set(x + w / 2, y + 2, z + len / 2, s(Blocks.LANTERN).setValue(BlockStateProperties.HANGING, true));
+    }
+
     /** Pile de caisses et de fûts. */
     static void crates(B b, int x, int y, int z) {
         b.set(x, y, z, Blocks.BARREL);

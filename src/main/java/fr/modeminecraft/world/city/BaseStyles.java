@@ -7,14 +7,14 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
-/** Parcelles variées des bases militaires : baraques, tentes, conteneurs, bloc en béton, et zones de service. */
+/** Parcelles variées des bases militaires : baraques, conteneurs, bloc en béton, et zones de service. */
 final class BaseStyles {
     private BaseStyles() {}
 
     static boolean build(B b, String type, int theme, double h) {
         switch (type) {
             case "barracks_quonset" -> quonset(b, theme, h);
-            case "barracks_tents" -> tents(b, theme, h);
+            case "barracks_huts" -> huts(b, theme, h);
             case "barracks_containers" -> containers(b, theme, h);
             case "barracks_block" -> block(b, theme, h);
             case "motorpool" -> motorpool(b, theme, h);
@@ -23,7 +23,7 @@ final class BaseStyles {
             case "ammo_igloos" -> igloos(b, theme);
             case "sports" -> sports(b);
             case "antenna_farm" -> antennas(b);
-            case "mess_tent" -> messTent(b, theme);
+            case "mess_hall" -> messHall(b, theme);
             default -> {
                 return false;
             }
@@ -70,19 +70,11 @@ final class BaseStyles {
         guards(b, 7, 1);
     }
 
-    /** Camp de toile : quatre tentes à deux pans et un brasero. */
-    private static void tents(B b, int theme, double h) {
-        Block cloth = theme % 2 == 0 ? Blocks.GREEN_WOOL : Blocks.BROWN_WOOL;
+    /** Baraquements de campagne en dur : quatre petites baraques maçonnées et un brasero. */
+    private static void huts(B b, int theme, double h) {
+        Block wall = theme % 2 == 0 ? Blocks.GREEN_TERRACOTTA : Blocks.LIGHT_GRAY_CONCRETE;
         for (int[] c : new int[][]{{1, 1}, {9, 1}, {1, 9}, {9, 9}}) {
-            for (int z = c[1]; z <= c[1] + 5; z++) {
-                for (int k = 0; k <= 2; k++) {
-                    b.set(c[0] + k, k, z, cloth);
-                    b.set(c[0] + 5 - k, k, z, cloth);
-                }
-                b.fill(c[0] + 2, 3, z, c[0] + 3, 3, z, cloth);
-            }
-            b.fill(c[0] + 1, 0, c[1] + 5, c[0] + 4, 1, c[1] + 5, cloth);
-            b.fill(c[0] + 2, 2, c[1] + 5, c[0] + 3, 2, c[1] + 5, cloth);
+            Shapes.hut(b, c[0], 0, c[1], 6, 6, wall);
             cot(b, c[0] + 1, 0, c[1] + 3);
             cot(b, c[0] + 4, 0, c[1] + 3);
         }
@@ -266,15 +258,31 @@ final class BaseStyles {
         guards(b, 7, 7);
     }
 
-    /** Grande tente réfectoire : tables, bancs et cuisine de campagne. */
-    private static void messTent(B b, int theme) {
-        Block cloth = theme % 2 == 0 ? Blocks.BROWN_WOOL : Blocks.GREEN_WOOL;
-        for (int x : new int[]{2, 8, 13}) {
-            b.fill(x, 0, 2, x, 3, 2, Blocks.SPRUCE_FENCE);
-            b.fill(x, 0, 13, x, 3, 13, Blocks.SPRUCE_FENCE);
+    /** Grand réfectoire en dur : salle maçonnée à toit terrasse, tables, bancs et cuisine. */
+    private static void messHall(B b, int theme) {
+        Block wall = theme % 2 == 0 ? Blocks.LIGHT_GRAY_CONCRETE : Blocks.GREEN_TERRACOTTA;
+        b.fill(1, 0, 1, 14, 3, 14, wall);
+        b.fill(2, 0, 2, 13, 3, 13, Blocks.AIR);
+        for (int x : new int[]{1, 14}) {
+            for (int z = 3; z <= 12; z += 3) {
+                b.fill(x, 1, z, x, 2, z + 1, Blocks.GLASS_PANE);
+            }
         }
-        b.fill(1, 4, 1, 14, 4, 14, cloth);
-        b.fill(3, 5, 3, 12, 5, 12, cloth);
+        for (int z : new int[]{1, 14}) {
+            b.fill(7, 0, z, 8, 2, z, Blocks.AIR);
+        }
+        for (int[] c : new int[][]{{1, 1}, {14, 1}, {1, 14}, {14, 14}}) {
+            b.fill(c[0], 0, c[1], c[0], 4, c[1], Blocks.POLISHED_ANDESITE);
+        }
+        b.fill(1, 4, 1, 14, 4, 14, Blocks.GRAY_CONCRETE);
+        for (int k = 2; k <= 13; k++) {
+            b.set(k, 5, 1, B.slab(Blocks.SMOOTH_STONE_SLAB, false));
+            b.set(k, 5, 14, B.slab(Blocks.SMOOTH_STONE_SLAB, false));
+            b.set(1, 5, k, B.slab(Blocks.SMOOTH_STONE_SLAB, false));
+            b.set(14, 5, k, B.slab(Blocks.SMOOTH_STONE_SLAB, false));
+        }
+        b.fill(4, 5, 4, 5, 5, 5, Blocks.IRON_BLOCK);
+        b.fill(10, 5, 9, 11, 5, 10, Blocks.IRON_BLOCK);
         for (int z = 4; z <= 8; z += 4) {
             b.fill(4, 0, z, 11, 0, z, B.slab(Blocks.SPRUCE_SLAB, true));
             b.fill(4, 0, z - 1, 11, 0, z - 1, B.stairs(Blocks.OAK_STAIRS, Direction.NORTH));
