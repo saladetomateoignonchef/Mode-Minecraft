@@ -223,11 +223,11 @@ final class Airport {
             b.set(len - 1, 0, z, B.facing(ModBlocks.realism("runway_light"), Direction.WEST));
         }
         // avions garés : deux avions de ligne régionaux et un avion léger, ouverts aux passagers
-        b.milVehicle(36, 0, 12, MilType.REGIONAL_AIRLINER, 90);
-        b.milVehicle(95, 0, 12, MilType.REGIONAL_AIRLINER, 90);
+        b.milVehicle(36, 0, 14, MilType.REGIONAL_AIRLINER, 90);
+        b.milVehicle(91, 0, 14, MilType.REGIONAL_AIRLINER, 90);
         b.milVehicle(64, 0, 16, MilType.LIGHT_CIVIL_PLANE, 90);
         // chariots à bagages, cônes, valises au pied des avions
-        for (int cx : new int[]{36, 95}) {
+        for (int cx : new int[]{36, 91}) {
             b.set(cx + 6, 0, 21, B.facing(ModBlocks.realism("baggage_cart"), Direction.EAST));
             b.set(cx + 8, 0, 21, B.facing(ModBlocks.realism("baggage_cart"), Direction.EAST));
             b.set(cx - 7, 0, 22, B.facing(ModBlocks.realism("suitcase_pile"), Direction.NORTH));

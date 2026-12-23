@@ -107,7 +107,7 @@ public class CarrierLiftPanelBlock extends FacingDecoBlock {
         ArrayDeque<BlockPos> todo = new ArrayDeque<>();
         todo.add(best);
         seen.add(best);
-        while (!todo.isEmpty() && out.size() < 200) {
+        while (!todo.isEmpty() && out.size() < 400) {
             BlockPos p = todo.poll();
             out.add(p);
             for (Direction d : Direction.Plane.HORIZONTAL) {
@@ -144,8 +144,11 @@ public class CarrierLiftPanelBlock extends FacingDecoBlock {
             x1 = Math.max(x1, p.getX());
             z1 = Math.max(z1, p.getZ());
         }
+        // seuls les occupants dont le centre est sur la plate-forme (les boîtes des avions 1:1 débordent largement)
+        int ax = x0, az = z0, bx = x1 + 1, bz = z1 + 1;
         List<Entity> riders = level.getEntities((Entity) null, new AABB(x0, y + 0.5, z0, x1 + 1, y + 7, z1 + 1),
-                e -> e.getVehicle() == null && e.getY() >= y + 0.5);
+                e -> e.getVehicle() == null && e.getY() >= y + 0.5
+                        && e.getX() >= ax && e.getX() < bx && e.getZ() >= az && e.getZ() < bz);
         if (step > 0) {
             riders.forEach(e -> e.teleportTo(e.getX(), e.getY() + 1.02, e.getZ()));
         }

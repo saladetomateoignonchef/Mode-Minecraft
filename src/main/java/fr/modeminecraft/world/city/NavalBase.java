@@ -1251,7 +1251,7 @@ final class NavalBase {
         }
         r.ship(34, 24, soviet ? MilType.RHIB : MilType.INTERCEPTOR_BOAT, sea, f, 0, true, 34, 24);
         r.ship(74, 30, MilType.RHIB, sea, f, 0, true, 74, 30);
-        int[] tug = r.d(48, -12);
+        int[] tug = r.d(32, -12);
         r.b.vehicle(tug[0], Q + 1, tug[1], fr.modeminecraft.entity.VehicleEntity.Type.TRACTOR, r.yaw(1, 0));
         if (r.inside(50, Q + 1, -4)) {                                     // grue de quai pilotable
             var crane = fr.modeminecraft.registry.ModEntities.OFFSHORE_CRANE.get().create(r.b.level.getLevel());
@@ -1275,7 +1275,9 @@ final class NavalBase {
             r.b.rocketBattery(p[0], 3, p[1], outX, outZ);
         }
         if (soviet) {
-            int[] p = r.d(134, -58);
+            fill(124, Q, -60, 148, Q, -52, Blocks.GRAY_CONCRETE);                          // dalle du lanceur (pas d'arbres)
+            fill(124, 3, -59, 148, 8, -52, Blocks.AIR);
+            int[] p = r.d(134, -52);
             r.b.strategic(p[0], 3, p[1], MilType.S_400, sea);
         }
         r.turret(2, 3, -3, mg, sea, f);

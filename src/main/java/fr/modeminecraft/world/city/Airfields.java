@@ -78,8 +78,14 @@ final class Airfields {
         b.pair(len - 10, 0, 28, f, 30);
     }
 
-    /** Méga-hangar 36 x 32 x 14 dans une parcelle de 48 x 48, porte vers -X (côté piste), taxiway jusqu'au bord. */
-    static void megaHangar(B b, Faction f, float b29Chance) {
+    /** Méga-hangar 36 x 32 x 14 dans une parcelle de 48 x 48, porte côté -X (ou tournée vers la piste), taxiway jusqu'au bord. */
+    static void megaHangar(B b, Faction f, float b29Chance, Direction door) {
+        b.orient(door, 48);
+        megaHangar(b, f, b29Chance);
+        b.orient(Direction.WEST, 0);
+    }
+
+    private static void megaHangar(B b, Faction f, float b29Chance) {
         int x0 = 6, x1 = 41, z0 = 1, z1 = 46, top = 16;            // B-29 à l'échelle 1:1 : 43 m d'envergure
         b.ground(0, 0, 47, 47, Blocks.LIGHT_GRAY_CONCRETE.defaultBlockState(), Blocks.STONE.defaultBlockState(), 22);
         b.fill(x0, -1, z0, x1, -1, z1, Blocks.POLISHED_ANDESITE);
@@ -100,8 +106,8 @@ final class Airfields {
                 }
             }
         }
-        // grande porte coulissante ouverte (28 de large, 10 de haut) + vantaux repoussés le long de la façade
-        b.fill(x0, 0, z0 + 2, x0, 9, z1 - 2, Blocks.AIR.defaultBlockState());
+        // grande porte coulissante ouverte (44 de large pour les 43 m d'envergure du B-29, 10 de haut) + vantaux repoussés le long de la façade
+        b.fill(x0, 0, z0 + 1, x0, 9, z1 - 1, Blocks.AIR.defaultBlockState());
         b.fill(x0 - 1, 10, z0 + 1, x0 - 1, 10, z1 - 1, Blocks.IRON_BARS);
         b.fill(x0 - 1, 0, z0 - 3, x0 - 1, 9, z0, Blocks.IRON_BLOCK);
         b.fill(x0 - 1, 0, z1, x0 - 1, 9, z1 + 3, Blocks.IRON_BLOCK);
@@ -133,12 +139,12 @@ final class Airfields {
         if (b.chance(b29Chance)) {
             b.milVehicle((x0 + x1) / 2 + 2, 0, (z0 + z1) / 2, MilType.B29_SUPERFORTRESS, 90);
         } else {
-            // deux chasseurs l'un derrière l'autre, dans l'axe de la piste (z = 31 : ligne médiane de la piste voisine),
+            // deux chasseurs côte à côte, face à la porte (les chasseurs de 20 m ne tiennent pas l'un derrière l'autre),
             // utilisables par le joueur et par les pilotes de la base (décollage d'alerte)
             MilType[] pool = f == Faction.SOVIET ? SOVIET_JETS : NATO_JETS;
-            b.milVehicle(13, 0, 31, pool[b.nextInt(pool.length)], 90);
+            b.milVehicle(22, 0, 31, pool[b.nextInt(pool.length)], 90);
             if (b.chance(0.85f)) {
-                b.milVehicle(30, 0, 31, pool[b.nextInt(pool.length)], 90);
+                b.milVehicle(22, 0, 15, pool[b.nextInt(pool.length)], 90);
             }
         }
         b.pair(x0 + 3, 0, z0 + 3, f, 20);

@@ -459,7 +459,7 @@ public final class CityLayout {
                     if (in(dx, dz, 1, -12, 3, -10)) {
                         return multi("aircraft_hangar", 18, 1, -12, 3, 3);
                     }
-                    if (dx == -1 && dz >= -12 && dz <= -10) {
+                    if ((dx == -1 || dx == 0) && dz >= -12 && dz <= -10) {           // du méga-hangar à la piste
                         return Plot.of("m_taxi", 10, dx, dz);
                     }
                     if (in(dx, dz, -7, -8, -6, -7)) {
