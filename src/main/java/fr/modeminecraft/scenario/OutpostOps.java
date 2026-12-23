@@ -53,7 +53,7 @@ import java.util.List;
 public final class OutpostOps {
     private OutpostOps() {}
 
-    private static final int LAUNCH_TICKS = 300, LIFTOFF = 80;
+    private static final int LAUNCH_TICKS = 300, LIFTOFF = 120;
 
     /** Barrières ouvertes après un contrôle, à refermer. */
     private record Opened(ServerLevel level, BlockPos pos, long closeAt) {}
@@ -269,9 +269,9 @@ public final class OutpostOps {
             return;
         }
         store.putBoolean(key, true);
-        for (int[] c : OutpostBuildings.missileCells()) {
-            if (c[1] > -8 || (c[0] + c[1] + c[2]) % 3 == 0) {
-                level.setBlock(piece.world(c), c[1] > -8 ? Blocks.AIR.defaultBlockState() : Blocks.BLACKSTONE.defaultBlockState(), 2);
+        for (int[] c : fr.modeminecraft.world.city.SiloSite.missileCells()) {
+            if (c[1] > -16 || (c[0] + c[1] + c[2]) % 3 == 0) {
+                level.setBlock(piece.world(c), c[1] > -16 ? Blocks.AIR.defaultBlockState() : Blocks.BLACKSTONE.defaultBlockState(), 2);
             }
         }
         BlockPos mouth = piece.world(new int[]{24, -4, 24});
@@ -290,8 +290,13 @@ public final class OutpostOps {
             say(p, "silo.empty", ChatFormatting.GRAY);
             return;
         }
+        boolean soviet = piece.kind().endsWith("soviet");
         if (entry == null || !entry.getBoolean("HasTarget") || Missions.count(p, ModItems.NUCLEAR_BOMB.get()) == 0) {
             say(p, "silo.codes", ChatFormatting.GRAY);
+            // sans codes de tir, le pupitre sert à l'exercice : ouvrir ou refermer la trappe
+            BlockPos base = piece.world(new int[]{0, 0, 0});
+            fr.modeminecraft.world.city.SiloSite.hatch(level, base, soviet,
+                    fr.modeminecraft.world.city.SiloSite.hatchClosed(level, base, soviet));
             return;
         }
         Missions.take(p, ModItems.NUCLEAR_BOMB.get(), 1);
@@ -301,6 +306,7 @@ public final class OutpostOps {
         t.putLong("Start", level.getGameTime());
         t.putLong("Silo", piece.world(new int[]{24, 0, 24}).asLong());
         t.putLong("Base", piece.world(new int[]{0, 0, 0}).asLong());
+        t.putBoolean("Soviet", soviet);
         t.putInt("TX", entry.getInt("TX"));
         t.putInt("TZ", entry.getInt("TZ"));
         ListTag list = store.getList("Launches", Tag.TAG_COMPOUND);
@@ -344,6 +350,14 @@ public final class OutpostOps {
         BlockPos silo = BlockPos.of(t.getLong("Silo"));
         double x = silo.getX() + 0.5, z = silo.getZ() + 0.5;
         if (age < LIFTOFF) {
+            BlockPos base = BlockPos.of(t.getLong("Base"));
+            fr.modeminecraft.world.city.SiloSite.beacons(level, base, age % 10 < 5);
+            if (age % 40 == 0) {
+                level.playSound(null, silo, SoundEvents.BELL_BLOCK, SoundSource.BLOCKS, 6f, 0.5f);
+            }
+            if (age >= 40) {
+                fr.modeminecraft.world.city.SiloSite.hatch(level, base, t.getBoolean("Soviet"), true);
+            }
             level.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, x, silo.getY(), z, 8, 3, 0.5, 3, 0.02);
             if (age % 20 == 0) {
                 level.playSound(null, silo, SoundEvents.NOTE_BLOCK_PLING.value(), SoundSource.BLOCKS, 4f, 0.6f);
@@ -353,8 +367,9 @@ public final class OutpostOps {
         if (!t.getBoolean("Lifted")) {
             t.putBoolean("Lifted", true);
             BlockPos base = BlockPos.of(t.getLong("Base"));
-            for (int[] c : OutpostBuildings.missileCells()) {
-                level.setBlock(base.offset(c[0], c[1], c[2]), Blocks.AIR.defaultBlockState(), 2);
+            fr.modeminecraft.world.city.SiloSite.beacons(level, base, true);
+            for (BlockPos cell : BlockPos.betweenClosed(base.offset(22, -35, 22), base.offset(26, -2, 26))) {
+                level.setBlock(cell, Blocks.AIR.defaultBlockState(), 2);
             }
             level.playSound(null, silo, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.BLOCKS, 8f, 0.4f);
         }

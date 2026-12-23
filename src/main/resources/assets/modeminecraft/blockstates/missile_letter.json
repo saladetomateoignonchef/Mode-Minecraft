@@ -1,0 +1,76 @@
+{
+  "variants": {
+    "letter=0,soviet=false": {
+      "model": "modeminecraft:block/silo/missile_letter_us_0"
+    },
+    "letter=1,soviet=false": {
+      "model": "modeminecraft:block/silo/missile_letter_us_1"
+    },
+    "letter=2,soviet=false": {
+      "model": "modeminecraft:block/silo/missile_letter_us_2"
+    },
+    "letter=3,soviet=false": {
+      "model": "modeminecraft:block/silo/missile_letter_us_3"
+    },
+    "letter=4,soviet=false": {
+      "model": "modeminecraft:block/silo/missile_letter_us_4"
+    },
+    "letter=5,soviet=false": {
+      "model": "modeminecraft:block/silo/missile_letter_us_5"
+    },
+    "letter=6,soviet=false": {
+      "model": "modeminecraft:block/silo/missile_letter_us_6"
+    },
+    "letter=7,soviet=false": {
+      "model": "modeminecraft:block/silo/missile_letter_us_7"
+    },
+    "letter=8,soviet=false": {
+      "model": "modeminecraft:block/silo/missile_letter_us_8"
+    },
+    "letter=9,soviet=false": {
+      "model": "modeminecraft:block/silo/missile_letter_us_9"
+    },
+    "letter=10,soviet=false": {
+      "model": "modeminecraft:block/silo/missile_letter_us_10"
+    },
+    "letter=11,soviet=false": {
+      "model": "modeminecraft:block/silo/missile_letter_us_11"
+    },
+    "letter=0,soviet=true": {
+      "model": "modeminecraft:block/silo/missile_letter_su_0"
+    },
+    "letter=1,soviet=true": {
+      "model": "modeminecraft:block/silo/missile_letter_su_1"
+    },
+    "letter=2,soviet=true": {
+      "model": "modeminecraft:block/silo/missile_letter_su_2"
+    },
+    "letter=3,soviet=true": {
+      "model": "modeminecraft:block/silo/missile_letter_su_3"
+    },
+    "letter=4,soviet=true": {
+      "model": "modeminecraft:block/silo/missile_letter_su_4"
+    },
+    "letter=5,soviet=true": {
+      "model": "modeminecraft:block/silo/missile_letter_su_5"
+    },
+    "letter=6,soviet=true": {
+      "model": "modeminecraft:block/silo/missile_letter_su_6"
+    },
+    "letter=7,soviet=true": {
+      "model": "modeminecraft:block/silo/missile_letter_su_7"
+    },
+    "letter=8,soviet=true": {
+      "model": "modeminecraft:block/silo/missile_letter_su_8"
+    },
+    "letter=9,soviet=true": {
+      "model": "modeminecraft:block/silo/missile_letter_su_9"
+    },
+    "letter=10,soviet=true": {
+      "model": "modeminecraft:block/silo/missile_letter_su_10"
+    },
+    "letter=11,soviet=true": {
+      "model": "modeminecraft:block/silo/missile_letter_su_11"
+    }
+  }
+}

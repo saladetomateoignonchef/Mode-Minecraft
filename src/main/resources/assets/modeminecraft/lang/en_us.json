@@ -3202,7 +3202,7 @@
   "rep.modeminecraft.silo": "Enemy silo sabotaged",
   "message.modeminecraft.outpost.civilian": "Without an assignment, these controls will not answer you.",
   "message.modeminecraft.outpost.guards": "Guards still hold the room (%s).",
-  "message.modeminecraft.silo.codes": "Launch codes: accept the Final Strike and bring the nuclear bomb here.",
+  "message.modeminecraft.silo.codes": "Launch codes: accept the Final Strike and bring the nuclear bomb here. (Drill: the silo hatch moves.)",
   "message.modeminecraft.silo.launch": "Warhead loaded. Launch in a few seconds!",
   "message.modeminecraft.silo.empty": "The shaft is empty: this silo has already fired.",
   "message.modeminecraft.silo.sabotaged": "Missile sabotaged! The enemy program falls behind.",
@@ -3398,5 +3398,6 @@
   "item.modeminecraft.tractor": "Tractor",
   "item.modeminecraft.farm_trailer": "Farm trailer",
   "tooltip.modeminecraft.farm_trailer": "Right-click a tractor to hitch it; sneak with an empty hand to unhitch",
-  "container.modeminecraft.foreman": "Foreman's locker"
+  "container.modeminecraft.foreman": "Foreman's locker",
+  "block.modeminecraft.missile_letter": "Missile lettering"
 }

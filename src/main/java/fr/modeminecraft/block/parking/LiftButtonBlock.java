@@ -27,14 +27,14 @@ public class LiftButtonBlock extends FacingDecoBlock {
             return InteractionResult.SUCCESS;
         }
         int step = player.isShiftKeyDown() ? -1 : 1;
-        for (int i = 2; i <= 12; i++) {
+        for (int i = 2; i <= 20; i++) {
             BlockPos target = pos.above(i * step);
             if (level.getBlockState(target).is(this)) {
                 double dy = target.getY() - pos.getY();
                 player.teleportTo(player.getX(), player.getY() + dy, player.getZ());
                 level.playSound(null, target, SoundEvents.NOTE_BLOCK_CHIME.value(), SoundSource.BLOCKS, 0.8f, 1.2f);
                 int floor = 0;
-                for (int k = 1; k <= 24; k++) {
+                for (int k = 1; k <= 48; k++) {
                     if (level.getBlockState(target.below(k)).is(this)) {
                         floor++;
                     }

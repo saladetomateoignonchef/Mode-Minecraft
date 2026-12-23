@@ -25,7 +25,7 @@ public class OutpostStructure extends Structure {
     public static final MapCodec<OutpostStructure> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(settingsCodec(i),
             Codec.STRING.fieldOf("kind").forGetter(s -> s.kind),
             Codec.BOOL.optionalFieldOf("map", false).forGetter(s -> s.map)).apply(i, OutpostStructure::new));
-    public static final int SIZE = 48, DEPTH = 34;
+    public static final int SIZE = 48, DEPTH = 42;
 
     private final String kind;
     /** Lieu à position fixe de la carte dessinée. */

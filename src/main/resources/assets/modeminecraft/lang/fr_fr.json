@@ -3202,7 +3202,7 @@
   "rep.modeminecraft.silo": "Silo ennemi saboté",
   "message.modeminecraft.outpost.civilian": "Sans affectation, ces commandes ne vous répondent pas.",
   "message.modeminecraft.outpost.guards": "Des gardes tiennent encore la salle (%s).",
-  "message.modeminecraft.silo.codes": "Codes de lancement : acceptez la Frappe finale et apportez la bombe nucléaire ici.",
+  "message.modeminecraft.silo.codes": "Codes de lancement : acceptez la Frappe finale et apportez la bombe nucléaire ici. (Exercice : la trappe du silo manœuvre.)",
   "message.modeminecraft.silo.launch": "Ogive chargée. Lancement dans quelques secondes !",
   "message.modeminecraft.silo.empty": "Le puits est vide : ce silo a déjà tiré.",
   "message.modeminecraft.silo.sabotaged": "Missile saboté ! Le programme ennemi prend du retard.",
@@ -3398,5 +3398,6 @@
   "item.modeminecraft.tractor": "Tracteur",
   "item.modeminecraft.farm_trailer": "Remorque agricole",
   "tooltip.modeminecraft.farm_trailer": "Clic droit sur un tracteur pour l'atteler ; accroupi, main vide, pour la dételer",
-  "container.modeminecraft.foreman": "Bureau du contremaître"
+  "container.modeminecraft.foreman": "Bureau du contremaître",
+  "block.modeminecraft.missile_letter": "Inscription de missile"
 }
