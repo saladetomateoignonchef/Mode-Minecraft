@@ -106,7 +106,7 @@ public final class MapCities {
             case "m_market" -> floatingMarket(b);
             case "m_smugglers" -> smugglers(b, h);
             case "m_trees" -> treeVillage(b, h);
-            case "m_ghost" -> ghostMangrove(b, h);
+            case "m_ghost" -> HauntedMangrove.build(b, dx, dz, h);
             case "m_pontoon" -> pontoon(b, h);
             default -> {
                 return MapCities2.build(b, layout, plot, variant, dx, dz, rad);
@@ -926,29 +926,6 @@ public final class MapCities {
             b.bot(7, 9, 7, Faction.CIVILIAN, BotRole.CIVILIAN, 3);
         } else {
             b.chest(8, 9, 8, Direction.NORTH, "camp_supplies", true);
-        }
-    }
-
-    private static void ghostMangrove(B b, double h) {
-        walkways(b, 16, Blocks.MANGROVE_PLANKS);
-        for (int i = 0; i < 10; i++) {
-            int x = b.nextInt(16), z = b.nextInt(16);
-            if (b.r.nextBoolean()) {
-                b.set(x, -1, z, Blocks.AIR);                              // planches pourries
-            }
-        }
-        hut(b, 1, 9, Blocks.STRIPPED_MANGROVE_WOOD, Blocks.MANGROVE_SLAB);
-        b.fill(1, 1, 9, 2, 3, 10, Blocks.AIR);
-        b.set(4, 2, 12, Blocks.COBWEB);
-        b.set(2, 0, 11, Blocks.SKELETON_SKULL);
-        b.chest(4, 0, 10, Direction.WEST, "lab", true);
-        for (int[] t : new int[][]{{11, 3}, {4, 3}, {12, 12}}) {
-            b.fill(t[0], -6, t[1], t[0], 7 + b.nextInt(4), t[1], Blocks.STRIPPED_MANGROVE_LOG);
-            b.fill(t[0] - 2, 6, t[1], t[0] + 2, 6, t[1], Blocks.MANGROVE_ROOTS);
-            b.set(t[0] - 2, 5, t[1], Shapes.hanging(Blocks.SOUL_LANTERN));
-        }
-        if (h < 0.15) {
-            b.animal(8, 0, 8, net.minecraft.world.entity.EntityType.BOGGED);
         }
     }
 }

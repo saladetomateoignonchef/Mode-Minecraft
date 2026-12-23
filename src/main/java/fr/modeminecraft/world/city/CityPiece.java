@@ -94,8 +94,10 @@ public class CityPiece extends StructurePiece {
         B b = new B(level, chunkBox, ox, baseY, oz, r, generator.getSeaLevel());
         b.part(dx - plot.ax(), dz - plot.az(), plot.w() * 16, plot.h() * 16);
         CityGen.build(b, layout, plot, variant, dx, dz, rad);
-        InteriorLights.apply(b, box.minY(), box.maxY());                    // aucun intérieur sombre : pas de monstres vanilla
         String kind = plot.type();
+        if (!kind.equals("m_ghost")) {                                      // la mangrove hantée reste sombre et délabrée
+            InteriorLights.apply(b, box.minY(), box.maxY());                // aucun intérieur sombre : pas de monstres vanilla
+        }
         Facade.apply(b, box.minX(), box.minZ(), box.minY(), box.maxY(),
                 kind.startsWith("barracks") || kind.equals("radar") || kind.startsWith("base") || kind.startsWith("command"),
                 variant.equals("soviet"));
