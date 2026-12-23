@@ -14,6 +14,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
 /**
  * Complexes lance-missiles stratégiques (cahier des charges 0.4, §4) :
@@ -77,7 +78,8 @@ public final class StrategicSystems {
             long now = sl.getGameTime();
             for (Strikes.Strike s : List.copyOf(Strikes.active())) {
                 // une batterie n'abat pas les frappes de son propre camp
-                if (s.owner != null && (s.owner.getUUID().equals(v.ownerId) || v.autoDefense && !(s.owner instanceof Player))) {
+                if (s.owner != null && (s.owner.getUUID().equals(v.ownerId)
+                        || v.autoDefense && (!(s.owner instanceof Player p) || allied(p.getUUID(), sl, v)))) {
                     continue;
                 }
                 Vec3 p = s.position(now);
@@ -96,8 +98,8 @@ public final class StrategicSystems {
         if (v.autoDefense && v.tickCount % 60 == 0) {
             for (Entity e : sl.getEntities(v, v.getBoundingBox().inflate(300, 200, 300), e -> MilVehicleEntity.radarSees(v, e))) {
                 boolean hostile = e instanceof MilVehicleEntity mv && mv.getControllingPassenger() instanceof Player p && !p.isCreative()
-                        && !allied(p, v)
-                        || e instanceof fr.modeminecraft.entity.drone.DroneEntity d && d.owner != null;
+                        && !allied(p.getUUID(), sl, v)
+                        || e instanceof fr.modeminecraft.entity.drone.DroneEntity d && d.owner != null && !allied(d.owner, sl, v);
                 if (hostile) {
                     MilAmmo a = pick(v, false);
                     if (a != null && v.consume(a)) {
@@ -112,11 +114,22 @@ public final class StrategicSystems {
         }
     }
 
-    /** Joueur allié du camp de la batterie (scénario), et pas en guerre avec lui. */
-    private static boolean allied(Player p, MilVehicleEntity battery) {
-        fr.modeminecraft.scenario.Side s = fr.modeminecraft.scenario.Scenario.side(p);
-        return s != null && s.vehicles == battery.type().side
-                && !fr.modeminecraft.entity.bot.FactionRelations.isHostile(p.getUUID(), s.ally, p.level().getGameTime());
+    /** Joueur allié du camp que la batterie protège (scénario), et pas en guerre avec lui. */
+    private static boolean allied(UUID player, ServerLevel sl, MilVehicleEntity battery) {
+        var record = fr.modeminecraft.scenario.ScenarioData.get(sl).peek(player);
+        var s = record == null ? null : record.side;
+        return s != null && s.vehicles == guardedSide(sl, battery)
+                && !fr.modeminecraft.entity.bot.FactionRelations.isHostile(player, s.ally, sl.getGameTime());
+    }
+
+    /**
+     * Camp protégé par la batterie : celui de la base qui l'abrite (la base américaine aligne une S-400 capturée), sinon
+     * celui de son constructeur. Déduit de l'emplacement : vaut aussi pour les batteries des mondes déjà générés.
+     */
+    private static MilType.Side guardedSide(ServerLevel sl, MilVehicleEntity battery) {
+        var city = fr.modeminecraft.world.city.CityPlanner.cityAt(fr.modeminecraft.world.city.CityPlanner.Env.of(sl),
+                battery.getBlockX(), battery.getBlockZ(), 0);
+        return city != null && city.variant().equals("base") ? MilType.Side.US : battery.type().side;
     }
 
     /** Missile choisi : antimissile (agile / cinétique) pour un missile, longue portée sinon. */
