@@ -54,6 +54,10 @@ public final class ModKeyMappings {
     public static final KeyMapping HELMET_MODULE = new KeyMapping("key.modeminecraft.helmet_module",
             InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_N, CATEGORY);
 
+    /** Combinaison EVA : relever / abaisser la visière dorée. */
+    public static final KeyMapping EVA_VISOR = new KeyMapping("key.modeminecraft.eva_visor",
+            InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_V, CATEGORY);
+
     // Livre des recettes (dans les interfaces : pas de conflit avec R = recharger en jeu)
     public static final KeyMapping ITEM_PANEL = new KeyMapping("key.modeminecraft.item_panel",
             net.neoforged.neoforge.client.settings.KeyConflictContext.GUI, InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_O, CATEGORY);

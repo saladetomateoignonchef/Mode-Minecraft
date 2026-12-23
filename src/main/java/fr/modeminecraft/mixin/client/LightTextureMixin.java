@@ -20,6 +20,9 @@ public abstract class LightTextureMixin {
     /** Intensité de la nuit pour cette mise à jour de la lightmap (calculée une seule fois, pas pour chaque pixel). */
     @org.spongepowered.asm.mixin.Unique
     private static float modeminecraft$night;
+    /** Clarté de la lune (0 = nouvelle lune, 1 = pleine lune). */
+    @org.spongepowered.asm.mixin.Unique
+    private static float modeminecraft$moon;
 
     @org.spongepowered.asm.mixin.injection.Inject(method = "updateLightTexture", at = @At("HEAD"))
     private void modeminecraft$prepare(float partial, org.spongepowered.asm.mixin.injection.callback.CallbackInfo ci) {
@@ -30,6 +33,8 @@ public abstract class LightTextureMixin {
         } else {
             modeminecraft$night = Mth.clamp((0.75f - mc.level.getSkyDarken(1.0F)) / 0.5f, 0, 1);
         }
+        // Pleine lune : lueur argentée sur les plaines et la mer ; nouvelle lune : noir profond
+        modeminecraft$moon = mc.level == null ? 0 : mc.level.getMoonBrightness();
     }
 
     @Redirect(method = "updateLightTexture", at = @At(value = "INVOKE",
@@ -46,8 +51,11 @@ public abstract class LightTextureMixin {
         float bl = block / 15f;
         float blockShare = bl * bl * (3 - 2 * bl);               // lumière des blocs : préservée
         float skyShare = Math.min(1, sky / 5f);                   // grottes (pas de ciel) : inchangées
-        float k = 1 - night * 0.93f * (1 - blockShare) * skyShare;
-        int r = (int) ((abgr & 0xFF) * k), g = (int) (((abgr >> 8) & 0xFF) * k), b = (int) (((abgr >> 16) & 0xFF) * k);
+        float shade = night * (1 - blockShare) * skyShare;
+        float k = 1 - shade * (0.96f - 0.12f * modeminecraft$moon);
+        float silver = 14 * modeminecraft$moon * shade;            // reflet froid du clair de lune
+        int r = (int) ((abgr & 0xFF) * k + silver * 0.7f), g = (int) (((abgr >> 8) & 0xFF) * k + silver * 0.85f),
+                b = Math.min(255, (int) (((abgr >> 16) & 0xFF) * k + silver * 1.2f));
         return 0xFF000000 | b << 16 | g << 8 | r;
     }
 }

@@ -199,6 +199,21 @@ Hors des villes (uniquement dans les zones pas encore explorées) :
 - **Laboratoire secret** : caché sous une cabane en forêt ou en montagne, tenu par des mercenaires. Mission **Documents du laboratoire** : voler les dossiers et les rapporter au recruteur.
 - **Poste frontière** : sur les routes des bases militaires. La barrière s'ouvre au contrôle des papiers pour les siens, ou avec l'uniforme du camp (arme rangée) ; sinon l'alerte est donnée.
 
+## Acte II : l'hiver nucléaire et la Lune
+
+### La Lune réaliste
+- La lune carrée est remplacée par une **Lune sphérique** (mers, cratères, rayons de Tycho) avec **8 phases** à
+  terminateur net et lumière cendrée. On l'aperçoit aussi **pâle en plein jour** (l'après-midi en premier quartier).
+- Une nuit de **pleine lune** éclaire d'une lueur argentée ; à la **nouvelle lune** il fait nettement plus noir.
+
+### Combinaison spatiale EVA (US « Projet Hélios » / URSS « Programme Selen »)
+- 4 pièces 3D : casque à bulle et **visière dorée mobile** (touche **V**), torse avec boîtier de commande,
+  connecteurs, tuyaux annelés et sac dorsal, gants, jambes à genouillères, surbottes crantées.
+- Portées ensemble, elles sont **étanches** : froid, radiations et vide. Oxygène et batterie dans le torse
+  (rechargés à la **borne d'oxygène** ou avec une **cartouche d'O₂**), lampes de casque (touche **L**).
+- À la première personne : cadre du casque, teinte dorée, jauges O₂ / batterie / température / radio, respiration.
+- La poussière s'accroche aux bottes et aux gants ; l'eau ou la borne les nettoient.
+
 ## Installation et mises à jour automatiques
 1. **Une seule fois** : télécharge le dernier `.jar` sur la page
    [Releases](https://github.com/saladetomateoignonchef/Mode-Minecraft/releases/latest) et mets-le dans le dossier `mods`

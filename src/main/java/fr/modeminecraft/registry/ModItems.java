@@ -1013,6 +1013,23 @@ public final class ModItems {
     public static final DeferredItem<Item> JUGGERNAUT_HELMET = helmet("juggernaut_helmet", Rarity.EPIC,
             new HelmetItem.Stats(4, 6.0, 0.85f, 0.85f, 0, 0, 0, 900, HelmetItem.Module.NONE, -0.08, () -> ModItems.CERAMIC_TITANIUM_COMPOSITE.get()));
 
+    // ---------- Combinaison spatiale EVA (US / URSS) ----------
+    public static final DeferredItem<Item> EVA_HELMET_US = eva("eva_helmet_us", net.minecraft.world.entity.EquipmentSlot.HEAD, false);
+    public static final DeferredItem<Item> EVA_CHESTPLATE_US = eva("eva_chestplate_us", net.minecraft.world.entity.EquipmentSlot.CHEST, false);
+    public static final DeferredItem<Item> EVA_LEGGINGS_US = eva("eva_leggings_us", net.minecraft.world.entity.EquipmentSlot.LEGS, false);
+    public static final DeferredItem<Item> EVA_BOOTS_US = eva("eva_boots_us", net.minecraft.world.entity.EquipmentSlot.FEET, false);
+    public static final DeferredItem<Item> EVA_HELMET_SOVIET = eva("eva_helmet_soviet", net.minecraft.world.entity.EquipmentSlot.HEAD, true);
+    public static final DeferredItem<Item> EVA_CHESTPLATE_SOVIET = eva("eva_chestplate_soviet", net.minecraft.world.entity.EquipmentSlot.CHEST, true);
+    public static final DeferredItem<Item> EVA_LEGGINGS_SOVIET = eva("eva_leggings_soviet", net.minecraft.world.entity.EquipmentSlot.LEGS, true);
+    public static final DeferredItem<Item> EVA_BOOTS_SOVIET = eva("eva_boots_soviet", net.minecraft.world.entity.EquipmentSlot.FEET, true);
+    public static final DeferredItem<Item> EVA_O2_CARTRIDGE = ITEMS.register("eva_o2_cartridge",
+            () -> new fr.modeminecraft.space.O2CartridgeItem(new Item.Properties().stacksTo(16)));
+    public static final DeferredItem<BlockItem> EVA_STATION = ITEMS.registerSimpleBlockItem(ModBlocks.EVA_STATION);
+
+    private static DeferredItem<Item> eva(String name, net.minecraft.world.entity.EquipmentSlot slot, boolean soviet) {
+        return ITEMS.register(name, () -> new fr.modeminecraft.space.EvaSuitItem(slot, soviet, new Item.Properties().rarity(Rarity.RARE)));
+    }
+
     /** Manuel d'armement & d'ingénierie militaire : ouvre le livre des recettes. */
     public static final DeferredItem<Item> MILITARY_FIELD_MANUAL = ITEMS.register("military_field_manual",
             () -> new fr.modeminecraft.item.FieldManualItem(new Item.Properties().stacksTo(1)));

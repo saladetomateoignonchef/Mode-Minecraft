@@ -137,6 +137,15 @@ public final class ModBlocks {
             () -> new fr.modeminecraft.block.city.MetalDetectorBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties.of()
                     .mapColor(net.minecraft.world.level.material.MapColor.METAL).strength(3f).noOcclusion().noCollission()));
 
+    /** Borne d'oxygène et de recharge de la combinaison EVA, et lumière invisible des lampes du casque. */
+    public static final DeferredBlock<Block> EVA_STATION = BLOCKS.register("eva_station",
+            () -> new fr.modeminecraft.space.OxygenStationBlock(BlockBehaviour.Properties.of()
+                    .mapColor(net.minecraft.world.level.material.MapColor.METAL).strength(3f).noOcclusion()
+                    .lightLevel(s -> 5).sound(net.minecraft.world.level.block.SoundType.METAL)));
+    public static final DeferredBlock<Block> EVA_LAMP = BLOCKS.register("eva_lamp",
+            () -> new fr.modeminecraft.space.EvaLampBlock(BlockBehaviour.Properties.of().replaceable().noCollission().noOcclusion()
+                    .noLootTable().lightLevel(s -> 14)));
+
     /** Éclairage de ville (allumé la nuit, éteint par les pannes de secteur) et transformateur haute tension. */
     public static final DeferredBlock<Block> CITY_LAMP = BLOCKS.register("city_lamp",
             () -> new fr.modeminecraft.world.night.CityLightBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.REDSTONE_LAMP)));

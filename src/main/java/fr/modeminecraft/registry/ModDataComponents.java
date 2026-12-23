@@ -117,6 +117,17 @@ public final class ModDataComponents {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Long>> HELMET_EQUIP_TIME = timestamp("helmet_equip_time");
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Long>> HELMET_MODULE_TIME = timestamp("helmet_module_time");
 
+    /** Combinaison EVA : réserves du sac dorsal (0 à 1000), poussière (0 à 100) et lampes du casque. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> EVA_O2 = counter("eva_o2");
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> EVA_PWR = counter("eva_pwr");
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> EVA_DIRT = counter("eva_dirt");
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Boolean>> EVA_LAMP =
+            DATA_COMPONENTS.registerComponentType("eva_lamp", b -> b.persistent(Codec.BOOL).networkSynchronized(ByteBufCodecs.BOOL));
+
+    private static DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> counter(String name) {
+        return DATA_COMPONENTS.registerComponentType(name, b -> b.persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT));
+    }
+
     /** Gilets : plaques balistiques dans les poches avant / arrière. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<fr.modeminecraft.item.VestItem.Plate>> PLATE_FRONT =
             DATA_COMPONENTS.registerComponentType("plate_front", b -> b.persistent(fr.modeminecraft.item.VestItem.Plate.CODEC)

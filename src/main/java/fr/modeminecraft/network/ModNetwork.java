@@ -19,6 +19,7 @@ public final class ModNetwork {
                 .playToServer(fr.modeminecraft.fire.FireControlPayload.TYPE, fr.modeminecraft.fire.FireControlPayload.STREAM_CODEC,
                         fr.modeminecraft.fire.FireControlPayload::handle)
                 .playToServer(HelmetModulePayload.TYPE, HelmetModulePayload.STREAM_CODEC, HelmetModulePayload::handle)
+                .playToServer(EvaActionPayload.TYPE, EvaActionPayload.STREAM_CODEC, EvaActionPayload::handle)
                 .playToServer(QuickAttachPayload.TYPE, QuickAttachPayload.STREAM_CODEC, QuickAttachPayload::handle)
                 .playToServer(FireModePayload.TYPE, FireModePayload.STREAM_CODEC, FireModePayload::handle)
                 .playToServer(CheckChamberPayload.TYPE, CheckChamberPayload.STREAM_CODEC, CheckChamberPayload::handle)

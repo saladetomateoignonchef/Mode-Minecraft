@@ -102,6 +102,9 @@ public final class GunModels {
                 event.register(ModelResourceLocation.standalone(defaultPartModel(name(gun), skin, "stock")));
             }
         }
+        for (var part : fr.modeminecraft.client.space.EvaLayer.allParts()) {              // scaphandre EVA, en pièces
+            event.register(part);
+        }
         for (var h : ModItems.ITEMS.getEntries()) {                                    // pantalons et rangers, en pièces
             if (h.get() instanceof fr.modeminecraft.item.GearItem gear) {
                 String id = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(gear).getPath();
