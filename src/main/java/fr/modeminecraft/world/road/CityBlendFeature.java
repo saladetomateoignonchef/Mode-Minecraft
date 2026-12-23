@@ -41,14 +41,10 @@ public class CityBlendFeature extends Feature<NoneFeatureConfiguration> {
         CityPlanner.Env env = new CityPlanner.Env(level.getSeed(), ctx.chunkGenerator(), server.getChunkSource().randomState(), level, level.registryAccess());
         int x0 = chunk.getMinBlockX(), z0 = chunk.getMinBlockZ();
         List<CityPlanner.City> near = new ArrayList<>();
-        int rx = Math.floorDiv(chunk.x, placement.spacing()), rz = Math.floorDiv(chunk.z, placement.spacing());
-        for (int i = -1; i <= 1; i++) {
-            for (int j = -1; j <= 1; j++) {
-                CityPlanner.City c = CityPlanner.city(env, rx + i, rz + j);
-                if (c != null && !c.variant().equals("stilts")
-                        && c.maxX() + RING >= x0 && c.minX() - RING <= x0 + 15 && c.maxZ() + RING >= z0 && c.minZ() - RING <= z0 + 15) {
-                    near.add(c);
-                }
+        for (CityPlanner.City c : CityPlanner.near(env, chunk)) {
+            if (!c.variant().equals("stilts")
+                    && c.maxX() + RING >= x0 && c.minX() - RING <= x0 + 15 && c.maxZ() + RING >= z0 && c.minZ() - RING <= z0 + 15) {
+                near.add(c);
             }
         }
         if (near.isEmpty()) {

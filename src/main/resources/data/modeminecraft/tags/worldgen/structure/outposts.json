@@ -4,6 +4,11 @@
     "modeminecraft:silo_soviet",
     "modeminecraft:bunker_us",
     "modeminecraft:bunker_soviet",
-    "modeminecraft:secret_lab"
+    "modeminecraft:secret_lab",
+    "modeminecraft:map_silo_us",
+    "modeminecraft:map_silo_soviet",
+    "modeminecraft:map_bunker_us",
+    "modeminecraft:map_bunker_soviet",
+    "modeminecraft:map_secret_lab"
   ]
 }

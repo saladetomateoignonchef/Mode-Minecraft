@@ -63,7 +63,8 @@ public final class OutpostOps {
     /** Centre du site le plus proche de ce genre (« silo_us », « bunker_soviet », « secret_lab »), ou null. */
     static BlockPos nearest(ServerLevel level, String id, BlockPos from) {
         var holder = level.registryAccess().registryOrThrow(Registries.STRUCTURE)
-                .getHolder(ResourceKey.create(Registries.STRUCTURE, ModeMinecraft.id(id)));
+                .getHolder(ResourceKey.create(Registries.STRUCTURE, ModeMinecraft.id(
+                        level.getChunkSource().getGenerator() instanceof fr.modeminecraft.world.map.MapChunkGenerator ? "map_" + id : id)));
         if (holder.isEmpty()) {
             return null;
         }

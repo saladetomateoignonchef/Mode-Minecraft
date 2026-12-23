@@ -1,0 +1,20 @@
+{
+  "structures": [
+    {
+      "structure": "modeminecraft:map_naval_base",
+      "weight": 1
+    },
+    {
+      "structure": "modeminecraft:map_carrier",
+      "weight": 1
+    },
+    {
+      "structure": "modeminecraft:map_oil_rig",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "modeminecraft:map_site",
+    "group": "naval"
+  }
+}

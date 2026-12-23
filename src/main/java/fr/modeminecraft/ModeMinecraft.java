@@ -39,6 +39,7 @@ public class ModeMinecraft {
         fr.modeminecraft.registry.ModStructures.PIECES.register(modEventBus);
         fr.modeminecraft.registry.ModStructures.PLACEMENTS.register(modEventBus);
         fr.modeminecraft.registry.ModStructures.FEATURES.register(modEventBus);
+        fr.modeminecraft.world.map.MapRegistry.register(modEventBus);
         fr.modeminecraft.registry.ModEffects.EFFECTS.register(modEventBus);
         ModMenus.MENUS.register(modEventBus);
         ModParticles.PARTICLES.register(modEventBus);

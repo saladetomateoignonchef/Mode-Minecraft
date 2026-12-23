@@ -122,7 +122,13 @@ public class StrategicMapItem extends Item {
                     }
                 }
             }
-            for (String id : STRUCTURES) {
+            boolean mapped = gen instanceof fr.modeminecraft.world.map.MapChunkGenerator;
+            if (mapped) {
+                for (var s : fr.modeminecraft.world.map.MapPlan.get().naval) {
+                    out.add(site(s.kind(), s.chunk().getMiddleBlockX(), s.chunk().getMiddleBlockZ()));
+                }
+            }
+            for (String id : mapped ? new String[0] : STRUCTURES) {
                 StructureSet set = reg.registryOrThrow(Registries.STRUCTURE_SET).get(ModeMinecraft.id(id));
                 if (set == null || !(set.placement() instanceof RandomSpreadStructurePlacement sp)) {
                     continue;

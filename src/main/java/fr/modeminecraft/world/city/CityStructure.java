@@ -1,5 +1,7 @@
 package fr.modeminecraft.world.city;
 
+import fr.modeminecraft.world.map.MapPlacement;
+import fr.modeminecraft.world.map.MapPlan;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -96,6 +98,9 @@ public class CityStructure extends Structure {
             return Optional.of(new GenerationStub(new BlockPos(cx, center, cz),
                     b -> pieces(b, variant, cp, rad, baseY, seed, -rad, rad, -rad, rad)));
         }
+        if (kind.equals("map")) {
+            return mapDistrict(ctx, env, cp);
+        }
         CityPlacement placement = CityPlanner.placement(ctx.registryAccess());
         int[] d = placement == null ? null : placement.districtAt(ctx.seed(), cp.x, cp.z);
         if (d == null) {
@@ -117,6 +122,28 @@ public class CityStructure extends Structure {
         // la position sert au contrôle du biome : celle du centre, pour que tous les districts soient d'accord
         return Optional.of(new GenerationStub(new BlockPos(cx, center, cz),
                 b -> pieces(b, city.variant(), city.center(), city.rad(), city.baseY(), city.seed(), x0, x1, z0, z1)));
+    }
+
+    /** Carte dessinée : la part de la ville à position fixe dont ce chunk est le départ de district. */
+    private Optional<GenerationStub> mapDistrict(GenerationContext ctx, CityPlanner.Env env, ChunkPos cp) {
+        if (!CityPlanner.mapped(env)) {
+            return Optional.empty();
+        }
+        for (CityPlanner.City city : CityPlanner.mapCities(env)) {
+            int[] d = MapPlacement.district(city.center(), cp.x, cp.z);
+            if (d == null) {
+                continue;
+            }
+            int half = MapPlan.DISTRICT / 2;
+            int x0 = Math.max(-city.rad(), d[0] * MapPlan.DISTRICT - half), x1 = Math.min(city.rad(), d[0] * MapPlan.DISTRICT + half);
+            int z0 = Math.max(-city.rad(), d[1] * MapPlan.DISTRICT - half), z1 = Math.min(city.rad(), d[1] * MapPlan.DISTRICT + half);
+            if (x0 > x1 || z0 > z1) {
+                return Optional.empty();
+            }
+            return Optional.of(new GenerationStub(new BlockPos(city.middleX(), city.baseY(), city.middleZ()),
+                    b -> pieces(b, city.variant(), city.center(), city.rad(), city.baseY(), city.seed(), x0, x1, z0, z1)));
+        }
+        return Optional.empty();
     }
 
     private static void pieces(StructurePiecesBuilder builder, String variant, ChunkPos center, int rad, int baseY, long seed,

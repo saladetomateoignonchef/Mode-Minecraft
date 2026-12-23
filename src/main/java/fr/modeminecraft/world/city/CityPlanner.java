@@ -1,6 +1,8 @@
 package fr.modeminecraft.world.city;
 
 import fr.modeminecraft.ModeMinecraft;
+import fr.modeminecraft.world.map.MapChunkGenerator;
+import fr.modeminecraft.world.map.MapPlan;
 import net.minecraft.core.Holder;
 import net.minecraft.core.QuartPos;
 import net.minecraft.core.RegistryAccess;
@@ -15,7 +17,11 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.RandomState;
 import net.minecraft.world.level.levelgen.structure.Structure;
 
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.Optional;
 import java.util.WeakHashMap;
 import java.util.concurrent.ConcurrentHashMap;
@@ -60,8 +66,80 @@ public final class CityPlanner {
         return set != null && set.placement() instanceof CityPlacement p ? p : null;
     }
 
+    /** Ce monde est la carte dessinée : villes, routes et lieux à position fixe. */
+    public static boolean mapped(Env e) {
+        return e.gen() instanceof MapChunkGenerator;
+    }
+
+    private static final Map<ChunkGenerator, Map<Long, List<City>>> MAPPED = new WeakHashMap<>();
+
+    /**
+     * Les villes de la carte. Chacune reçoit une région (rx, rz) qui lui est propre (la sienne, ou une voisine si deux
+     * villes la partagent), pour que le reste du mod la désigne comme les villes placées au hasard.
+     */
+    public static List<City> mapCities(Env e) {
+        synchronized (MAPPED) {
+            return MAPPED.computeIfAbsent(e.gen(), g -> new ConcurrentHashMap<>()).computeIfAbsent(e.seed(), seed -> {
+                int spacing = placement(e.reg()).spacing();
+                List<City> out = new ArrayList<>();
+                Set<Long> used = new HashSet<>();
+                for (MapPlan.CitySite site : MapPlan.get().cities) {
+                    ChunkPos cp = site.center();
+                    int hx = Math.floorDiv(cp.x, spacing), hz = Math.floorDiv(cp.z, spacing), rx = hx, rz = hz;
+                    for (int k = 1; !used.add(ChunkPos.asLong(rx, rz)); k++) {
+                        rx = hx + (k % 3) - 1;
+                        rz = hz + (k / 3) % 3 - (k < 9 ? 0 : 2);
+                    }
+                    String kind = kindAt(e, cp.getMiddleBlockX(), site.y(), cp.getMiddleBlockZ());
+                    out.add(new City(kind == null ? "plains" : kind, site.variant(), CityStructure.radius(site.variant()), cp, site.y(),
+                            seed ^ cp.toLong() * 0x9E3779B97F4A7C15L, rx, rz));
+                }
+                return List.copyOf(out);
+            });
+        }
+    }
+
+    /** Villes qui peuvent toucher ce chunk. */
+    public static List<City> near(Env e, ChunkPos chunk) {
+        if (mapped(e)) {
+            return mapCities(e);
+        }
+        List<City> out = new ArrayList<>();
+        CityPlacement p = placement(e.reg());
+        if (p == null) {
+            return out;
+        }
+        int rx = Math.floorDiv(chunk.x, p.spacing()), rz = Math.floorDiv(chunk.z, p.spacing());
+        for (int i = -1; i <= 1; i++) {
+            for (int j = -1; j <= 1; j++) {
+                City c = city(e, rx + i, rz + j);
+                if (c != null) {
+                    out.add(c);
+                }
+            }
+        }
+        return out;
+    }
+
+    private static City mapCityAt(Env e, int x, int z, int margin) {
+        for (City c : mapCities(e)) {
+            if (c.contains(x, z, margin)) {
+                return c;
+            }
+        }
+        return null;
+    }
+
     /** La ville de la région (rx, rz), ou null (pas de ville : biome, relief, eau). */
     public static City city(Env e, int rx, int rz) {
+        if (mapped(e)) {
+            for (City c : mapCities(e)) {
+                if (c.rx() == rx && c.rz() == rz) {
+                    return c;
+                }
+            }
+            return null;
+        }
         Map<Long, Optional<City>> cache;
         synchronized (CACHE) {
             cache = CACHE.computeIfAbsent(e.gen(), g -> new ConcurrentHashMap<>());
@@ -152,7 +230,7 @@ public final class CityPlanner {
         return variant.equals("mine") ? min + 1 : center;
     }
 
-    private static final java.util.Set<Long> PENDING = ConcurrentHashMap.newKeySet();
+    private static final Set<Long> PENDING = ConcurrentHashMap.newKeySet();
 
     /**
      * Comme {@link #cityAt}, mais sans jamais calculer sur le fil appelant (fil principal du serveur) : les régions pas
@@ -162,6 +240,9 @@ public final class CityPlanner {
         CityPlacement p = placement(e.reg());
         if (p == null) {
             return null;
+        }
+        if (mapped(e)) {
+            return mapCityAt(e, x, z, margin);
         }
         Map<Long, Optional<City>> cache;
         synchronized (CACHE) {
@@ -196,6 +277,9 @@ public final class CityPlanner {
         CityPlacement p = placement(e.reg());
         if (p == null) {
             return null;
+        }
+        if (mapped(e)) {
+            return mapCityAt(e, x, z, margin);
         }
         int rx = Math.floorDiv(x >> 4, p.spacing()), rz = Math.floorDiv(z >> 4, p.spacing());
         for (int di = -1; di <= 1; di++) {

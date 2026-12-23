@@ -3218,5 +3218,6 @@
   "message.modeminecraft.border.pass": "Papiers en règle. La barrière s'ouvre.",
   "message.modeminecraft.border.disguised": "L'uniforme fait illusion. La barrière s'ouvre.",
   "message.modeminecraft.border.alarm": "Alerte ! Vos papiers ne passent pas : la garde ouvre le feu.",
-  "message.modeminecraft.intel.silo": "Silo ennemi repéré : X %s, Z %s. Sabotez son missile."
+  "message.modeminecraft.intel.silo": "Silo ennemi repéré : X %s, Z %s. Sabotez son missile.",
+  "generator.modeminecraft.guerre_froide": "Guerre froide (carte dessinée)"
 }
