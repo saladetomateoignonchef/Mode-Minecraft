@@ -3397,5 +3397,6 @@
   "message.modeminecraft.lift.none": "Aucun étage dans ce sens",
   "item.modeminecraft.tractor": "Tracteur",
   "item.modeminecraft.farm_trailer": "Remorque agricole",
-  "tooltip.modeminecraft.farm_trailer": "Clic droit sur un tracteur pour l'atteler ; accroupi, main vide, pour la dételer"
+  "tooltip.modeminecraft.farm_trailer": "Clic droit sur un tracteur pour l'atteler ; accroupi, main vide, pour la dételer",
+  "container.modeminecraft.foreman": "Bureau du contremaître"
 }

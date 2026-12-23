@@ -59,7 +59,7 @@ final class Landmarks {
             case "shelter_us" -> l.shelter(false);
             case "shelter_su" -> l.shelter(true);
             case "experiments" -> l.experiments();
-            case "fake_factory" -> l.fakeFactory();
+            case "fake_factory" -> FakeFactory.build(b);
             default -> {
                 return false;
             }
@@ -561,53 +561,6 @@ final class Landmarks {
         for (int[] t : new int[][]{{8, 46}, {48, 46}}) {
             Shapes.tent(b, t[0], 0, t[1], 8, Blocks.WHITE_WOOL);
         }
-    }
-
-    private void fakeFactory() {
-        b.ground(0, 0, 63, 63, s(Blocks.STONE), s(Blocks.STONE), 36);
-        walls(8, 0, 10, 52, 10, 42, Blocks.BRICKS);
-        for (int i = 0; i < 5; i++) {
-            fill(8 + i * 9, 11, 10, 8 + i * 9 + 8, 11, 42, Blocks.DEEPSLATE_TILES);
-            fill(8 + i * 9, 12, 10, 8 + i * 9 + 4, 13, 42, Blocks.DEEPSLATE_TILES);
-        }
-        for (int x = 12; x <= 48; x += 6) {
-            fill(x, 3, 42, x + 2, 7, 42, Blocks.GRAY_STAINED_GLASS);
-        }
-        fill(28, 0, 42, 32, 4, 42, Blocks.AIR);
-        for (int x : new int[]{12, 22}) {
-            Shapes.cylinder(b, mx(x), 0, 52, 2.4, 30, s(Blocks.BRICKS), true);
-            put(x, 31, 52, Blocks.CAMPFIRE);
-        }
-        // façade : de fausses machines et des caisses de conserves
-        for (int x = 14; x <= 46; x += 8) {
-            fill(x, 0, 16, x + 3, 2, 18, Blocks.IRON_BLOCK);
-            put(x + 1, 3, 17, Blocks.BLAST_FURNACE);
-            put(x, 0, 30, Blocks.BARREL);
-            put(x + 1, 0, 30, Blocks.BARREL);
-            put(x, 8, 26, Blocks.SEA_LANTERN);
-        }
-        b.bot(mx(30), 0, 36, Faction.CIVILIAN, BotRole.CIVILIAN, 8);
-        // sous la trappe : l'atelier d'armes
-        fill(8, -12, 10, 52, -6, 42, Blocks.GRAY_CONCRETE);
-        fill(9, -11, 11, 51, -7, 41, Blocks.AIR);
-        fill(46, -11, 36, 46, -1, 36, Blocks.GRAY_CONCRETE);
-        b.fill(mx(46), -11, 37, mx(46), -1, 37, B.facing(Blocks.LADDER, Direction.SOUTH));
-        put(46, -1, 37, Blocks.AIR);
-        b.set(mx(46), 0, 37, Blocks.SPRUCE_TRAPDOOR.defaultBlockState());
-        Shapes.crates(b, mx(48), 0, 36);
-        for (int x = 12; x <= 48; x += 4) {
-            Deco.armoryRack(b, mx(x), -11, 12, Direction.SOUTH);
-            put(x, -7, 26, Blocks.SEA_LANTERN);
-        }
-        for (int x = 14; x <= 42; x += 7) {
-            fill(x, -11, 24, x + 3, -11, 24, Blocks.SMITHING_TABLE);
-            put(x + 1, -10, 24, Blocks.LIGHTNING_ROD);
-            Shapes.crates(b, mx(x), -11, 34);
-        }
-        b.chest(mx(10), -11, 40, Direction.NORTH, "cartel_safe", false);
-        b.chest(mx(12), -11, 40, Direction.NORTH, "lab", false);
-        b.pair(mx(20), -11, 30, Faction.FALCON, 12);
-        b.pair(mx(40), -11, 20, Faction.FALCON, 12);
     }
 
     /** Laboratoire sous la cabane, version agrandie : une galerie et deux salles de plus à l'est du laboratoire. */
