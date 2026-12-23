@@ -194,6 +194,14 @@ def items():
         i.rect(4, y, 11, y, hexc("#3050a0"), bevel=False)
     i.rect(2, 3, 13, 4, hexc("#b02020"), bevel=False)                                 # tampon « secret »
     i.save("secret_plans")
+    i = Icon("lab_documents")
+    i.rect(3, 2, 12, 13, hexc("#c89848"), noise=0.04)                                # chemise kraft
+    i.rect(4, 3, 11, 12, hexc("#f0ece0"), noise=0.02)
+    for y in (5, 7, 9):
+        i.rect(5, y, 10, y, hexc("#505860"), bevel=False)
+    i.rect(5, 10, 7, 11, hexc("#30a040"), bevel=False)                              # flacon vert
+    i.rect(3, 2, 12, 2, hexc("#8a6828"), bevel=False)
+    i.save("lab_documents")
     i = Icon("oil_barrel")
     i.rect(4, 2, 11, 14, hexc("#1c2a4a"), noise=0.05)                                 # fût de 200 L bleu
     for y in (2, 7, 13):

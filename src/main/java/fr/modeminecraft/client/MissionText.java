@@ -41,6 +41,12 @@ final class MissionText {
                     : Component.translatable("journal.modeminecraft.contract.progress", e.getInt("Progress"), e.getInt("Goal"));
         }
         String stage = id.equals("scientist") && e.getBoolean("Freed") ? ".escort" : id.equals("espionage") && e.getInt("Progress") > 0 ? ".report" : "";
+        if (id.equals("final_strike") && e.contains("SiloX")) {
+            return Component.translatable("mission.modeminecraft.final_strike.objective.silo", e.getInt("SiloX"), e.getInt("SiloZ"));
+        }
+        if (id.equals("laboratory") && e.getInt("Progress") > 0) {
+            stage = ".report";
+        }
         return Component.translatable("mission.modeminecraft." + id + ".objective" + stage, e.getInt("Progress"), e.getInt("Goal"));
     }
 

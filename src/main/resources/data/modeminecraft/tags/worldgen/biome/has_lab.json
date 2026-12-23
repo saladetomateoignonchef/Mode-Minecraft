@@ -1,0 +1,11 @@
+{
+  "values": [
+    "#minecraft:is_forest",
+    "#minecraft:is_taiga",
+    "#minecraft:is_hill",
+    "#minecraft:is_mountain",
+    "minecraft:windswept_hills",
+    "minecraft:stony_peaks",
+    "minecraft:meadow"
+  ]
+}

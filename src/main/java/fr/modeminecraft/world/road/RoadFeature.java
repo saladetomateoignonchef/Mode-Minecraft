@@ -208,6 +208,17 @@ public class RoadFeature extends Feature<NoneFeatureConfiguration> {
                 level.setBlock(m.set(x, yy, z), c.style().pillar(), 2);
             }
         }
+        // postes frontière sur les routes des bases militaires
+        for (RoadNetwork.Path p : paths) {
+            BorderPost post = BorderPost.of(env, p);
+            if (post == null || post.x() + BorderPost.REACH < cx0 || post.x() - BorderPost.REACH > cx0 + 15
+                    || post.z() + BorderPost.REACH < cz0 || post.z() - BorderPost.REACH > cz0 + 15) {
+                continue;
+            }
+            fr.modeminecraft.world.city.BorderPostBuilding.build(level, new net.minecraft.world.level.levelgen.structure.BoundingBox(
+                    cx0, level.getMinBuildHeight(), cz0, cx0 + 15, level.getMaxBuildHeight() - 1, cz0 + 15),
+                    post.x(), post.y(), post.z(), post.alongX(), post.soviet(), (int) Math.ceil(style(p.kind()).halfWidth()));
+        }
         return true;
     }
 

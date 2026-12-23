@@ -22,7 +22,7 @@ import java.util.concurrent.ConcurrentHashMap;
  */
 public final class RoadNetwork {
     /** Un tracé : points tous les 0,5 bloc (x, z), altitude du revêtement (bloc), famille de biome. */
-    public record Path(String kind, double[] xs, double[] zs, double[] ys, int minX, int minZ, int maxX, int maxZ) {
+    public record Path(String kind, double[] xs, double[] zs, double[] ys, int minX, int minZ, int maxX, int maxZ, String camp) {
         public int size() { return xs.length; }
     }
 
@@ -171,7 +171,7 @@ public final class RoadNetwork {
             }
             double ex = ax + sx * (len + 10), ez = az + sz * (len + 10);
             out.add(new Path(c.kind(), xs, zs, ys, (int) Math.floor(Math.min(ax, ex)) - 6, (int) Math.floor(Math.min(az, ez)) - 6,
-                    (int) Math.ceil(Math.max(ax, ex)) + 6, (int) Math.ceil(Math.max(az, ez)) + 6));
+                    (int) Math.ceil(Math.max(ax, ex)) + 6, (int) Math.ceil(Math.max(az, ez)) + 6, null));
         }
         if (cache.size() > 2048) {
             cache.clear();
@@ -328,7 +328,17 @@ public final class RoadNetwork {
             minZ = Math.min(minZ, zs[k]);
             maxZ = Math.max(maxZ, zs[k]);
         }
-        return new Path(a.kind(), xs, zs, ys, (int) Math.floor(minX) - 6, (int) Math.floor(minZ) - 6, (int) Math.ceil(maxX) + 6, (int) Math.ceil(maxZ) + 6);
+        return new Path(a.kind(), xs, zs, ys, (int) Math.floor(minX) - 6, (int) Math.floor(minZ) - 6, (int) Math.ceil(maxX) + 6, (int) Math.ceil(maxZ) + 6, camp(a, b));
+    }
+
+    /** Variante de la base militaire reliée par cette route (« base », « soviet »), ou null. */
+    private static String camp(CityPlanner.City a, CityPlanner.City b) {
+        for (CityPlanner.City c : new CityPlanner.City[]{a, b}) {
+            if (c.variant().equals("base") || c.variant().equals("soviet")) {
+                return c.variant();
+            }
+        }
+        return null;
     }
 
     private RoadNetwork() {}
