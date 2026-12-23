@@ -312,6 +312,19 @@ public final class CityLayout {
         boolean edge = Math.abs(dx) == rad || Math.abs(dz) == rad;
         switch (variant) {
             case "metropolis" -> {
+                // aéroport civil en bordure sud : piste parallèle au bord, couloir dégagé de 3 chunks à chaque bout
+                if (in(dx, dz, -1, 11, 0, 12)) {
+                    return multi("airport_terminal", 18, -1, 11, 2, 2);
+                }
+                if (in(dx, dz, -4, 13, 3, 15)) {
+                    return multi("airport_airside", 34, -4, 13, 8, 3);
+                }
+                if (in(dx, dz, -7, 13, 6, 15)) {
+                    return Plot.of("airport_field", 8, dx, dz);
+                }
+                if (in(dx, dz, -7, 11, 6, 12)) {                                    // seuls des bâtiments bas côté ville
+                    return Plot.of(Math.floorMod(dx, 3) == 1 ? "airport_depot" : "parking", 16, dx, dz);
+                }
                 // îlots de 2 x 2 chunks entre les avenues (une avenue tous les 3 chunks)
                 if (in(dx, dz, 1, 1, 2, 2)) {
                     return multi("park", 12, 1, 1, 2, 2);                          // Central Park
@@ -321,12 +334,6 @@ public final class CityLayout {
                 }
                 if (in(dx, dz, -2, 1, -1, 2)) {
                     return multi("hospital", 14, -2, 1, 2, 2);                     // hôpital de la métropole
-                }
-                if (in(dx, dz, 10, 1, 11, 2)) {
-                    return multi("airport_terminal", 14, 10, 1, 2, 2);              // aéroport civil : terminal
-                }
-                if (in(dx, dz, 7, 4, 14, 6)) {
-                    return multi("airport_airside", 26, 7, 4, 8, 3);                // aéroport civil : aire de stationnement, taxiway et piste
                 }
                 if (in(dx, dz, -5, -5, -4, -4) || in(dx, dz, -11, 7, -10, 8)) {
                     int ax = dx < -6 ? -11 : -5, az = dz > 0 ? 7 : -5;
