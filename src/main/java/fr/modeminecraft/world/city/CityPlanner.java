@@ -91,7 +91,7 @@ public final class CityPlanner {
                         rz = hz + (k / 3) % 3 - (k < 9 ? 0 : 2);
                     }
                     String kind = kindAt(e, cp.getMiddleBlockX(), site.y(), cp.getMiddleBlockZ());
-                    out.add(new City(kind == null ? "plains" : kind, site.variant(), CityStructure.radius(site.variant()), cp, site.y(),
+                    out.add(new City(kind == null ? "plains" : kind, site.variant(), MapCities.radius(site.variant()), cp, site.y(),
                             seed ^ cp.toLong() * 0x9E3779B97F4A7C15L, rx, rz, true));
                 }
                 return List.copyOf(out);

@@ -3222,5 +3222,7 @@
   "generator.modeminecraft.guerre_froide": "Guerre froide (carte dessinée)",
   "hud.modeminecraft.quest.ready.title": "Objectif rempli !",
   "hud.modeminecraft.quest.ready.see": "Retourne voir : %s",
-  "hud.modeminecraft.quest.ready.where": "Dans ta base · X %s  Z %s · %s m"
+  "hud.modeminecraft.quest.ready.where": "Dans ta base · X %s  Z %s · %s m",
+  "entity.modeminecraft.zebra": "Zèbre",
+  "entity.modeminecraft.monorail_car": "Monorail"
 }

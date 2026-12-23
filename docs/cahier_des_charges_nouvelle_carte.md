@@ -71,13 +71,25 @@ climats, routes et lieux y sont décrites en blocs et serviront à fabriquer le 
 **Lot 1 fait :** terrain, climats, fleuves, routes et type de monde « Guerre froide ». Les villes, ports, silos, bunkers,
 laboratoire et camps **actuels** sont posés aux positions du plan (`python3 tools/generate_map_data.py`).
 
-Pas encore en jeu : voies ferrées, aéroports hors métropole, passages et mur du front (lot 3), forteresse soviétique
-(lot 3), sites 15 à 17 du grand nord (lot 6), sites 27 et 28 (lot 7). Le repaire de pirates est pour l'instant une
-plateforme ordinaire.
+Pas encore en jeu : voies ferrées et aéroports hors métropole.
 
 **Campagne (ajout demandé après le lot 1) :** plaines vallonnées avec bosquets, et environ 360 lieux à position fixe
-(liste `rural` de `plan.json`, construits par `Countryside.java`). Le carreau de la mine est rempli en surface ; son
-style définitif reste au lot 5.
+(liste `rural` de `plan.json`, construits par `Countryside.java`).
 
 **Lot 2 fait :** métropole futuriste (`FutureCity.java`) et capitale stalinienne (`StalinCity.java`, métro luxueux dans
 `Metro.java`), seulement sur la carte « Guerre froide » ; les mondes ordinaires gardent les anciens styles.
+
+**Lots 3 à 7 faits** (monde neuf nécessaire) :
+
+- **Lot 3 :** base aérienne américaine, forteresse de béton soviétique (la base de départ soviétique reste dans la
+  capitale), tunnel sous la montagne, ponts fortifiés, Checkpoint Charlie, mur de la zone interdite (`FrontLine.java`).
+- **Lot 4 :** médina orientale, domaine du baron avec zoo (zèbres), village sur pilotis (`MapCities.java`).
+- **Lot 5 :** western et Route 66, raffinerie géante, mine à ciel ouvert et mine d'uranium, château en ruine
+  (`MapCities2.java`).
+- **Lot 6 :** station polaire colorée, base sous la glace, radar arctique, navire pris dans la banquise, alvéoles à
+  sous-marins, plages de débarquement, arsenaux, annexe de plateforme, repaire de pirates.
+- **Lot 7 :** silos dans la montagne, lanceurs mobiles, lignes fortifiées, abris antiatomiques, expériences interdites,
+  fausse usine, laboratoire sous la cabane agrandi, camps abandonnés (`Landmarks.java`).
+
+**Monorail roulant :** rame de 4 voitures en 3D sur la boucle de la métropole (`entity/monorail/`), virages arrondis,
+4 stations, horaire calculé sur l'heure du monde (rien à sauvegarder), monde neuf nécessaire pour les nouveaux quais.

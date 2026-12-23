@@ -17,7 +17,7 @@ public final class CityLayout {
     private final int rad;
     private final long seed;
 
-    /** Ville de la carte « Guerre froide » : métropole futuriste, capitale stalinienne. */
+    /** Ville de la carte « Guerre froide » : plans et styles propres à la carte. */
     private final boolean map;
 
     public CityLayout(String variant, int rad, long seed, boolean map) {
@@ -286,6 +286,12 @@ public final class CityLayout {
     }
 
     private Plot rawPlot(int dx, int dz) {
+        if (map) {                                                  // lieux dessinés pour la carte « Guerre froide »
+            Plot drawn = MapCities.plot(this, variant, rad, dx, dz);
+            if (drawn != null) {
+                return drawn;
+            }
+        }
         boolean edge = Math.abs(dx) == rad || Math.abs(dz) == rad;
         switch (variant) {
             case "metropolis" -> {

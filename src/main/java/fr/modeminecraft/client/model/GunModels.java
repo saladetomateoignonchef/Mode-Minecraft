@@ -150,6 +150,11 @@ public final class GunModels {
             event.register(fr.modeminecraft.client.MesaTrainRenderer.part("tgv_coach", part));
             event.register(fr.modeminecraft.client.MesaTrainRenderer.part("tgv_bar_coach", part));
         }
+        for (String car : new String[]{"monorail_car", "monorail_head"}) {                // monorail de la métropole
+            for (String part : new String[]{"hull", "doors", "doors_f"}) {
+                event.register(fr.modeminecraft.client.MesaTrainRenderer.part(car, part));
+            }
+        }
         event.register(fr.modeminecraft.client.MesaTrainRenderer.part("mesa_wagon", "doors"));
         event.register(fr.modeminecraft.client.MesaTrainRenderer.part("mesa_wagon", "doors_f"));
         for (String car : new String[]{"tgv_coach", "tgv_bar_coach"}) {

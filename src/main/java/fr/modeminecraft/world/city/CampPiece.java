@@ -79,11 +79,26 @@ public class CampPiece extends StructurePiece {
                 b.chest(lx, 0, lz, fronts[i], "camp_supplies", false);
             }
         }
+        if (generator instanceof fr.modeminecraft.world.map.MapChunkGenerator) {
+            abandoned(b);
+        }
         // caisses et lanterne
         b.set(13, 0, 12, Blocks.BARREL.defaultBlockState());
         b.set(13, 1, 12, Blocks.LANTERN.defaultBlockState());
         if (r.nextFloat() < 0.5f) {
             b.set(2, 0, 8, Blocks.BARREL.defaultBlockState());
+        }
+    }
+
+    /** Camp laissé à l'abandon : feu mort, toiles d'araignée, restes et herbes folles. */
+    private static void abandoned(B b) {
+        b.set(8, 0, 8, Blocks.CAMPFIRE.defaultBlockState().setValue(CampfireBlock.LIT, false));
+        for (int[] c : new int[][]{{4, 4}, {11, 5}, {5, 12}, {12, 11}}) {
+            b.set(c[0], 0, c[1], Blocks.COBWEB.defaultBlockState());
+        }
+        b.set(9, 0, 9, Blocks.SKELETON_SKULL.defaultBlockState());
+        for (int[] c : new int[][]{{2, 5}, {13, 8}, {7, 13}, {10, 2}, {6, 3}}) {
+            b.set(c[0], 0, c[1], Blocks.DEAD_BUSH.defaultBlockState());
         }
     }
 }

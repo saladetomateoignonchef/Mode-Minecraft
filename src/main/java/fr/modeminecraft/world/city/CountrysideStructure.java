@@ -11,7 +11,7 @@ import net.minecraft.world.level.levelgen.structure.StructureType;
 
 import java.util.Optional;
 
-/** Campagne de la carte dessinée : fermes, champs, hameaux, champs de bataille... à position fixe. */
+/** Campagne et lieux isolés de la carte dessinée (fermes, hameaux, front, grand nord...), à position fixe. */
 public class CountrysideStructure extends Structure {
     public static final MapCodec<CountrysideStructure> CODEC = simpleCodec(CountrysideStructure::new);
 
@@ -32,7 +32,7 @@ public class CountrysideStructure extends Structure {
         }
         long seed = ctx.random().nextLong();
         return Optional.of(new GenerationStub(new BlockPos(r.x() + r.size() / 2, r.y(), r.z() + r.size() / 2), b -> b.addPiece(
-                new CountrysidePiece(new BoundingBox(r.x() - 1, r.y() - 12, r.z() - 1, r.x() + r.size(), r.y() + 32, r.z() + r.size()),
+                new CountrysidePiece(new BoundingBox(r.x() - 1, r.y() - 34, r.z() - 1, r.x() + r.size(), r.y() + 48, r.z() + r.size()),
                         r.kind(), r.x(), r.y() + 1, r.z(), r.size(), r.rot(), seed))));
     }
 }

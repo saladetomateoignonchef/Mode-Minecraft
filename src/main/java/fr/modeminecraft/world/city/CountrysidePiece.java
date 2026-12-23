@@ -55,6 +55,8 @@ public class CountrysidePiece extends StructurePiece {
     public void postProcess(WorldGenLevel level, StructureManager structures, ChunkGenerator generator, RandomSource random,
                             BoundingBox chunkBox, ChunkPos chunkPos, BlockPos pivot) {
         B b = new B(level, chunkBox, ox, oy, oz, RandomSource.create(seed), generator.getSeaLevel());
-        new Countryside(b, size, rot).build(kind);
+        if (!Landmarks.build(b, kind, size, rot)) {
+            new Countryside(b, size, rot).build(kind);
+        }
     }
 }
