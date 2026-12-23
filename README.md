@@ -24,7 +24,8 @@ Chaque ville et chaque base a son propre style sur cette carte :
   les portes sont ouvertes ; on descend (Shift) à la station de son choix.
 - **Capitale stalinienne :** place rouge (mur à tours étoilées, mausolée, grands magasins, cathédrale à bulbes, colonne
   de blindés), quatre tours monumentales, avenues de parade, métro luxueux sous l'avenue centrale.
-- **Base aérienne américaine :** longue piste, tarmac, hangars, tour de contrôle.
+- **Base aérienne américaine :** piste dégagée aux deux bouts, taxiway parallèle, hangars portes au sud sur un grand tarmac
+  libre, routes intérieures, chemin de ronde continu derrière l'enceinte, tour de contrôle face à la piste.
 - **Médina orientale :** remparts, ruelles couvertes, souks, mosquée, palais et oasis aux chameaux.
 - **Domaine du baron :** villa à étages, piscine, zoo (zèbres), garage et piste privée.
 - **Village sur pilotis :** marché flottant, pontons, contrebandiers, coin hanté.
@@ -1071,9 +1072,12 @@ Chaque ville a sa palette et ses styles dominants, et deux parcelles voisines n'
   secrète (forêt) **Base américaine** : titre à l'entrée, et structures `modeminecraft:soviet_base` /
   `modeminecraft:american_base` pour `/locate structure` (`city_snow` et `city_forest` ne désignent plus que la cité
   polaire, la mine et le bastion rebelle).
-- **Aérodromes** : dans les bases soviétiques, la piste et le méga-hangar sont en **bordure nord-ouest** de la ville (la piste va jusqu'au bord : on décolle vers l'extérieur) ; dans
-  les bases, à côté du bunker. La porte du hangar donne sur le seuil de piste : les deux chasseurs garés à l'intérieur
-  (utilisables par le joueur) sortent du hangar et décollent tout droit. Les chars restent dans leurs propres hangars.
+- **Aérodromes (carte « Guerre froide »)** : aucun hangar dans l'axe d'une piste. Chaque méga-hangar ouvre sur un tarmac
+  libre d'au moins deux fois la longueur de l'avion, relié à la piste par un taxiway plus large que l'envergure ; les
+  appareils (utilisables par le joueur) sortent en roulant sans rien percuter. Les chars restent dans leurs propres hangars.
+- **Contrôle de cohérence** (opérateurs) : `/mmaudit x0 z0 x1 z1 nom` vérifie dans la zone chargée la sortie des avions,
+  véhicules et hélicoptères, les portes bouchées, le chemin de ronde et les bouts de piste ; rapport et vue de dessus
+  annotée dans le dossier `audit/` du serveur (`python3 tools/audit_spatial.py` pour les lieux de la carte).
 - **Décollage d'alerte des PNJ** : quand une patrouille ou une interception est déclenchée, des pilotes prennent
   d'abord les chasseurs garés dans les hangars (roulage, rotation, train rentré, montée), puis seulement des avions
   venus d'ailleurs s'il n'y en a pas assez.

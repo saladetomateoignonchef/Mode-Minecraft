@@ -254,7 +254,8 @@ final class PrisonBuilder {
         b.set(5, 1, 24, Blocks.AIR);
         b.set(5, 0, 24, Blocks.AIR);
         Deco.door(b, 5, 0, 24, Direction.NORTH, Blocks.IRON_DOOR);
-        ScenarioBuildings.sign(b, 7, 2, 23 + 1, Direction.NORTH, us ? new String[]{"", "MESS / SHOWERS", "", ""} : new String[]{"", "СТОЛОВАЯ", "Réfectoire", ""});
+        b.fill(5, 0, 23, 5, 1, 23, Blocks.AIR);                                                   // passage à travers le mur du bloc
+        ScenarioBuildings.sign(b, 7, 2, 22, Direction.NORTH, us ? new String[]{"", "MESS / SHOWERS", "", ""} : new String[]{"", "СТОЛОВАЯ", "Réfectoire", ""});
 
         // ---------------------------------------------------------- cour de promenade (x 23..28, z 24..28 ; grillagée)
         b.fill(23, -1, 24, 28, -1, 28, Blocks.GRAY_CONCRETE);

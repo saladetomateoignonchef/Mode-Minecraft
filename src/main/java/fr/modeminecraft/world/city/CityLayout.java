@@ -453,13 +453,20 @@ public final class CityLayout {
                     }
                 }
                 if (map) {                                                          // base aérienne soviétique
-                    if (in(dx, dz, -12, -12, -2, -10)) {
-                        return multi("m_runway_su", 24, -12, -12, 11, 3);
+                    // piste dégagée aux deux bouts ; méga-hangar hors de son axe, porte au nord sur son tarmac
+                    if (in(dx, dz, -8, -12, 2, -10)) {
+                        return multi("m_runway_su", 24, -8, -12, 11, 3);
                     }
-                    if (in(dx, dz, 1, -12, 3, -10)) {
-                        return multi("aircraft_hangar", 18, 1, -12, 3, 3);
+                    if (in(dx, dz, -12, -12, -9, -10)) {
+                        return Plot.of("m_clear", 4, dx, dz);
                     }
-                    if ((dx == -1 || dx == 0) && dz >= -12 && dz <= -10) {           // du méga-hangar à la piste
+                    if (in(dx, dz, 8, -8, 10, -6)) {
+                        return multi("aircraft_hangar", 18, 8, -8, 3, 3);
+                    }
+                    if (in(dx, dz, 7, -12, 11, -9)) {
+                        return Plot.of("m_tarmac", 4, dx, dz);
+                    }
+                    if (in(dx, dz, 3, -12, 6, -10)) {                              // du tarmac à la piste
                         return Plot.of("m_taxi", 10, dx, dz);
                     }
                     if (in(dx, dz, -7, -8, -6, -7)) {
@@ -486,7 +493,7 @@ public final class CityLayout {
                 if (map && in(dx, dz, -12, 1, -9, 3)) {
                     return multi("ammo_depot", 26, -12, 1, 4, 3);                   // dépôt de munitions, en périphérie
                 }
-                if (map && (dz == -9 && (dx == -12 || dx == -6) || dx == 4 && (dz == -12 || dz == -10))) {
+                if (map && dz == -9 && (dx == -12 || dx == -6)) {
                     return Plot.of("mirador", 26, dx, dz);                          // miradors de l'aérodrome
                 }
                 if (in(dx, dz, 4, -5, 5, -4)) {

@@ -57,7 +57,7 @@ public final class B {
         this.d = d;
     }
 
-    /** Orientation d'un ouvrage carré de côté `span` : sa façade « -X » (ouest) peut être tournée vers le sud ou l'est. */
+    /** Orientation d'un ouvrage carré de côté `span` : sa façade « -X » (ouest) peut être tournée vers le sud, l'est ou le nord. */
     private Direction front = Direction.WEST;
     private int span;
 
@@ -68,12 +68,15 @@ public final class B {
 
     /** Cap d'un véhicule posé dans un ouvrage orienté. */
     float yaw(float yaw) {
-        return front == Direction.SOUTH ? yaw - 90 : front == Direction.EAST ? -yaw : yaw;
+        return front == Direction.SOUTH ? yaw - 90 : front == Direction.NORTH ? yaw + 90 : front == Direction.EAST ? -yaw : yaw;
     }
 
     BlockPos pos(int x, int y, int z) {
         if (front == Direction.SOUTH) {
             return new BlockPos(ox + z, oy + y, oz + span - 1 - x);
+        }
+        if (front == Direction.NORTH) {
+            return new BlockPos(ox + span - 1 - z, oy + y, oz + x);
         }
         return new BlockPos(ox + (front == Direction.EAST ? span - 1 - x : x), oy + y, oz + z);
     }
@@ -91,6 +94,8 @@ public final class B {
             s = solidGlass(s);                                         // vitres pleines sur tous les bâtiments
             if (front == Direction.SOUTH) {
                 s = s.rotate(net.minecraft.world.level.block.Rotation.COUNTERCLOCKWISE_90);
+            } else if (front == Direction.NORTH) {
+                s = s.rotate(net.minecraft.world.level.block.Rotation.CLOCKWISE_90);
             } else if (front == Direction.EAST) {
                 s = s.mirror(net.minecraft.world.level.block.Mirror.FRONT_BACK);
             }

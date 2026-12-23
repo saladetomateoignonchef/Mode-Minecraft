@@ -48,7 +48,8 @@ final class FireStation {
             for (int[] p : new int[][]{{i, 0}, {i, 47}, {0, i}, {47, i}}) {
                 boolean engines = p[0] == 0 && p[1] >= 3 && p[1] <= 26;
                 boolean visitors = p[1] == 47 && (p[0] >= 29 && p[0] <= 32 || p[0] >= 35 && p[0] <= 45);
-                if (engines || visitors) {
+                boolean staff = p[0] == 47 && p[1] >= 16 && p[1] <= 20;            // sortie du parking du personnel
+                if (engines || visitors || staff) {
                     continue;
                 }
                 b.set(p[0], 1, p[1], WHITE);
