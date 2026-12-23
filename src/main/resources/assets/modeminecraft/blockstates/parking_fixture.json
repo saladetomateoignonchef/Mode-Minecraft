@@ -1,0 +1,64 @@
+{
+ "variants": {
+  "facing=north,variant=0": {
+   "model": "modeminecraft:block/parking/mirror"
+  },
+  "facing=east,variant=0": {
+   "model": "modeminecraft:block/parking/mirror",
+   "y": 90
+  },
+  "facing=south,variant=0": {
+   "model": "modeminecraft:block/parking/mirror",
+   "y": 180
+  },
+  "facing=west,variant=0": {
+   "model": "modeminecraft:block/parking/mirror",
+   "y": 270
+  },
+  "facing=north,variant=1": {
+   "model": "modeminecraft:block/parking/hose"
+  },
+  "facing=east,variant=1": {
+   "model": "modeminecraft:block/parking/hose",
+   "y": 90
+  },
+  "facing=south,variant=1": {
+   "model": "modeminecraft:block/parking/hose",
+   "y": 180
+  },
+  "facing=west,variant=1": {
+   "model": "modeminecraft:block/parking/hose",
+   "y": 270
+  },
+  "facing=north,variant=2": {
+   "model": "modeminecraft:block/parking/sprinkler"
+  },
+  "facing=east,variant=2": {
+   "model": "modeminecraft:block/parking/sprinkler",
+   "y": 90
+  },
+  "facing=south,variant=2": {
+   "model": "modeminecraft:block/parking/sprinkler",
+   "y": 180
+  },
+  "facing=west,variant=2": {
+   "model": "modeminecraft:block/parking/sprinkler",
+   "y": 270
+  },
+  "facing=north,variant=3": {
+   "model": "modeminecraft:block/parking/stop"
+  },
+  "facing=east,variant=3": {
+   "model": "modeminecraft:block/parking/stop",
+   "y": 90
+  },
+  "facing=south,variant=3": {
+   "model": "modeminecraft:block/parking/stop",
+   "y": 180
+  },
+  "facing=west,variant=3": {
+   "model": "modeminecraft:block/parking/stop",
+   "y": 270
+  }
+ }
+}

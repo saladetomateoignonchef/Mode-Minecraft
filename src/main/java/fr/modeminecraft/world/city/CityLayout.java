@@ -332,6 +332,9 @@ public final class CityLayout {
                 if (in(dx, dz, 1, 1, 2, 2)) {
                     return multi("park", 12, 1, 1, 2, 2);                          // Central Park
                 }
+                if (in(dx, dz, 7, 1, 9, 2)) {
+                    return multi("car_park", 26, 7, 1, 3, 2);                      // parking à étages
+                }
                 if (in(dx, dz, 4, 1, 5, 2)) {
                     return multi("police", 22, 4, 1, 2, 2);                        // commissariat central
                 }

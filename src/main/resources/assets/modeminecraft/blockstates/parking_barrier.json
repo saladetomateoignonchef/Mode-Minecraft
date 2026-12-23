@@ -1,0 +1,184 @@
+{
+ "variants": {
+  "facing=north,part=0,raised=false": {
+   "model": "modeminecraft:block/parking/barrier_post"
+  },
+  "facing=east,part=0,raised=false": {
+   "model": "modeminecraft:block/parking/barrier_post",
+   "y": 90
+  },
+  "facing=south,part=0,raised=false": {
+   "model": "modeminecraft:block/parking/barrier_post",
+   "y": 180
+  },
+  "facing=west,part=0,raised=false": {
+   "model": "modeminecraft:block/parking/barrier_post",
+   "y": 270
+  },
+  "facing=north,part=0,raised=true": {
+   "model": "modeminecraft:block/parking/barrier_post_up"
+  },
+  "facing=east,part=0,raised=true": {
+   "model": "modeminecraft:block/parking/barrier_post_up",
+   "y": 90
+  },
+  "facing=south,part=0,raised=true": {
+   "model": "modeminecraft:block/parking/barrier_post_up",
+   "y": 180
+  },
+  "facing=west,part=0,raised=true": {
+   "model": "modeminecraft:block/parking/barrier_post_up",
+   "y": 270
+  },
+  "facing=north,part=1,raised=false": {
+   "model": "modeminecraft:block/parking/barrier_arm"
+  },
+  "facing=east,part=1,raised=false": {
+   "model": "modeminecraft:block/parking/barrier_arm",
+   "y": 90
+  },
+  "facing=south,part=1,raised=false": {
+   "model": "modeminecraft:block/parking/barrier_arm",
+   "y": 180
+  },
+  "facing=west,part=1,raised=false": {
+   "model": "modeminecraft:block/parking/barrier_arm",
+   "y": 270
+  },
+  "facing=north,part=1,raised=true": {
+   "model": "modeminecraft:block/parking/barrier_none"
+  },
+  "facing=east,part=1,raised=true": {
+   "model": "modeminecraft:block/parking/barrier_none",
+   "y": 90
+  },
+  "facing=south,part=1,raised=true": {
+   "model": "modeminecraft:block/parking/barrier_none",
+   "y": 180
+  },
+  "facing=west,part=1,raised=true": {
+   "model": "modeminecraft:block/parking/barrier_none",
+   "y": 270
+  },
+  "facing=north,part=2,raised=false": {
+   "model": "modeminecraft:block/parking/barrier_arm"
+  },
+  "facing=east,part=2,raised=false": {
+   "model": "modeminecraft:block/parking/barrier_arm",
+   "y": 90
+  },
+  "facing=south,part=2,raised=false": {
+   "model": "modeminecraft:block/parking/barrier_arm",
+   "y": 180
+  },
+  "facing=west,part=2,raised=false": {
+   "model": "modeminecraft:block/parking/barrier_arm",
+   "y": 270
+  },
+  "facing=north,part=2,raised=true": {
+   "model": "modeminecraft:block/parking/barrier_none"
+  },
+  "facing=east,part=2,raised=true": {
+   "model": "modeminecraft:block/parking/barrier_none",
+   "y": 90
+  },
+  "facing=south,part=2,raised=true": {
+   "model": "modeminecraft:block/parking/barrier_none",
+   "y": 180
+  },
+  "facing=west,part=2,raised=true": {
+   "model": "modeminecraft:block/parking/barrier_none",
+   "y": 270
+  },
+  "facing=north,part=3,raised=false": {
+   "model": "modeminecraft:block/parking/barrier_arm"
+  },
+  "facing=east,part=3,raised=false": {
+   "model": "modeminecraft:block/parking/barrier_arm",
+   "y": 90
+  },
+  "facing=south,part=3,raised=false": {
+   "model": "modeminecraft:block/parking/barrier_arm",
+   "y": 180
+  },
+  "facing=west,part=3,raised=false": {
+   "model": "modeminecraft:block/parking/barrier_arm",
+   "y": 270
+  },
+  "facing=north,part=3,raised=true": {
+   "model": "modeminecraft:block/parking/barrier_none"
+  },
+  "facing=east,part=3,raised=true": {
+   "model": "modeminecraft:block/parking/barrier_none",
+   "y": 90
+  },
+  "facing=south,part=3,raised=true": {
+   "model": "modeminecraft:block/parking/barrier_none",
+   "y": 180
+  },
+  "facing=west,part=3,raised=true": {
+   "model": "modeminecraft:block/parking/barrier_none",
+   "y": 270
+  },
+  "facing=north,part=4,raised=false": {
+   "model": "modeminecraft:block/parking/barrier_arm"
+  },
+  "facing=east,part=4,raised=false": {
+   "model": "modeminecraft:block/parking/barrier_arm",
+   "y": 90
+  },
+  "facing=south,part=4,raised=false": {
+   "model": "modeminecraft:block/parking/barrier_arm",
+   "y": 180
+  },
+  "facing=west,part=4,raised=false": {
+   "model": "modeminecraft:block/parking/barrier_arm",
+   "y": 270
+  },
+  "facing=north,part=4,raised=true": {
+   "model": "modeminecraft:block/parking/barrier_none"
+  },
+  "facing=east,part=4,raised=true": {
+   "model": "modeminecraft:block/parking/barrier_none",
+   "y": 90
+  },
+  "facing=south,part=4,raised=true": {
+   "model": "modeminecraft:block/parking/barrier_none",
+   "y": 180
+  },
+  "facing=west,part=4,raised=true": {
+   "model": "modeminecraft:block/parking/barrier_none",
+   "y": 270
+  },
+  "facing=north,part=5,raised=false": {
+   "model": "modeminecraft:block/parking/barrier_arm"
+  },
+  "facing=east,part=5,raised=false": {
+   "model": "modeminecraft:block/parking/barrier_arm",
+   "y": 90
+  },
+  "facing=south,part=5,raised=false": {
+   "model": "modeminecraft:block/parking/barrier_arm",
+   "y": 180
+  },
+  "facing=west,part=5,raised=false": {
+   "model": "modeminecraft:block/parking/barrier_arm",
+   "y": 270
+  },
+  "facing=north,part=5,raised=true": {
+   "model": "modeminecraft:block/parking/barrier_none"
+  },
+  "facing=east,part=5,raised=true": {
+   "model": "modeminecraft:block/parking/barrier_none",
+   "y": 90
+  },
+  "facing=south,part=5,raised=true": {
+   "model": "modeminecraft:block/parking/barrier_none",
+   "y": 180
+  },
+  "facing=west,part=5,raised=true": {
+   "model": "modeminecraft:block/parking/barrier_none",
+   "y": 270
+  }
+ }
+}

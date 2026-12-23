@@ -343,6 +343,17 @@ public final class ModBlocks {
                     return Block.box(5, 0, 5, 11, 2, 11);
                 }
             });
+    public static final DeferredBlock<Block> PARKING_SIGN = BLOCKS.register("parking_sign",
+            () -> new fr.modeminecraft.block.parking.PlateBlock(metalwork().noCollission().lightLevel(s -> 9),
+                    fr.modeminecraft.block.parking.PlateBlock.Kind.SIGN));
+    public static final DeferredBlock<Block> PARKING_MARKING = BLOCKS.register("parking_marking",
+            () -> new fr.modeminecraft.block.parking.PlateBlock(timber().noCollission(), fr.modeminecraft.block.parking.PlateBlock.Kind.MARKING));
+    public static final DeferredBlock<Block> PARKING_FIXTURE = BLOCKS.register("parking_fixture",
+            () -> new fr.modeminecraft.block.parking.PlateBlock(metalwork().noCollission(), fr.modeminecraft.block.parking.PlateBlock.Kind.FIXTURE));
+    public static final DeferredBlock<Block> PARKING_BARRIER = BLOCKS.register("parking_barrier",
+            () -> new fr.modeminecraft.block.parking.BoomBarrierBlock(metalwork()));
+    public static final DeferredBlock<Block> LIFT_BUTTON = BLOCKS.register("lift_button",
+            () -> new fr.modeminecraft.block.parking.LiftButtonBlock(metalwork().noCollission()));
     public static final DeferredBlock<Block> BELL_ROPE = BLOCKS.register("bell_rope",
             () -> new fr.modeminecraft.block.police.FacingDecoBlock(timber().noCollission(), Block.box(6, 0, 6, 10, 16, 10)));
 

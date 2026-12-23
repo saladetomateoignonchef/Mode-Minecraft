@@ -3387,5 +3387,12 @@
   "message.modeminecraft.plaque.4": "PAIX PEACE · МИР",
   "message.modeminecraft.plaque.5": "AUX AVIATEURS DISPARUS",
   "message.modeminecraft.plaque.6": "JARDIN PUBLIC",
-  "message.modeminecraft.plaque.7": "LA SOURCE 1887"
+  "message.modeminecraft.plaque.7": "LA SOURCE 1887",
+  "block.modeminecraft.parking_sign": "Panneau de parking",
+  "block.modeminecraft.parking_marking": "Marquage de parking",
+  "block.modeminecraft.parking_fixture": "Équipement de parking",
+  "block.modeminecraft.parking_barrier": "Barrière levante",
+  "block.modeminecraft.lift_button": "Bouton d'ascenseur",
+  "message.modeminecraft.lift.floor": "Ascenseur : étage %s",
+  "message.modeminecraft.lift.none": "Aucun étage dans ce sens"
 }

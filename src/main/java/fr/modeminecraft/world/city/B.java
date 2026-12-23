@@ -242,6 +242,13 @@ public final class B {
     }
 
     /** Bot de faction (posé seulement par le chunk qui contient sa position). */
+    /** Programme le premier tick d'un bloc actif posé à la construction (la pose en génération ne l'appelle pas). */
+    void schedule(int x, int y, int z, net.minecraft.world.level.block.Block block, int delay) {
+        if (inside(x, y, z)) {
+            level.scheduleTick(pos(x, y, z), block, delay);
+        }
+    }
+
     HumanBotEntity bot(int x, int y, int z, Faction f, BotRole role, int homeRadius) {
         return bot(x, y, z, f, role, homeRadius, null);
     }
