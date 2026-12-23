@@ -129,6 +129,13 @@ public final class ScenarioBuildings {
         if (us) {
             UsDecor.dormitory(b);
         }
+        for (int x = 8; x <= 23; x += 6) {                                       // paquetages au pied des lits
+            HomeInteriors.floor(b, "military_rucksack", x, 0, 4, Direction.SOUTH);
+            HomeInteriors.floor(b, "combat_boots_pair", x, 0, 11, Direction.NORTH);
+        }
+        HomeInteriors.squadCorner(b, 23, 0, 6, Direction.WEST, !us);
+        HomeInteriors.floor(b, "collective_sink", 24, 0, 9, Direction.WEST);
+        HomeInteriors.hang(b, "wall_extinguisher", 6, 1, 5, Direction.EAST);
     }
 
     /** Drapeau national (bannière murale) : bannière étoilée / drapeau rouge frappé de l'étoile. */

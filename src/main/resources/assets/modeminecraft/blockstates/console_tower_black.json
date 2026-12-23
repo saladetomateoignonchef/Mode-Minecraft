@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "modeminecraft:block/console_tower_black",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "modeminecraft:block/console_tower_black",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "modeminecraft:block/console_tower_black",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "modeminecraft:block/console_tower_black",
+      "y": 270
+    }
+  }
+}

@@ -270,6 +270,10 @@ DECOS.extend(r8.DECOS8)
 import realism_decor_9 as r9  # noqa: E402
 
 DECOS.extend(r9.DECOS9)
+# dixième série (mobilier et objets de vie)
+import realism_decor_10 as r10  # noqa: E402
+
+DECOS.extend(r10.DECOS10)
 assert len({d["id"] for d in DECOS}) == len(DECOS), "identifiants de décors en double"
 assert len({d["id"] for d in DECOS}) == len(DECOS), "identifiants de décors en double"
 

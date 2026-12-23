@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "modeminecraft:block/vinyl_player",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "modeminecraft:block/vinyl_player",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "modeminecraft:block/vinyl_player",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "modeminecraft:block/vinyl_player",
+      "y": 270
+    }
+  }
+}

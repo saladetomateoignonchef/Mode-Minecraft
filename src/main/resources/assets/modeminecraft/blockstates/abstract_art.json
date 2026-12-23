@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "modeminecraft:block/abstract_art",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "modeminecraft:block/abstract_art",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "modeminecraft:block/abstract_art",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "modeminecraft:block/abstract_art",
+      "y": 270
+    }
+  }
+}

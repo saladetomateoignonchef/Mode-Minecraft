@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "modeminecraft:block/digital_alarm_clock",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "modeminecraft:block/digital_alarm_clock",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "modeminecraft:block/digital_alarm_clock",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "modeminecraft:block/digital_alarm_clock",
+      "y": 270
+    }
+  }
+}

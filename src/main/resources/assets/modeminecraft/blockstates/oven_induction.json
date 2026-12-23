@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "modeminecraft:block/oven_induction",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "modeminecraft:block/oven_induction",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "modeminecraft:block/oven_induction",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "modeminecraft:block/oven_induction",
+      "y": 270
+    }
+  }
+}

@@ -41,6 +41,11 @@ final class SovietStyles {
         b.chest(4, y, z0 + 1, Direction.SOUTH, "city_house", false);
         Arch.put(b, "wardrobe", 6, y, z0 + 1, Direction.SOUTH);
         Arch.put(b, "tube_radio", 10, y, z0 + 1, Direction.SOUTH);
+        HomeInteriors.floor(b, "geometric_rug_terra", 5, y, z0 + 3, Direction.SOUTH);
+        HomeInteriors.floor(b, "dining_table", 8, y, z0 + 3, Direction.NORTH);
+        HomeInteriors.floor(b, "dining_chair", 7, y, z0 + 3, Direction.EAST);
+        HomeInteriors.floor(b, b.chance(0.5f) ? "monstera_pot" : "books_magazines", 12, y, z0 + 1, Direction.SOUTH);
+        HomeInteriors.hang(b, "photo_frames", 8, y + 1, z0 + 1, Direction.SOUTH);
     }
 
     /** Immeuble stalinien : socle à arcades, pilastres, corniches, toit à croupe et flèche. */

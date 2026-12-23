@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "modeminecraft:block/books_magazines",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "modeminecraft:block/books_magazines",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "modeminecraft:block/books_magazines",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "modeminecraft:block/books_magazines",
+      "y": 270
+    }
+  }
+}

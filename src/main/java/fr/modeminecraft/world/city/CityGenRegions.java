@@ -625,7 +625,9 @@ final class CityGenRegions {
                 for (int x = 3; x <= 12; x += 2) {
                     Deco.bed(b, x, 1, 10, Direction.NORTH, Blocks.GREEN_BED);
                     b.chest(x, 1, 11, Direction.NORTH, "military_base", true);
+                    HomeInteriors.locker(b, x + 1, 1, 11, Direction.NORTH, false);
                 }
+                HomeInteriors.squadCorner(b, 7, 1, 7, Direction.NORTH, false);
                 b.set(5, 3, 7, Blocks.GLOWSTONE);
                 b.set(10, 3, 7, Blocks.GLOWSTONE);
                 b.set(2, 2, 7, Blocks.GRAY_STAINED_GLASS);

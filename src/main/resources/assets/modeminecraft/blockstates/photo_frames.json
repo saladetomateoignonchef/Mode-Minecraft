@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "modeminecraft:block/photo_frames",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "modeminecraft:block/photo_frames",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "modeminecraft:block/photo_frames",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "modeminecraft:block/photo_frames",
+      "y": 270
+    }
+  }
+}
