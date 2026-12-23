@@ -1,0 +1,9 @@
+{
+  "type": "modeminecraft:outpost",
+  "kind": "silo_us",
+  "biomes": "#modeminecraft:map_land",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none",
+  "map": true
+}

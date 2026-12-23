@@ -332,7 +332,7 @@ def render():
     page = Image.new("RGB", (N + W, height), (24, 28, 36))
     page.paste(base, (0, 90))
     p = ImageDraw.Draw(page)
-    p.text((24, 45), "PLAN DE LA CARTE, 6 000 x 6 000 blocs (proposition à valider)", font=font(40, True),
+    p.text((24, 45), "PLAN DE LA CARTE, 6 000 x 6 000 blocs (plan validé)", font=font(40, True),
            fill=(245, 245, 245), anchor="lm")
     y, number = 100, 0
     for group, colour, sites in SITES:

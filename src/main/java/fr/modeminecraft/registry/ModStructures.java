@@ -41,6 +41,11 @@ public final class ModStructures {
             net.minecraft.world.level.levelgen.structure.placement.StructurePlacementType<fr.modeminecraft.world.city.CityPlacement>> CITY_PLACEMENT =
             PLACEMENTS.register("city_grid", () -> () -> fr.modeminecraft.world.city.CityPlacement.CODEC);
 
+    /** Lieux à position fixe de la carte « Guerre froide ». */
+    public static final DeferredHolder<net.minecraft.world.level.levelgen.structure.placement.StructurePlacementType<?>,
+            net.minecraft.world.level.levelgen.structure.placement.StructurePlacementType<fr.modeminecraft.world.map.MapPlacement>> MAP_PLACEMENT =
+            PLACEMENTS.register("map_site", () -> () -> fr.modeminecraft.world.map.MapPlacement.CODEC);
+
     public static final DeferredRegister<net.minecraft.world.level.levelgen.feature.Feature<?>> FEATURES =
             DeferredRegister.create(Registries.FEATURE, ModeMinecraft.MODID);
     /** Routes entre les villes d'un même biome. */

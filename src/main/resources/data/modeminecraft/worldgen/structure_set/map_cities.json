@@ -1,0 +1,12 @@
+{
+  "structures": [
+    {
+      "structure": "modeminecraft:map_city",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "modeminecraft:map_site",
+    "group": "cities"
+  }
+}

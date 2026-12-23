@@ -81,15 +81,7 @@ public class RoadFeature extends Feature<NoneFeatureConfiguration> {
         }
         int cx0 = chunk.getMinBlockX(), cz0 = chunk.getMinBlockZ();
         // villes voisines : la route s'arrête à leur bord
-        List<CityPlanner.City> cities = new ArrayList<>();
-        var placement = CityPlanner.placement(level.registryAccess());
-        int rx = Math.floorDiv(chunk.x, placement.spacing()), rz = Math.floorDiv(chunk.z, placement.spacing());
-        for (int i = -1; i <= 1; i++) {
-            for (int j = -1; j <= 1; j++) {
-                CityPlanner.City c = CityPlanner.city(env, rx + i, rz + j);
-                if (c != null) cities.add(c);
-            }
-        }
+        List<CityPlanner.City> cities = CityPlanner.near(env, chunk);
         Map<Long, Cell> cells = new HashMap<>();
         List<double[]> pillars = new ArrayList<>();
         for (RoadNetwork.Path p : paths) {

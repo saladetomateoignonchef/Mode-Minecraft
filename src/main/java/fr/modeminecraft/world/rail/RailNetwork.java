@@ -118,6 +118,9 @@ public final class RailNetwork {
 
     /** Toutes les villes reliées par rail à c (la liaison existe si l'une des deux la choisit). */
     public static List<CityPlanner.City> links(CityPlanner.Env e, CityPlanner.City c) {
+        if (CityPlanner.mapped(e)) {
+            return List.of();                              // voies de la carte dessinée : pas encore posées
+        }
         List<CityPlanner.City> out = new ArrayList<>(nearest(e, c));
         for (int i = -1; i <= 1; i++) {
             for (int j = -1; j <= 1; j++) {

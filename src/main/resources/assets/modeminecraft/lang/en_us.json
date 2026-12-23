@@ -3218,5 +3218,6 @@
   "message.modeminecraft.border.pass": "Papers in order. The barrier opens.",
   "message.modeminecraft.border.disguised": "The uniform does the trick. The barrier opens.",
   "message.modeminecraft.border.alarm": "Alarm! Your papers are rejected: the guards open fire.",
-  "message.modeminecraft.intel.silo": "Enemy silo located: X %s, Z %s. Sabotage its missile."
+  "message.modeminecraft.intel.silo": "Enemy silo located: X %s, Z %s. Sabotage its missile.",
+  "generator.modeminecraft.guerre_froide": "Cold War (hand-drawn map)"
 }

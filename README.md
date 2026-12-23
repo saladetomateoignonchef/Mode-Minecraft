@@ -4,6 +4,21 @@
 
 > Les images de ce README sont des **rendus générés à partir des ressources du mod** (textures, modèles 3D, skins), pas des captures d'écran du jeu. Elles se régénèrent avec `python3 tools/readme_images.py`.
 
+## La carte « Guerre froide »
+
+Un continent dessiné à la main (6 000 × 6 000 blocs), sans le terrain ordinaire de Minecraft : ouest américain, est
+soviétique, front au milieu, montagnes, fleuves, canyons, jungle, désert et grand nord. Les villes, les bases, les
+ports, les silos, les bunkers, le laboratoire, les camps et les routes sont toujours au même endroit, et aucune route
+ne traverse le front.
+
+![Plan de la carte](docs/plan_carte.png)
+
+- **En solo :** créer un monde, puis choisir le type de monde **Guerre froide (carte dessinée)**.
+- **Sur un serveur :** mettre `level-type=modeminecraft\:guerre_froide` dans `server.properties`, avec un monde neuf.
+
+Le plan montre aussi des lieux à venir : les nouveaux styles des villes, les passages du front, les voies ferrées et
+certains sites du grand nord.
+
 ## Vidéos de présentation
 
 > Animations rendues à partir des modèles 3D du mod (pas d'images du jeu en action). Chaque animation existe aussi en MP4 (dossier `docs/videos/`), régénérable avec `python3 tools/readme_videos.py`.

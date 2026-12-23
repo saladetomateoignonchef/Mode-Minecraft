@@ -1,0 +1,28 @@
+{
+  "structures": [
+    {
+      "structure": "modeminecraft:map_silo_us",
+      "weight": 1
+    },
+    {
+      "structure": "modeminecraft:map_silo_soviet",
+      "weight": 1
+    },
+    {
+      "structure": "modeminecraft:map_bunker_us",
+      "weight": 1
+    },
+    {
+      "structure": "modeminecraft:map_bunker_soviet",
+      "weight": 1
+    },
+    {
+      "structure": "modeminecraft:map_secret_lab",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "modeminecraft:map_site",
+    "group": "outposts"
+  }
+}

@@ -2,6 +2,7 @@ package fr.modeminecraft.world.road;
 
 import fr.modeminecraft.world.city.CityPlacement;
 import fr.modeminecraft.world.city.CityPlanner;
+import fr.modeminecraft.world.map.MapPlan;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -34,6 +35,15 @@ public final class RoadNetwork {
         CityPlacement p = CityPlanner.placement(e.reg());
         List<Path> out = new ArrayList<>();
         if (p == null) {
+            return out;
+        }
+        if (CityPlanner.mapped(e)) {
+            int mx0 = chunk.getMinBlockX() - 8, mz0 = chunk.getMinBlockZ() - 8, mx1 = chunk.getMaxBlockX() + 8, mz1 = chunk.getMaxBlockZ() + 8;
+            for (Path path : mapPaths(e)) {
+                if (path.maxX() >= mx0 && path.minX() <= mx1 && path.maxZ() >= mz0 && path.minZ() <= mz1) {
+                    out.add(path);
+                }
+            }
             return out;
         }
         int rx = Math.floorDiv(chunk.x, p.spacing()), rz = Math.floorDiv(chunk.z, p.spacing());
@@ -96,6 +106,48 @@ public final class RoadNetwork {
             }
         }
         return out;
+    }
+
+    private static final Map<ChunkGenerator, Map<Long, List<Path>>> MAPPED = new WeakHashMap<>();
+
+    /** Les routes dessinées sur la carte : mêmes profils que les routes ordinaires, tracé imposé. */
+    private static List<Path> mapPaths(CityPlanner.Env e) {
+        synchronized (MAPPED) {
+            return MAPPED.computeIfAbsent(e.gen(), g -> new ConcurrentHashMap<>()).computeIfAbsent(e.seed(), seed -> {
+                List<Path> out = new ArrayList<>();
+                for (MapPlan.Road road : MapPlan.get().roads) {
+                    List<double[]> fine = new ArrayList<>();
+                    for (int i = 0; i < road.xs().length; i++) {
+                        fine.add(new double[]{road.xs()[i] + 0.5, road.zs()[i] + 0.5});
+                    }
+                    double[][] line = resample(fine);
+                    double[] ys = profile(e, line[0], line[1]);
+                    limitSlope(ys, 0.4 * STEP);
+                    // aux abords d'une ville, la chaussée rejoint le niveau des rues
+                    for (CityPlanner.City c : CityPlanner.mapCities(e)) {
+                        for (int k = 0; k < ys.length; k++) {
+                            double dx = Math.max(0, Math.max(c.minX() - line[0][k], line[0][k] - c.maxX()));
+                            double dz = Math.max(0, Math.max(c.minZ() - line[1][k], line[1][k] - c.maxZ()));
+                            double f = Math.min(1, Math.hypot(dx, dz) / 64.0);
+                            f = f * f * (3 - 2 * f);
+                            ys[k] = (c.baseY() - 1) * (1 - f) + ys[k] * f;
+                        }
+                    }
+                    out.add(path(road.kind(), line[0], line[1], ys, null));
+                }
+                return List.copyOf(out);
+            });
+        }
+    }
+
+    /** Pente maximale entre deux points voisins (rampes dans les montagnes). */
+    private static void limitSlope(double[] ys, double step) {
+        for (int k = 1; k < ys.length; k++) {
+            ys[k] = Math.max(ys[k - 1] - step, Math.min(ys[k - 1] + step, ys[k]));
+        }
+        for (int k = ys.length - 2; k >= 0; k--) {
+            ys[k] = Math.max(ys[k + 1] - step, Math.min(ys[k + 1] + step, ys[k]));
+        }
     }
 
     /** Longueur maximale d'une rampe d'accès. */
@@ -262,6 +314,36 @@ public final class RoadNetwork {
                 fine.add(new double[]{x, z});
             }
         }
+        double[][] line = resample(fine);
+        double[] xs = line[0], zs = line[1], ys = profile(e, xs, zs);
+        // raccord aux rues
+        int n = xs.length;
+        double startY = a.baseY() - 1, endY = b.baseY() - 1;
+        double total = (n - 1) * STEP;
+        for (int k = 0; k < n; k++) {
+            double s = k * STEP, toEnd = total - s;
+            double wa = Math.max(0, 1 - s / 64.0), wb = Math.max(0, 1 - toEnd / 64.0);
+            wa = wa * wa * (3 - 2 * wa);
+            wb = wb * wb * (3 - 2 * wb);
+            ys[k] = ys[k] * (1 - wa) + startY * wa;
+            ys[k] = ys[k] * (1 - wb) + endY * wb;
+        }
+        return path(a.kind(), xs, zs, ys, camp(a, b));
+    }
+
+    private static Path path(String kind, double[] xs, double[] zs, double[] ys, String camp) {
+        double minX = Double.MAX_VALUE, minZ = Double.MAX_VALUE, maxX = -Double.MAX_VALUE, maxZ = -Double.MAX_VALUE;
+        for (int k = 0; k < xs.length; k++) {
+            minX = Math.min(minX, xs[k]);
+            maxX = Math.max(maxX, xs[k]);
+            minZ = Math.min(minZ, zs[k]);
+            maxZ = Math.max(maxZ, zs[k]);
+        }
+        return new Path(kind, xs, zs, ys, (int) Math.floor(minX) - 6, (int) Math.floor(minZ) - 6, (int) Math.ceil(maxX) + 6, (int) Math.ceil(maxZ) + 6, camp);
+    }
+
+    /** Points tous les {@link #STEP} bloc le long d'une ligne brisée : {x, z}. */
+    private static double[][] resample(List<double[]> fine) {
         List<double[]> pts = new ArrayList<>();
         pts.add(fine.get(0));
         double carry = 0;
@@ -276,13 +358,18 @@ public final class RoadNetwork {
             }
             carry = l - (pos - STEP);
         }
-        int n = pts.size();
-        double[] xs = new double[n], zs = new double[n], ys = new double[n];
-        for (int k = 0; k < n; k++) {
-            xs[k] = pts.get(k)[0];
-            zs[k] = pts.get(k)[1];
+        double[][] out = new double[2][pts.size()];
+        for (int k = 0; k < pts.size(); k++) {
+            out[0][k] = pts.get(k)[0];
+            out[1][k] = pts.get(k)[1];
         }
-        // profil en long : sol tous les 8 blocs, au-dessus de l'eau, moyenne glissante, raccord aux rues
+        return out;
+    }
+
+    /** Profil en long : sol tous les 8 blocs, au-dessus de l'eau, moyenne glissante. */
+    private static double[] profile(CityPlanner.Env e, double[] xs, double[] zs) {
+        int n = xs.length;
+        double[] ys = new double[n];
         int every = (int) (8 / STEP);
         int m = (n - 1) / every + 1;
         double[] raw = new double[m];
@@ -307,28 +394,12 @@ public final class RoadNetwork {
             }
             smooth[k] = wet[k] ? Math.max(sum / cnt, sea + 1) : sum / cnt;
         }
-        double startY = a.baseY() - 1, endY = b.baseY() - 1;
-        double total = (n - 1) * STEP;
         for (int k = 0; k < n; k++) {
             double f = k / (double) every;
             int q = Math.min(m - 2, (int) f);
-            double y = m < 2 ? smooth[0] : smooth[q] + (smooth[q + 1] - smooth[q]) * Math.min(1, f - q);
-            double s = k * STEP, toEnd = total - s;
-            double wa = Math.max(0, 1 - s / 64.0), wb = Math.max(0, 1 - toEnd / 64.0);
-            wa = wa * wa * (3 - 2 * wa);
-            wb = wb * wb * (3 - 2 * wb);
-            y = y * (1 - wa) + startY * wa;
-            y = y * (1 - wb) + endY * wb;
-            ys[k] = y;
+            ys[k] = m < 2 ? smooth[0] : smooth[q] + (smooth[q + 1] - smooth[q]) * Math.min(1, f - q);
         }
-        double minX = Double.MAX_VALUE, minZ = Double.MAX_VALUE, maxX = -Double.MAX_VALUE, maxZ = -Double.MAX_VALUE;
-        for (int k = 0; k < n; k++) {
-            minX = Math.min(minX, xs[k]);
-            maxX = Math.max(maxX, xs[k]);
-            minZ = Math.min(minZ, zs[k]);
-            maxZ = Math.max(maxZ, zs[k]);
-        }
-        return new Path(a.kind(), xs, zs, ys, (int) Math.floor(minX) - 6, (int) Math.floor(minZ) - 6, (int) Math.ceil(maxX) + 6, (int) Math.ceil(maxZ) + 6, camp(a, b));
+        return ys;
     }
 
     /** Variante de la base militaire reliée par cette route (« base », « soviet »), ou null. */

@@ -1,5 +1,7 @@
 package fr.modeminecraft.world.city;
 
+import fr.modeminecraft.world.map.MapChunkGenerator;
+import fr.modeminecraft.world.map.MapPlan;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -21,14 +23,18 @@ import java.util.Optional;
  */
 public class OutpostStructure extends Structure {
     public static final MapCodec<OutpostStructure> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(settingsCodec(i),
-            Codec.STRING.fieldOf("kind").forGetter(s -> s.kind)).apply(i, OutpostStructure::new));
+            Codec.STRING.fieldOf("kind").forGetter(s -> s.kind),
+            Codec.BOOL.optionalFieldOf("map", false).forGetter(s -> s.map)).apply(i, OutpostStructure::new));
     public static final int SIZE = 48, DEPTH = 34;
 
     private final String kind;
+    /** Lieu à position fixe de la carte dessinée. */
+    private final boolean map;
 
-    public OutpostStructure(StructureSettings settings, String kind) {
+    public OutpostStructure(StructureSettings settings, String kind, boolean map) {
         super(settings);
         this.kind = kind;
+        this.map = map;
     }
 
     @Override
@@ -41,6 +47,10 @@ public class OutpostStructure extends Structure {
         ChunkPos cp = ctx.chunkPos();
         int cx = cp.getMiddleBlockX(), cz = cp.getMiddleBlockZ();
         var gen = ctx.chunkGenerator();
+        if (map) {
+            MapPlan.Site site = gen instanceof MapChunkGenerator ? MapPlan.siteAt(MapPlan.get().outposts, cp) : null;
+            return site == null || !site.kind().equals(kind) ? Optional.empty() : stub(ctx, cx, site.y() + 1, cz);
+        }
         int half = kind.startsWith("silo") ? 20 : 12;
         int min = Integer.MAX_VALUE, max = Integer.MIN_VALUE;
         for (int dx = -half; dx <= half; dx += half / 2) {
@@ -66,6 +76,10 @@ public class OutpostStructure extends Structure {
         if (CityPlanner.cityAt(env, cx, cz, 80) != null || crossesRoad(env, cp, cx, cz)) {
             return Optional.empty();
         }
+        return stub(ctx, cx, baseY, cz);
+    }
+
+    private Optional<GenerationStub> stub(GenerationContext ctx, int cx, int baseY, int cz) {
         long seed = ctx.random().nextLong();
         int ox = cx - SIZE / 2, oz = cz - SIZE / 2;
         return Optional.of(new GenerationStub(new BlockPos(cx, baseY, cz), b ->

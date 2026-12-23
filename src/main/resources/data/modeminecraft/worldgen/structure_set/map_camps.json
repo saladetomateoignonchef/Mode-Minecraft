@@ -1,0 +1,12 @@
+{
+  "structures": [
+    {
+      "structure": "modeminecraft:map_camp",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "modeminecraft:map_site",
+    "group": "camps"
+  }
+}

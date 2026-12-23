@@ -1,5 +1,9 @@
 package fr.modeminecraft.world.city;
 
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import fr.modeminecraft.world.map.MapChunkGenerator;
+import fr.modeminecraft.world.map.MapPlan;
 import com.mojang.serialization.MapCodec;
 import fr.modeminecraft.registry.ModStructures;
 import net.minecraft.core.BlockPos;
@@ -16,10 +20,15 @@ import java.util.Optional;
  * avec sac de couchage et coffre de survie. Aucun habitant. Jamais dans l'eau, ni dans une ville.
  */
 public class CampStructure extends Structure {
-    public static final MapCodec<CampStructure> CODEC = simpleCodec(CampStructure::new);
+    public static final MapCodec<CampStructure> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(settingsCodec(i),
+            Codec.BOOL.optionalFieldOf("map", false).forGetter(s -> s.map)).apply(i, CampStructure::new));
 
-    public CampStructure(StructureSettings settings) {
+    /** Camp à position fixe de la carte dessinée. */
+    private final boolean map;
+
+    public CampStructure(StructureSettings settings, boolean map) {
         super(settings);
+        this.map = map;
     }
 
     @Override
@@ -32,6 +41,10 @@ public class CampStructure extends Structure {
         ChunkPos cp = ctx.chunkPos();
         int cx = cp.getMiddleBlockX(), cz = cp.getMiddleBlockZ();
         var gen = ctx.chunkGenerator();
+        if (map) {
+            MapPlan.Site site = gen instanceof MapChunkGenerator ? MapPlan.siteAt(MapPlan.get().camps, cp) : null;
+            return site == null ? Optional.empty() : stub(ctx, cp, cx, site.y(), cz);
+        }
         int min = Integer.MAX_VALUE, max = Integer.MIN_VALUE;
         for (int[] o : new int[][]{{-7, -7}, {7, -7}, {-7, 7}, {7, 7}, {0, 0}}) {
             int floor = gen.getFirstOccupiedHeight(cx + o[0], cz + o[1], Heightmap.Types.OCEAN_FLOOR_WG, ctx.heightAccessor(), ctx.randomState());
@@ -50,6 +63,10 @@ public class CampStructure extends Structure {
             return Optional.empty();
         }
         int baseY = gen.getFirstOccupiedHeight(cx, cz, Heightmap.Types.OCEAN_FLOOR_WG, ctx.heightAccessor(), ctx.randomState());
+        return stub(ctx, cp, cx, baseY, cz);
+    }
+
+    private static Optional<GenerationStub> stub(GenerationContext ctx, ChunkPos cp, int cx, int baseY, int cz) {
         long seed = ctx.random().nextLong();
         int x0 = cp.getMinBlockX(), z0 = cp.getMinBlockZ();
         return Optional.of(new GenerationStub(new BlockPos(cx, baseY, cz), b ->

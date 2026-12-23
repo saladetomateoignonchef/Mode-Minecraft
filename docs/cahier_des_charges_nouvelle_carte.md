@@ -49,7 +49,7 @@ Porte-avions, gares, trains et aéroports : pas de nouveau thème demandé, ils 
 - **En mer :** plateformes pétrolières et porte-avions.
 - **Compatibilité :** la carte ne concerne que les nouveaux mondes ; les mondes actuels restent jouables.
 
-## Plan de la carte (à valider)
+## Plan de la carte (validé)
 
 ![Plan de la carte](plan_carte.png)
 
@@ -65,3 +65,12 @@ climats, routes et lieux y sont décrites en blocs et serviront à fabriquer le 
 5. Western et Route 66, raffinerie, mine, château rebelle.
 6. Stations polaires, base navale, plateformes.
 7. Silos, bunkers, laboratoires, campements.
+
+## Avancement
+
+**Lot 1 fait :** terrain, climats, fleuves, routes et type de monde « Guerre froide ». Les villes, ports, silos, bunkers,
+laboratoire et camps **actuels** sont posés aux positions du plan (`python3 tools/generate_map_data.py`).
+
+Pas encore en jeu : voies ferrées, aéroports hors métropole, passages et mur du front (lot 3), forteresse soviétique
+(lot 3), sites 15 à 17 du grand nord (lot 6), sites 27 et 28 (lot 7). Le repaire de pirates est pour l'instant une
+plateforme ordinaire.

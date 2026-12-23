@@ -1,5 +1,7 @@
 package fr.modeminecraft.world.city;
 
+import fr.modeminecraft.world.map.MapChunkGenerator;
+import fr.modeminecraft.world.map.MapPlan;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -25,15 +27,20 @@ import java.util.Optional;
  */
 public class NavalStructure extends Structure {
     public static final MapCodec<NavalStructure> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(settingsCodec(i),
-            Codec.STRING.fieldOf("kind").forGetter(s -> s.kind)).apply(i, NavalStructure::new));
+            Codec.STRING.fieldOf("kind").forGetter(s -> s.kind),
+            Codec.BOOL.optionalFieldOf("map", false).forGetter(s -> s.map)).apply(i, NavalStructure::new));
 
     private final String kind;
     /** Tests : génère ici sans contrôle du terrain (null = normal). */
     public static Boolean forceSoviet;
 
-    public NavalStructure(StructureSettings settings, String kind) {
+    /** Lieu à position fixe de la carte dessinée. */
+    private final boolean map;
+
+    public NavalStructure(StructureSettings settings, String kind, boolean map) {
         super(settings);
         this.kind = kind;
+        this.map = map;
     }
 
     @Override
@@ -82,6 +89,16 @@ public class NavalStructure extends Structure {
         int sea = ctx.chunkGenerator().getSeaLevel();
         long seed = ctx.random().nextLong();
         boolean force = forceSoviet != null;
+        MapPlan.Site site = null;
+        if (map) {
+            site = ctx.chunkGenerator() instanceof MapChunkGenerator ? MapPlan.siteAt(MapPlan.get().naval, cp) : null;
+            if (site == null || !site.kind().equals(kind)) {
+                return Optional.empty();
+            }
+        }
+        // position imposée (tests ou carte dessinée) : le terrain n'est pas vérifié, le camp est donné
+        Boolean imposed = site != null ? Boolean.valueOf(site.soviet()) : forceSoviet;
+        force |= site != null;
         switch (kind) {
             case "oil_rig" -> {
                 if (!force && (!openWater(ctx, cx, cz, sea) || !farFromCoast(ctx, cx, cz, sea, 250))) {
@@ -95,7 +112,7 @@ public class NavalStructure extends Structure {
                 if (!force && (!openWater(ctx, cx, cz, sea) || !farFromCoast(ctx, cx, cz, sea, 180))) {
                     return Optional.empty();
                 }
-                boolean soviet = force ? forceSoviet : cold(ctx, cx, cz);
+                boolean soviet = force ? imposed : cold(ctx, cx, cz);
                 int ox = cx - 65, oz = cz - 17;
                 return Optional.of(new GenerationStub(new BlockPos(cx, sea, cz), b -> pieces(b, kind, soviet, ox, oz, 0,
                         -4, -60, 136, 96, sea - 14, sea + 40, seed)));
@@ -116,12 +133,12 @@ public class NavalStructure extends Structure {
                     }
                 }
                 if (force) {
-                    dir = 0;
+                    dir = site != null ? site.dir() : 0;
                 }
                 if (dir < 0) {
                     return Optional.empty();
                 }
-                boolean soviet = force ? forceSoviet : cold(ctx, cx, cz);
+                boolean soviet = force ? imposed : cold(ctx, cx, cz);
                 int land = dir;
                 return Optional.of(new GenerationStub(new BlockPos(cx, sea, cz), b -> pieces(b, kind, soviet, cx, cz, land,
                         0, -60, 160, 90, sea - 40, sea + 34, seed)));
