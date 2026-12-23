@@ -73,6 +73,7 @@ public final class VehicleSounds {
                 case AMBULANCE, VSAV -> 0.9f;
                 case FPT, EPA -> 0.66f;
                 case EV_SEDAN, EV_CITY -> 1f;
+                case TRACTOR -> 0.58f;
             };
             this.volume = 0.5f;
             this.pitch = base;

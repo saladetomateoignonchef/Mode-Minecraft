@@ -18,6 +18,7 @@ import net.minecraft.world.level.block.FarmBlock;
 import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 
 /**
@@ -213,43 +214,334 @@ final class Countryside {
     }
 
     // ------------------------------------------------------------------ ferme, champs, hameau
+    /**
+     * Ferme européenne (72 x 72) sans silo industriel : chemin de terre, haies et murets, mare, corps de ferme en pierre,
+     * grange avec appentis et fenil, hangar à matériel et son tracteur, serres tunnels, planches de légumes bâchées, champ de
+     * céréales irrégulier, balles enrubannées, pré, pommier et poulailler. La route arrive par le sud.
+     */
     private void farm() {
         clear(Blocks.GRASS_BLOCK);
-        Wood w = pick(WOODS);
-        house(4, 4, 9, 8, w, true);
-        // grange
-        Block barn = pick(new Block[]{Blocks.RED_TERRACOTTA, Blocks.DARK_OAK_PLANKS, Blocks.SPRUCE_PLANKS});
-        fill(22, -1, 4, 34, -1, 16, Blocks.COARSE_DIRT);
-        walls(22, 0, 4, 34, 5, 16, barn);
-        for (int x = 22; x <= 34; x += 4) {
-            fill(x, 0, 4, x, 5, 4, Blocks.STRIPPED_OAK_LOG);
-            fill(x, 0, 16, x, 5, 16, Blocks.STRIPPED_OAK_LOG);
+        boundaries();
+        // chemin de terre et cour
+        for (int z = 26; z < size; z++) {
+            fill(33 + (z / 9) % 2, -1, z, 36 + (z / 9) % 2, -1, z, Blocks.DIRT_PATH);
         }
-        fill(26, 0, 16, 30, 3, 16, Blocks.AIR);                                        // grande porte
-        roof(22, 34, 4, 16, 6, new Wood(barn, Blocks.DARK_OAK_LOG, Blocks.DARK_OAK_STAIRS, Blocks.DARK_OAK_SLAB, Blocks.DARK_OAK_FENCE, Blocks.DARK_OAK_DOOR));
-        fill(23, 0, 5, 25, 1, 8, Blocks.HAY_BLOCK);
-        fill(31, 0, 5, 33, 0, 7, Blocks.HAY_BLOCK);
-        put(28, 3, 10, Blocks.LANTERN);
-        put(28, 4, 10, Blocks.CHAIN);
-        put(28, 5, 10, Blocks.CHAIN);
-        fill(23, 5, 10, 33, 5, 10, Blocks.STRIPPED_OAK_LOG);
-        b.chest(wx(33, 14), 0, wz(33, 14), rot.rotate(Direction.WEST), "camp_supplies", true);
-        // silo à grain
-        for (int y = 0; y <= 13; y++) {
-            disc(32, 26, y, y == 13 ? 2 : 3, y >= 12 ? Blocks.DEEPSLATE_TILES : y % 4 == 3 ? Blocks.IRON_BLOCK : Blocks.LIGHT_GRAY_CONCRETE);
+        for (int x = 18; x <= 46; x++) {
+            for (int z = 20; z <= 36; z++) {
+                put(x, -1, z, Math.floorMod(x * 13 + z * 7, 5) == 0 ? Blocks.GRAVEL : Blocks.COARSE_DIRT);
+            }
         }
-        // enclos et bétail
-        walls(3, 0, 20, 18, 0, 34, w.fence());
-        fill(10, 0, 20, 11, 0, 20, Blocks.AIR);
-        decor(5, 0, 22, "water_trough", Direction.SOUTH);
-        decor(16, 0, 32, "hay_bale_roll", Direction.NORTH);
-        animals(7, 26, r.nextBoolean() ? EntityType.COW : EntityType.SHEEP, 4);
-        // potager
-        crops(22, 31, 36, 37, pick(new Block[]{Blocks.CARROTS, Blocks.POTATOES, Blocks.WHEAT}), true);
-        decor(21, 0, 34, "scarecrow_field", Direction.WEST);
-        decor(20, 0, 8, "ranch_pump", Direction.WEST);
-        fill(8, -1, 12, 8, -1, 39, Blocks.DIRT_PATH);
-        fill(8, -1, 18, 28, -1, 18, Blocks.DIRT_PATH);
+        farmhouse(5, 8);
+        barn(43, 5);
+        equipmentShed(5, 26);
+        for (int k = 0; k < 3; k++) {
+            polytunnel(48, 27 + k * 8, k == 2 ? 14 : 17);
+        }
+        vegetables(42, 54);
+        cereals();
+        meadow(23, 3);
+        appleTree(27, 24);
+        coop(23, 40);
+        pond(10, 41);
+        bales(42, 40);
+        for (int[] l : new int[][]{{20, 17}, {41, 24}, {19, 35}, {46, 50}, {33, 56}}) {
+            gooseneck(l[0], l[1]);
+        }
+        b.bot(wx(14, 20), 0, wz(14, 20), Faction.CIVILIAN, BotRole.CIVILIAN, 14);
+    }
+
+    /** Haies vives au nord et sur les côtés, muret de pierres sèches en façade, ouvert sur le chemin. */
+    private void boundaries() {
+        BlockState leaves = Blocks.OAK_LEAVES.defaultBlockState().setValue(LeavesBlock.PERSISTENT, true);
+        for (int i = 0; i < size; i++) {
+            for (int[] c : new int[][]{{i, 0}, {0, i}, {size - 1, i}}) {
+                if (Math.floorMod(c[0] * 7 + c[1] * 11, 13) != 0) {
+                    put(c[0], 0, c[1], leaves);
+                    if (Math.floorMod(c[0] + c[1], 3) != 0) {
+                        put(c[0], 1, c[1], leaves);
+                    }
+                }
+            }
+            if (i < 31 || i > 40) {
+                put(i, 0, size - 1, Math.floorMod(i * 5, 7) == 0 ? Blocks.MOSSY_COBBLESTONE_WALL : Blocks.COBBLESTONE_WALL);
+            }
+        }
+    }
+
+    private Block stone(int x, int y, int z) {
+        int n = Math.floorMod(x * 31 + y * 17 + z * 13, 11);
+        return n < 5 ? Blocks.COBBLESTONE : n < 8 ? Blocks.STONE_BRICKS : n < 9 ? Blocks.MOSSY_COBBLESTONE : n < 10 ? Blocks.ANDESITE : Blocks.STONE;
+    }
+
+    /** Corps de ferme de 14 x 10 en pierre, volets, cheminée et cuisine rustique ; porte au sud. */
+    private void farmhouse(int x0, int z0) {
+        int x1 = x0 + 13, z1 = z0 + 9, door = x0 + 6;
+        fill(x0, -1, z0, x1, -1, z1, Blocks.SPRUCE_PLANKS);
+        for (int x = x0; x <= x1; x++) {
+            for (int z = z0; z <= z1; z++) {
+                if (x == x0 || x == x1 || z == z0 || z == z1) {
+                    for (int y = 0; y <= 3; y++) {
+                        put(x, y, z, stone(x, y, z));
+                    }
+                }
+            }
+        }
+        for (int x : new int[]{x0 + 2, x0 + 10}) {                                     // fenêtres à volets verts
+            for (int z : new int[]{z0, z1}) {
+                put(x, 1, z, Blocks.GLASS_PANE.defaultBlockState().setValue(BlockStateProperties.EAST, true).setValue(BlockStateProperties.WEST, true));
+                put(x, 2, z, Blocks.GLASS_PANE.defaultBlockState().setValue(BlockStateProperties.EAST, true).setValue(BlockStateProperties.WEST, true));
+                Direction out = z == z0 ? Direction.NORTH : Direction.SOUTH;
+                for (int y = 1; y <= 2; y++) {
+                    for (int side : new int[]{-1, 1}) {
+                        put(x + side, y, z + out.getStepZ(), B.facing(Blocks.WARPED_TRAPDOOR, out).setValue(BlockStateProperties.OPEN, true));
+                    }
+                }
+            }
+        }
+        BlockState d = B.facing(Blocks.OAK_DOOR, Direction.NORTH);
+        put(door, 0, z1, d);
+        put(door, 1, z1, d.setValue(DoublePlantBlock.HALF, DoubleBlockHalf.UPPER));
+        fill(x0 + 1, 4, z0 + 1, x1 - 1, 4, z1 - 1, Blocks.SPRUCE_PLANKS);              // plafond
+        for (int i = 0; z0 - 1 + i <= z1 + 1 - i; i++) {                                // toit à deux pans et pignons
+            int north = z0 - 1 + i, south = z1 + 1 - i;
+            if (north == south) {
+                fill(x0 - 1, 4 + i, north, x1 + 1, 4 + i, north, Blocks.DEEPSLATE_TILE_SLAB);
+                break;
+            }
+            fill(x0 - 1, 4 + i, north, x1 + 1, 4 + i, north, B.stairs(Blocks.DEEPSLATE_TILE_STAIRS, Direction.SOUTH));
+            fill(x0 - 1, 4 + i, south, x1 + 1, 4 + i, south, B.stairs(Blocks.DEEPSLATE_TILE_STAIRS, Direction.NORTH));
+            for (int z = north + 1; z < south; z++) {
+                put(x0, 4 + i, z, stone(x0, 4 + i, z));
+                put(x1, 4 + i, z, stone(x1, 4 + i, z));
+            }
+        }
+        fill(x0 + 1, 0, z0 + 2, x0 + 1, 11, z0 + 2, Blocks.BRICKS);                     // cheminée et son âtre
+        put(x0 + 1, 12, z0 + 2, Blocks.CAMPFIRE.defaultBlockState());
+        put(x0 + 1, 0, z0 + 3, Blocks.FURNACE);
+        put(x0 + 1, 0, z0 + 4, Blocks.SMOKER);
+        put(x0 + 1, 0, z0 + 5, Blocks.WATER_CAULDRON.defaultBlockState().setValue(net.minecraft.world.level.block.LayeredCauldronBlock.LEVEL, 3));
+        put(x0 + 1, 0, z0 + 6, Blocks.CRAFTING_TABLE);
+        put(x0 + 1, 2, z0 + 5, Blocks.FLOWER_POT);
+        fill(x0 + 4, 0, z0 + 4, x0 + 5, 0, z0 + 4, Blocks.SPRUCE_FENCE);                // table et chaises
+        fill(x0 + 4, 1, z0 + 4, x0 + 5, 1, z0 + 4, Blocks.SPRUCE_PRESSURE_PLATE);
+        put(x0 + 3, 0, z0 + 4, B.stairs(Blocks.SPRUCE_STAIRS, Direction.WEST));
+        put(x0 + 6, 0, z0 + 4, B.stairs(Blocks.SPRUCE_STAIRS, Direction.EAST));
+        BlockState bed = B.facing(Blocks.RED_BED, Direction.NORTH);
+        put(x1 - 2, 0, z0 + 2, bed);
+        put(x1 - 2, 0, z0 + 1, bed.setValue(BlockStateProperties.BED_PART, net.minecraft.world.level.block.state.properties.BedPart.HEAD));
+        b.chest(wx(x1 - 1, z0 + 1), 0, wz(x1 - 1, z0 + 1), rot.rotate(Direction.SOUTH), "city_house", false);
+        put(x0 + 5, 3, z0 + 4, Blocks.LANTERN.defaultBlockState().setValue(BlockStateProperties.HANGING, true));
+        put(x0 + 10, 3, z0 + 5, Blocks.LANTERN.defaultBlockState().setValue(BlockStateProperties.HANGING, true));
+    }
+
+    /** Grange de 22 x 13 : stalles paillées, fenil à échelle et poulie, appentis de tôle au sud. */
+    private void barn(int x0, int z0) {
+        int x1 = x0 + 21, z1 = z0 + 12;
+        fill(x0, -1, z0, x1, -1, z1, Blocks.COARSE_DIRT);
+        walls(x0, 0, z0, x1, 1, z1, Blocks.STONE_BRICKS);
+        walls(x0, 2, z0, x1, 6, z1, Blocks.DARK_OAK_PLANKS);
+        for (int x = x0; x <= x1; x += 3) {
+            fill(x, 0, z0, x, 6, z0, Blocks.STRIPPED_SPRUCE_LOG);
+            fill(x, 0, z1, x, 6, z1, Blocks.STRIPPED_SPRUCE_LOG);
+        }
+        fill(x0 + 9, 0, z1, x0 + 12, 3, z1, Blocks.AIR);                               // grande porte
+        fill(x0, 0, z0 + 5, x0, 3, z0 + 7, Blocks.AIR);
+        for (int i = 0; i <= 7; i++) {                                                  // grand toit
+            int north = z0 - 1 + i, south = z1 + 1 - i;
+            fill(x0 - 1, 7 + i, north, x1 + 1, 7 + i, north, B.stairs(Blocks.SPRUCE_STAIRS, Direction.SOUTH));
+            fill(x0 - 1, 7 + i, south, x1 + 1, 7 + i, south, B.stairs(Blocks.SPRUCE_STAIRS, Direction.NORTH));
+            for (int z = north + 1; z < south; z++) {
+                put(x0, 7 + i, z, Blocks.DARK_OAK_PLANKS);
+                put(x1, 7 + i, z, Blocks.DARK_OAK_PLANKS);
+            }
+        }
+        for (int x = x0 + 1; x < x1; x += 4) {                                          // stalles et litière
+            fill(x + 3, 0, z0 + 1, x + 3, 1, z0 + 4, Blocks.SPRUCE_FENCE);
+            fill(x, 0, z0 + 1, x + 2, 0, z0 + 3, Blocks.YELLOW_CARPET);
+            decor(x + 1, 0, z0 + 4, "feed_trough", Direction.SOUTH);
+        }
+        fill(x0 + 1, 4, z0 + 1, x1 - 1, 4, z0 + 5, Blocks.SPRUCE_PLANKS);               // fenil
+        fill(x0 + 2, 5, z0 + 1, x0 + 8, 6, z0 + 3, Blocks.HAY_BLOCK);
+        fill(x1 - 6, 5, z0 + 1, x1 - 2, 5, z0 + 3, Blocks.HAY_BLOCK);
+        fill(x0 + 14, 0, z0 + 6, x0 + 14, 4, z0 + 6, Blocks.LADDER.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.SOUTH));
+        fill(x0 + 14, 4, z0 + 5, x0 + 14, 4, z0 + 5, Blocks.SPRUCE_PLANKS);
+        put(x0 + 14, 4, z0 + 6, Blocks.LADDER.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.SOUTH));
+        fill(x0 + 11, 10, z1 - 2, x0 + 11, 10, z1 + 2, Blocks.STRIPPED_SPRUCE_LOG.defaultBlockState()
+                .setValue(BlockStateProperties.AXIS, Direction.Axis.Z));                 // poutre de levage
+        for (int y = 6; y <= 9; y++) {
+            put(x0 + 11, y, z1 + 2, Blocks.CHAIN.defaultBlockState());
+        }
+        put(x0 + 11, 5, z1 + 2, Blocks.HAY_BLOCK);
+        for (int x = x0 + 4; x < x1; x += 7) {
+            put(x, 3, z0 + 7, Blocks.LANTERN.defaultBlockState().setValue(BlockStateProperties.HANGING, true));
+        }
+        b.chest(wx(x1 - 1, z1 - 1), 0, wz(x1 - 1, z1 - 1), rot.rotate(Direction.WEST), "camp_supplies", true);
+        fill(x0, 3, z1 + 3, x0 + 7, 3, z1 + 4, Blocks.IRON_TRAPDOOR);                   // appentis en tôle
+        fill(x0, 4, z1 + 1, x0 + 7, 4, z1 + 2, Blocks.IRON_TRAPDOOR);
+        for (int x : new int[]{x0, x0 + 7}) {
+            fill(x, 0, z1 + 4, x, 2, z1 + 4, Blocks.SPRUCE_FENCE);
+        }
+        fill(x0 + 1, 0, z1 + 1, x0 + 3, 0, z1 + 2, Blocks.HAY_BLOCK);
+    }
+
+    /** Hangar ouvert à l'est : le tracteur et sa remorque, une charrue, des outils. */
+    private void equipmentShed(int x0, int z0) {
+        int x1 = x0 + 12, z1 = z0 + 9;
+        fill(x0, -1, z0, x1, -1, z1, Blocks.COARSE_DIRT);
+        fill(x0, 0, z0, x0, 3, z1, Blocks.SPRUCE_PLANKS);
+        fill(x0, 0, z0, x1, 3, z0, Blocks.SPRUCE_PLANKS);
+        fill(x0, 0, z1, x1, 3, z1, Blocks.SPRUCE_PLANKS);
+        for (int x = x0; x <= x1; x += 4) {
+            fill(x, 0, z0, x, 3, z0, Blocks.SPRUCE_LOG);
+            fill(x, 0, z1, x, 3, z1, Blocks.SPRUCE_LOG);
+        }
+        fill(x0 - 1, 4, z0 - 1, x1 + 1, 4, z1 + 1, Blocks.DEEPSLATE_TILE_SLAB);
+        put(x0 + 1, 0, z0 + 1, Blocks.ANVIL);
+        put(x0 + 1, 0, z0 + 2, Blocks.SMITHING_TABLE);
+        put(x0 + 1, 0, z0 + 3, Blocks.BARREL);
+        b.chest(wx(x0 + 1, z0 + 6), 0, wz(x0 + 1, z0 + 6), rot.rotate(Direction.EAST), "camp_supplies", true);
+        put(x0 + 4, 0, z1 - 1, Blocks.GRINDSTONE);
+        fill(x0 + 6, 0, z1 - 2, x0 + 8, 0, z1 - 2, Blocks.IRON_BARS);                   // herse
+        put(x0 + 7, 3, z0 + 5, Blocks.LANTERN.defaultBlockState().setValue(BlockStateProperties.HANGING, true));
+        float yaw = switch (rot) {                                                      // nez vers la sortie (est local)
+            case CLOCKWISE_90 -> 0;
+            case CLOCKWISE_180 -> 90;
+            case COUNTERCLOCKWISE_90 -> 180;
+            default -> -90;
+        };
+        b.vehicle(wx(x0 + 10, z0 + 4), 0, wz(x0 + 10, z0 + 4), VehicleEntity.Type.TRACTOR, yaw, v -> v.setTrailer(true));
+    }
+
+    /** Serre tunnel : arceaux blancs, deux rangs cultivés et goutte-à-goutte. */
+    private void polytunnel(int x0, int z0, int length) {
+        int[][] arch = {{0, 0}, {0, 1}, {1, 2}, {2, 3}, {3, 3}, {4, 2}, {5, 1}, {5, 0}};
+        for (int x = x0; x < x0 + length; x++) {
+            for (int[] a : arch) {
+                put(x, a[1], z0 + a[0], (x - x0) % 4 == 0 ? Blocks.WHITE_CONCRETE : Blocks.WHITE_STAINED_GLASS);
+            }
+        }
+        Block crop = pick(new Block[]{Blocks.CARROTS, Blocks.POTATOES, Blocks.BEETROOTS});
+        crops(x0, z0 + 1, x0 + length - 1, z0 + 1, crop, true);
+        crops(x0, z0 + 4, x0 + length - 1, z0 + 4, crop, true);
+        for (int x = x0; x < x0 + length; x++) {
+            fill(x, -1, z0 + 2, x, -1, z0 + 3, Blocks.COARSE_DIRT);
+            put(x, 0, z0 + 2, Blocks.AIR);
+        }
+        put(x0 + length / 2, 2, z0 + 2, Blocks.LANTERN.defaultBlockState().setValue(BlockStateProperties.HANGING, true));
+        fill(x0, 0, z0 + 1, x0, 1, z0 + 4, Blocks.AIR);                                // entrée
+    }
+
+    /** Planches de légumes, une sur deux sous bâche noire ou blanche. */
+    private void vegetables(int x0, int z0) {
+        Block[] crop = {Blocks.CARROTS, Blocks.POTATOES, Blocks.BEETROOTS};
+        for (int row = 0; row < 5; row++) {
+            int z = z0 + row * 3;
+            if (row % 2 == 0) {
+                crops(x0, z, x0 + 24, z + 1, crop[row % 3], true);
+            } else {
+                Block cover = row == 1 ? Blocks.BLACK_CARPET : Blocks.WHITE_CARPET;
+                fill(x0, -1, z, x0 + 24, -1, z + 1, Blocks.FARMLAND);
+                fill(x0, 0, z, x0 + 24, 0, z + 1, cover);
+                for (int x = x0 + 2; x < x0 + 24; x += 4) {
+                    put(x, -1, z, Blocks.ROOTED_DIRT);
+                    put(x, 0, z, Blocks.FERN);                                          // plants sortant de la bâche
+                }
+            }
+        }
+    }
+
+    /** Champ de blé au contour irrégulier, avec son épouvantail. */
+    private void cereals() {
+        for (int x = 3; x <= 30; x++) {
+            int near = 49 + (int) Math.round(3 * Math.sin(x * 0.33)) + x / 9;
+            int far = size - 4 - Math.abs(x - 14) / 5;
+            crops(x, near, x, far, Blocks.WHEAT, true);
+        }
+        decor(16, 0, 60, "scarecrow_field", Direction.EAST);
+    }
+
+    private void meadow(int x0, int z0) {
+        int x1 = x0 + 16, z1 = z0 + 15;
+        walls(x0, 0, z0, x1, 0, z1, Blocks.OAK_FENCE);
+        put(x0 + 8, 0, z1, Blocks.OAK_FENCE_GATE.defaultBlockState());
+        decor(x0 + 2, 0, z0 + 2, "water_trough", Direction.SOUTH);
+        decor(x1 - 2, 0, z1 - 2, "hay_bale_roll", Direction.NORTH);
+        for (int i = 0; i < 24; i++) {
+            put(x0 + 1 + r.nextInt(15), 0, z0 + 1 + r.nextInt(14), r.nextBoolean() ? Blocks.SHORT_GRASS : Blocks.OXEYE_DAISY);
+        }
+        animals(x0 + 5, z0 + 6, r.nextBoolean() ? EntityType.COW : EntityType.SHEEP, 4);
+    }
+
+    /** Pommier en fleurs, chargé de quelques fruits tombés. */
+    private void appleTree(int x, int z) {
+        BlockState leaves = Blocks.FLOWERING_AZALEA_LEAVES.defaultBlockState().setValue(LeavesBlock.PERSISTENT, true);
+        fill(x, 0, z, x, 3, z, Blocks.OAK_LOG);
+        for (int dx = -2; dx <= 2; dx++) {
+            for (int dz = -2; dz <= 2; dz++) {
+                for (int dy = 2; dy <= 5; dy++) {
+                    if (dx * dx + dz * dz + (dy - 3.5) * (dy - 3.5) <= 6.5 && !(dx == 0 && dz == 0 && dy <= 3)) {
+                        put(x + dx, dy, z + dz, leaves);
+                    }
+                }
+            }
+        }
+        put(x + 2, 0, z + 1, Blocks.POTTED_RED_TULIP);
+        b.chest(wx(x - 2, z + 1), 0, wz(x - 2, z + 1), rot.rotate(Direction.SOUTH), "camp_supplies", true);
+    }
+
+    private void coop(int x0, int z0) {
+        walls(x0, 0, z0, x0 + 7, 0, z0 + 7, Blocks.OAK_FENCE);
+        put(x0 + 7, 0, z0 + 3, Blocks.OAK_FENCE_GATE.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.EAST));
+        walls(x0 + 1, 0, z0 + 1, x0 + 3, 1, z0 + 3, Blocks.OAK_PLANKS);
+        fill(x0 + 3, 0, z0 + 2, x0 + 3, 0, z0 + 2, Blocks.AIR);
+        fill(x0 + 1, 2, z0 + 1, x0 + 3, 2, z0 + 3, Blocks.SPRUCE_SLAB);
+        put(x0 + 2, 0, z0 + 2, Blocks.HAY_BLOCK);
+        animals(x0 + 4, z0 + 4, EntityType.CHICKEN, 4);
+    }
+
+    private void pond(int cx, int cz) {
+        for (int dx = -7; dx <= 7; dx++) {
+            for (int dz = -5; dz <= 5; dz++) {
+                double d = dx * dx / 40.0 + dz * dz / 18.0 + 0.12 * Math.sin(dx * 1.7 + dz);
+                if (d < 1) {
+                    put(cx + dx, -1, cz + dz, Blocks.WATER);
+                    put(cx + dx, -2, cz + dz, d < 0.5 ? Blocks.WATER : Blocks.CLAY);
+                    put(cx + dx, -3, cz + dz, Blocks.CLAY);
+                    if (Math.floorMod(dx * 5 + dz * 3, 11) == 0) {
+                        put(cx + dx, 0, cz + dz, Blocks.LILY_PAD);
+                    }
+                } else if (d < 1.4) {
+                    put(cx + dx, -1, cz + dz, Blocks.COARSE_DIRT);
+                    if (Math.floorMod(dx * 3 + dz * 7, 5) == 0) {
+                        put(cx + dx, 0, cz + dz, Blocks.TALL_GRASS.defaultBlockState());
+                        put(cx + dx, 1, cz + dz, Blocks.TALL_GRASS.defaultBlockState().setValue(DoublePlantBlock.HALF, DoubleBlockHalf.UPPER));
+                    }
+                }
+            }
+        }
+    }
+
+    /** Ensilage enrubanné (blanc et noir) et balles de paille. */
+    private void bales(int x0, int z0) {
+        for (int i = 0; i < 4; i++) {
+            Block wrap = i % 3 == 2 ? Blocks.BLACK_CONCRETE_POWDER : Blocks.WHITE_CONCRETE;
+            int z = z0 + i * 3;
+            fill(x0, 0, z, x0 + 1, 0, z + 1, wrap);
+            if (i < 2) {
+                fill(x0, 1, z, x0 + 1, 1, z + 1, wrap);
+            }
+        }
+        for (int i = 0; i < 3; i++) {
+            put(x0 - 3, 0, z0 + i * 2, Blocks.HAY_BLOCK.defaultBlockState().setValue(BlockStateProperties.AXIS, Direction.Axis.X));
+        }
+        put(x0 - 3, 1, z0 + 2, Blocks.HAY_BLOCK.defaultBlockState().setValue(BlockStateProperties.AXIS, Direction.Axis.Z));
+    }
+
+    /** Lampe de ferme en col de cygne, à lumière chaude. */
+    private void gooseneck(int x, int z) {
+        fill(x, 0, z, x, 3, z, Blocks.SPRUCE_FENCE);
+        put(x + 1, 3, z, Blocks.SPRUCE_FENCE);
+        put(x + 1, 2, z, Blocks.LANTERN.defaultBlockState().setValue(BlockStateProperties.HANGING, true));
     }
 
     private void disc(int cx, int cz, int y, int radius, Block block) {
