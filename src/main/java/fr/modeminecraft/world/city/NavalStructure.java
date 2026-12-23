@@ -24,7 +24,8 @@ import java.util.Optional;
  * - « naval_base » : base navale côtière (américaine, ou soviétique en eaux froides) : quai, jetées, grues, dépôt de
  *   carburant et de torpilles, batteries côtières, hangar voûté sur cale sèche, capitainerie, digue, navires à quai
  *   (voir {@link NavalBase}).
- * Toutes exigent une étendue d'eau libre d'au moins 140 x 140 blocs et 12 de fond (sinon pas de génération).
+ * Toutes exigent une étendue d'eau libre d'au moins 140 x 140 blocs et 12 de fond (sinon pas de génération) ; le porte-avions,
+ * 350 x 140 et 14 de fond.
  */
 public class NavalStructure extends Structure {
     public static final MapCodec<NavalStructure> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(settingsCodec(i),
@@ -83,6 +84,72 @@ public class NavalStructure extends Structure {
         return b.value().getBaseTemperature() < 0.3f;
     }
 
+    /** Écart, en chunks, entre le départ du milieu du porte-avions et ceux de sa poupe et de son étrave. */
+    public static final int CARRIER_SPLIT = 7;
+
+    /** Eau libre sous toute la longueur d'un porte-avions 1:1 centré en (x, z). */
+    private static boolean openRoadstead(GenerationContext ctx, int x, int z, int sea) {
+        for (int dx = -175; dx <= 175; dx += 35) {
+            for (int dz = -70; dz <= 70; dz += 35) {
+                if (floor(ctx, x + dx, z + dz) > sea - 14) {
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
+
+    /**
+     * Porte-avions à l'échelle 1:1 : plus long que les 8 chunks de portée d'un départ de structure, il a donc trois départs
+     * (poupe, milieu, étrave) alignés tous les {@value #CARRIER_SPLIT} chunks ; chacun construit son tiers du navire.
+     */
+    private Optional<GenerationStub> carrier(GenerationContext ctx, ChunkPos cp, int sea) {
+        ChunkPos center = cp;
+        int part = 2;                                                 // 2 = tout le navire (commande /place)
+        MapPlan.Site site = null;
+        if (map) {
+            if (!(ctx.chunkGenerator() instanceof MapChunkGenerator)) {
+                return Optional.empty();
+            }
+            for (int k = -1; k <= 1 && site == null; k++) {
+                MapPlan.Site s = MapPlan.siteAt(MapPlan.get().naval, new ChunkPos(cp.x - k * CARRIER_SPLIT, cp.z));
+                if (s != null && s.kind().equals(kind)) {
+                    site = s;
+                    part = k;
+                }
+            }
+            if (site == null) {
+                return Optional.empty();
+            }
+            center = site.chunk();
+        } else if (forceSoviet == null) {
+            var set = ctx.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.STRUCTURE_SET)
+                    .get(fr.modeminecraft.ModeMinecraft.id("carrier"));
+            if (set != null && set.placement() instanceof CityPlacement p) {
+                int[] d = p.districtAt(ctx.seed(), cp.x, cp.z);
+                if (d != null) {
+                    if (d[3] != 0) {
+                        return Optional.empty();
+                    }
+                    center = p.center(ctx.seed(), d[0], d[1]);
+                    part = d[2];
+                }
+            }
+        }
+        int cx = center.getMiddleBlockX(), cz = center.getMiddleBlockZ();
+        boolean force = site != null || forceSoviet != null;
+        if (!force && (!openRoadstead(ctx, cx, cz, sea) || !farFromCoast(ctx, cx, cz, sea, 220))) {
+            return Optional.empty();
+        }
+        boolean soviet = site != null ? site.soviet() : forceSoviet != null ? forceSoviet : cold(ctx, cx, cz);
+        long seed = ctx.seed() ^ center.toLong() * 0x9E3779B97F4A7C15L;             // le même pour les trois départs
+        int len = CarrierShip.length(soviet), ox = cx - len / 2, oz = cz - CarrierShip.AXIS;
+        int from = part == 0 ? center.x - 3 : part == 1 ? center.x + 4 : Integer.MIN_VALUE;
+        int to = part == 0 ? center.x + 3 : part == -1 ? center.x - 4 : Integer.MAX_VALUE;
+        return Optional.of(new GenerationStub(new BlockPos(cx, sea, cz), b -> pieces(b, kind, soviet, ox, oz, 0,
+                -16, CarrierShip.AXIS - 52, len + 8, CarrierShip.AXIS + 52, sea - 22, sea + 70, seed, from, to)));
+    }
+
     @Override
     protected Optional<GenerationStub> findGenerationPoint(GenerationContext ctx) {
         ChunkPos cp = ctx.chunkPos();
@@ -90,6 +157,9 @@ public class NavalStructure extends Structure {
         int sea = ctx.chunkGenerator().getSeaLevel();
         long seed = ctx.random().nextLong();
         boolean force = forceSoviet != null;
+        if (kind.equals("carrier")) {
+            return carrier(ctx, cp, sea);
+        }
         MapPlan.Site site = null;
         if (map) {
             site = ctx.chunkGenerator() instanceof MapChunkGenerator ? MapPlan.siteAt(MapPlan.get().naval, cp) : null;
@@ -108,15 +178,6 @@ public class NavalStructure extends Structure {
                 int ox = cx - 32, oz = cz - 32;
                 return Optional.of(new GenerationStub(new BlockPos(cx, sea, cz), b -> pieces(b, kind, false, ox, oz, 0,
                         -24, -24, 88, 88, sea - 70, sea + 52, seed)));
-            }
-            case "carrier" -> {
-                if (!force && (!openWater(ctx, cx, cz, sea) || !farFromCoast(ctx, cx, cz, sea, 180))) {
-                    return Optional.empty();
-                }
-                boolean soviet = force ? imposed : cold(ctx, cx, cz);
-                int ox = cx - 76, oz = cz - 17;
-                return Optional.of(new GenerationStub(new BlockPos(cx, sea, cz), b -> pieces(b, kind, soviet, ox, oz, 0,
-                        -12, -60, 160, 96, sea - 14, sea + 48, seed)));
             }
             default -> {
                 // base navale : le port (eau libre) ici, la terre dans l'une des quatre directions
@@ -153,6 +214,12 @@ public class NavalStructure extends Structure {
      */
     private static void pieces(StructurePiecesBuilder builder, String kind, boolean soviet, int ox, int oz, int dir,
                                int u0, int v0, int u1, int v1, int y0, int y1, long seed) {
+        pieces(builder, kind, soviet, ox, oz, dir, u0, v0, u1, v1, y0, y1, seed, Integer.MIN_VALUE, Integer.MAX_VALUE);
+    }
+
+    /** Comme ci-dessus, limité aux colonnes de chunks de `fromChunk` à `toChunk` (en x). */
+    private static void pieces(StructurePiecesBuilder builder, String kind, boolean soviet, int ox, int oz, int dir,
+                               int u0, int v0, int u1, int v1, int y0, int y1, long seed, int fromChunk, int toChunk) {
         int minX = Integer.MAX_VALUE, minZ = Integer.MAX_VALUE, maxX = Integer.MIN_VALUE, maxZ = Integer.MIN_VALUE;
         for (int u : new int[]{u0, u1}) {
             for (int v : new int[]{v0, v1}) {
@@ -163,7 +230,7 @@ public class NavalStructure extends Structure {
                 maxZ = Math.max(maxZ, w[1]);
             }
         }
-        for (int c = minX >> 4; c <= maxX >> 4; c++) {
+        for (int c = Math.max(minX >> 4, fromChunk); c <= Math.min(maxX >> 4, toChunk); c++) {
             for (int d = minZ >> 4; d <= maxZ >> 4; d++) {
                 BoundingBox box = new BoundingBox(c * 16, y0, d * 16, c * 16 + 15, y1, d * 16 + 15);
                 builder.addPiece(new NavalPiece(box, kind, soviet, ox, oz, dir, seed));

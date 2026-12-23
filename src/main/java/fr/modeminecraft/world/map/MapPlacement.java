@@ -60,6 +60,14 @@ public class MapPlacement extends RandomSpreadStructurePlacement {
             return MapPlan.get().rural(new ChunkPos(x, z)) != null;
         }
         if (!group.equals("cities")) {
+            if (group.equals("naval")) {                        // le porte-avions 1:1 a aussi un départ à sa poupe et à son étrave
+                for (int k : new int[]{-1, 1}) {
+                    MapPlan.Site s = MapPlan.siteAt(sites(), new ChunkPos(x - k * fr.modeminecraft.world.city.NavalStructure.CARRIER_SPLIT, z));
+                    if (s != null && s.kind().equals("carrier")) {
+                        return true;
+                    }
+                }
+            }
             return MapPlan.siteAt(sites(), new ChunkPos(x, z)) != null;
         }
         return MapPlan.get().cities.stream().anyMatch(c -> district(c.center(), x, z) != null);
