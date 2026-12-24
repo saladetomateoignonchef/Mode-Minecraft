@@ -121,8 +121,7 @@ public final class MeleeEvents {
                 if (attacker instanceof LivingEntity la) {
                     la.addEffect(new MobEffectInstance(ModEffects.STUNNED, 20), defender);
                 }
-                defender.level().playSound(null, defender.getX(), defender.getY(), defender.getZ(), SoundEvents.ANVIL_PLACE,
-                        SoundSource.PLAYERS, 0.8f, 1.8f);
+                clash(defender, 1f);
                 if (defender.level() instanceof ServerLevel sl) {
                     Vec3 p = defender.getEyePosition().add(defender.getLookAngle().scale(0.8));
                     sl.sendParticles(ParticleTypes.CRIT, p.x, p.y, p.z, 12, 0.2, 0.2, 0.2, 0.3);
@@ -130,8 +129,7 @@ public final class MeleeEvents {
                 return;
             }
             event.setAmount(event.getAmount() * 0.4f); // -60 %
-            defender.level().playSound(null, defender.getX(), defender.getY(), defender.getZ(), SoundEvents.SHIELD_BLOCK,
-                    SoundSource.PLAYERS, 0.8f, 1.3f);
+            clash(defender, 0.7f);
         }
 
         // ---------- Attaque au corps à corps avec une arme du mod ----------
@@ -198,8 +196,7 @@ public final class MeleeEvents {
             event.setCanceled(true);
             p.setDeltaMovement(p.getDeltaMovement().scale(-0.7));
             p.setOwner(defender);
-            defender.level().playSound(null, defender.getX(), defender.getY(), defender.getZ(), SoundEvents.ANVIL_LAND,
-                    SoundSource.PLAYERS, 0.5f, 2.0f);
+            clash(defender, 0.6f);
         }
     }
 
@@ -219,6 +216,17 @@ public final class MeleeEvents {
             p.getCooldowns().addCooldown(Items.SHIELD, 100);
             p.stopUsingItem();
             p.level().playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.SHIELD_BREAK, SoundSource.PLAYERS, 1.0f, 0.8f);
+        }
+    }
+
+    /** Choc des lames : son de parade propre à l'arme et gerbe d'étincelles. */
+    private static void clash(Player defender, float volume) {
+        String id = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(defender.getUseItem().getItem()).getPath();
+        fr.modeminecraft.audio.Audio.play(defender.level(), defender.getX(), defender.getEyeY(), defender.getZ(), "melee." + id + ".parry",
+                SoundSource.PLAYERS, volume, 0.95f + defender.getRandom().nextFloat() * 0.1f);
+        if (defender.level() instanceof ServerLevel sl) {
+            Vec3 p = defender.getEyePosition().add(defender.getLookAngle().scale(0.8)).add(0, -0.3, 0);
+            sl.sendParticles(ParticleTypes.ELECTRIC_SPARK, p.x, p.y, p.z, 10, 0.1, 0.1, 0.1, 0.25);
         }
     }
 

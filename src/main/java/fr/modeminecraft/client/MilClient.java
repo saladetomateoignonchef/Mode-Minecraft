@@ -9,14 +9,8 @@ import fr.modeminecraft.registry.ModSounds;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.resources.sounds.AbstractTickableSoundInstance;
-import net.minecraft.client.resources.sounds.SoundInstance;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
-import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.ClipContext;
@@ -32,9 +26,7 @@ import net.neoforged.neoforge.client.event.ComputeFovModifierEvent;
 import net.neoforged.neoforge.client.event.RenderLivingEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 /**
  * Côté client des véhicules militaires :
@@ -44,14 +36,13 @@ import java.util.Map;
  * - HUD : blindage, carburant, vitesse, angle de tourelle, armes et munitions de la place, rechargement, surchauffe,
  *   fumigènes, protection active, modules endommagés, verrouillage des missiles, télémètre ;
  * - caméra du tireur dans l'axe du canon, zoom, vision thermique, recul de la caméra à la 3e personne ;
- * - passagers protégés (dans la caisse) cachés ; bruit de moteur diesel / turbine / chenilles / rotor.
+ * - passagers protégés (dans la caisse) cachés. Les moteurs sont joués par client/audio/EngineRigs.
  */
 @EventBusSubscriber(modid = ModeMinecraft.MODID, value = Dist.CLIENT)
 public final class MilClient {
     private static int zoom = 1;
     private static int hudLines;
     private static boolean thermal;
-    private static final Map<Integer, Loop> SOUNDS = new HashMap<>();
 
     static {
         MilVehicleEntity.heliLift = () -> {
@@ -377,91 +368,6 @@ public final class MilClient {
         }
     }
 
-    // ------------------------------------------------------------------ sons moteur
-    @SubscribeEvent
-    public static void onTick(ClientTickEvent.Post event) {
-        Minecraft mc = Minecraft.getInstance();
-        if (mc.level == null || mc.player == null) {
-            SOUNDS.clear();
-            return;
-        }
-        SOUNDS.values().removeIf(Loop::isStopped);
-        for (MilVehicleEntity v : mc.level.getEntitiesOfClass(MilVehicleEntity.class, mc.player.getBoundingBox().inflate(190))) {
-            boolean running = audible(v);
-            if (running && !SOUNDS.containsKey(v.getId())) {
-                Loop l = new Loop(v);
-                SOUNDS.put(v.getId(), l);
-                mc.getSoundManager().play(l);
-                if (v.type().tracked()) {
-                    Loop t = new Loop(v, ModSounds.TRACKS_LOOP.get(), true);
-                    SOUNDS.put(-v.getId(), t);
-                    mc.getSoundManager().play(t);
-                }
-            }
-        }
-    }
-
-    /** Moteur audible : conduit par un joueur, ou réellement en mouvement (un bot en faction ne fait pas de bruit). */
-    private static boolean audible(MilVehicleEntity v) {
-        boolean player = v.getControllingPassenger() instanceof net.minecraft.world.entity.player.Player;
-        boolean moving = Math.abs(v.speed()) > 0.03f || !v.onGround() && (v.type().heli() || v.type().plane());
-        return v.type().heli() ? v.rotor() > 0.05f && (player || moving) : player || v.getControllingPassenger() != null && moving;
-    }
-
-    static final class Loop extends AbstractTickableSoundInstance {
-        private final MilVehicleEntity v;
-        private final boolean tracks;
-
-        Loop(MilVehicleEntity v) {
-            this(v, v.type().jet() ? ModSounds.JET_ENGINE_LOOP.get() : v.type().plane() ? ModSounds.PROP_ENGINE_LOOP.get() : v.type().heli() ? ModSounds.ROTOR_LOOP.get()
-                    : v.type() == MilType.T_80BVM || v.type() == MilType.M1A2_ABRAMS ? ModSounds.TURBINE_LOOP.get() : ModSounds.DIESEL_LOOP.get(), false);
-        }
-
-        Loop(MilVehicleEntity v, SoundEvent sound, boolean tracks) {
-            super(sound, SoundSource.NEUTRAL, RandomSource.create());
-            this.v = v;
-            this.tracks = tracks;
-            this.looping = true;
-            this.delay = 0;
-            this.attenuation = SoundInstance.Attenuation.LINEAR;
-            this.volume = 0.6f;
-            this.x = v.getX();
-            this.y = v.getY();
-            this.z = v.getZ();
-        }
-
-        @Override
-        public void tick() {
-            boolean running = audible(v);
-            if (v.isRemoved() || !running) {
-                stop();
-                return;
-            }
-            x = v.getX();
-            y = v.getY();
-            z = v.getZ();
-            float sp = Math.min(1, Math.abs(v.speed()) / Math.max(0.01f, v.type().maxSpeed()));
-            if (v.type().jet()) {
-                volume = 0.5f + v.rotor() * 1.8f + (v.is(MilVehicleEntity.AFTERBURNER) ? 0.8f : 0);
-                pitch = 0.6f + v.rotor() * 0.25f + sp * 0.35f;
-            } else if (v.type().heli()) {
-                volume = 0.4f + v.rotor() * 1.6f;
-                pitch = 0.6f + v.rotor() * 0.45f;
-            } else if (tracks) {
-                volume = sp * 1.2f;
-                pitch = 0.7f + sp * 0.5f;
-            } else {
-                volume = 0.7f + sp * 0.8f;
-                pitch = (v.type().health >= 400 ? 0.6f : 0.8f) + sp * 0.5f;
-            }
-        }
-
-        @Override
-        public boolean canStartSilent() {
-            return true;
-        }
-    }
-
     // ------------------------------------------------------------------ HUD
     public static void renderHud(GuiGraphics g, DeltaTracker delta) {
         Minecraft mc = Minecraft.getInstance();
@@ -517,7 +423,7 @@ public final class MilClient {
                 List<MilAmmo> list = wpn.ammo();
                 MilAmmo a = list.get(Math.floorMod(info.getInt("sel" + wi), list.size()));
                 int n = info.getInt(a.name());
-                String ammoName = Component.translatable("item.modeminecraft." + BuiltInRegistries.ITEM.getKey(a.item()).getPath()).getString();
+                String ammoName = Component.translatable("item.modeminecraft." + net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(a.item()).getPath()).getString();
                 String txt = (k == 0 ? "[G] " : "[D] ") + Component.translatable("weapon.modeminecraft.mil." + wpn.key()).getString() + " : " + n;
                 if (list.size() > 1 || wpn.kind() == MilType.Kind.CANNON) {
                     txt += " " + ammoName;

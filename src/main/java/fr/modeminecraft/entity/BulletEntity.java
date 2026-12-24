@@ -227,7 +227,11 @@ public class BulletEntity extends ThrowableItemProjectile {
             Vec3 wind = fr.modeminecraft.item.gun.Wind.get(level()).scale(fr.modeminecraft.item.gun.Wind.ACCEL_PER_MS);
             setDeltaMovement(getDeltaMovement().add(wind));
         }
+        boolean dry = !isInWater();
         super.tick();
+        if (dry && isInWater() && level() instanceof ServerLevel water) {
+            fr.modeminecraft.audio.Audio.play(water, getX(), getY(), getZ(), "ballistic.impact_water", SoundSource.BLOCKS, 0.9f, 1f);
+        }
         AmmoType type = ammoType();
         if (level().isClientSide) {
             // Traçante : une traînée lumineuse le long de la trajectoire, visible par tout le monde
@@ -259,6 +263,10 @@ public class BulletEntity extends ThrowableItemProjectile {
             return;
         }
         Entity target = result.getEntity();
+        if (target instanceof LivingEntity) {
+            fr.modeminecraft.audio.Audio.play(level, target.getX(), target.getY(0.6), target.getZ(), "ballistic.impact_flesh",
+                    SoundSource.PLAYERS, 0.8f, 0.9f + random.nextFloat() * 0.2f);
+        }
         float finalDamage = damage * (float) Math.max(0.35, 1 - falloff * travelled()); // perte avec la distance
 
         // Zone touchée : on regarde à quelle hauteur la balle traverse la hitbox de la cible
@@ -458,10 +466,12 @@ public class BulletEntity extends ThrowableItemProjectile {
             setPos(hit.add(normal.scale(0.02)).subtract(bounce));
             level.sendParticles(ParticleTypes.ELECTRIC_SPARK, hit.x, hit.y, hit.z, 6, 0.03, 0.03, 0.03, 0.15);
             level.sendParticles(ParticleTypes.CRIT, hit.x, hit.y, hit.z, 3, 0.02, 0.02, 0.02, 0.1);
-            level.playSound(null, pos, SoundEvents.TRIDENT_HIT_GROUND, SoundSource.BLOCKS, 0.7f, 1.7f + random.nextFloat() * 0.3f);
+            fr.modeminecraft.audio.Audio.play(level, hit.x, hit.y, hit.z, "ballistic.ricochet", SoundSource.BLOCKS, 1.4f,
+                    0.9f + random.nextFloat() * 0.25f);
             return;
         }
         if (glass) {
+            fr.modeminecraft.audio.Audio.play(level, hit.x, hit.y, hit.z, "ballistic.impact_glass", SoundSource.BLOCKS, 0.9f, 1f);
             level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, state), hit.x, hit.y, hit.z, 6, 0.05, 0.05, 0.05, 0.1);
         } else {
             impact(level, state, pos, hit);
@@ -516,7 +526,35 @@ public class BulletEntity extends ThrowableItemProjectile {
         }
         level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, state), hit.x, hit.y, hit.z, 6, 0.05, 0.05, 0.05, 0.1);
         level.sendParticles(ParticleTypes.SMOKE, hit.x, hit.y, hit.z, 2, 0.02, 0.02, 0.02, 0.01);
-        level.playSound(null, pos, state.getSoundType(level, pos, this).getHitSound(), SoundSource.BLOCKS, 0.5f, 1.4f);
+        String material = material(level, state, pos);
+        fr.modeminecraft.audio.Audio.play(level, hit.x, hit.y, hit.z, "ballistic.impact_" + material, SoundSource.BLOCKS, 0.9f,
+                0.92f + random.nextFloat() * 0.16f);
+        if ((material.equals("metal") || material.equals("stone")) && random.nextFloat() < 0.18f) {
+            fr.modeminecraft.audio.Audio.play(level, hit.x, hit.y, hit.z, "ballistic.ricochet", SoundSource.BLOCKS, 1.1f,
+                    0.9f + random.nextFloat() * 0.25f);
+        }
+    }
+
+    /** Matière touchée, pour le bruit d'impact. */
+    private String material(ServerLevel level, BlockState state, BlockPos pos) {
+        var t = state.getSoundType(level, pos, this);
+        if (state.is(Tags.Blocks.GLASS_BLOCKS) || state.is(Tags.Blocks.GLASS_PANES)) {
+            return "glass";
+        }
+        if (state.is(net.minecraft.tags.BlockTags.WOOL) || state.is(net.minecraft.tags.BlockTags.SAND)
+                || net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(state.getBlock()).getPath().contains("sandbag")) {
+            return "sandbag";
+        }
+        if (t == net.minecraft.world.level.block.SoundType.METAL || t == net.minecraft.world.level.block.SoundType.COPPER
+                || t == net.minecraft.world.level.block.SoundType.NETHERITE_BLOCK || t == net.minecraft.world.level.block.SoundType.CHAIN
+                || t == net.minecraft.world.level.block.SoundType.ANVIL) {
+            return "metal";
+        }
+        if (state.is(net.minecraft.tags.BlockTags.PLANKS) || state.is(net.minecraft.tags.BlockTags.LOGS)
+                || t == net.minecraft.world.level.block.SoundType.WOOD) {
+            return "wood";
+        }
+        return state.is(net.minecraft.tags.BlockTags.DIRT) || state.is(net.minecraft.tags.BlockTags.SNOW) ? "dirt" : "stone";
     }
 
     /** Une balle ne vit que quelques secondes : inutile de l'enregistrer avec le monde. */

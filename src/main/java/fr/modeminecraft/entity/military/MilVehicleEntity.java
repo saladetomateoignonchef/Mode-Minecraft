@@ -1016,7 +1016,7 @@ public class MilVehicleEntity extends Entity {
         sl.explode(this, owner instanceof LivingEntity le ? damageSources().explosion(this, le) : null, null, getX(), getY() + 0.5, getZ(), 6f, false,
                 Level.ExplosionInteraction.TNT);
         sl.sendParticles(ParticleTypes.EXPLOSION_EMITTER, getX(), getY() + 1, getZ(), 2, 1, 1, 1, 0);
-        level().playSound(null, getX(), getY(), getZ(), ModSounds.HUGE_EXPLOSION.get(), SoundSource.NEUTRAL, 6f, 1.1f);
+        fr.modeminecraft.audio.Audio.layered(level(), position(), "explosion.big", 420, 1f, 1f, -1);
         destroyed = true;
         discard();
         return true;
@@ -2022,7 +2022,7 @@ public class MilVehicleEntity extends Entity {
                     launchGrace = 40;
                     deckCooldown = now + 60;
                     if (level().isClientSide) {
-                        level().playLocalSound(getX(), getY(), getZ(), SoundEvents.PISTON_EXTEND, SoundSource.NEUTRAL, 3f, 0.5f, false);
+                        level().playLocalSound(getX(), getY(), getZ(), fr.modeminecraft.audio.Audio.event("naval.catapult"), SoundSource.NEUTRAL, 4f, 1f, false);
                         for (int k = 0; k < 12; k++) {
                             level().addParticle(ParticleTypes.CLOUD, getX() + random.nextGaussian() * 2, getY() + 0.3, getZ() + random.nextGaussian() * 2, 0, 0.05, 0);
                         }
@@ -2075,7 +2075,7 @@ public class MilVehicleEntity extends Entity {
         if (wire && wireDecel == 0 && !throttle && !is(GEAR_UP) && speed > stall * 0.6f) {
             wireDecel = Math.max(0.02f, speed * speed / 60f);
             if (level().isClientSide) {
-                level().playLocalSound(getX(), getY(), getZ(), SoundEvents.ANVIL_LAND, SoundSource.NEUTRAL, 2f, 0.7f, false);
+                level().playLocalSound(getX(), getY(), getZ(), fr.modeminecraft.audio.Audio.event("naval.arrest_wire"), SoundSource.NEUTRAL, 4f, 1f, false);
             }
             announce("message.modeminecraft.mil.hook_caught");
         }
@@ -2102,7 +2102,7 @@ public class MilVehicleEntity extends Entity {
                 deckCooldown = now + 100;
                 railThrottle = 0;
                 if (level().isClientSide) {
-                    level().playLocalSound(getX(), getY(), getZ(), SoundEvents.PISTON_EXTEND, SoundSource.NEUTRAL, 3f, 0.5f, false);
+                    level().playLocalSound(getX(), getY(), getZ(), fr.modeminecraft.audio.Audio.event("naval.catapult"), SoundSource.NEUTRAL, 4f, 1f, false);
                     for (int k = 0; k < 14; k++) {
                         level().addParticle(ParticleTypes.CLOUD, getX() + random.nextGaussian() * 2, getY() + 0.3,
                                 getZ() + random.nextGaussian() * 2, 0, 0.05, 0);
@@ -2130,7 +2130,7 @@ public class MilVehicleEntity extends Entity {
         setOnGround(true);
         if (arresting) {
             if (level().isClientSide) {
-                level().playLocalSound(getX(), getY(), getZ(), SoundEvents.ANVIL_LAND, SoundSource.NEUTRAL, 2f, 0.7f, false);
+                level().playLocalSound(getX(), getY(), getZ(), fr.modeminecraft.audio.Audio.event("naval.arrest_wire"), SoundSource.NEUTRAL, 4f, 1f, false);
                 for (int k = 0; k < 10; k++) {
                     level().addParticle(ParticleTypes.ELECTRIC_SPARK, getX() + random.nextGaussian(), getY() + 0.2, getZ() + random.nextGaussian(), 0, 0.1, 0);
                 }
@@ -2342,7 +2342,7 @@ public class MilVehicleEntity extends Entity {
         sl.explode(this, getX(), getY() + 1, getZ(), power, true, Level.ExplosionInteraction.TNT);
         sl.sendParticles(ParticleTypes.EXPLOSION_EMITTER, getX(), getY() + 1, getZ(), 2, 1, 1, 1, 0);
         sl.sendParticles(ParticleTypes.LAVA, getX(), getY() + 1, getZ(), 40, 2, 0.5, 2, 0.1);
-        level().playSound(null, getX(), getY(), getZ(), ModSounds.HUGE_EXPLOSION.get(), SoundSource.NEUTRAL, 6f, 1f);
+        fr.modeminecraft.audio.Audio.layered(level(), position(), "explosion.big", 420, 1f, 1f, -1);
         setDeltaMovement(Vec3.ZERO);
     }
 
@@ -3409,19 +3409,15 @@ public class MilVehicleEntity extends Entity {
         sl.sendParticles(sh.bullet() ? ParticleTypes.SMOKE : ParticleTypes.LARGE_SMOKE, pos.x, pos.y, pos.z, sh.bullet() ? 2 : 8,
                 0.1, 0.1, 0.1, 0.02);
         sl.sendParticles(ParticleTypes.FLAME, pos.x + dir.x * 0.3, pos.y + dir.y * 0.3, pos.z + dir.z * 0.3, sh.bullet() ? 1 : 5, 0.05, 0.05, 0.05, 0.01);
-        var sound = switch (w.kind()) {
-            case CANNON -> ModSounds.TANK_CANNON.get();
-            case AUTOCANNON -> ModSounds.AUTOCANNON.get();
-            case ROCKETS -> ModSounds.ROCKET_LAUNCH.get();
-            case ATGM, SAM, AAM, AGM, ARM, CRUISE, NAVAL_MISSILE -> ModSounds.MISSILE_LAUNCH.get();
-            case TORPEDO -> ModSounds.TORPEDO_LAUNCH.get();
-            case ASW -> ModSounds.ROCKET_LAUNCH.get();
-            case CIWS -> ModSounds.CIWS_BURST.get();
-            case GRENADE -> ModSounds.AUTOCANNON.get();
-            case MG -> sh == MilAmmo.Shell.MG_762 ? ModSounds.VEHICLE_MG_LIGHT.get() : ModSounds.VEHICLE_MG_HEAVY.get();
+        // son propre à l'arme (weapons/vehicle/<clé>/), couches selon la distance
+        float range = switch (w.kind()) {
+            case CANNON -> fr.modeminecraft.audio.Audio.MAX_RANGE;
+            case ROCKETS, ASW, AUTOCANNON, CIWS, CRUISE, NAVAL_MISSILE -> 340;
+            case MG -> 260;
+            case GRENADE, TORPEDO -> 120;
+            default -> 300;
         };
-        sl.playSound(null, pos.x, pos.y, pos.z, sound, SoundSource.NEUTRAL, w.kind() == MilType.Kind.CANNON ? 6f : 3f,
-                0.95f + random.nextFloat() * 0.1f);
+        fr.modeminecraft.audio.Audio.layered(sl, pos, "weapon." + w.key() + ".fire", range, 1f, 0.97f + random.nextFloat() * 0.06f, getId());
         if (w.kind() == MilType.Kind.CANNON) {
             fr.modeminecraft.entity.bot.CivilianLife.panic(sl, pos, 48, 200);
             if (type().heli() || type().naval()) {
@@ -3532,7 +3528,11 @@ public class MilVehicleEntity extends Entity {
             return;
         }
         if (type().naval()) {
-            level().playSound(null, getX(), getY(), getZ(), ModSounds.SHIP_HORN.get(), SoundSource.NEUTRAL, 10f, type().health >= 1000 ? 0.8f : 1.1f);
+            if (type().id.startsWith("mercenary")) {
+                level().playSound(null, getX(), getY(), getZ(), ModSounds.SHIP_HORN.get(), SoundSource.NEUTRAL, 10f, 1.1f);
+            } else {
+                fr.modeminecraft.audio.Audio.far(level(), position(), "vehicle." + type().id + ".horn", 420, 1f, 1f, getId());
+            }
             return;
         }
         if (!type().has(MilType.Flag.STRATEGIC) && !raisable() || Math.abs(speed()) > 0.02f) {

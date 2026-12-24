@@ -393,7 +393,7 @@ public class RocketLauncherEntity extends Entity {
         sl.sendParticles(ParticleTypes.LARGE_SMOKE, back.x, back.y, back.z, 10, 0.3, 0.2, 0.3, 0.05);
         sl.sendParticles(ParticleTypes.FLAME, pos.x, pos.y, pos.z, 6, 0.1, 0.1, 0.1, 0.05);
         sl.sendParticles(ParticleTypes.CLOUD, back.x, back.y, back.z, 6, 0.4, 0.1, 0.4, 0.02);
-        sl.playSound(null, pos.x, pos.y, pos.z, ModSounds.ROCKET_LAUNCH.get(), SoundSource.NEUTRAL, 4f, kind() == Kind.TYPE63 ? 1.1f : 0.9f);
+        fr.modeminecraft.audio.Audio.layered(sl, pos, kind() == Kind.TYPE63 ? "weapon.type63.fire" : "weapon.rocket_battery.fire", 340, 1f, 1f, getId());
     }
 
     /**

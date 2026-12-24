@@ -61,6 +61,7 @@ public class KeycardTerminalBlock extends HorizontalDirectionalBlock {
         if (level.isClientSide) {
             return InteractionResult.SUCCESS;
         }
+        level.playSound(null, pos, fr.modeminecraft.audio.Audio.event("prop.console_boot"), net.minecraft.sounds.SoundSource.BLOCKS, 0.8f, 1.15f);
         for (BlockPos p : BlockPos.betweenClosed(pos.offset(-2, -1, -2), pos.offset(2, 0, 2))) {
             BlockState s = level.getBlockState(p);
             if (s.is(ModBlocks.KEYCARD_BLAST_DOOR.get()) && s.getValue(KeycardDoorBlock.HALF) == DoubleBlockHalf.LOWER) {

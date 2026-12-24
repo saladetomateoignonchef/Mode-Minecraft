@@ -79,7 +79,7 @@ public class PoliceLockerBlock extends BaseEntityBlock {
         }
         if (level.getBlockEntity(pos) instanceof PoliceLockerBlockEntity be) {
             player.openMenu(be);
-            level.playSound(null, pos, SoundEvents.IRON_TRAPDOOR_OPEN, SoundSource.BLOCKS, 0.7f, 1.2f);
+            level.playSound(null, pos, fr.modeminecraft.audio.Audio.event("prop.locker"), SoundSource.BLOCKS, 0.8f, 1f);
         }
         return InteractionResult.CONSUME;
     }

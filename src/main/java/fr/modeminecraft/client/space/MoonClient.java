@@ -76,7 +76,7 @@ public final class MoonClient {
         return best;
     }
 
-    private static boolean onMoon() {
+    public static boolean onMoon() {
         ClientLevel level = Minecraft.getInstance().level;
         return level != null && level.dimension() == MoonPhysics.MOON;
     }
@@ -123,7 +123,7 @@ public final class MoonClient {
         ResourceLocation id = sound.getLocation();
         String path = id.getPath();
         boolean mine = id.getNamespace().equals(ModeMinecraft.MODID) && (path.startsWith("eva.") || path.startsWith("rocket")
-                || path.startsWith("radio"));
+                || path.startsWith("radio") || path.equals("step.regolith"));
         if (mine || path.startsWith("ui.")) {
             return;                                                             // dans le casque ou dans les menus
         }

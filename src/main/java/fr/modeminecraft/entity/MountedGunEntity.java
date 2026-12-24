@@ -583,8 +583,8 @@ public class MountedGunEntity extends Entity {
             }
             entityData.set(HEAT, heat);
         }
-        level.playSound(null, muzzle.x, muzzle.y, muzzle.z, kind.sound.get(), SoundSource.PLAYERS, 9f,
-                kind.soundPitch + (random.nextFloat() - 0.5f) * 0.06f);
+        fr.modeminecraft.audio.Audio.layered(level, muzzle, "weapon." + (kind == Kind.MK19 ? "mk19_mounted" : kind.id) + ".fire",
+                kind == Kind.FLAK ? 340 : 260, 1f, 1f + (random.nextFloat() - 0.5f) * 0.05f, getId());
         // Fumée voxelisée et étincelles à la bouche du canon
         level.sendParticles(ParticleTypes.SMOKE, muzzle.x, muzzle.y, muzzle.z, 3, 0.05, 0.05, 0.05, 0.02);
         level.sendParticles(ParticleTypes.CRIT, muzzle.x, muzzle.y, muzzle.z, 3, 0.05, 0.05, 0.05, 0.25);

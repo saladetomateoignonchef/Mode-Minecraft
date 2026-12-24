@@ -56,7 +56,7 @@ public class BarracksLockerBlock extends fr.modeminecraft.block.police.PoliceLoc
             return InteractionResult.CONSUME;
         }
         player.openMenu(be);
-        level.playSound(null, pos, SoundEvents.IRON_TRAPDOOR_OPEN, SoundSource.BLOCKS, 0.7f, 1.2f);
+        level.playSound(null, pos, fr.modeminecraft.audio.Audio.event("prop.locker"), SoundSource.BLOCKS, 0.8f, 1f);
         return InteractionResult.CONSUME;
     }
 

@@ -104,7 +104,8 @@ public class MeleeWeaponItem extends SwordItem {
                 player.setDeltaMovement(look.x * 1.6, Math.max(0.15, look.y * 0.6), look.z * 1.6);
                 player.hurtMarked = true;
                 player.getCooldowns().addCooldown(this, 60);
-                level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.PLAYERS, 1.0f, 1.4f);
+                fr.modeminecraft.audio.Audio.play(level, player.getX(), player.getEyeY(), player.getZ(), "melee."
+                        + net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(this).getPath() + ".swing_heavy", SoundSource.PLAYERS, 1f, 1f);
             }
             case THROW -> {
                 // Tomahawk : lancer en cloche, récupérable
