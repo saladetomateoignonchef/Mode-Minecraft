@@ -80,6 +80,7 @@ public final class EngineRigs {
         boolean gearUp, known;
         Vec3 pos;
         int boom, seen;
+        boolean diving;
     }
 
     private static final Map<Integer, Memory> MEMORY = new HashMap<>();
@@ -273,6 +274,13 @@ public final class EngineRigs {
         if (t.naval() && !t.submarine() && t.id.startsWith("mercenary") && sp > 0.45f && mc.level.random.nextInt(14) == 0) {
             shot("naval.hull_slap", at, ear, 70, sp);
         }
+        if (t.submarine()) {
+            boolean diving = move.y < -0.02;                            // début de plongée : purge des ballasts
+            if (diving && !m.diving && m.known) {
+                shot("naval.ballast", at, ear, 70, 1f);
+            }
+            m.diving = diving;
+        }
         if (t.submarine() && v.isUnderWater() && ear.distanceToSqr(at) < 40 * 40 && mc.level.random.nextInt(220) == 0) {
             SoundRouter.positional("naval.hull_creak", SoundSource.NEUTRAL, at, 0.7f, 0.85f + mc.level.random.nextFloat() * 0.3f, 0);
         }
@@ -308,6 +316,14 @@ public final class EngineRigs {
             if (electric && Math.abs(speed) > 0.02f && Math.abs(speed) < 0.35f && clock % 24 == 0) {   // avertisseur piéton
                 mc.level.playLocalSound(at.x, at.y, at.z, fr.modeminecraft.registry.ModSounds.EV_AVAS.get(), SoundSource.NEUTRAL, 0.5f, 1f, false);
             }
+        }
+        // crissement des pneus : virage serré ou coup de frein à vive allure
+        boolean skid = sp > 0.6f && (Math.abs(v.steering()) > 0.7f || m.known && Math.abs(m.speed) - Math.abs(speed) > 0.025f);
+        if (skid && v.onGround()) {
+            var ground = mc.level.getBlockState(v.blockPosition().below());
+            boolean loose = ground.is(net.minecraft.tags.BlockTags.DIRT) || ground.is(net.minecraft.tags.BlockTags.SAND)
+                    || ground.is(net.minecraft.world.level.block.Blocks.GRAVEL) || ground.is(net.minecraft.tags.BlockTags.SNOW);
+            drive(v.getId() + "/skid", loose ? "tire.gravel_crunch" : "tire.screech_drift", v.position(), 0.7f * falloff(ear, at, 60), 1);
         }
         if (m.known && heavy) {
             if (Math.abs(m.speed) > 0.035f && Math.abs(speed) <= 0.035f) {
