@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " I ",
+  "IBI",
+  "IUI"
+ ],
+ "key": {
+  "I": {
+   "item": "minecraft:iron_ingot"
+  },
+  "B": {
+   "item": "minecraft:blaze_powder"
+  },
+  "U": {
+   "item": "modeminecraft:titanium_ingot"
+  }
+ },
+ "result": {
+  "id": "modeminecraft:rocket_fuel_cell",
+  "count": 1
+ }
+}

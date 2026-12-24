@@ -44,7 +44,7 @@ public final class ModCreativeTabs {
     private static final Set<String> GROUND_IDS = Set.of("emp_jammer_rifle", "wrench", "jerrycan", "vehicle_engine", "gas_turbine", "track_set",
             "wheel_set", "cannon_barrel", "autocannon_mount", "fire_control_module", "launcher_module", "type63_launcher", "iron_pipe");
     private static final Set<String> AIR_IDS = Set.of("rotor_assembly", "aircraft_engine", "pressurized_cockpit", "jet_engine", "avionics_suite",
-            "radar_absorbent_panel");
+            "radar_absorbent_panel", "lunar_rocket_us", "lunar_rocket_urss", "rocket_fuel_cell");
     private static final Set<String> SEA_IDS = Set.of("ship_hull_section", "sonar_array", "naval_reactor", "torpedo", "asw_rocket", "ashm_missile", "naval_sam_missile",
             "naval_shell", "ciws_belt");
 

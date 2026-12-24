@@ -80,6 +80,9 @@ public final class ClientSetup {
         event.registerBlockEntityRenderer(fr.modeminecraft.registry.ModBlockEntities.ROTATING_RADAR.get(), RotatingRadarRenderer::new);
         event.registerBlockEntityRenderer(fr.modeminecraft.registry.ModBlockEntities.JAIL_DOOR.get(), JailDoorRenderer::new);
         event.registerBlockEntityRenderer(fr.modeminecraft.registry.ModBlockEntities.WALL_CLOCK.get(), WallClockRenderer::new);
+        event.registerEntityRenderer(fr.modeminecraft.space.rocket.RocketRegistry.ROCKET_US.get(), fr.modeminecraft.client.space.LunarRocketRenderer::new);
+        event.registerEntityRenderer(fr.modeminecraft.space.rocket.RocketRegistry.ROCKET_URSS.get(), fr.modeminecraft.client.space.LunarRocketRenderer::new);
+        event.registerBlockEntityRenderer(fr.modeminecraft.space.rocket.RocketRegistry.CRYO_SPHERE.get(), fr.modeminecraft.client.space.CryoSphereRenderer::new);
         event.registerEntityRenderer(ModEntities.SEAT.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);
         event.registerEntityRenderer(ModEntities.BULLET.get(), BulletRenderer::new);
         event.registerEntityRenderer(ModEntities.ROCKET.get(), ctx -> new ProjectileRenderer(ctx, ProjectileRenderer.Model.ROCKET));
@@ -207,6 +210,8 @@ public final class ClientSetup {
     @SubscribeEvent
     public static void registerGuiLayers(RegisterGuiLayersEvent event) {
         event.registerAbove(VanillaGuiLayers.CAMERA_OVERLAYS, ModeMinecraft.id("eva_overlay"), fr.modeminecraft.client.space.EvaClient::renderHud);
+        event.registerAbove(VanillaGuiLayers.CAMERA_OVERLAYS, ModeMinecraft.id("rocket_frame"), fr.modeminecraft.client.space.RocketClient::renderFrame);
+        event.registerAboveAll(ModeMinecraft.id("rocket_cockpit"), fr.modeminecraft.client.space.RocketClient::renderHud);
         event.registerAbove(VanillaGuiLayers.HOTBAR, ModeMinecraft.id("gun_ammo"), GunHudLayer.AMMO);
         event.registerBelow(VanillaGuiLayers.HOTBAR, ModeMinecraft.id("gun_sight"), GunHudLayer.SIGHT_OVERLAY);
         event.registerAbove(VanillaGuiLayers.CAMERA_OVERLAYS, ModeMinecraft.id("helmet_overlay"), HelmetClient::renderOverlay);

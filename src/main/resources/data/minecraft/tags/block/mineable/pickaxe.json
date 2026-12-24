@@ -32,6 +32,13 @@
   "modeminecraft:lunar_boulder_large",
   "modeminecraft:lunar_beacon",
   "modeminecraft:lunar_flag_us",
-  "modeminecraft:lunar_flag_urss"
+  "modeminecraft:lunar_flag_urss",
+  "modeminecraft:launch_truss",
+  "modeminecraft:launch_grating",
+  "modeminecraft:launch_concrete",
+  "modeminecraft:flame_brick",
+  "modeminecraft:launch_clamp",
+  "modeminecraft:cryo_pipe",
+  "modeminecraft:cryo_sphere"
  ]
 }

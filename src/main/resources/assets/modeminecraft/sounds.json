@@ -863,5 +863,50 @@
     "sounds": [
       "modeminecraft:eva/quindar"
     ]
+  },
+  "rocket.cryo_vent": {
+    "subtitle": "subtitles.modeminecraft.rocket_cryo_vent",
+    "sounds": [
+      {
+        "name": "modeminecraft:rocket/cryo_vent",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "rocket.siren": {
+    "subtitle": "subtitles.modeminecraft.rocket_siren",
+    "sounds": [
+      {
+        "name": "modeminecraft:rocket/siren",
+        "attenuation_distance": 160
+      }
+    ]
+  },
+  "rocket.roar": {
+    "subtitle": "subtitles.modeminecraft.rocket_roar",
+    "sounds": [
+      {
+        "name": "modeminecraft:rocket/roar",
+        "attenuation_distance": 250
+      }
+    ]
+  },
+  "rocket.clamps": {
+    "subtitle": "subtitles.modeminecraft.rocket_clamps",
+    "sounds": [
+      {
+        "name": "modeminecraft:rocket/clamps",
+        "attenuation_distance": 120
+      }
+    ]
+  },
+  "rocket.legs": {
+    "subtitle": "subtitles.modeminecraft.rocket_legs",
+    "sounds": [
+      {
+        "name": "modeminecraft:rocket/legs",
+        "attenuation_distance": 96
+      }
+    ]
   }
 }

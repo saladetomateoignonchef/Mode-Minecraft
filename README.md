@@ -223,6 +223,23 @@ Hors des villes (uniquement dans les zones pas encore explorées) :
 - **Drapeaux** US / URSS, **balise radio** affichée sur le casque, foreuse de prélèvement.
 - En attendant la fusée (lot suivant), un opérateur peut y aller avec `/mmmoon` (et revenir avec la même commande).
 
+### La fusée lunaire et son pas de tir
+
+Une fusée de 38 blocs, réutilisable, en deux versions : **Hélios-V** (US) et **Selen-M** (URSS), avec deux propulseurs, cinq tuyères,
+quatre pieds hydrauliques, des grilles aérodynamiques et une soute de 54 cases.
+
+**Le complexe de lancement** (90 × 90) : enceinte à concertina et route lourde, table de tir avec carneau en briques réfractaires, tour
+de 42 blocs avec ascenseur et passerelles, cuves LOX/RP-1, bunker de contrôle vitré avec sas d'essai EVA, mâts projecteurs.
+Il se construit en 5 paliers avec `/mmpad <1-5> [us|urss]` (placez-vous à l'emplacement du futur portail, face au nord).
+
+**Le vol**
+1. Combinaison EVA complète, ascenseur de la tour (clic droit sur les boutons), passerelle, clic droit sur la capsule.
+2. **Espace** : tableau de bord. Quatre interrupteurs, capot de sécurité, **IGNITION**.
+3. Compte à rebours, sirènes, déluge, rétraction des bras, décollage.
+4. Cinématique du voyage, puis alunissage vertical ; **Z/Q/S/D** pour ajuster le point de pose.
+5. Sur la Lune : **Maj** pour descendre, clic droit au pied pour remonter, **Maj + clic droit** pour la soute.
+6. Retour : il faut au moins 30 % de carburant (la **cellule de carburant** rend 30 %). La fusée revient se poser sur sa table.
+
 ## Installation et mises à jour automatiques
 1. **Une seule fois** : télécharge le dernier `.jar` sur la page
    [Releases](https://github.com/saladetomateoignonchef/Mode-Minecraft/releases/latest) et mets-le dans le dossier `mods`

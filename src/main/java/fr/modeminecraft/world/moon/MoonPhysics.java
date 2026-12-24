@@ -104,7 +104,8 @@ public final class MoonPhysics {
         if (!moon) {
             return;
         }
-        if (!player.isCreative() && !player.isSpectator() && player.tickCount % 10 == 0 && !EvaSuitItem.breathing(player)) {
+        if (!player.isCreative() && !player.isSpectator() && player.tickCount % 10 == 0 && !EvaSuitItem.breathing(player)
+                && !(player.getVehicle() instanceof fr.modeminecraft.space.rocket.LunarRocketEntity)) {
             player.hurt(new DamageSource(level.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(VACUUM)), 4);
             player.setAirSupply(0);
         }

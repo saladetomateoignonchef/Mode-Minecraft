@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:block/cube_all",
+ "textures": {
+  "all": "modeminecraft:block/rocket/grating"
+ },
+ "render_type": "minecraft:cutout"
+}
