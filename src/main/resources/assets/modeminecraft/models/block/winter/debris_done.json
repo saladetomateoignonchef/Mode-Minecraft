@@ -1,0 +1,188 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "concrete": "modeminecraft:block/winter/concrete",
+  "rust": "modeminecraft:block/winter/rust",
+  "particle": "modeminecraft:block/winter/concrete"
+ },
+ "elements": [
+  {
+   "from": [
+    1,
+    0,
+    2
+   ],
+   "to": [
+    8,
+    5,
+    9
+   ],
+   "faces": {
+    "north": {
+     "texture": "#concrete"
+    },
+    "south": {
+     "texture": "#concrete"
+    },
+    "east": {
+     "texture": "#concrete"
+    },
+    "west": {
+     "texture": "#concrete"
+    },
+    "up": {
+     "texture": "#concrete"
+    },
+    "down": {
+     "texture": "#concrete"
+    }
+   }
+  },
+  {
+   "from": [
+    7,
+    0,
+    8
+   ],
+   "to": [
+    15,
+    3,
+    15
+   ],
+   "faces": {
+    "north": {
+     "texture": "#concrete"
+    },
+    "south": {
+     "texture": "#concrete"
+    },
+    "east": {
+     "texture": "#concrete"
+    },
+    "west": {
+     "texture": "#concrete"
+    },
+    "up": {
+     "texture": "#concrete"
+    },
+    "down": {
+     "texture": "#concrete"
+    }
+   }
+  },
+  {
+   "from": [
+    2,
+    4,
+    5
+   ],
+   "to": [
+    14,
+    6,
+    8
+   ],
+   "faces": {
+    "north": {
+     "texture": "#rust"
+    },
+    "south": {
+     "texture": "#rust"
+    },
+    "east": {
+     "texture": "#rust"
+    },
+    "west": {
+     "texture": "#rust"
+    },
+    "up": {
+     "texture": "#rust"
+    },
+    "down": {
+     "texture": "#rust"
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "y",
+    "angle": 22.5
+   }
+  },
+  {
+   "from": [
+    9,
+    0,
+    1
+   ],
+   "to": [
+    13,
+    7,
+    5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#concrete"
+    },
+    "south": {
+     "texture": "#concrete"
+    },
+    "east": {
+     "texture": "#concrete"
+    },
+    "west": {
+     "texture": "#concrete"
+    },
+    "up": {
+     "texture": "#concrete"
+    },
+    "down": {
+     "texture": "#concrete"
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "y",
+    "angle": -22.5
+   }
+  },
+  {
+   "from": [
+    3,
+    0,
+    11
+   ],
+   "to": [
+    6,
+    4,
+    14
+   ],
+   "faces": {
+    "north": {
+     "texture": "#rust"
+    },
+    "south": {
+     "texture": "#rust"
+    },
+    "east": {
+     "texture": "#rust"
+    },
+    "west": {
+     "texture": "#rust"
+    },
+    "up": {
+     "texture": "#rust"
+    },
+    "down": {
+     "texture": "#rust"
+    }
+   }
+  }
+ ]
+}

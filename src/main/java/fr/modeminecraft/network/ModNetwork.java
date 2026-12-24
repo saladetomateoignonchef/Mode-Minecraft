@@ -20,6 +20,8 @@ public final class ModNetwork {
                         fr.modeminecraft.fire.FireControlPayload::handle)
                 .playToServer(HelmetModulePayload.TYPE, HelmetModulePayload.STREAM_CODEC, HelmetModulePayload::handle)
                 .playToServer(EvaActionPayload.TYPE, EvaActionPayload.STREAM_CODEC, EvaActionPayload::handle)
+                .playToClient(fr.modeminecraft.winter.CampaignSyncPayload.TYPE, fr.modeminecraft.winter.CampaignSyncPayload.STREAM_CODEC,
+                        fr.modeminecraft.winter.CampaignSyncPayload::handle)
                 .playToServer(fr.modeminecraft.space.rocket.RocketActionPayload.TYPE, fr.modeminecraft.space.rocket.RocketActionPayload.STREAM_CODEC,
                         fr.modeminecraft.space.rocket.RocketActionPayload::handle)
                 .playToClient(fr.modeminecraft.world.moon.MoonSyncPayload.TYPE, fr.modeminecraft.world.moon.MoonSyncPayload.STREAM_CODEC,

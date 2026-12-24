@@ -9,7 +9,8 @@
     "client.CameraMixin",
     "client.HumanoidModelMixin",
     "client.CreativeScreenMixin",
-    "client.LightTextureMixin"
+    "client.LightTextureMixin",
+    "client.ClientLevelMixin"
   ],
   "injectors": {
     "defaultRequire": 1

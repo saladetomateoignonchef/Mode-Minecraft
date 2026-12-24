@@ -1061,6 +1061,23 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> CRYO_PIPE = ITEMS.registerSimpleBlockItem(ModBlocks.CRYO_PIPE);
     public static final DeferredItem<BlockItem> CRYO_SPHERE = ITEMS.registerSimpleBlockItem(ModBlocks.CRYO_SPHERE);
 
+    // ---------- Acte II : matériel de quête ----------
+    public static final java.util.Map<fr.modeminecraft.winter.SalvageKind, DeferredItem<Item>> QUEST_ITEMS = questItems();
+    public static final DeferredItem<Item> SURVEY_BEACON = ITEMS.register("survey_beacon",
+            () -> new fr.modeminecraft.winter.SurveyBeaconItem(false, new Item.Properties().stacksTo(1)));
+    public static final DeferredItem<Item> WEATHER_BALLOON = ITEMS.register("weather_balloon",
+            () -> new fr.modeminecraft.winter.SurveyBeaconItem(true, new Item.Properties().stacksTo(8)));
+
+    private static java.util.Map<fr.modeminecraft.winter.SalvageKind, DeferredItem<Item>> questItems() {
+        var out = new java.util.EnumMap<fr.modeminecraft.winter.SalvageKind, DeferredItem<Item>>(fr.modeminecraft.winter.SalvageKind.class);
+        for (var kind : fr.modeminecraft.winter.SalvageKind.values()) {
+            if (kind.item != null) {
+                out.put(kind, ITEMS.registerSimpleItem(kind.item, new Item.Properties().stacksTo(16)));
+            }
+        }
+        return out;
+    }
+
     /** Manuel d'armement & d'ingénierie militaire : ouvre le livre des recettes. */
     public static final DeferredItem<Item> MILITARY_FIELD_MANUAL = ITEMS.register("military_field_manual",
             () -> new fr.modeminecraft.item.FieldManualItem(new Item.Properties().stacksTo(1)));

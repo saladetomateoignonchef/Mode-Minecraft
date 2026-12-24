@@ -83,6 +83,7 @@ public final class ClientSetup {
         event.registerEntityRenderer(fr.modeminecraft.space.rocket.RocketRegistry.ROCKET_US.get(), fr.modeminecraft.client.space.LunarRocketRenderer::new);
         event.registerEntityRenderer(fr.modeminecraft.space.rocket.RocketRegistry.ROCKET_URSS.get(), fr.modeminecraft.client.space.LunarRocketRenderer::new);
         event.registerBlockEntityRenderer(fr.modeminecraft.space.rocket.RocketRegistry.CRYO_SPHERE.get(), fr.modeminecraft.client.space.CryoSphereRenderer::new);
+        event.registerEntityRenderer(fr.modeminecraft.winter.WinterRegistry.NPC.get(), fr.modeminecraft.client.winter.CampaignNpcRenderer::new);
         event.registerEntityRenderer(ModEntities.SEAT.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);
         event.registerEntityRenderer(ModEntities.BULLET.get(), BulletRenderer::new);
         event.registerEntityRenderer(ModEntities.ROCKET.get(), ctx -> new ProjectileRenderer(ctx, ProjectileRenderer.Model.ROCKET));
@@ -226,6 +227,7 @@ public final class ClientSetup {
         event.registerAboveAll(ModeMinecraft.id("drone_hud"), DroneClient::renderHud);
         event.registerAboveAll(ModeMinecraft.id("military_hud"), MilClient::renderHud);
         event.registerAboveAll(ModeMinecraft.id("scenario_hud"), ScenarioHud::render);
+        event.registerAboveAll(ModeMinecraft.id("campaign_hud"), fr.modeminecraft.client.winter.WinterClient::renderHud);
         event.registerAboveAll(ModeMinecraft.id("cinematic"), CinematicOverlay::render);
         event.registerAboveAll(ModeMinecraft.id("strobe_dazzle"), FlashlightClient::renderDazzle);
         event.registerAbove(VanillaGuiLayers.HOTBAR, ModeMinecraft.id("mounted_gun"), GunHudLayer::renderMounted);
