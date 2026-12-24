@@ -908,5 +908,644 @@
         "attenuation_distance": 96
       }
     ]
+  },
+  "supercar.flat.idle": {
+    "subtitle": "subtitles.modeminecraft.supercar_engine",
+    "sounds": [
+      {
+        "name": "modeminecraft:supercar/flat_idle",
+        "attenuation_distance": 25
+      }
+    ]
+  },
+  "supercar.flat.idle_int": {
+    "subtitle": "subtitles.modeminecraft.supercar_engine",
+    "sounds": [
+      {
+        "name": "modeminecraft:supercar/flat_idle_int",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "supercar.flat.idle_rev": {
+    "subtitle": "subtitles.modeminecraft.supercar_engine",
+    "sounds": [
+      {
+        "name": "modeminecraft:supercar/flat_idle_rev",
+        "attenuation_distance": 25
+      }
+    ]
+  },
+  "supercar.flat.low": {
+    "subtitle": "subtitles.modeminecraft.supercar_engine",
+    "sounds": [
+      {
+        "name": "modeminecraft:supercar/flat_low",
+        "attenuation_distance": 70
+      }
+    ]
+  },
+  "supercar.flat.low_int": {
+    "subtitle": "subtitles.modeminecraft.supercar_engine",
+    "sounds": [
+      {
+        "name": "modeminecraft:supercar/flat_low_int",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "supercar.flat.low_rev": {
+    "subtitle": "subtitles.modeminecraft.supercar_engine",
+    "sounds": [
+      {
+        "name": "modeminecraft:supercar/flat_low_rev",
+        "attenuation_distance": 70
+      }
+    ]
+  },
+  "supercar.flat.mid": {
+    "subtitle": "subtitles.modeminecraft.supercar_engine",
+    "sounds": [
+      {
+        "name": "modeminecraft:supercar/flat_mid",
+        "attenuation_distance": 110
+      }
+    ]
+  },
+  "supercar.flat.mid_int": {
+    "subtitle": "subtitles.modeminecraft.supercar_engine",
+    "sounds": [
+      {
+        "name": "modeminecraft:supercar/flat_mid_int",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "supercar.flat.mid_rev": {
+    "subtitle": "subtitles.modeminecraft.supercar_engine",
+    "sounds": [
+      {
+        "name": "modeminecraft:supercar/flat_mid_rev",
+        "attenuation_distance": 110
+      }
+    ]
+  },
+  "supercar.flat.high": {
+    "subtitle": "subtitles.modeminecraft.supercar_engine",
+    "sounds": [
+      {
+        "name": "modeminecraft:supercar/flat_high",
+        "attenuation_distance": 140
+      }
+    ]
+  },
+  "supercar.flat.high_int": {
+    "subtitle": "subtitles.modeminecraft.supercar_engine",
+    "sounds": [
+      {
+        "name": "modeminecraft:supercar/flat_high_int",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "supercar.flat.high_rev": {
+    "subtitle": "subtitles.modeminecraft.supercar_engine",
+    "sounds": [
+      {
+        "name": "modeminecraft:supercar/flat_high_rev",
+        "attenuation_distance": 140
+      }
+    ]
+  },
+  "supercar.flat.cold_start": {
+    "subtitle": "subtitles.modeminecraft.supercar_engine",
+    "sounds": [
+      {
+        "name": "modeminecraft:supercar/flat_cold_start",
+        "attenuation_distance": 120
+      }
+    ]
+  },
+  "supercar.v8.idle": {
+    "subtitle": "subtitles.modeminecraft.supercar_engine",
+    "sounds": [
+      {
+        "name": "modeminecraft:supercar/v8_idle",
+        "attenuation_distance": 25
+      }
+    ]
+  },
+  "supercar.v8.idle_int": {
+    "subtitle": "subtitles.modeminecraft.supercar_engine",
+    "sounds": [
+      {
+        "name": "modeminecraft:supercar/v8_idle_int",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "supercar.v8.idle_rev": {
+    "subtitle": "subtitles.modeminecraft.supercar_engine",
+    "sounds": [
+      {
+        "name": "modeminecraft:supercar/v8_idle_rev",
+        "attenuation_distance": 25
+      }
+    ]
+  },
+  "supercar.v8.low": {
+    "subtitle": "subtitles.modeminecraft.supercar_engine",
+    "sounds": [
+      {
+        "name": "modeminecraft:supercar/v8_low",
+        "attenuation_distance": 70
+      }
+    ]
+  },
+  "supercar.v8.low_int": {
+    "subtitle": "subtitles.modeminecraft.supercar_engine",
+    "sounds": [
+      {
+        "name": "modeminecraft:supercar/v8_low_int",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "supercar.v8.low_rev": {
+    "subtitle": "subtitles.modeminecraft.supercar_engine",
+    "sounds": [
+      {
+        "name": "modeminecraft:supercar/v8_low_rev",
+        "attenuation_distance": 70
+      }
+    ]
+  },
+  "supercar.v8.mid": {
+    "subtitle": "subtitles.modeminecraft.supercar_engine",
+    "sounds": [
+      {
+        "name": "modeminecraft:supercar/v8_mid",
+        "attenuation_distance": 110
+      }
+    ]
+  },
+  "supercar.v8.mid_int": {
+    "subtitle": "subtitles.modeminecraft.supercar_engine",
+    "sounds": [
+      {
+        "name": "modeminecraft:supercar/v8_mid_int",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "supercar.v8.mid_rev": {
+    "subtitle": "subtitles.modeminecraft.supercar_engine",
+    "sounds": [
+      {
+        "name": "modeminecraft:supercar/v8_mid_rev",
+        "attenuation_distance": 110
+      }
+    ]
+  },
+  "supercar.v8.high": {
+    "subtitle": "subtitles.modeminecraft.supercar_engine",
+    "sounds": [
+      {
+        "name": "modeminecraft:supercar/v8_high",
+        "attenuation_distance": 140
+      }
+    ]
+  },
+  "supercar.v8.high_int": {
+    "subtitle": "subtitles.modeminecraft.supercar_engine",
+    "sounds": [
+      {
+        "name": "modeminecraft:supercar/v8_high_int",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "supercar.v8.high_rev": {
+    "subtitle": "subtitles.modeminecraft.supercar_engine",
+    "sounds": [
+      {
+        "name": "modeminecraft:supercar/v8_high_rev",
+        "attenuation_distance": 140
+      }
+    ]
+  },
+  "supercar.v8.cold_start": {
+    "subtitle": "subtitles.modeminecraft.supercar_engine",
+    "sounds": [
+      {
+        "name": "modeminecraft:supercar/v8_cold_start",
+        "attenuation_distance": 120
+      }
+    ]
+  },
+  "supercar.v12.idle": {
+    "subtitle": "subtitles.modeminecraft.supercar_engine",
+    "sounds": [
+      {
+        "name": "modeminecraft:supercar/v12_idle",
+        "attenuation_distance": 25
+      }
+    ]
+  },
+  "supercar.v12.idle_int": {
+    "subtitle": "subtitles.modeminecraft.supercar_engine",
+    "sounds": [
+      {
+        "name": "modeminecraft:supercar/v12_idle_int",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "supercar.v12.idle_rev": {
+    "subtitle": "subtitles.modeminecraft.supercar_engine",
+    "sounds": [
+      {
+        "name": "modeminecraft:supercar/v12_idle_rev",
+        "attenuation_distance": 25
+      }
+    ]
+  },
+  "supercar.v12.low": {
+    "subtitle": "subtitles.modeminecraft.supercar_engine",
+    "sounds": [
+      {
+        "name": "modeminecraft:supercar/v12_low",
+        "attenuation_distance": 70
+      }
+    ]
+  },
+  "supercar.v12.low_int": {
+    "subtitle": "subtitles.modeminecraft.supercar_engine",
+    "sounds": [
+      {
+        "name": "modeminecraft:supercar/v12_low_int",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "supercar.v12.low_rev": {
+    "subtitle": "subtitles.modeminecraft.supercar_engine",
+    "sounds": [
+      {
+        "name": "modeminecraft:supercar/v12_low_rev",
+        "attenuation_distance": 70
+      }
+    ]
+  },
+  "supercar.v12.mid": {
+    "subtitle": "subtitles.modeminecraft.supercar_engine",
+    "sounds": [
+      {
+        "name": "modeminecraft:supercar/v12_mid",
+        "attenuation_distance": 110
+      }
+    ]
+  },
+  "supercar.v12.mid_int": {
+    "subtitle": "subtitles.modeminecraft.supercar_engine",
+    "sounds": [
+      {
+        "name": "modeminecraft:supercar/v12_mid_int",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "supercar.v12.mid_rev": {
+    "subtitle": "subtitles.modeminecraft.supercar_engine",
+    "sounds": [
+      {
+        "name": "modeminecraft:supercar/v12_mid_rev",
+        "attenuation_distance": 110
+      }
+    ]
+  },
+  "supercar.v12.high": {
+    "subtitle": "subtitles.modeminecraft.supercar_engine",
+    "sounds": [
+      {
+        "name": "modeminecraft:supercar/v12_high",
+        "attenuation_distance": 140
+      }
+    ]
+  },
+  "supercar.v12.high_int": {
+    "subtitle": "subtitles.modeminecraft.supercar_engine",
+    "sounds": [
+      {
+        "name": "modeminecraft:supercar/v12_high_int",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "supercar.v12.high_rev": {
+    "subtitle": "subtitles.modeminecraft.supercar_engine",
+    "sounds": [
+      {
+        "name": "modeminecraft:supercar/v12_high_rev",
+        "attenuation_distance": 140
+      }
+    ]
+  },
+  "supercar.v12.cold_start": {
+    "subtitle": "subtitles.modeminecraft.supercar_engine",
+    "sounds": [
+      {
+        "name": "modeminecraft:supercar/v12_cold_start",
+        "attenuation_distance": 120
+      }
+    ]
+  },
+  "supercar.ev.inverter_whine": {
+    "subtitle": "subtitles.modeminecraft.supercar_ev",
+    "sounds": [
+      {
+        "name": "modeminecraft:supercar/ev_inverter_whine",
+        "attenuation_distance": 35
+      }
+    ]
+  },
+  "supercar.ev.inverter_whine_int": {
+    "subtitle": "subtitles.modeminecraft.supercar_ev",
+    "sounds": [
+      {
+        "name": "modeminecraft:supercar/ev_inverter_whine_int",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "supercar.ev.inverter_whine_rev": {
+    "subtitle": "subtitles.modeminecraft.supercar_ev",
+    "sounds": [
+      {
+        "name": "modeminecraft:supercar/ev_inverter_whine_rev",
+        "attenuation_distance": 35
+      }
+    ]
+  },
+  "supercar.ev.racing_whine": {
+    "subtitle": "subtitles.modeminecraft.supercar_ev",
+    "sounds": [
+      {
+        "name": "modeminecraft:supercar/ev_racing_whine",
+        "attenuation_distance": 35
+      }
+    ]
+  },
+  "supercar.ev.racing_whine_int": {
+    "subtitle": "subtitles.modeminecraft.supercar_ev",
+    "sounds": [
+      {
+        "name": "modeminecraft:supercar/ev_racing_whine_int",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "supercar.ev.racing_whine_rev": {
+    "subtitle": "subtitles.modeminecraft.supercar_ev",
+    "sounds": [
+      {
+        "name": "modeminecraft:supercar/ev_racing_whine_rev",
+        "attenuation_distance": 35
+      }
+    ]
+  },
+  "supercar.ev.regen_loop": {
+    "subtitle": "subtitles.modeminecraft.supercar_ev",
+    "sounds": [
+      {
+        "name": "modeminecraft:supercar/ev_regen_loop",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "supercar.ev.avas_loop": {
+    "subtitle": "subtitles.modeminecraft.supercar_ev",
+    "sounds": [
+      {
+        "name": "modeminecraft:supercar/ev_avas_loop",
+        "attenuation_distance": 18
+      }
+    ]
+  },
+  "supercar.ev.fastcharge_fan_loop": {
+    "subtitle": "subtitles.modeminecraft.supercar_ev",
+    "sounds": [
+      {
+        "name": "modeminecraft:supercar/ev_fastcharge_fan_loop",
+        "attenuation_distance": 20
+      }
+    ]
+  },
+  "supercar.ev.power_on": {
+    "subtitle": "subtitles.modeminecraft.supercar_ev",
+    "sounds": [
+      {
+        "name": "modeminecraft:supercar/ev_power_on",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "supercar.ev.power_off": {
+    "subtitle": "subtitles.modeminecraft.supercar_ev",
+    "sounds": [
+      {
+        "name": "modeminecraft:supercar/ev_power_off",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "supercar.ice.off": {
+    "subtitle": "subtitles.modeminecraft.supercar_engine",
+    "sounds": [
+      {
+        "name": "modeminecraft:supercar/ice_off",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "supercar.ice.limiter": {
+    "subtitle": "subtitles.modeminecraft.supercar_engine",
+    "sounds": [
+      {
+        "name": "modeminecraft:supercar/ice_limiter",
+        "attenuation_distance": 140
+      }
+    ]
+  },
+  "supercar.ice.turbo_spool": {
+    "subtitle": "subtitles.modeminecraft.supercar_engine",
+    "sounds": [
+      {
+        "name": "modeminecraft:supercar/ice_turbo_spool",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "supercar.ice.blowoff": {
+    "subtitle": "subtitles.modeminecraft.supercar_engine",
+    "sounds": [
+      {
+        "name": "modeminecraft:supercar/ice_blowoff",
+        "attenuation_distance": 60
+      }
+    ]
+  },
+  "supercar.ice.gear_upshift_crack": {
+    "subtitle": "subtitles.modeminecraft.supercar_shift",
+    "sounds": [
+      {
+        "name": "modeminecraft:supercar/ice_gear_upshift_crack",
+        "attenuation_distance": 120
+      }
+    ]
+  },
+  "supercar.ice.gear_downshift_blip": {
+    "subtitle": "subtitles.modeminecraft.supercar_shift",
+    "sounds": [
+      {
+        "name": "modeminecraft:supercar/ice_gear_downshift_blip",
+        "attenuation_distance": 100
+      }
+    ]
+  },
+  "supercar.ice.exhaust_pops": {
+    "subtitle": "subtitles.modeminecraft.supercar_shift",
+    "sounds": [
+      {
+        "name": "modeminecraft:supercar/ice_exhaust_pops",
+        "attenuation_distance": 120
+      }
+    ]
+  },
+  "supercar.ice.cooling_tick": {
+    "subtitle": "subtitles.modeminecraft.supercar",
+    "sounds": [
+      {
+        "name": "modeminecraft:supercar/ice_cooling_tick",
+        "attenuation_distance": 8
+      }
+    ]
+  },
+  "supercar.tire.roll_asphalt": {
+    "subtitle": "subtitles.modeminecraft.supercar_tires",
+    "sounds": [
+      {
+        "name": "modeminecraft:supercar/tire_roll_asphalt",
+        "attenuation_distance": 30
+      }
+    ]
+  },
+  "supercar.tire.screech_drift": {
+    "subtitle": "subtitles.modeminecraft.supercar_tires",
+    "sounds": [
+      {
+        "name": "modeminecraft:supercar/tire_screech_drift",
+        "attenuation_distance": 80
+      }
+    ]
+  },
+  "supercar.tire.wet_spray": {
+    "subtitle": "subtitles.modeminecraft.supercar_tires",
+    "sounds": [
+      {
+        "name": "modeminecraft:supercar/tire_wet_spray",
+        "attenuation_distance": 30
+      }
+    ]
+  },
+  "supercar.tire.gravel_crunch": {
+    "subtitle": "subtitles.modeminecraft.supercar_tires",
+    "sounds": [
+      {
+        "name": "modeminecraft:supercar/tire_gravel_crunch",
+        "attenuation_distance": 30
+      }
+    ]
+  },
+  "supercar.brake_whistle": {
+    "subtitle": "subtitles.modeminecraft.supercar",
+    "sounds": [
+      {
+        "name": "modeminecraft:supercar/brake_whistle",
+        "attenuation_distance": 30
+      }
+    ]
+  },
+  "supercar.aero_wing_deploy": {
+    "subtitle": "subtitles.modeminecraft.supercar",
+    "sounds": [
+      {
+        "name": "modeminecraft:supercar/aero_wing_deploy",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "supercar.door_scissor_open": {
+    "subtitle": "subtitles.modeminecraft.supercar",
+    "sounds": [
+      {
+        "name": "modeminecraft:supercar/door_scissor_open",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "supercar.door_scissor_close": {
+    "subtitle": "subtitles.modeminecraft.supercar",
+    "sounds": [
+      {
+        "name": "modeminecraft:supercar/door_scissor_close",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "supercar.flap": {
+    "subtitle": "subtitles.modeminecraft.supercar",
+    "sounds": [
+      {
+        "name": "modeminecraft:supercar/flap",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "supercar.lock": {
+    "subtitle": "subtitles.modeminecraft.supercar",
+    "sounds": [
+      {
+        "name": "modeminecraft:supercar/lock",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "supercar.blinker": {
+    "subtitle": "subtitles.modeminecraft.supercar",
+    "sounds": [
+      {
+        "name": "modeminecraft:supercar/blinker",
+        "attenuation_distance": 8
+      }
+    ]
+  },
+  "supercar.carbon_scrape": {
+    "subtitle": "subtitles.modeminecraft.supercar",
+    "sounds": [
+      {
+        "name": "modeminecraft:supercar/carbon_scrape",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "supercar.horn": {
+    "subtitle": "subtitles.modeminecraft.supercar_horn",
+    "sounds": [
+      {
+        "name": "modeminecraft:supercar/horn",
+        "attenuation_distance": 80
+      }
+    ]
   }
 }

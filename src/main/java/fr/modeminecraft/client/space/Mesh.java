@@ -7,13 +7,13 @@ import net.minecraft.util.Mth;
 import org.joml.Vector3f;
 
 /** Petites primitives lisses (cônes, tubes, sphères, plaques) pour la fusée et les cuves. */
-final class Mesh {
+public final class Mesh {
     private final VertexConsumer out;
     private final PoseStack.Pose pose;
-    int light;
-    int r = 255, g = 255, b = 255, a = 255;
+    public int light;
+    public int r = 255, g = 255, b = 255, a = 255;
 
-    Mesh(VertexConsumer out, PoseStack.Pose pose, int light) {
+    public Mesh(VertexConsumer out, PoseStack.Pose pose, int light) {
         this.out = out;
         this.pose = pose;
         this.light = light;
@@ -25,7 +25,7 @@ final class Mesh {
     }
 
     /** Tronc de cône d'axe vertical ; u suit le tour (de gauche à droite vu de dehors), v0 en bas, v1 en haut. */
-    void frustum(float cx, float cz, float y0, float r0, float y1, float r1, int sides, float u0, float v0, float u1, float v1) {
+    public void frustum(float cx, float cz, float y0, float r0, float y1, float r1, int sides, float u0, float v0, float u1, float v1) {
         float slope = (r0 - r1) / Math.max(0.001f, y1 - y0);
         float k = 1f / Mth.sqrt(1 + slope * slope);
         for (int i = 0; i < sides; i++) {
@@ -41,7 +41,7 @@ final class Mesh {
     }
 
     /** Disque horizontal. */
-    void disc(float cx, float y, float cz, float radius, int sides, float u, float v, float size, boolean up) {
+    public void disc(float cx, float y, float cz, float radius, int sides, float u, float v, float size, boolean up) {
         float ny = up ? 1 : -1;
         for (int i = 0; i < sides; i += 2) {
             float a0 = i * Mth.TWO_PI / sides, a1 = (i + 1) * Mth.TWO_PI / sides, a2 = (i + 2) * Mth.TWO_PI / sides;
@@ -54,7 +54,7 @@ final class Mesh {
     }
 
     /** Tube entre deux points quelconques (jambes, vérins, conduites, jambes de force). */
-    void tube(Vector3f from, Vector3f to, float radius, int sides, float u0, float v0, float size) {
+    public void tube(Vector3f from, Vector3f to, float radius, int sides, float u0, float v0, float size) {
         Vector3f axis = new Vector3f(to).sub(from);
         if (axis.lengthSquared() < 1e-5f) {
             return;
@@ -76,7 +76,7 @@ final class Mesh {
     }
 
     /** Quadrilatère texturé quelconque (coins dans l'ordre). */
-    void quad(Vector3f p0, Vector3f p1, Vector3f p2, Vector3f p3, float u0, float v0, float u1, float v1) {
+    public void quad(Vector3f p0, Vector3f p1, Vector3f p2, Vector3f p3, float u0, float v0, float u1, float v1) {
         Vector3f n = new Vector3f(p1).sub(p0).cross(new Vector3f(p3).sub(p0));
         if (n.lengthSquared() > 1e-8f) {
             n.normalize();
@@ -88,7 +88,7 @@ final class Mesh {
     }
 
     /** Boîte alignée sur les axes. */
-    void box(float x0, float y0, float z0, float x1, float y1, float z1, float u, float v, float size) {
+    public void box(float x0, float y0, float z0, float x1, float y1, float z1, float u, float v, float size) {
         Vector3f a = new Vector3f(x0, y0, z0), bb = new Vector3f(x1, y0, z0), c = new Vector3f(x1, y0, z1), d = new Vector3f(x0, y0, z1);
         Vector3f e = new Vector3f(x0, y1, z0), f = new Vector3f(x1, y1, z0), gg = new Vector3f(x1, y1, z1), h = new Vector3f(x0, y1, z1);
         float u1 = u + size, v1 = v + size;
@@ -100,7 +100,7 @@ final class Mesh {
         quad(a, bb, c, d, u, v, u1, v1);
     }
 
-    void sphere(float cx, float cy, float cz, float radius, int lat, int lon) {
+    public void sphere(float cx, float cy, float cz, float radius, int lat, int lon) {
         for (int j = 0; j < lat; j++) {
             float p0 = -Mth.HALF_PI + Mth.PI * j / lat, p1 = -Mth.HALF_PI + Mth.PI * (j + 1) / lat;
             for (int i = 0; i < lon; i++) {

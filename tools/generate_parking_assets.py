@@ -135,6 +135,14 @@ def rotated(variants, key, name):
         variants[f"facing={d}" + ("," + key if key else "")] = m
 
 
+def fill_unused(variants):
+    """La propriété « variant » va de 0 à 11 : les valeurs inutilisées reprennent le dernier modèle."""
+    for key, value in list(variants.items()):
+        if key.endswith("variant=3"):
+            for k in range(4, 12):
+                variants[key[:-1] + str(k)] = value
+
+
 def item(name, mdl):
     save_json(os.path.join(ASSETS, f"models/item/{name}.json"), {"parent": f"{MOD}:block/parking/{mdl}"})
 
@@ -152,6 +160,7 @@ def blocks():
     for i, kind in enumerate(MARKS):
         model(f"mark_{kind}", [box((0, 0.1, 0), (16, 0.1, 16), "m", uv=[0, 0, 16, 16], faces=("up",))], {"m": f"mark_{kind}"})
         rotated(marks, f"variant={i}", f"mark_{kind}")
+    fill_unused(marks)
     save_json(os.path.join(ASSETS, "blockstates/parking_marking.json"), {"variants": marks})
     item("parking_marking", "mark_pmr")
     shapes = {
@@ -166,6 +175,7 @@ def blocks():
     for i, name in enumerate(FIXTURES):
         model(name, *shapes[name])
         rotated(fixtures, f"variant={i}", name)
+    fill_unused(fixtures)
     save_json(os.path.join(ASSETS, "blockstates/parking_fixture.json"), {"variants": fixtures})
     item("parking_fixture", "mirror")
     # barrière levante : part 0 le poste et la base du bras, 1 à 5 le bras

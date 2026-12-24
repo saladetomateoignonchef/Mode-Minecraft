@@ -57,6 +57,7 @@ final class CityGen {
             case "supermarket" -> supermarket(b);
             case "gas_station" -> gasStation(b);
             case "park" -> park(b);
+            case "showroom" -> Showroom.build(b, layout.hash(dx, dz, 12));
             case "police" -> policeStation(b);
             case "cis" -> FireStation.build(b);
             case "hospital" -> Hospital.build(b);
