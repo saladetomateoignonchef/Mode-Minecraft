@@ -37,6 +37,39 @@ public final class DebugCommands {
                                         StringArgumentType.getString(c, "nom")))))))));
     }
 
+    /** {@code /mmitems} : liste chaque objet du mod avec son onglet créatif et sa clé de traduction (contrôle des catalogues). */
+    @SubscribeEvent
+    public static void onRegisterItems(RegisterCommandsEvent event) {
+        event.getDispatcher().register(Commands.literal("mmitems").requires(s -> s.hasPermission(2)).executes(c -> {
+            StringBuilder out = new StringBuilder();
+            fr.modeminecraft.registry.ModCreativeTabs.allItems().forEach(i -> out
+                    .append(fr.modeminecraft.registry.ModCreativeTabs.tabOf(i)).append('\t')
+                    .append(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(i)).append('\t')
+                    .append(i.getName(new net.minecraft.world.item.ItemStack(i)).getString()).append('\t')
+                    .append(i.getDescriptionId()).append('\n'));
+            try {
+                java.nio.file.Files.createDirectories(java.nio.file.Path.of("audit"));
+                java.nio.file.Files.writeString(java.nio.file.Path.of("audit", "items.txt"), out.toString());
+            } catch (java.io.IOException e) {
+                c.getSource().sendFailure(Component.literal(e.getMessage()));
+                return 0;
+            }
+            c.getSource().sendSuccess(() -> Component.literal("audit/items.txt"), false);
+            return 1;
+        }));
+    }
+
+    /** {@code /mmlabo} : construit le laboratoire secret, l'origine du site à la position de la commande. */
+    @SubscribeEvent
+    public static void onRegisterLab(RegisterCommandsEvent event) {
+        event.getDispatcher().register(Commands.literal("mmlabo").requires(s -> s.hasPermission(2)).executes(c -> {
+            fr.modeminecraft.world.city.OutpostBuildings.debugLab(c.getSource().getLevel(),
+                    net.minecraft.core.BlockPos.containing(c.getSource().getPosition()));
+            c.getSource().sendSuccess(() -> Component.literal("Laboratoire construit"), false);
+            return 1;
+        }));
+    }
+
     /** Contrôle de cohérence spatiale de la zone (chunks chargés) : rapport et image dans le dossier « audit » du serveur. */
     private static int audit(net.minecraft.commands.CommandSourceStack src, int x0, int z0, int x1, int z1, String name) {
         if (Math.abs(x1 - x0) > 640 || Math.abs(z1 - z0) > 640) {

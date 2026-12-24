@@ -146,8 +146,9 @@ final class LogisticsBuildings {
         for (int i = 0; i < cargo.length; i++) {
             put(b, cargo[i], 32 + i * 3, 0, 12, Direction.NORTH);
         }
-        put(b, "forklift", 51, 0, 12, Direction.WEST);
-        put(b, "quay_crane", 29, 0, 11, Direction.NORTH);
+        b.forklift(51, 0, 12, 90);
+        b.pallet(48, 0, 12, 90);
+        b.crane(29, 0, 11, 180);
         put(b, "rail_signal", 2, 0, z + 2, Direction.WEST);
         put(b, "rail_signal", 62, 0, z + 2, Direction.WEST);
         for (int x = 4; x <= 24; x += 5) {

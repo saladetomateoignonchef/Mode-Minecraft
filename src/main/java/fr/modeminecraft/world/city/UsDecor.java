@@ -131,7 +131,7 @@ final class UsDecor {
 
     /** Parking réservé : hangar d'entretien, rue principale américaine, fêtes, signalétique et défense de la grille. */
     static void parking(B b) {
-        put(b, "aircraft_tug", 3, 0, 11, Direction.SOUTH);
+        b.vehicle(3, 0, 11, fr.modeminecraft.entity.VehicleEntity.Type.TRACTOR, 0);        // tracteur d'avion pilotable
         put(b, "aircraft_boarding_ladder", 6, 0, 11, Direction.SOUTH);
         put(b, "jp8_fuel_drums", 9, 0, 11, Direction.SOUTH);
         put(b, "folded_parachute", 12, 0, 11, Direction.SOUTH);

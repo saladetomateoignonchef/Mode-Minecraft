@@ -350,11 +350,6 @@ DECOS3 = [
     dict(id="ship_wheel", fr="Gouvernail décoratif", en="Decorative ship's wheel", passable=True, elements=[
         (7, 2, 7, 9, 14, 9, "wood"), (2, 7, 7, 14, 9, 9, "wood"), (4, 3, 7, 12, 13, 9, "dwood"), (5, 4, 6.8, 11, 12, 9.2, "wood"), (7, 7, 6.4, 9, 9, 9.6, "gold"), (1, 6, 7.2, 3, 10, 8.8, "gold"), (13, 6, 7.2, 15, 10, 8.8, "gold"),
         (6, 0, 7.4, 10, 2, 8.6, "dwood")]),
-    dict(id="quay_crane", fr="Grue de quai", en="Quay crane", elements=[
-        (2, 0, 2, 14, 2, 14, "dgray"), (6, 2, 6, 10, 20, 10, "orange"), (2, 20, 6, 16, 23, 10, "orange"), (13, 8, 7, 14, 20, 9, "rope"), (11, 5, 6.4, 16, 8, 9.6, "dgray"), (4, 3, 4, 7, 8, 7, "dgray"), (7, 23, 7, 9, 28, 9, "red")]),
-    dict(id="stacked_containers", fr="Conteneurs empilés", en="Stacked containers", elements=[
-        (0, 0, 1, 16, 8, 15, "usa_blue"), (0, 8, 1, 16, 16, 15, "red"), (0, 16, 1, 16, 24, 15, "green"), (1, 1, 0.6, 15, 7, 1, "cont_rib" if False else "black"), (1, 9, 0.6, 15, 15, 1, "black"), (1, 17, 0.6, 15, 23, 1, "black"),
-        (7.4, 0, 0.6, 8.6, 24, 1, "dgray")]),
     dict(id="lighthouse_lamp", fr="Lampe de phare", en="Lighthouse lamp", light=15, elements=[
         (3, 0, 3, 13, 3, 13, "dgray"), (4, 3, 4, 12, 9, 12, "white"), (4, 9, 4, 12, 11, 12, "red"), (3, 11, 3, 13, 13, 13, "dgray"), (4, 13, 4, 12, 19, 12, "lamp"), (3, 19, 3, 13, 21, 13, "dgray"), (6, 21, 6, 10, 24, 10, "red")]),
     # ====================================================== PLAGE, NATURE, CAMPING

@@ -16799,5 +16799,96 @@
   ],
   "generated": true,
   "subtitle": "subtitles.modeminecraft.gulls"
+ },
+ "forklift.motor": {
+  "sounds": [
+   "modeminecraft:equipment/forklift_motor"
+  ],
+  "generated": true,
+  "subtitle": "subtitles.modeminecraft.handling"
+ },
+ "forklift.beep": {
+  "sounds": [
+   "modeminecraft:equipment/forklift_beep"
+  ],
+  "generated": true,
+  "subtitle": "subtitles.modeminecraft.handling"
+ },
+ "forklift.hydraulic": {
+  "sounds": [
+   "modeminecraft:equipment/forklift_hydraulic"
+  ],
+  "generated": true,
+  "subtitle": "subtitles.modeminecraft.handling"
+ },
+ "crane.hydraulic": {
+  "sounds": [
+   "modeminecraft:equipment/crane_hydraulic"
+  ],
+  "generated": true,
+  "subtitle": "subtitles.modeminecraft.handling"
+ },
+ "crane.lock": {
+  "sounds": [
+   "modeminecraft:equipment/crane_lock"
+  ],
+  "generated": true,
+  "subtitle": "subtitles.modeminecraft.handling"
+ },
+ "crane.lift": {
+  "sounds": [
+   "modeminecraft:equipment/crane_lift"
+  ],
+  "generated": true,
+  "subtitle": "subtitles.modeminecraft.handling"
+ },
+ "crane.container_door": {
+  "sounds": [
+   "modeminecraft:equipment/crane_container_door"
+  ],
+  "generated": true,
+  "subtitle": "subtitles.modeminecraft.handling"
+ },
+ "lab.drawer": {
+  "sounds": [
+   "modeminecraft:equipment/lab_drawer"
+  ],
+  "generated": true,
+  "subtitle": "subtitles.modeminecraft.lab"
+ },
+ "lab.hood": {
+  "sounds": [
+   "modeminecraft:equipment/lab_hood"
+  ],
+  "generated": true,
+  "subtitle": "subtitles.modeminecraft.lab"
+ },
+ "lab.centrifuge": {
+  "sounds": [
+   "modeminecraft:equipment/lab_centrifuge"
+  ],
+  "generated": true,
+  "subtitle": "subtitles.modeminecraft.lab"
+ },
+ "lab.mist": {
+  "sounds": [
+   "modeminecraft:equipment/lab_mist"
+  ],
+  "generated": true,
+  "subtitle": "subtitles.modeminecraft.lab"
+ },
+ "lab.switch": {
+  "sounds": [
+   "modeminecraft:equipment/lab_switch"
+  ],
+  "generated": true,
+  "subtitle": "subtitles.modeminecraft.lab"
+ },
+ "lab.sas_door": {
+  "sounds": [
+   "modeminecraft:equipment/lab_sas_door"
+  ],
+  "generated": true,
+  "subtitle": "subtitles.modeminecraft.lab"
  }
 }

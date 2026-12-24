@@ -24,6 +24,14 @@ public class BotSpawnEggItem extends Item {
         this.role = role;
     }
 
+    /** Personnage précis (directeur scientifique, chimiste...) : son métier sert de nom. */
+    private String title;
+
+    public BotSpawnEggItem(Faction faction, BotRole role, String title, Properties properties) {
+        this(faction, role, properties);
+        this.title = title;
+    }
+
     public Faction faction() {
         return faction;
     }
@@ -47,6 +55,10 @@ public class BotSpawnEggItem extends Item {
             bot.home = pos;
             bot.setPersistenceRequired();
             bot.finalizeSpawn(level, level.getCurrentDifficultyAt(pos), MobSpawnType.SPAWN_EGG, null);
+            if (title != null) {
+                bot.setCustomName(Component.translatable("entity.modeminecraft.npc." + title));
+                bot.setCustomNameVisible(true);
+            }
             level.addFreshEntity(bot);
         }
         if (ctx.getPlayer() != null && !ctx.getPlayer().getAbilities().instabuild) {
@@ -72,6 +84,9 @@ public class BotSpawnEggItem extends Item {
 
     @Override
     public Component getName(net.minecraft.world.item.ItemStack stack) {
+        if (title != null) {
+            return Component.translatable("item.modeminecraft.bot_egg", Component.translatable("entity.modeminecraft.npc." + title));
+        }
         return Component.translatable("item.modeminecraft.bot_egg", role == BotRole.CHIEF
                 ? Component.translatable("entity.modeminecraft.bot.falcon.chief")
                 : role == BotRole.COMMANDER ? Component.translatable("entity.modeminecraft.bot.falcon_squad")

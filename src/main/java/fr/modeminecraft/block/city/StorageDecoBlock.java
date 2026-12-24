@@ -53,7 +53,9 @@ public class StorageDecoBlock extends FacingDecoBlock implements EntityBlock {
                  "ammo_crate_stack", "ammo_crates_us", "ammo_sacks", "grenade_crates", "ammo_belt_crates", "militia_crates",
                  "contraband_crate_stack", "smuggler_crates" -> "military_base";
             case "crate_stack", "broken_crates", "cargo_bales", "grain_sack_pile", "berry_basket", "mushroom_baskets", "leaf_sacks",
-                 "mailbox", "school_locker", "miner_locker", "suitcase_pile", "baggage_cart" -> "camp_supplies";
+                 "mailbox", "school_locker", "miner_locker", "suitcase_pile", "baggage_cart", "mine_cart", "mine_cart_wreck",
+                 "overturned_cart", "dog_sled", "wrecked_pickup", "rusted_car_wreck", "wrecked_car_shell" -> "camp_supplies";
+            case "ice_cream_cart", "hotdog_cart" -> "city_vending";
             default -> null;
         };
     }

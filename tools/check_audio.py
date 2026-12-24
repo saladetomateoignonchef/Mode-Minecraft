@@ -90,7 +90,7 @@ for folder, _, names in os.walk(JAVA):
     for n in names:
         if n.endswith(".java"):
             src = open(os.path.join(folder, n), encoding="utf-8").read()
-            for name in re.findall(r'"((?:weapon|melee|vehicle|ballistic|explosion|step|prop|biome|air|naval|train)\.[a-z0-9_.]*[a-z0-9])"', src):
+            for name in re.findall(r'"((?:weapon|melee|vehicle|ballistic|explosion|step|prop|biome|air|naval|train|crane|forklift|lab(?=\.(?:drawer|hood|centrifuge|mist|switch|sas_door)\b))\.[a-z0-9_.]*[a-z0-9])"', src):
                 if name.startswith("explosion."):
                     for layer in ("close", "mid", "far"):
                         need(name + "_" + layer, n)

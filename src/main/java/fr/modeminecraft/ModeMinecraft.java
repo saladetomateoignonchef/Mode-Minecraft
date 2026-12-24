@@ -31,6 +31,8 @@ public class ModeMinecraft {
         ModBlocks.BLOCKS.register(modEventBus);
         fr.modeminecraft.winter.WinterRegistry.register(modEventBus);
         fr.modeminecraft.supercar.CarRegistry.register(modEventBus);
+        fr.modeminecraft.entity.cargo.CargoRegistry.register(modEventBus);
+        fr.modeminecraft.lab.LabRegistry.register(modEventBus);
         fr.modeminecraft.space.rocket.RocketRegistry.ENTITIES.register(modEventBus);
         fr.modeminecraft.space.rocket.RocketRegistry.BLOCK_ENTITIES.register(modEventBus);
         fr.modeminecraft.registry.ModAttachments.ATTACHMENTS.register(modEventBus);

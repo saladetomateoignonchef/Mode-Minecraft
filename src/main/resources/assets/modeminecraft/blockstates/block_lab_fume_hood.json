@@ -1,0 +1,64 @@
+{
+ "variants": {
+  "facing=north,open=false,fan=false": {
+   "model": "modeminecraft:block/block_lab_fume_hood_00"
+  },
+  "facing=east,open=false,fan=false": {
+   "model": "modeminecraft:block/block_lab_fume_hood_00",
+   "y": 90
+  },
+  "facing=south,open=false,fan=false": {
+   "model": "modeminecraft:block/block_lab_fume_hood_00",
+   "y": 180
+  },
+  "facing=west,open=false,fan=false": {
+   "model": "modeminecraft:block/block_lab_fume_hood_00",
+   "y": 270
+  },
+  "facing=north,open=false,fan=true": {
+   "model": "modeminecraft:block/block_lab_fume_hood_01"
+  },
+  "facing=east,open=false,fan=true": {
+   "model": "modeminecraft:block/block_lab_fume_hood_01",
+   "y": 90
+  },
+  "facing=south,open=false,fan=true": {
+   "model": "modeminecraft:block/block_lab_fume_hood_01",
+   "y": 180
+  },
+  "facing=west,open=false,fan=true": {
+   "model": "modeminecraft:block/block_lab_fume_hood_01",
+   "y": 270
+  },
+  "facing=north,open=true,fan=false": {
+   "model": "modeminecraft:block/block_lab_fume_hood_10"
+  },
+  "facing=east,open=true,fan=false": {
+   "model": "modeminecraft:block/block_lab_fume_hood_10",
+   "y": 90
+  },
+  "facing=south,open=true,fan=false": {
+   "model": "modeminecraft:block/block_lab_fume_hood_10",
+   "y": 180
+  },
+  "facing=west,open=true,fan=false": {
+   "model": "modeminecraft:block/block_lab_fume_hood_10",
+   "y": 270
+  },
+  "facing=north,open=true,fan=true": {
+   "model": "modeminecraft:block/block_lab_fume_hood_11"
+  },
+  "facing=east,open=true,fan=true": {
+   "model": "modeminecraft:block/block_lab_fume_hood_11",
+   "y": 90
+  },
+  "facing=south,open=true,fan=true": {
+   "model": "modeminecraft:block/block_lab_fume_hood_11",
+   "y": 180
+  },
+  "facing=west,open=true,fan=true": {
+   "model": "modeminecraft:block/block_lab_fume_hood_11",
+   "y": 270
+  }
+ }
+}

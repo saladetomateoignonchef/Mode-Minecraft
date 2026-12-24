@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "modeminecraft:block/block_lab_laptop"
+  },
+  "facing=east": {
+   "model": "modeminecraft:block/block_lab_laptop",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "modeminecraft:block/block_lab_laptop",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "modeminecraft:block/block_lab_laptop",
+   "y": 270
+  }
+ }
+}

@@ -1,0 +1,64 @@
+{
+ "variants": {
+  "facing=north,open=false,spinning=false": {
+   "model": "modeminecraft:block/block_lab_centrifuge_00"
+  },
+  "facing=east,open=false,spinning=false": {
+   "model": "modeminecraft:block/block_lab_centrifuge_00",
+   "y": 90
+  },
+  "facing=south,open=false,spinning=false": {
+   "model": "modeminecraft:block/block_lab_centrifuge_00",
+   "y": 180
+  },
+  "facing=west,open=false,spinning=false": {
+   "model": "modeminecraft:block/block_lab_centrifuge_00",
+   "y": 270
+  },
+  "facing=north,open=false,spinning=true": {
+   "model": "modeminecraft:block/block_lab_centrifuge_01"
+  },
+  "facing=east,open=false,spinning=true": {
+   "model": "modeminecraft:block/block_lab_centrifuge_01",
+   "y": 90
+  },
+  "facing=south,open=false,spinning=true": {
+   "model": "modeminecraft:block/block_lab_centrifuge_01",
+   "y": 180
+  },
+  "facing=west,open=false,spinning=true": {
+   "model": "modeminecraft:block/block_lab_centrifuge_01",
+   "y": 270
+  },
+  "facing=north,open=true,spinning=false": {
+   "model": "modeminecraft:block/block_lab_centrifuge_10"
+  },
+  "facing=east,open=true,spinning=false": {
+   "model": "modeminecraft:block/block_lab_centrifuge_10",
+   "y": 90
+  },
+  "facing=south,open=true,spinning=false": {
+   "model": "modeminecraft:block/block_lab_centrifuge_10",
+   "y": 180
+  },
+  "facing=west,open=true,spinning=false": {
+   "model": "modeminecraft:block/block_lab_centrifuge_10",
+   "y": 270
+  },
+  "facing=north,open=true,spinning=true": {
+   "model": "modeminecraft:block/block_lab_centrifuge_11"
+  },
+  "facing=east,open=true,spinning=true": {
+   "model": "modeminecraft:block/block_lab_centrifuge_11",
+   "y": 90
+  },
+  "facing=south,open=true,spinning=true": {
+   "model": "modeminecraft:block/block_lab_centrifuge_11",
+   "y": 180
+  },
+  "facing=west,open=true,spinning=true": {
+   "model": "modeminecraft:block/block_lab_centrifuge_11",
+   "y": 270
+  }
+ }
+}

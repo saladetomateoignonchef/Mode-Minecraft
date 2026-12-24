@@ -333,9 +333,6 @@ DECOS2 = [
         (0, 0, 6, 2, 6, 10, "dgray"), (14, 0, 6, 16, 6, 10, "dgray")]),
     dict(id="storage_tank", fr="Cuve de stockage", en="Storage tank", elements=[
         (1, 0, 1, 15, 3, 15, "dgray"), (2, 3, 2, 14, 24, 14, "tank_gray" if False else "gray"), (3, 24, 3, 13, 27, 13, "gray"), (6, 27, 6, 10, 30, 10, "dgray"), (1.4, 8, 6, 2, 20, 10, "steel"), (7, 3, 1.4, 9, 8, 2, "hazard")]),
-    dict(id="forklift", fr="Chariot élévateur", en="Forklift", elements=[
-        (3, 2, 2, 13, 5, 13, "yellow"), (3, 5, 5, 13, 11, 13, "yellow"), (3, 11, 5, 13, 13, 13, "black"), (4, 13, 5, 12, 20, 6, "yellow"), (4, 13, 12, 12, 20, 13, "yellow"), (4, 20, 5, 12, 21, 13, "yellow"),
-        (6, 2, 0, 7, 16, 3, "steel"), (9, 2, 0, 10, 16, 3, "steel"), (3, 0, 3, 6, 4, 6, "wheel"), (10, 0, 3, 13, 4, 6, "wheel"), (3, 0, 10, 6, 4, 13, "wheel"), (10, 0, 10, 13, 4, 13, "wheel")]),
     # ======================================================= BASES MILITAIRES ET PRISON
     dict(id="ammo_crate_stack", fr="Pile de caisses de munitions", en="Ammo crate stack", elements=[
         (0, 0, 0, 10, 6, 7, "olive"), (6, 0, 7, 16, 6, 14, "olive"), (2, 6, 2, 12, 12, 9, "khaki"), (0, 2, 0, 10, 3, 7, "dgray"), (6, 2, 7, 16, 3, 14, "dgray"), (2, 8, 2, 12, 9, 9, "dgray"),
