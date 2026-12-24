@@ -1,0 +1,2686 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Studio Audio d'Armement V4 — Moteur Tribologique Acier-sur-Acier (Mod Guerre Froide Minecraft 3D)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --bg-main: #090c10;
+      --bg-panel: #11161e;
+      --bg-card: #151b25;
+      --border-steel: #273244;
+      --amber: #f59e0b;
+      --emerald: #10b981;
+      --red: #ef4444;
+      --cyan: #38bdf8;
+    }
+    body {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      background-color: var(--bg-main);
+      color: #e2e8f0;
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(245, 158, 11, 0.08), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(16, 185, 129, 0.06), transparent 36%),
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.012) 0px, rgba(255,255,255,0.012) 1px, transparent 1px, transparent 32px),
+        repeating-linear-gradient(0deg, rgba(255,255,255,0.012) 0px, rgba(255,255,255,0.012) 1px, transparent 1px, transparent 32px);
+    }
+    input[type="range"].dsp-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      background: #070a0e;
+      border-radius: 999px;
+      outline: none;
+      border: 1px solid #283447;
+    }
+    input[type="range"].dsp-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: #f59e0b;
+      border: 2px solid #090c10;
+      cursor: pointer;
+      box-shadow: 0 0 10px rgba(245, 158, 11, 0.7);
+    }
+    input[type="range"].dsp-slider.green::-webkit-slider-thumb {
+      background: #10b981;
+      box-shadow: 0 0 10px rgba(16, 185, 129, 0.7);
+    }
+    input[type="range"].dsp-slider.cyan::-webkit-slider-thumb {
+      background: #38bdf8;
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.7);
+    }
+    input[type="range"].dsp-slider.red::-webkit-slider-thumb {
+      background: #ef4444;
+      box-shadow: 0 0 10px rgba(239, 68, 68, 0.7);
+    }
+    .card-active {
+      border-color: #f59e0b !important;
+      box-shadow: 0 0 22px rgba(245, 158, 11, 0.25);
+    }
+    .trigger-active {
+      background-color: #dc2626 !important;
+      box-shadow: 0 0 26px rgba(239, 68, 68, 0.78) !important;
+      transform: scale(0.985);
+    }
+    .bolt-btn-active {
+      background-color: #f59e0b !important;
+      color: #090c10 !important;
+      box-shadow: 0 0 24px rgba(245, 158, 11, 0.75) !important;
+      transform: scale(0.985);
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    #mech-bench-canvas {
+      cursor: grab;
+      touch-action: none;
+    }
+    #mech-bench-canvas:active {
+      cursor: grabbing;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-amber-500/30 selection:text-amber-200">
+
+  <!-- Notification Toast -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-200 bg-[#11161e] border border-emerald-500/60 text-emerald-300 px-4 py-2.5 rounded-lg shadow-2xl text-xs flex items-center gap-2.5">
+    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+    <span id="toast-msg">Moteur Tribologique Acier-sur-Acier 44.1 kHz prêt</span>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-3 sm:px-6 py-5 space-y-5">
+
+    <!-- EN-TÊTE ATELIER D'ARMURIER GUERRE FROIDE -->
+    <header class="bg-[#11161e]/95 border border-[#273244] rounded-xl p-4 sm:p-5 shadow-2xl">
+      <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-4">
+        <div class="space-y-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="inline-flex h-2.5 w-2.5 rounded-full bg-amber-400 shadow-[0_0_10px_#f59e0b] animate-pulse"></span>
+            <span class="text-[11px] uppercase tracking-[0.18em] text-amber-400 font-bold">Moteur Physique Tribologique • Guide d'Onde Mobile • FM Stries d'Usinage</span>
+            <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 font-bold">V4 ACIER-SUR-ACIER</span>
+          </div>
+          <h1 class="text-base sm:text-xl lg:text-2xl font-extrabold text-slate-100 tracking-tight">
+            Studio Audio d'Armement V4 <span class="text-amber-400">— Moteur Tribologique Acier-sur-Acier</span>
+          </h1>
+          <p class="text-xs text-slate-400">
+            Mod Guerre Froide Minecraft 3D (44.1 kHz Mono) • Glissement fer-contre-fer piloté par vitesse v(t) • Peigne résonant mobile x(t) • Cran de marteau &amp; Spires hélicoïdales
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <div class="bg-[#070a0e] border border-[#273244] rounded-lg px-3 py-2 min-w-[175px]">
+            <div class="flex items-center justify-between text-[10px] mb-1">
+              <span class="text-slate-400 font-bold">VU CRÊTE</span>
+              <span id="vu-db-text" class="text-emerald-400 font-bold">-∞ dBFS</span>
+            </div>
+            <div class="w-full h-2 bg-[#161d28] rounded-full overflow-hidden">
+              <div id="vu-bar" class="h-full w-0 bg-gradient-to-r from-emerald-500 via-amber-400 to-red-500 transition-all duration-75"></div>
+            </div>
+          </div>
+
+          <button id="btn-export-bolts" type="button" class="px-3.5 py-2.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs flex items-center gap-2 shadow-lg shadow-amber-500/20 transition active:scale-95 cursor-pointer">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+            <span>Exporter Pack Culasses (15 .WAV)</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- SCHÉMA MÉCANIQUE INTERACTIF TEMPS RÉEL (SCRUBBING PHYSIQUE ACIER-SUR-ACIER À LA SOURIS) -->
+    <section class="bg-[#11161e] border border-amber-500/45 rounded-xl p-4 sm:p-5 shadow-2xl space-y-3.5">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-[#273244] pb-3">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-400 shadow-[0_0_8px_#f59e0b]"></span>
+            <h2 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-amber-400">
+              Banc Mécanique Interactif Temps Réel — Saisissez la Culasse à la Souris pour Sentir l'Acier Glisser !
+            </h2>
+          </div>
+          <p class="text-[11px] text-slate-400 mt-0.5">
+            Glissez lentement pour entendre chaque strie d'usinage frotter sur les rails, passez le cran du marteau (52%), tapez la butée arrière (100%) et lâchez pour claquer en batterie.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="active-weapon-select" class="bg-[#070a0e] border border-amber-500/50 rounded-lg px-3 py-2 text-xs text-slate-100 font-bold focus:outline-none focus:border-amber-400 min-w-[270px]"></select>
+        </div>
+      </div>
+
+      <!-- Canvas Coupe Mécanique Animée (Culasse + Rails + Ressort + Marteau + Cartouche + Étincelles de Cisaillement) -->
+      <div class="relative bg-[#06080c] border border-[#253142] rounded-xl h-48 sm:h-56 overflow-hidden shadow-inner">
+        <canvas id="mech-bench-canvas"></canvas>
+        <div class="absolute top-2.5 left-3 right-3 flex flex-wrap items-center justify-between pointer-events-none text-[10px] gap-2">
+          <div class="flex items-center gap-2 bg-[#0b0f16]/90 border border-[#263244] px-2.5 py-1 rounded-md">
+            <span class="text-slate-400">COURSE x(t) :</span>
+            <strong id="hud-pos-x" class="text-amber-400">0.0% (VERROUILLÉE)</strong>
+          </div>
+          <div class="flex items-center gap-3 bg-[#0b0f16]/90 border border-[#263244] px-2.5 py-1 rounded-md">
+            <span class="text-slate-400">CISAILLEMENT v(t) : <strong id="hud-vel-v" class="text-cyan-400">0.00 m/s</strong></span>
+            <span class="text-slate-500">|</span>
+            <span id="hud-zone-state" class="text-emerald-400 font-bold">TENONS EN BATTERIE</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Barre d'Actions Mécaniques Immédiates + Banc de Tir Couplé -->
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-3 pt-1">
+        <div class="xl:col-span-7 grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <button id="btn-rack-tactical" type="button" class="py-3 px-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs uppercase tracking-wide shadow-lg shadow-amber-500/20 transition active:scale-95 cursor-pointer flex flex-col items-center justify-center gap-0.5">
+            <span>Tirer Culasse [R]</span>
+            <span class="text-[9px] font-bold opacity-80">Aller-Retour Franc</span>
+          </button>
+
+          <button id="btn-rack-slow" type="button" class="py-3 px-3 rounded-xl bg-[#1a2332] hover:bg-[#232f42] border border-amber-500/45 text-amber-300 font-extrabold text-xs uppercase tracking-wide transition active:scale-95 cursor-pointer flex flex-col items-center justify-center gap-0.5">
+            <span>Tirage Lent [L]</span>
+            <span class="text-[9px] text-slate-400 font-semibold">Sentir le Métal Glisser</span>
+          </button>
+
+          <button id="btn-slide-release" type="button" class="py-3 px-3 rounded-xl bg-[#18212e] hover:bg-[#222e40] border border-[#33435b] text-emerald-300 font-extrabold text-xs uppercase tracking-wide transition active:scale-95 cursor-pointer flex flex-col items-center justify-center gap-0.5">
+            <span>Slide Release</span>
+            <span class="text-[9px] text-slate-400 font-semibold">Retour Ressort 1-Tps</span>
+          </button>
+
+          <button id="btn-full-reload" type="button" class="py-3 px-3 rounded-xl bg-[#18212e] hover:bg-[#222e40] border border-[#33435b] text-sky-300 font-extrabold text-xs uppercase tracking-wide transition active:scale-95 cursor-pointer flex flex-col items-center justify-center gap-0.5">
+            <span>Cycle Complet</span>
+            <span class="text-[9px] text-slate-400 font-semibold">Chargeur + Culasse</span>
+          </button>
+        </div>
+
+        <!-- Mini-Banc de Tir Balistique Couplé -->
+        <div class="xl:col-span-5 bg-[#090d13] border border-[#263244] rounded-xl p-2.5 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2">
+          <div class="flex items-center gap-1 bg-[#111722] p-1 rounded-lg border border-[#243042] shrink-0">
+            <button type="button" data-fmode="semi" class="fmode-btn px-2 py-1.5 rounded text-[11px] font-bold text-slate-400 hover:text-slate-200 transition cursor-pointer">Semi</button>
+            <button type="button" data-fmode="burst3" class="fmode-btn px-2 py-1.5 rounded text-[11px] font-bold text-slate-400 hover:text-slate-200 transition cursor-pointer">x3</button>
+            <button type="button" data-fmode="auto" class="fmode-btn px-2 py-1.5 rounded text-[11px] font-bold bg-red-600 text-white shadow transition cursor-pointer">Auto</button>
+          </div>
+
+          <button id="btn-live-fire" type="button" class="flex-1 select-none py-2.5 px-3.5 rounded-lg bg-red-600 hover:bg-red-500 border border-red-400/50 text-white font-extrabold text-xs uppercase tracking-wider shadow-lg shadow-red-900/30 transition flex items-center justify-center gap-2 cursor-pointer">
+            <span id="led-fire" class="w-2 h-2 rounded-full bg-red-200"></span>
+            <span id="lbl-fire-btn">FEU [ESPACE]</span>
+            <span class="text-[10px] bg-black/30 px-1.5 py-0.5 rounded text-amber-300 font-bold" id="shot-count">0</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- OSCILLOSCOPE CINÉMATIQUE + SPECTROGRAMME / FFT DES FORMANTS MÉTALLIQUES -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+      <div class="lg:col-span-7 bg-[#11161e] border border-[#273244] rounded-xl p-4 shadow-xl flex flex-col gap-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+            <h2 class="text-xs font-extrabold uppercase tracking-wider text-amber-400">Oscilloscope Tribologique (Glissement Continu + Crans + Batterie)</h2>
+          </div>
+          <span id="osc-title" class="text-[11px] text-emerald-400 font-bold truncate">PRÊT — GLISSEZ LA CULASSE OU APPUYEZ SUR [R] / [L]</span>
+        </div>
+        <div class="relative bg-[#06080c] border border-[#222c3c] rounded-lg h-40 overflow-hidden">
+          <canvas id="wave-canvas"></canvas>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 bg-[#11161e] border border-[#273244] rounded-xl p-4 shadow-xl flex flex-col gap-2">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xs font-extrabold uppercase tracking-wider text-emerald-400">Formants d'Alliage &amp; Spectrogramme Temps Réel</h2>
+          <span id="echo-release-state" class="text-[10px] text-cyan-300 font-semibold">Guide d'onde mobile actif</span>
+        </div>
+        <div class="relative bg-[#06080c] border border-[#222c3c] rounded-lg h-40 overflow-hidden">
+          <div class="absolute bottom-1 left-2.5 right-2.5 flex justify-between text-[9px] text-slate-400 pointer-events-none z-10 font-bold">
+            <span>CAISSE 400Hz</span>
+            <span>RAILS 1.4k</span>
+            <span>CISAILLEMENT 3.5k</span>
+            <span>STRIES 8kHz+</span>
+          </div>
+          <canvas id="fft-canvas"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANNEAU DE CONTRÔLES TRIBOLOGIQUES EN TEMPS RÉEL (5 CURSEURS PHYSIQUES) -->
+    <section class="bg-[#11161e] border border-[#273244] rounded-xl p-4 sm:p-5 shadow-xl space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#273244] pb-2.5">
+        <div>
+          <h2 class="text-xs font-extrabold uppercase tracking-wider text-amber-400">Laboratoire Tribologique Temps Réel — Paramètres de Friction Fer-contre-Fer</h2>
+          <p class="text-[11px] text-slate-400 mt-0.5">Ajustez le contact physique entre la culasse mobile et les rails de carcasse (affecte le scrubbing souris, l'écoute et l'export .WAV).</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="env-select" class="bg-[#070a0e] border border-[#2f3b4e] rounded-lg px-3 py-1.5 text-xs text-emerald-300 font-bold focus:outline-none focus:border-emerald-400">
+            <option value="dry" selected>Close-Mic 100% Sec (Standard Minecraft 3D)</option>
+            <option value="bunker">Armurerie / Bunker Béton (Réflexions Courtes)</option>
+            <option value="valley">Extérieur Champ de Tir (Tirs avec Vallée 2.2s)</option>
+            <option value="urban">Urbain Guerre Froide (Slapback)</option>
+          </select>
+          <button id="btn-reset-params" type="button" class="text-xs px-3 py-1.5 rounded-lg bg-[#1c2432] hover:bg-[#273244] border border-[#36455c] text-slate-200 font-semibold transition cursor-pointer">
+            Étalon Usine
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        <div>
+          <div class="flex justify-between text-[11px] mb-1">
+            <span class="text-slate-200 font-semibold">Pression &amp; Masse Rails</span>
+            <span id="val-pressure" class="text-amber-400 font-bold">115%</span>
+          </div>
+          <input id="sl-pressure" type="range" min="55" max="175" step="5" value="115" class="dsp-slider" />
+          <div class="flex justify-between text-[9px] text-slate-500 mt-0.5"><span>Jeu libre</span><span>Acier lourd serré</span></div>
+        </div>
+
+        <div>
+          <div class="flex justify-between text-[11px] mb-1">
+            <span class="text-slate-200 font-semibold">État de Surface</span>
+            <span id="val-roughness" class="text-amber-400 font-bold">Acier Usiné (62%)</span>
+          </div>
+          <input id="sl-roughness" type="range" min="15" max="100" step="1" value="62" class="dsp-slider" />
+          <div class="flex justify-between text-[9px] text-slate-500 mt-0.5"><span>Huilé fluide</span><span>Brut sec rugueux</span></div>
+        </div>
+
+        <div>
+          <div class="flex justify-between text-[11px] mb-1">
+            <span class="text-slate-200 font-semibold">Vitesse Tirage Auto</span>
+            <span id="val-speed" class="text-cyan-400 font-bold">0.88x (Réaliste)</span>
+          </div>
+          <input id="sl-speed" type="range" min="0.40" max="1.45" step="0.02" value="0.88" class="dsp-slider cyan" />
+          <div class="flex justify-between text-[9px] text-slate-500 mt-0.5"><span>Lent démonstratif</span><span>Tactique vif</span></div>
+        </div>
+
+        <div>
+          <div class="flex justify-between text-[11px] mb-1">
+            <span class="text-slate-200 font-semibold">Frottement Spires Ressort</span>
+            <span id="val-spring" class="text-emerald-400 font-bold">110%</span>
+          </div>
+          <input id="sl-spring" type="range" min="20" max="185" step="5" value="110" class="dsp-slider green" />
+          <div class="flex justify-between text-[9px] text-slate-500 mt-0.5"><span>Discret</span><span>Tube/Spires marqués</span></div>
+        </div>
+
+        <div>
+          <div class="flex justify-between text-[11px] mb-1">
+            <span class="text-slate-200 font-semibold">Corps &amp; Résonance Acier</span>
+            <span id="val-resonance" class="text-red-400 font-bold">120%</span>
+          </div>
+          <input id="sl-resonance" type="range" min="60" max="180" step="5" value="120" class="dsp-slider red" />
+          <div class="flex justify-between text-[9px] text-slate-500 mt-0.5"><span>Mat amorti</span><span>Caisse résonante</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BARRE D'ONGLETS DE FILTRAGE -->
+    <nav class="flex flex-wrap items-center gap-2 border-b border-[#273244] pb-3">
+      <button type="button" data-tab="bolts" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-extrabold bg-amber-500 text-slate-950 shadow transition cursor-pointer">
+        Catalogue Culasses Acier-sur-Acier (16)
+      </button>
+      <button type="button" data-tab="all_weapons" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-[#151b25] hover:bg-[#1f2837] text-slate-300 border border-[#273244] transition cursor-pointer">
+        Duo Culasse + Tir Balistique
+      </button>
+      <button type="button" data-tab="mags" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-[#151b25] hover:bg-[#1f2837] text-slate-300 border border-[#273244] transition cursor-pointer">
+        Chargeurs Acier &amp; Manipulations
+      </button>
+      <button type="button" data-tab="melee" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-[#151b25] hover:bg-[#1f2837] text-slate-300 border border-[#273244] transition cursor-pointer">
+        Lames &amp; Frottement Fourreau Acier
+      </button>
+    </nav>
+
+    <!-- GRILLE DYNAMIQUE DES CARTES D'ARMES -->
+    <main id="cards-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></main>
+
+    <!-- PIED DE PAGE INTEGRATION MINECRAFT -->
+    <footer class="bg-[#11161e] border border-[#273244] rounded-xl p-4 sm:p-5 shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div class="space-y-1">
+        <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-400">Export Prêt pour Minecraft 3D (OpenAL Mono 44 100 Hz 16-bit)</div>
+        <p class="text-[11px] text-slate-400">
+          Chaque fichier <code class="text-amber-300">.wav</code> contient toute la richesse harmonique du frottement métal-contre-métal en Mono sec pour une spatialisation 3D parfaite.
+        </p>
+      </div>
+      <div class="flex items-center gap-2 bg-[#06080c] border border-[#273244] rounded-lg px-3 py-2 shrink-0">
+        <code id="ffmpeg-code" class="text-[11px] text-amber-300 select-all">for f in *.wav; do ffmpeg -y -i "$f" -ac 1 -c:a libvorbis -q:a 6 "${f%.wav}.ogg"; done</code>
+        <button id="btn-copy-cmd" type="button" class="px-2.5 py-1 rounded bg-emerald-500/15 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 text-[11px] font-bold transition cursor-pointer">
+          Copier
+        </button>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const SR = 44100;
+
+      // =========================================================================
+      // 1. ÉTAT GLOBAL TRIBOLOGIQUE & PARAMÈTRES D'USINAGE
+      // =========================================================================
+      const state = {
+        pressure: 1.15,     // Pression normale & masse des rails (0.55 .. 1.75)
+        roughness: 0.62,    // État de surface : 0.15 = acier huilé poli, 1.00 = acier brut rugueux sec
+        pullSpeed: 0.88,    // Facteur vitesse du tirage auto (<1 plus long/expressif, >1 rapide)
+        springScrape: 1.10, // Frottement hélicoïdal des spires du ressort récupérateur
+        resonance: 1.20,    // Corps du guide d'onde & résonance modale de la carcasse
+        env: 'dry',
+        activeTab: 'bolts',
+        selectedWeaponId: 'ak47',
+        fireMode: 'auto'
+      };
+
+      // =========================================================================
+      // 2. CATALOGUE MÉTALLURGIQUE COMPLET (16 ÉTALONS & ARMES US / URSS)
+      // Chaque arme définit son alliage, la longueur de son guide d'onde (combMs),
+      // sa densité de stries d'usinage (striationDensity) et ses 6 formants modaux.
+      // =========================================================================
+      const WEAPONS_DB = [
+        {
+          id: 'etalon_pistol_glide_slow',
+          name: 'Étalon 1 — Pistolet Acier (Armement Glissé Expressif)',
+          bloc: 'ÉTALON RÉF.',
+          caliber: '9×19mm Acier Usiné',
+          alloy: 'machined_tight',
+          mech: 'Long glissement acier-sur-acier très lisible sur rails serrés • Cran de chien • Retour franc',
+          boltFile: 'etalon_pistol_slow_glide_bolt.wav',
+          shootFile: 'etalon_pistol_9mm_shoot.wav',
+          inBoltPack: true,
+          hasFire: true,
+          kinematics: 'standard_slide',
+          pullMs: 175, pauseMs: 65, retMs: 82,
+          combMinMs: 0.42, combMaxMs: 1.18, combFb: 0.66,
+          striationHz: 1180, fmDepth: 1.65,
+          hpHz: 145, bodyHz: 620, lockDelayMs: 13, springAmt: 0.35,
+          alloyModes: [1380, 2290, 3640, 5180, 6920, 8850],
+          modalQ: 11.5, damping: 115,
+          ballistics: { subStart: 230, subEnd: 55, blastLo: 330, blastHi: 4550, crackHz: 4150, rpm: 480, drive: 2.55 }
+        },
+        {
+          id: 'etalon_pistol_tactical',
+          name: 'Étalon 2 — Pistolet Acier (Armement Nerveux Close-Mic)',
+          bloc: 'ÉTALON RÉF.',
+          caliber: '9mm / .45 Close-Mic',
+          alloy: 'machined_tight',
+          mech: 'Frottement ferreux dense et tendu • Pause sèche en butée • Double-claquement de batterie',
+          boltFile: 'etalon_pistol_tactical_bolt.wav',
+          shootFile: 'etalon_pistol_tactical_shoot.wav',
+          inBoltPack: true,
+          hasFire: true,
+          kinematics: 'standard_slide',
+          pullMs: 118, pauseMs: 48, retMs: 62,
+          combMinMs: 0.38, combMaxMs: 1.05, combFb: 0.64,
+          striationHz: 1340, fmDepth: 1.55,
+          hpHz: 155, bodyHz: 665, lockDelayMs: 11, springAmt: 0.30,
+          alloyModes: [1440, 2380, 3790, 5340, 7120, 9150],
+          modalQ: 11.0, damping: 122,
+          ballistics: { subStart: 235, subEnd: 56, blastLo: 340, blastHi: 4600, crackHz: 4200, rpm: 500, drive: 2.55 }
+        },
+        {
+          id: 'etalon_pistol_load_cycle',
+          name: 'Étalon 3 — Chargement Complet + Glissière Acier',
+          bloc: 'ÉTALON RÉF.',
+          caliber: 'Séquence Complète',
+          alloy: 'machined_tight',
+          mech: 'Frottement chargeur tôle dans la poignée + Verrouillage + Tirage complet de glissière acier',
+          boltFile: 'etalon_pistol_load_and_rack.wav',
+          shootFile: 'etalon_pistol_load_shoot.wav',
+          inBoltPack: true,
+          hasFire: true,
+          kinematics: 'mag_plus_slide',
+          pullMs: 142, pauseMs: 58, retMs: 70,
+          combMinMs: 0.44, combMaxMs: 1.24, combFb: 0.67,
+          striationHz: 1220, fmDepth: 1.65,
+          hpHz: 145, bodyHz: 600, lockDelayMs: 13, springAmt: 0.36,
+          alloyModes: [1320, 2210, 3520, 4980, 6740, 8620],
+          modalQ: 11.5, damping: 114,
+          ballistics: { subStart: 225, subEnd: 52, blastLo: 310, blastHi: 4400, crackHz: 4050, rpm: 460, drive: 2.65 }
+        },
+        {
+          id: 'm1911',
+          name: 'Colt M1911A1 (.45 ACP — Acier Forgé Lourd)',
+          bloc: 'US',
+          caliber: '.45 ACP',
+          alloy: 'machined_heavy',
+          mech: 'Glissière massive usinée ajustée serrée • Bascule biellette canon • Frottement gras et lourd',
+          boltFile: 'm1911_bolt_pull.wav',
+          shootFile: 'm1911_shoot_close.wav',
+          inBoltPack: true,
+          hasFire: true,
+          kinematics: 'standard_slide',
+          pullMs: 145, pauseMs: 66, retMs: 74,
+          combMinMs: 0.52, combMaxMs: 1.45, combFb: 0.68,
+          striationHz: 980, fmDepth: 1.75,
+          hpHz: 135, bodyHz: 510, lockDelayMs: 15, springAmt: 0.38,
+          alloyModes: [1080, 1840, 2890, 4120, 5680, 7450],
+          modalQ: 12.0, damping: 110,
+          ballistics: { subStart: 205, subEnd: 46, blastLo: 255, blastHi: 3750, crackHz: 3400, rpm: 420, drive: 2.8 }
+        },
+        {
+          id: 'makarov',
+          name: 'Makarov PM (9×18mm — Ressort sur Canon)',
+          bloc: 'URSS',
+          caliber: '9×18mm PM',
+          alloy: 'machined_tight',
+          mech: 'Spire du ressort frottant directement autour du canon fixe • Glissement métallique très sec et raide',
+          boltFile: 'makarov_bolt_pull.wav',
+          shootFile: 'makarov_shoot_close.wav',
+          inBoltPack: true,
+          hasFire: true,
+          kinematics: 'standard_slide',
+          pullMs: 122, pauseMs: 50, retMs: 58,
+          combMinMs: 0.36, combMaxMs: 0.98, combFb: 0.66,
+          striationHz: 1420, fmDepth: 1.70,
+          hpHz: 165, bodyHz: 710, lockDelayMs: 11, springAmt: 0.62,
+          alloyModes: [1490, 2460, 3880, 5490, 7320, 9400],
+          modalQ: 12.5, damping: 125,
+          ballistics: { subStart: 242, subEnd: 58, blastLo: 360, blastHi: 4700, crackHz: 4350, rpm: 500, drive: 2.55 }
+        },
+        {
+          id: 'beretta_m12',
+          name: 'Beretta M12 / Uzi (Culasse Télescopique Ouverte)',
+          bloc: 'OTAN',
+          caliber: '9×19mm',
+          alloy: 'stamped_tube',
+          mech: 'Lourd bloc cylindrique glissant dans un tube d\'acier embouti jusqu\'à l\'accrochage franc de gâchette',
+          boltFile: 'beretta_m12_bolt_pull.wav',
+          shootFile: 'beretta_m12_shoot_close.wav',
+          inBoltPack: true,
+          hasFire: true,
+          kinematics: 'open_bolt_latch',
+          pullMs: 185, pauseMs: 50, retMs: 35,
+          combMinMs: 0.62, combMaxMs: 1.85, combFb: 0.72,
+          striationHz: 940, fmDepth: 1.85,
+          hpHz: 130, bodyHz: 485, lockDelayMs: 12, springAmt: 0.52,
+          alloyModes: [880, 1560, 2490, 3720, 5120, 6850],
+          modalQ: 13.0, damping: 102,
+          ballistics: { subStart: 228, subEnd: 52, blastLo: 300, blastHi: 4250, crackHz: 3900, rpm: 550, drive: 2.75 }
+        },
+        {
+          id: 'mp5_slap',
+          name: 'HK MP5A3 — Tube Acier & "HK Slap"',
+          bloc: 'OTAN / US',
+          caliber: '9×19mm',
+          alloy: 'stamped_tube',
+          mech: 'Glissement du levier dans la fente du tube avant • Encoche haute • Claque paume + Fermeture à galets',
+          boltFile: 'mp5_hk_slap_bolt_pull.wav',
+          shootFile: 'mp5_shoot_close.wav',
+          inBoltPack: true,
+          hasFire: true,
+          kinematics: 'hk_slap',
+          pullMs: 158, pauseMs: 135, retMs: 66,
+          combMinMs: 0.50, combMaxMs: 1.52, combFb: 0.69,
+          striationHz: 1120, fmDepth: 1.72,
+          hpHz: 140, bodyHz: 545, lockDelayMs: 13, springAmt: 0.45,
+          alloyModes: [1020, 1790, 2840, 4090, 5580, 7340],
+          modalQ: 12.0, damping: 108,
+          ballistics: { subStart: 235, subEnd: 54, blastLo: 320, blastHi: 4400, crackHz: 4050, rpm: 800, drive: 2.6 }
+        },
+        {
+          id: 'ak47',
+          name: 'AK-47 / AKM (Tôle d\'Acier Emboutie & Piston Long)',
+          bloc: 'URSS',
+          caliber: '7.62×39mm M43',
+          alloy: 'stamped_hollow',
+          mech: 'Transporteur lourd raclant les rails de tôle creuse résonante + passage rugueux sur le marteau + "Chak-Klak !"',
+          boltFile: 'ak47_bolt_pull.wav',
+          shootFile: 'ak47_shoot_close.wav',
+          inBoltPack: true,
+          hasFire: true,
+          kinematics: 'standard_slide',
+          pullMs: 185, pauseMs: 78, retMs: 92,
+          combMinMs: 0.68, combMaxMs: 2.05, combFb: 0.76,
+          striationHz: 890, fmDepth: 2.05,
+          hpHz: 118, bodyHz: 435, lockDelayMs: 18, springAmt: 0.58,
+          alloyModes: [620, 1140, 1920, 2680, 4250, 6180],
+          modalQ: 14.5, damping: 86,
+          ballistics: { subStart: 212, subEnd: 42, blastLo: 225, blastHi: 3450, crackHz: 3150, rpm: 600, drive: 3.0 }
+        },
+        {
+          id: 'm16a1',
+          name: 'M16A1 / M4 (Levier Alu 7075 + Ressort Tube Crosse)',
+          bloc: 'US',
+          caliber: '5.56×45mm OTAN',
+          alloy: 'aero_buffer',
+          mech: 'Glissement sec du levier en T dans l\'upper alu + frottement hélicoïdal typique du ressort dans le buffer tube',
+          boltFile: 'm16a1_bolt_pull.wav',
+          shootFile: 'm16a1_shoot_close.wav',
+          inBoltPack: true,
+          hasFire: true,
+          kinematics: 'm16_buffer',
+          pullMs: 162, pauseMs: 68, retMs: 78,
+          combMinMs: 0.48, combMaxMs: 1.48, combFb: 0.68,
+          striationHz: 1260, fmDepth: 1.65,
+          hpHz: 145, bodyHz: 575, lockDelayMs: 13, springAmt: 0.92,
+          alloyModes: [1060, 1840, 2790, 4050, 5620, 7580],
+          modalQ: 12.5, damping: 104,
+          ballistics: { subStart: 252, subEnd: 53, blastLo: 310, blastHi: 4350, crackHz: 4000, rpm: 750, drive: 2.75 }
+        },
+        {
+          id: 'fn_fal',
+          name: 'FN FAL / L1A1 (Boîtier Acier Usiné Lourd)',
+          bloc: 'OTAN / US',
+          caliber: '7.62×51mm OTAN',
+          alloy: 'machined_heavy',
+          mech: 'Long rail d\'acier fraisé massif • Culasse basculante lourde • Frottement grave et autoritaire',
+          boltFile: 'fn_fal_bolt_pull.wav',
+          shootFile: 'fn_fal_shoot_close.wav',
+          inBoltPack: true,
+          hasFire: true,
+          kinematics: 'standard_slide',
+          pullMs: 192, pauseMs: 82, retMs: 96,
+          combMinMs: 0.64, combMaxMs: 1.92, combFb: 0.71,
+          striationHz: 840, fmDepth: 1.85,
+          hpHz: 115, bodyHz: 405, lockDelayMs: 17, springAmt: 0.44,
+          alloyModes: [720, 1340, 2140, 3280, 4690, 6420],
+          modalQ: 12.5, damping: 96,
+          ballistics: { subStart: 195, subEnd: 39, blastLo: 195, blastHi: 3550, crackHz: 3450, rpm: 650, drive: 3.15 }
+        },
+        {
+          id: 'rem870',
+          name: 'Remington 870 (Pompe — Double Tringle Acier Tubulaire)',
+          bloc: 'US',
+          caliber: 'Calibre 12 Magnum',
+          alloy: 'twin_bars_tube',
+          mech: 'Double barre d\'acier frottant à pleine vitesse le long du tube magasin creux • "SHHRRRK — TCHAK !" viscéral',
+          boltFile: 'rem870_pump_rack.wav',
+          shootFile: 'rem870_shotgun_shoot.wav',
+          inBoltPack: true,
+          hasFire: true,
+          kinematics: 'pump_shotgun',
+          pullMs: 168, pauseMs: 54, retMs: 148,
+          combMinMs: 0.72, combMaxMs: 2.25, combFb: 0.78,
+          striationHz: 960, fmDepth: 2.15,
+          hpHz: 110, bodyHz: 415, lockDelayMs: 16, springAmt: 0.34,
+          alloyModes: [660, 1190, 1940, 2880, 4180, 5890],
+          modalQ: 14.0, damping: 88,
+          ballistics: { subStart: 168, subEnd: 33, blastLo: 150, blastHi: 3300, crackHz: 2850, rpm: 90, drive: 3.55 }
+        },
+        {
+          id: 'm24_sws',
+          name: 'Sniper M24 SWS / Mosin — Verrou Cylindrique 4 Temps',
+          bloc: 'US / URSS',
+          caliber: '7.62mm Sniper',
+          alloy: 'polished_bolt',
+          mech: '1. Rotation came 90° sous tension • 2. Long glissement acier poli • 3. Poussée fluide • 4. Rabattement ferme',
+          boltFile: 'm24_bolt_cycle_4step.wav',
+          shootFile: 'm24_sniper_shoot_close.wav',
+          inBoltPack: true,
+          hasFire: true,
+          kinematics: 'bolt_4step',
+          pullMs: 210, pauseMs: 85, retMs: 195,
+          combMinMs: 0.46, combMaxMs: 1.58, combFb: 0.70,
+          striationHz: 1080, fmDepth: 1.55,
+          hpHz: 125, bodyHz: 475, lockDelayMs: 14, springAmt: 0.16,
+          alloyModes: [860, 1580, 2460, 3690, 5120, 6950],
+          modalQ: 13.0, damping: 108,
+          ballistics: { subStart: 178, subEnd: 34, blastLo: 165, blastHi: 3700, crackHz: 3650, rpm: 55, drive: 3.45 }
+        },
+        {
+          id: 'svd',
+          name: 'Dragunov SVD (7.62×54mmR — Boîtier Fraisé)',
+          bloc: 'URSS',
+          caliber: '7.62×54mmR',
+          alloy: 'machined_heavy',
+          mech: 'Glissement nerveux haute précision sur boîtier acier fraisé fin • Remise en batterie tranchante',
+          boltFile: 'svd_bolt_pull.wav',
+          shootFile: 'svd_shoot_close.wav',
+          inBoltPack: true,
+          hasFire: true,
+          kinematics: 'standard_slide',
+          pullMs: 168, pauseMs: 72, retMs: 82,
+          combMinMs: 0.54, combMaxMs: 1.66, combFb: 0.72,
+          striationHz: 1020, fmDepth: 1.82,
+          hpHz: 128, bodyHz: 465, lockDelayMs: 15, springAmt: 0.48,
+          alloyModes: [810, 1480, 2340, 3510, 4920, 6780],
+          modalQ: 13.0, damping: 98,
+          ballistics: { subStart: 185, subEnd: 36, blastLo: 175, blastHi: 3650, crackHz: 3550, rpm: 240, drive: 3.35 }
+        },
+        {
+          id: 'pkm',
+          name: 'Mitrailleuse PKM / M60 (Rails Lourds + Cliquets Bande)',
+          bloc: 'URSS / US',
+          caliber: '7.62mm Bande Acier',
+          alloy: 'stamped_hollow',
+          mech: 'Long raclement métallique massif + doigts d\'alimentation soulevant la bande à maillons d\'acier',
+          boltFile: 'pkm_bolt_pull.wav',
+          shootFile: 'pkm_lmg_shoot.wav',
+          inBoltPack: true,
+          hasFire: true,
+          kinematics: 'belt_mg',
+          pullMs: 235, pauseMs: 98, retMs: 112,
+          combMinMs: 0.78, combMaxMs: 2.35, combFb: 0.76,
+          striationHz: 760, fmDepth: 2.10,
+          hpHz: 98, bodyHz: 355, lockDelayMs: 21, springAmt: 0.56,
+          alloyModes: [580, 1080, 1790, 2650, 3920, 5540],
+          modalQ: 13.5, damping: 84,
+          ballistics: { subStart: 198, subEnd: 39, blastLo: 205, blastHi: 3550, crackHz: 3300, rpm: 650, drive: 3.1 }
+        },
+        {
+          id: 'm2hb',
+          name: 'Browning M2HB (.50 BMG — Glissières Industrielles)',
+          bloc: 'US',
+          caliber: '12.7×99mm (.50 BMG)',
+          alloy: 'industrial_heavy',
+          mech: 'Bloc de culasse massif glissant lourdement acier-contre-acier sous haute tension de ressort double',
+          boltFile: 'm2hb_50cal_bolt_pull.wav',
+          shootFile: 'm2hb_50cal_shoot.wav',
+          inBoltPack: true,
+          hasFire: true,
+          kinematics: 'belt_mg',
+          pullMs: 295, pauseMs: 125, retMs: 140,
+          combMinMs: 0.95, combMaxMs: 2.75, combFb: 0.78,
+          striationHz: 610, fmDepth: 2.25,
+          hpHz: 82, bodyHz: 280, lockDelayMs: 25, springAmt: 0.55,
+          alloyModes: [460, 880, 1490, 2280, 3410, 4920],
+          modalQ: 14.0, damping: 76,
+          ballistics: { subStart: 155, subEnd: 30, blastLo: 135, blastHi: 3200, crackHz: 3100, rpm: 500, drive: 3.7 }
+        },
+        {
+          id: 'bmp2_2a42',
+          name: 'Autocanon BMP-2 2A42 (30mm — Armement Blindé)',
+          bloc: 'URSS',
+          caliber: '30×165mm Blindé',
+          alloy: 'industrial_heavy',
+          mech: 'Traction pneumatique/câble acier massif sur glissières de tourelle + Verrouillage lourd de culasse canon',
+          boltFile: 'bmp2_30mm_bolt_charge.wav',
+          shootFile: 'bmp2_30mm_autocannon_shoot.wav',
+          inBoltPack: false,
+          hasFire: true,
+          kinematics: 'autocannon_pneumatic',
+          pullMs: 330, pauseMs: 135, retMs: 155,
+          combMinMs: 1.05, combMaxMs: 2.95, combFb: 0.80,
+          striationHz: 520, fmDepth: 2.35,
+          hpHz: 75, bodyHz: 235, lockDelayMs: 28, springAmt: 0.60,
+          alloyModes: [390, 740, 1280, 2020, 3080, 4450],
+          modalQ: 14.5, damping: 70,
+          ballistics: { subStart: 132, subEnd: 27, blastLo: 110, blastHi: 2950, crackHz: 2800, rpm: 550, drive: 4.1 }
+        }
+      ];
+
+      const EXTRA_FOLEY_DB = [
+        {
+          id: 'mag_ak_steel',
+          tab: 'mags',
+          name: 'Chargeur Acier AK-47 — Frottement Tôle & Rock-and-Lock',
+          bloc: 'URSS',
+          caliber: 'Chargeur 30 cps Acier',
+          mech: 'Palette acier • Raclement des lèvres en tôle dans le puits • Accrochage ergot avant + Verrou arrière',
+          file: 'ak47_mag_reload_seq.wav'
+        },
+        {
+          id: 'mag_stanag',
+          tab: 'mags',
+          name: 'Chargeur STANAG M16 — Glissement Puits Alu + Mag Tap',
+          bloc: 'US',
+          caliber: 'Chargeur Alu 30 cps',
+          mech: 'Friction longue métal-sur-métal dans le puits d\'aluminium + Clic d\'arrêtoir + Tape de paume',
+          file: 'm16_mag_in_tap.wav'
+        },
+        {
+          id: 'selector_fire_click',
+          tab: 'mags',
+          name: 'Lame Ressort Sélecteur AK/M16 & Percuteur à Vide',
+          bloc: 'US / URSS',
+          caliber: 'Mécanisme Détente',
+          mech: 'Glissement sous tension de la lame-ressort de sûreté sur la carcasse + Claquement sec du marteau',
+          file: 'weapon_selector_and_dryfire.wav'
+        },
+        {
+          id: 'knife_kabar_draw',
+          tab: 'melee',
+          name: 'Baïonnette Acier / Ka-Bar — Glissement Ressort Fourreau',
+          bloc: 'US / URSS',
+          caliber: 'Acier Carbone Trempé',
+          mech: 'Long frottement continu de l\'acier plat contre la gorge métallique interne du fourreau + Chant subtil de lame',
+          file: 'combat_knife_draw_sheath.wav'
+        },
+        {
+          id: 'sword_scabbard_draw',
+          tab: 'melee',
+          name: 'Sabre d\'Officier — Long Glissement Fourreau Acier',
+          bloc: 'US / URSS',
+          caliber: 'Lame Forgée 85 cm',
+          mech: 'Frottement tribologique continu de toute la longueur de la lame contre l\'entrée en laiton/acier du fourreau',
+          file: 'officer_sword_draw_steel.wav'
+        },
+        {
+          id: 'sword_parry_steel',
+          tab: 'melee',
+          name: 'Sabre / Épée — Choc & Ripage Acier contre Acier',
+          bloc: 'US / URSS',
+          caliber: 'Combat Lame Lourde',
+          mech: 'Choc franc de parade suivi d\'un ripage métallique strident de lame glissant le long du tranchant adverse',
+          file: 'officer_sword_steel_parry_scrape.wav'
+        }
+      ];
+
+      // =========================================================================
+      // 3. BRIQUES DSP TRIBOLOGIQUES (FM ASPERITIES + MOVING WAVEGUIDE COMB + MODAL BANK)
+      // =========================================================================
+      function createRng(seed) {
+        let s = (seed >>> 0) || 987654321;
+        return () => {
+          s = (s * 1664525 + 1013904223) >>> 0;
+          return s / 4294967296;
+        };
+      }
+
+      function makeBiquad(type, freq, Q, sr = SR) {
+        let b0 = 1, b1 = 0, b2 = 0, a1 = 0, a2 = 0;
+        let x1 = 0, x2 = 0, y1 = 0, y2 = 0;
+
+        const update = (f, q) => {
+          const fc = Math.max(25, Math.min(sr * 0.46, f));
+          const qv = Math.max(0.25, q);
+          const w0 = (2 * Math.PI * fc) / sr;
+          const cosw = Math.cos(w0);
+          const sinw = Math.sin(w0);
+          const alpha = sinw / (2 * qv);
+          const a0 = 1 + alpha;
+
+          if (type === 'bp') {
+            b0 = alpha / a0;
+            b1 = 0;
+            b2 = -alpha / a0;
+          } else if (type === 'hp') {
+            b0 = ((1 + cosw) * 0.5) / a0;
+            b1 = -(1 + cosw) / a0;
+            b2 = ((1 + cosw) * 0.5) / a0;
+          } else if (type === 'lp') {
+            b0 = ((1 - cosw) * 0.5) / a0;
+            b1 = (1 - cosw) / a0;
+            b2 = ((1 - cosw) / a0) * 0.5;
+            b2 = b0;
+          }
+          a1 = (-2 * cosw) / a0;
+          a2 = (1 - alpha) / a0;
+        };
+
+        update(freq, Q);
+
+        return {
+          update,
+          process(x) {
+            const y = b0 * x + b1 * x1 + b2 * x2 - a1 * y1 - a2 * y2;
+            x2 = x1; x1 = x;
+            y2 = y1; y1 = y;
+            return y;
+          }
+        };
+      }
+
+      // Moving Metallic Waveguide Comb Filter (fractional delay interpolated + damping LP in loop)
+      function makeMovingWaveguideComb(maxDelayMs = 4.5, sr = SR) {
+        const size = Math.ceil((maxDelayMs / 1000) * sr) + 16;
+        const ring = new Float32Array(size);
+        let writePtr = 0;
+        let lpState = 0;
+
+        return {
+          process(input, delayMs, feedback, dampCoeff = 0.28) {
+            const dSamples = Math.max(4, Math.min(size - 4, (delayMs / 1000) * sr));
+            let readPos = writePtr - dSamples;
+            if (readPos < 0) readPos += size;
+            const idx0 = Math.floor(readPos);
+            const idx1 = (idx0 + 1) % size;
+            const frac = readPos - idx0;
+            const delayed = ring[idx0] * (1 - frac) + ring[idx1] * frac;
+
+            // 1-pole loop damping simulating steel internal energy loss
+            lpState = delayed * (1 - dampCoeff) + lpState * dampCoeff;
+            const nextVal = input + lpState * feedback;
+            ring[writePtr] = Math.tanh(nextVal);
+            writePtr = (writePtr + 1) % size;
+            return delayed;
+          }
+        };
+      }
+
+      /**
+       * COEUR V4 : SYNTHÈSE TRIBOLOGIQUE CONTINUE ACIER-SUR-ACIER LE LONG D'UNE TRAJECTOIRE x(t)
+       * Génère le frottement physique continu entre deux pièces d'acier usiné selon x0 -> x1 :
+       *  - Micro-stries d'usinage (Machining Asperities) + FM métallique inharmonique (1 : 1.414 : 2.73 : 3.89)
+       *  - Guide d'onde en peigne mobile (Moving Waveguide Comb) balayant les résonances selon x(t)
+       *  - Banc de 6 résonateurs modaux d'alliage à haut Q excités en continu par le cisaillement
+       *  - Surpression mécanique aux tenons (x < 0.16), sur la crête du marteau (x ~ 0.52) et spires du ressort
+       */
+      function addTribologicalSteelSlide(buf, tStartSec, durMs, weapon, strokeOpts = {}) {
+        const startIdx = Math.max(0, Math.floor(tStartSec * SR));
+        const len = Math.min(buf.length - startIdx, Math.max(32, Math.floor((durMs / 1000) * SR)));
+        if (len <= 0) return;
+
+        const xStart = strokeOpts.xStart ?? 0.0;
+        const xEnd = strokeOpts.xEnd ?? 1.0;
+        const isReturn = xEnd < xStart;
+        const amp = (strokeOpts.amp ?? 1.0) * state.pressure;
+        const rough = state.roughness; // 0.15 .. 1.0
+        const resScale = state.resonance;
+        const springGain = (weapon.springAmt ?? 0.4) * state.springScrape;
+        const rand = strokeOpts.rand || Math.random;
+
+        // Mass scaling from pressure slider (heavier pressure slightly lowers pitch & boosts body)
+        const massFactor = 0.88 + state.pressure * 0.14;
+        const freqScale = 1.0 / Math.pow(massFactor, 0.45);
+
+        // 1. Moving Waveguide Comb (steel slide cavity changing length as bolt travels along frame)
+        const comb = makeMovingWaveguideComb(5.0);
+        const cMin = weapon.combMinMs * massFactor;
+        const cMax = weapon.combMaxMs * massFactor;
+        const cFb = Math.min(0.86, weapon.combFb * (0.90 + 0.10 * resScale));
+
+        // 2. Parallel Bank of 6 High-Q Alloy Modal Resonators continuously excited by shear friction
+        const modes = weapon.alloyModes || [1100, 1950, 3100, 4600, 6200, 8100];
+        const baseQ = (weapon.modalQ || 12.0) * (0.85 + 0.25 * resScale);
+        const modalFilters = modes.map((f, idx) =>
+          makeBiquad('bp', Math.min(SR * 0.44, f * freqScale), baseQ * (1 + idx * 0.12))
+        );
+        const modalWeights = [1.0, 0.92, 0.78, 0.64, 0.48, 0.34];
+
+        // 3. Helical Recoil Spring Coil Scraping Filter (sweeps up as coils compress tightly)
+        const bpSpring1 = makeBiquad('bp', 2400, 7.5);
+        const bpSpring2 = makeBiquad('bp', 4900, 9.0);
+
+        // 4. Low-mid Steel Body Friction Filter (gives thick metallic weight so it never sounds thin/airy)
+        const bpSteelWeight = makeBiquad('bp', (weapon.bodyHz || 500) * 1.15 * freqScale, 2.1);
+
+        // Inharmonic FM phases for metallic machining striations (ratios 1 : sqrt(2) : 2.73 : 3.89)
+        let ph0 = rand() * 6.28, ph1 = rand() * 6.28, ph2 = rand() * 6.28, ph3 = rand() * 6.28;
+        let asperityPhase = 0;
+        let stickSlipTension = 0;
+        let coilTickPhase = 0;
+        let coilImpulse = 0;
+        let prevX = xStart;
+
+        for (let i = 0; i < len; i++) {
+          const u = i / len; // normalized time 0..1
+
+          // Realistic kinematics trajectory x(u):
+          // Rearward pull: strong breakaway, fast mid-rail travel, slight deceleration into rear stop
+          // Forward return: spring accelerates continuously until violent sudden stop at x = 0!
+          let shapedU;
+          if (!isReturn) {
+            shapedU = u < 0.5
+              ? 2 * u * u
+              : 1 - Math.pow(-2 * u + 2, 2) / 2;
+            // Blend with linear so sliding starts immediately with solid contact
+            shapedU = 0.28 * u + 0.72 * shapedU;
+          } else {
+            // Spring return accelerates all the way into battery lockup!
+            shapedU = Math.pow(u, 1.55);
+          }
+
+          const x = xStart + (xEnd - xStart) * shapedU;
+          // Normalized instantaneous slide velocity v(t)
+          const dx = Math.abs(x - prevX);
+          prevX = x;
+          const vNorm = Math.min(2.2, Math.max(0.04, dx * len));
+
+          // Mechanical Load Profile along rail coordinate x in [0, 1]:
+          // - Cam / Locking lugs zone (x < 0.16): high normal force, deeper metallic grind
+          // - Hammer cocking cam ridge (x around 0.52 during rearward pull): localized friction surge!
+          // - Brass cartridge strip from magazine feed lips (x in [0.12..0.42] during forward return)
+          const camLoad = x < 0.18 ? (1.0 + 0.45 * (1 - x / 0.18)) : 1.0;
+          const hammerRidge = (!isReturn)
+            ? 1.0 + 0.55 * Math.exp(-Math.pow((x - 0.52) / 0.075, 2))
+            : 1.0;
+          const brassFeedLoad = (isReturn && x > 0.10 && x < 0.42)
+            ? 1.0 + 0.38 * Math.sin(((x - 0.10) / 0.32) * Math.PI)
+            : 1.0;
+
+          const normalForce = camLoad * hammerRidge * brassFeedLoad;
+
+          // --- A. MACHINING ASPERITIES & STICK-SLIP SHEAR EXCITATION (NO WHITE NOISE HISS!) ---
+          // Striation frequency scales directly with instantaneous velocity vNorm
+          const striationF = (weapon.striationHz || 1050) * freqScale * (0.32 + 0.88 * vNorm);
+
+          // Micro stick-slip sawtooth tension & release across machined steel grooves
+          asperityPhase += striationF / SR;
+          if (asperityPhase >= 1.0) {
+            asperityPhase -= 1.0;
+            // Irregularity controlled by surface roughness (oiled smooth vs raw dry steel)
+            stickSlipTension = (0.55 + rough * 0.75) * (0.72 + rand() * 0.56);
+          }
+          stickSlipTension *= (0.90 - rough * 0.06);
+
+          // Inharmonic Metallic FM Shear Ratios (1 : 1.414 : 2.732 : 3.89)
+          const fmIdx = (weapon.fmDepth || 1.75) * (0.55 + 0.75 * rough) * normalForce;
+          ph0 += (2 * Math.PI * striationF * 0.52) / SR;
+          ph1 += (2 * Math.PI * striationF * 0.52 * 1.4142) / SR;
+          ph2 += (2 * Math.PI * striationF * 0.52 * 2.7321) / SR;
+          ph3 += (2 * Math.PI * striationF * 0.52 * 3.8910) / SR;
+
+          const modA = Math.sin(ph2) * fmIdx + Math.sin(ph3) * (fmIdx * 0.62);
+          const fmMetal = Math.sin(ph0 + Math.sin(ph1 + modA) * fmIdx);
+
+          // Controlled micro-grit gated strictly by stick-slip tension (eliminates flat "psshhh" air noise)
+          const gatedGrit = (rand() * 2 - 1) * stickSlipTension * (0.35 + 0.65 * rough);
+          const shearExcitation = (fmMetal * 0.52 + stickSlipTension * 0.85 + gatedGrit * 0.75) * normalForce;
+
+          // --- B. HELICAL RECOIL SPRING COILS RUBBING AGAINST GUIDE ROD / BUFFER TUBE ---
+          const coilRate = (140 + 260 * vNorm) * (0.7 + 0.6 * x);
+          coilTickPhase += coilRate / SR;
+          if (coilTickPhase >= 1.0) {
+            coilTickPhase -= 1.0 + (rand() * 0.25 - 0.12);
+            coilImpulse = (0.5 + rand() * 0.6) * springGain;
+          }
+          coilImpulse *= 0.88;
+
+          if ((i & 31) === 0) {
+            // Spring pitch tightens as x approaches 1.0 (compressed coils)
+            const spF1 = (1750 + 1650 * x) * freqScale;
+            const spF2 = (3600 + 2900 * x) * freqScale;
+            bpSpring1.update(Math.min(SR * 0.43, spF1), 7.5);
+            bpSpring2.update(Math.min(SR * 0.44, spF2), 9.2);
+            bpSteelWeight.update(Math.min(3000, (weapon.bodyHz || 500) * (0.95 + 0.45 * vNorm) * freqScale), 2.0);
+          }
+
+          const springSig = (bpSpring1.process(coilImpulse + fmMetal * 0.18) +
+                             bpSpring2.process(coilImpulse * 0.8)) * 0.42 * springGain;
+
+          // --- C. MOVING METALLIC WAVEGUIDE COMB FILTER SWEPT BY POSITION x(t) ---
+          const instDelayMs = cMin + (cMax - cMin) * x;
+          const dampLoop = 0.36 - 0.18 * rough; // rougher/dryer steel keeps brighter metallic edge
+          const waveguideOut = comb.process(shearExcitation * 0.65, instDelayMs, cFb, dampLoop);
+
+          // --- D. PARALLEL 6-MODE ALLOY RESONATOR BANK ---
+          let modalSum = 0;
+          const modalIn = shearExcitation * 0.5 + waveguideOut * 0.5;
+          for (let m = 0; m < modalFilters.length; m++) {
+            modalSum += modalFilters[m].process(modalIn) * modalWeights[m];
+          }
+
+          // --- E. THICK IRON BODY LAYER + CONTACT ENVELOPE ---
+          const heavyBody = bpSteelWeight.process(shearExcitation + waveguideOut * 0.6) * 0.95;
+
+          // Contact envelope smoothly tracks velocity without dropping out mid-stroke
+          const edgeFade = Math.min(1, i / (SR * 0.004)) * Math.min(1, (len - i) / (SR * 0.004));
+          const velEnv = Math.pow(Math.min(1.6, vNorm), 0.58) * edgeFade;
+
+          const totalSample = (waveguideOut * 0.48 + modalSum * 0.68 * resScale + heavyBody + springSig) * velEnv * amp * 0.52;
+          buf[startIdx + i] += totalSample;
+        }
+
+        // Subtle metallic sear/hammer notch detent click when crossing x = 0.52 rearward
+        if (!isReturn && xStart < 0.50 && xEnd > 0.55) {
+          const tHammer = tStartSec + (durMs / 1000) * 0.52;
+          addModalSteelHit(buf, tHammer, {
+            amp: 0.34 * state.pressure,
+            bodyHz: (weapon.bodyHz || 520) * 1.35,
+            modes: weapon.alloyModes,
+            damping: (weapon.damping || 110) * 1.45,
+            rand
+          });
+        }
+      }
+
+      // Modal Damped Steel-on-Steel Impact (Stops, Locking Lugs, Extractor Snap)
+      function addModalSteelHit(buf, tSec, opts) {
+        const startIdx = Math.max(0, Math.floor(tSec * SR));
+        if (startIdx >= buf.length) return;
+
+        const amp = opts.amp ?? 1.0;
+        const massFactor = (opts.massScale ?? 1.0) * (0.88 + state.pressure * 0.14);
+        const freqScale = 1.0 / Math.pow(massFactor, 0.55);
+        const modes = opts.modes || [1100, 1950, 3100, 4600, 6200, 7900];
+        const baseDamp = (opts.damping || 105) / (0.82 + 0.22 * state.resonance);
+        const bodyHz = (opts.bodyHz || 520) * freqScale;
+        const rand = opts.rand || Math.random;
+
+        // 1. Asymmetric solid iron impact transient (1.2 ms)
+        const clickLen = Math.min(buf.length - startIdx, Math.floor(SR * 0.0012));
+        for (let i = 0; i < clickLen; i++) {
+          const p = i / clickLen;
+          const bip = (p < 0.44 ? 1.0 : -0.76) * (1 - p * 0.6);
+          buf[startIdx + i] += bip * amp * 1.08;
+        }
+
+        // 2. Micro-shear metallic crunch at impact interface (6 ms, FM metallic burst, NOT white noise)
+        const crunchLen = Math.min(buf.length - startIdx, Math.floor(SR * 0.0065));
+        const bpCrunch = makeBiquad('bp', Math.min(8800, 2900 * freqScale), 1.65);
+        let cPh1 = 0, cPh2 = 0;
+        for (let i = 0; i < crunchLen; i++) {
+          const env = Math.exp(-i / (SR * 0.0017));
+          cPh1 += (2 * Math.PI * 1650 * freqScale) / SR;
+          cPh2 += (2 * Math.PI * 4280 * freqScale) / SR;
+          const fmBurst = Math.sin(cPh1 + Math.sin(cPh2) * 2.4) * 0.65 + (rand() * 2 - 1) * 0.35;
+          buf[startIdx + i] += bpCrunch.process(fmBurst) * env * amp * 1.15;
+        }
+
+        // 3. Heavy Receiver / Slide Steel Thud Body (28 ms)
+        const bodyLen = Math.min(buf.length - startIdx, Math.floor(SR * 0.030));
+        let phaseBody = 0;
+        for (let i = 0; i < bodyLen; i++) {
+          const t = i / SR;
+          const fInst = bodyHz * (1 + 0.32 * Math.exp(-t * 240));
+          phaseBody += (2 * Math.PI * fInst) / SR;
+          const env = Math.exp(-t * 130);
+          buf[startIdx + i] += Math.sin(phaseBody) * env * amp * 0.58;
+        }
+
+        // 4. Alloy Modal Ringing
+        const modalLen = Math.min(buf.length - startIdx, Math.floor(SR * 0.075));
+        const numModes = modes.length;
+        const phases = new Float32Array(numModes);
+        const freqs = new Float32Array(numModes);
+        const weights = new Float32Array(numModes);
+        const decays = new Float32Array(numModes);
+
+        for (let m = 0; m < numModes; m++) {
+          freqs[m] = Math.min(SR * 0.45, modes[m] * freqScale * (0.99 + rand() * 0.02));
+          phases[m] = rand() * 0.5;
+          weights[m] = (0.36 / Math.pow(1 + m * 0.38, 0.78)) * state.resonance;
+          decays[m] = baseDamp * (1 + m * 0.28);
+        }
+
+        for (let i = 0; i < modalLen; i++) {
+          const t = i / SR;
+          let sum = 0;
+          for (let m = 0; m < numModes; m++) {
+            const e = Math.exp(-t * decays[m]);
+            if (e > 0.0012) {
+              phases[m] += (2 * Math.PI * freqs[m]) / SR;
+              sum += Math.sin(phases[m]) * weights[m] * e;
+            }
+          }
+          buf[startIdx + i] += sum * amp;
+        }
+      }
+
+      // Environment acoustics post-processor
+      function applyEnvironmentAcoustics(dryBuf, envMode, isGunshot) {
+        if (envMode === 'dry') return dryBuf;
+
+        let extraSec = 0.38;
+        if (envMode === 'valley') extraSec = 2.25;
+        else if (envMode === 'urban') extraSec = 0.95;
+        else if (envMode === 'bunker') extraSec = 0.44;
+
+        const outLen = dryBuf.length + Math.floor(SR * extraSec);
+        const out = new Float32Array(outLen);
+        out.set(dryBuf, 0);
+        const rand = createRng(77321);
+
+        if (envMode === 'bunker') {
+          const taps = [
+            { ms: 11, g: 0.28 }, { ms: 24, g: 0.22 },
+            { ms: 41, g: 0.16 }, { ms: 63, g: 0.11 },
+            { ms: 95, g: 0.07 }, { ms: 138, g: 0.04 }
+          ];
+          const lp = makeBiquad('lp', 2900, 0.7);
+          for (let i = 0; i < outLen; i++) {
+            let acc = 0;
+            for (let t = 0; t < taps.length; t++) {
+              const d = Math.floor((taps[t].ms / 1000) * SR);
+              if (i >= d && i - d < dryBuf.length) acc += dryBuf[i - d] * taps[t].g;
+            }
+            out[i] += lp.process(acc);
+          }
+        } else {
+          const tailDur = extraSec;
+          const wetSend = isGunshot ? 0.52 : 0.22;
+          const taps = envMode === 'urban'
+            ? [{ ms: 38, g: 0.40 }, { ms: 86, g: 0.33 }, { ms: 155, g: 0.22 }, { ms: 260, g: 0.13 }]
+            : [{ ms: 34, g: 0.35 }, { ms: 79, g: 0.46 }, { ms: 148, g: 0.36 }, { ms: 255, g: 0.26 }, { ms: 410, g: 0.18 }];
+
+          const lpTail = makeBiquad('lp', 2600, 0.7);
+          let envFollow = 0;
+          for (let i = 0; i < outLen; i++) {
+            const dryVal = i < dryBuf.length ? Math.abs(dryBuf[i]) : 0;
+            envFollow = Math.max(dryVal, envFollow * 0.99982);
+            let slap = 0;
+            for (let k = 0; k < taps.length; k++) {
+              const d = Math.floor((taps[k].ms / 1000) * SR);
+              if (i >= d && i - d < dryBuf.length) slap += dryBuf[i - d] * taps[k].g;
+            }
+            const tSec = i / SR;
+            if ((i & 63) === 0) {
+              lpTail.update(Math.max(340, 3500 * Math.exp(-tSec * (1.8 / tailDur))), 0.7);
+            }
+            const diffuse = (rand() * 2 - 1) * envFollow * Math.exp(-tSec * (2.6 / tailDur)) * 0.34;
+            out[i] += lpTail.process(slap + diffuse) * wetSend;
+          }
+        }
+        return out;
+      }
+
+      function finalizePcmBuffer(buf, hpCutoffHz = 120, targetPeak = 0.95) {
+        const len = buf.length;
+        const hp = makeBiquad('hp', hpCutoffHz, 0.72);
+        let sum = 0;
+        for (let i = 0; i < len; i++) sum += buf[i];
+        const dc = sum / Math.max(1, len);
+
+        let peak = 0;
+        for (let i = 0; i < len; i++) {
+          let v = hp.process(buf[i] - dc);
+          v = v >= 0 ? Math.tanh(v * 1.32) : Math.tanh(v * 1.18) * 0.96;
+          buf[i] = v;
+          const a = Math.abs(v);
+          if (a > peak) peak = a;
+        }
+
+        const gain = peak > 0.0005 ? (targetPeak / peak) : 1.0;
+        const fadeIn = Math.min(len, Math.floor(SR * 0.0015));
+        const fadeOut = Math.min(len, Math.floor(SR * 0.025));
+
+        for (let i = 0; i < len; i++) {
+          let g = gain;
+          if (i < fadeIn) g *= (i / fadeIn);
+          if (i > len - fadeOut) g *= ((len - i) / fadeOut);
+          buf[i] = Math.max(-0.995, Math.min(0.995, buf[i] * g));
+        }
+        return buf;
+      }
+
+      // =========================================================================
+      // 4. SYNTHÉTISEUR COMPLET DE CULASSE V4 (TOUTES CINÉMATIQUES D'ARMES)
+      // =========================================================================
+      function synthesizeWeaponBoltPcm(weapon, opts = {}) {
+        const seed = opts.seed ?? Math.floor(Math.random() * 999999);
+        const rand = createRng(seed);
+        const speedMul = (opts.speedOverride ?? state.pullSpeed);
+
+        const pullMs = (weapon.pullMs / speedMul) * (0.96 + rand() * 0.08);
+        const pauseMs = (weapon.pauseMs / Math.sqrt(speedMul)) * (0.94 + rand() * 0.12);
+        // Spring return speed depends primarily on spring physics, only slightly on pull speed
+        const retMs = (weapon.retMs / (0.65 + 0.35 * speedMul)) * (0.96 + rand() * 0.08);
+
+        const extraMagOffset = (weapon.kinematics === 'mag_plus_slide' || opts.includeMagReload) ? 0.58 : 0.0;
+        const totalDurSec = extraMagOffset + (pullMs + pauseMs + retMs) / 1000 + (weapon.kinematics === 'bolt_4step' ? 0.65 : 0.32);
+        const pcm = new Float32Array(Math.ceil(SR * totalDurSec));
+        const markers = [];
+
+        let t = 0.016;
+
+        // OPTIONAL PRE-SEQUENCE : MAGAZINE METAL SLIDE-IN + LATCH LOCK
+        if (weapon.kinematics === 'mag_plus_slide' || opts.includeMagReload) {
+          markers.push({ t, label: 'GLISSEMENT CHARGEUR' });
+          // Sheet-metal magazine rubbing inside steel/alu magwell
+          addTribologicalSteelSlide(pcm, t, 145, weapon, {
+            xStart: 0.15, xEnd: 0.90, amp: 0.72, rand
+          });
+          const tMagLock = t + 0.148;
+          markers.push({ t: tMagLock, label: 'CLIC VERROU' });
+          addModalSteelHit(pcm, tMagLock, {
+            amp: 0.95, bodyHz: weapon.bodyHz * 0.95, modes: weapon.alloyModes, damping: weapon.damping, rand
+          });
+          addModalSteelHit(pcm, tMagLock + 0.014, {
+            amp: 0.55, bodyHz: weapon.bodyHz * 1.45, modes: weapon.alloyModes, damping: weapon.damping * 1.3, rand
+          });
+          t = tMagLock + 0.24;
+        }
+
+        // --- CASE 1 : SLIDE RELEASE 1-TEMPS (RESSORT SEUL) ---
+        if (opts.forceSlideRelease) {
+          markers.push({ t, label: 'DÉCLIC ARRÊTOIR' });
+          addModalSteelHit(pcm, t, {
+            amp: 0.48, bodyHz: weapon.bodyHz * 1.35, modes: weapon.alloyModes, damping: weapon.damping * 1.3, rand
+          });
+          const tSlide = t + 0.010;
+          addTribologicalSteelSlide(pcm, tSlide, retMs * 0.92, weapon, {
+            xStart: 1.0, xEnd: 0.0, amp: 1.05, rand
+          });
+          const tLock = tSlide + (retMs * 0.92) / 1000;
+          markers.push({ t: tLock, label: 'BATTERIE ACIER' });
+          addModalSteelHit(pcm, tLock, {
+            amp: 1.30, bodyHz: weapon.bodyHz, modes: weapon.alloyModes, damping: weapon.damping, rand
+          });
+          addModalSteelHit(pcm, tLock + weapon.lockDelayMs / 1000, {
+            amp: 0.82, bodyHz: weapon.bodyHz * 1.42, modes: weapon.alloyModes.map((f) => f * 1.16), damping: weapon.damping * 1.25, rand
+          });
+
+          const clean = finalizePcmBuffer(pcm, weapon.hpHz);
+          return { pcm: applyEnvironmentAcoustics(clean, state.env, false), markers, animProfile: { pullMs: 10, pauseMs: 5, retMs } };
+        }
+
+        // --- CASE 2 : VERROU CYLINDRIQUE ROTATIF 4 TEMPS (M24 / MOSIN) ---
+        if (weapon.kinematics === 'bolt_4step') {
+          // 1. Cam rotation lift 90° (heavy steel-on-steel cam twist)
+          markers.push({ t, label: '1. CAME ROTATION 90°' });
+          addTribologicalSteelSlide(pcm, t, 78 / speedMul, weapon, { xStart: 0.0, xEnd: 0.25, amp: 0.82, rand });
+          const tCamTop = t + (78 / speedMul) / 1000;
+          addModalSteelHit(pcm, tCamTop, { amp: 0.62, bodyHz: weapon.bodyHz * 1.15, modes: weapon.alloyModes, damping: 135, rand });
+
+          // 2. Long straight polished steel bolt glide rearward
+          const tPull = tCamTop + 0.055;
+          markers.push({ t: tPull, label: '2. GLISSEMENT VERROU' });
+          addTribologicalSteelSlide(pcm, tPull, pullMs, weapon, { xStart: 0.15, xEnd: 1.0, amp: 1.05, rand });
+          const tRear = tPull + pullMs / 1000;
+          addModalSteelHit(pcm, tRear, { amp: 0.88, bodyHz: weapon.bodyHz * 0.9, modes: weapon.alloyModes, damping: 118, rand });
+
+          // 3. Forward smooth push + brass cartridge chambering friction
+          const tPush = tRear + pauseMs / 1000;
+          markers.push({ t: tPush, label: '3. POUSSÉE ACIER' });
+          addTribologicalSteelSlide(pcm, tPush, retMs, weapon, { xStart: 1.0, xEnd: 0.12, amp: 0.98, rand });
+          const tFwdStop = tPush + retMs / 1000;
+          addModalSteelHit(pcm, tFwdStop, { amp: 0.78, bodyHz: weapon.bodyHz, modes: weapon.alloyModes, damping: 120, rand });
+
+          // 4. Downward locking lugs cam closure
+          const tLockTurn = tFwdStop + 0.055;
+          markers.push({ t: tLockTurn, label: '4. VERROUILLAGE TENONS' });
+          addTribologicalSteelSlide(pcm, tLockTurn, 68 / speedMul, weapon, { xStart: 0.22, xEnd: 0.0, amp: 0.88, rand });
+          const tFinalLock = tLockTurn + (68 / speedMul) / 1000;
+          addModalSteelHit(pcm, tFinalLock, { amp: 1.22, bodyHz: weapon.bodyHz * 0.94, modes: weapon.alloyModes, damping: 118, rand });
+          addModalSteelHit(pcm, tFinalLock + 0.013, { amp: 0.64, bodyHz: weapon.bodyHz * 1.38, modes: weapon.alloyModes, damping: 148, rand });
+
+          const clean = finalizePcmBuffer(pcm, weapon.hpHz);
+          return { pcm: applyEnvironmentAcoustics(clean, state.env, false), markers, animProfile: { pullMs, pauseMs, retMs } };
+        }
+
+        // --- CASE 3 : CULASSE OUVERTE (BERETTA M12 / UZI) ---
+        if (weapon.kinematics === 'open_bolt_latch') {
+          markers.push({ t, label: 'GLISSEMENT TUBE ACIER' });
+          addModalSteelHit(pcm, t, { amp: 0.38, bodyHz: weapon.bodyHz * 1.2, modes: weapon.alloyModes, damping: 135, rand });
+          addTribologicalSteelSlide(pcm, t + 0.005, pullMs, weapon, { xStart: 0.0, xEnd: 1.0, amp: 1.08, rand });
+          const tSear = t + 0.005 + pullMs / 1000;
+          markers.push({ t: tSear, label: 'ACCROCHAGE GÂCHETTE' });
+          addModalSteelHit(pcm, tSear, { amp: 1.15, bodyHz: weapon.bodyHz, modes: weapon.alloyModes, damping: 112, rand });
+          addModalSteelHit(pcm, tSear + 0.018, { amp: 0.78, bodyHz: weapon.bodyHz * 1.45, modes: weapon.alloyModes, damping: 145, rand });
+
+          const clean = finalizePcmBuffer(pcm, weapon.hpHz);
+          return { pcm: applyEnvironmentAcoustics(clean, state.env, false), markers, animProfile: { pullMs, pauseMs: 120, retMs: 25 } };
+        }
+
+        // --- STANDARD & HEAVY SLIDE / AK / M16 / PUMP / HK SLAP / BELT MG / AUTOCANNON ---
+        markers.push({ t, label: 'GLISSEMENT RAILS ACIER' });
+
+        // Initial latch / cam breakaway friction impulse (not an isolated dry click, blends straight into slide)
+        addModalSteelHit(pcm, t, {
+          amp: weapon.kinematics === 'm16_buffer' ? 0.52 : 0.34,
+          bodyHz: weapon.bodyHz * 1.15,
+          modes: weapon.alloyModes,
+          damping: weapon.damping * 1.35,
+          rand
+        });
+
+        // BMP-2 pneumatic air assist hiss under heavy steel cable traction
+        if (weapon.kinematics === 'autocannon_pneumatic') {
+          const hStart = Math.floor(t * SR);
+          const hLen = Math.min(pcm.length - hStart, Math.floor(SR * 0.22));
+          const bpAir = makeBiquad('bp', 3100, 1.9);
+          for (let i = 0; i < hLen; i++) {
+            const env = Math.sin((i / hLen) * Math.PI) * Math.exp(-i / (SR * 0.12));
+            pcm[hStart + i] += bpAir.process(rand() * 2 - 1) * env * 0.36;
+          }
+        }
+
+        // CONTINUOUS REARWARD STEEL-ON-STEEL SLIDE (x = 0.0 -> 1.0)
+        const tGlideRear = t + 0.004;
+        addTribologicalSteelSlide(pcm, tGlideRear, pullMs, weapon, {
+          xStart: 0.0, xEnd: 1.0,
+          amp: weapon.kinematics === 'pump_shotgun' ? 1.22 : 1.08,
+          rand
+        });
+
+        // Belt feed pawls ratcheting over steel cartridge links (PKM / M2HB / BMP-2)
+        if (weapon.kinematics === 'belt_mg' || weapon.kinematics === 'autocannon_pneumatic') {
+          [0.30, 0.58, 0.84].forEach((pos) => {
+            addModalSteelHit(pcm, tGlideRear + (pullMs / 1000) * pos, {
+              amp: 0.44, bodyHz: weapon.bodyHz * 1.55, modes: weapon.alloyModes, damping: 150, rand
+            });
+          });
+        }
+
+        // REAR TRUNNION / BUFFER STOP + TRUE DRY PAUSE
+        const tRearStop = tGlideRear + pullMs / 1000;
+        markers.push({ t: tRearStop, label: 'BUTÉE ARRIÈRE' });
+        addModalSteelHit(pcm, tRearStop, {
+          amp: 0.85, bodyHz: weapon.bodyHz * 0.90, modes: weapon.alloyModes, damping: weapon.damping * 1.08, rand
+        });
+
+        // FORWARD SPRING-DRIVEN STEEL GLIDE (x = 1.0 -> 0.0)
+        const tReturnStart = tRearStop + pauseMs / 1000;
+
+        if (weapon.kinematics === 'hk_slap') {
+          markers.push({ t: tReturnStart, label: 'HK SLAP !' });
+          const slapIdx = Math.floor(tReturnStart * SR);
+          const slapLen = Math.min(pcm.length - slapIdx, Math.floor(SR * 0.018));
+          const bpPalm = makeBiquad('bp', 460, 1.1);
+          for (let i = 0; i < slapLen; i++) {
+            pcm[slapIdx + i] += bpPalm.process(rand() * 2 - 1) * Math.exp(-i / (SR * 0.0045)) * 1.1;
+          }
+        } else {
+          markers.push({ t: tReturnStart, label: 'RETOUR RESSORT' });
+        }
+
+        addTribologicalSteelSlide(pcm, tReturnStart, retMs, weapon, {
+          xStart: 1.0, xEnd: 0.0,
+          amp: weapon.kinematics === 'pump_shotgun' ? 1.20 : 1.04,
+          rand
+        });
+
+        // Brass round rim scrape onto chamber feed ramp ~16ms before full lockup
+        const tBrass = tReturnStart + Math.max(0.008, (retMs / 1000) - 0.016);
+        addModalSteelHit(pcm, tBrass, {
+          amp: 0.36, bodyHz: weapon.bodyHz * 1.5, modes: [2150, 3800, 5800, 8100], damping: 165, rand
+        });
+
+        // MASSIVE COMPOUND BATTERY LOCKUP ("SHHHRRK-KLAK-TCHAK !")
+        const tBattery = tReturnStart + retMs / 1000;
+        markers.push({ t: tBattery, label: 'VERROUILLAGE BATTERIE' });
+
+        addModalSteelHit(pcm, tBattery, {
+          amp: 1.32, bodyHz: weapon.bodyHz, modes: weapon.alloyModes, damping: weapon.damping, rand
+        });
+
+        const tExtractor = tBattery + (weapon.lockDelayMs / 1000);
+        addModalSteelHit(pcm, tExtractor, {
+          amp: 0.84, bodyHz: weapon.bodyHz * 1.40,
+          modes: weapon.alloyModes.map((f) => Math.min(SR * 0.45, f * 1.16)),
+          damping: weapon.damping * 1.22,
+          rand
+        });
+
+        // Helical buffer spring settle resonance (characteristic on M16A1 & AKM)
+        if (weapon.springAmt >= 0.45) {
+          const sIdx = Math.floor((tExtractor + 0.005) * SR);
+          const sDur = weapon.kinematics === 'm16_buffer' ? 0.095 : 0.052;
+          const sLen = Math.min(pcm.length - sIdx, Math.floor(SR * sDur));
+          const f1 = weapon.kinematics === 'm16_buffer' ? 1135 : 940;
+          const f2 = weapon.kinematics === 'm16_buffer' ? 2290 : 1920;
+          for (let i = 0; i < sLen; i++) {
+            const ts = i / SR;
+            const env = Math.exp(-ts * (weapon.kinematics === 'm16_buffer' ? 34 : 58));
+            pcm[sIdx + i] += (Math.sin(2 * Math.PI * f1 * ts) * 0.62 + Math.sin(2 * Math.PI * f2 * ts) * 0.38) * env * weapon.springAmt * 0.14 * state.springScrape;
+          }
+        }
+
+        const cleanDry = finalizePcmBuffer(pcm, weapon.hpHz);
+        return {
+          pcm: applyEnvironmentAcoustics(cleanDry, state.env, false),
+          markers,
+          animProfile: { pullMs, pauseMs, retMs, extraMagOffsetMs: extraMagOffset * 1000 }
+        };
+      }
+
+      // =========================================================================
+      // 5. CHARGEURS & LAMES (AVEC FROTTEMENT TRIBOLOGIQUE ACIER CONTINU)
+      // =========================================================================
+      function synthesizeExtraFoleyPcm(itemId) {
+        const rand = createRng(Math.floor(Math.random() * 999999));
+        const refAk = WEAPONS_DB.find((w) => w.id === 'ak47');
+        const refM16 = WEAPONS_DB.find((w) => w.id === 'm16a1');
+        let pcm = new Float32Array(Math.ceil(SR * 1.15));
+        const markers = [];
+
+        if (itemId === 'mag_ak_steel') {
+          markers.push({ t: 0.02, label: 'LOQUET & EXTRACTION TÔLE' });
+          addModalSteelHit(pcm, 0.02, { amp: 0.75, bodyHz: 580, modes: refAk.alloyModes, damping: 125, rand });
+          addTribologicalSteelSlide(pcm, 0.03, 145, refAk, { xStart: 0.85, xEnd: 0.1, amp: 0.88, rand });
+
+          markers.push({ t: 0.38, label: 'ERGOT ACIER AVANT' });
+          addModalSteelHit(pcm, 0.38, { amp: 0.82, bodyHz: 460, modes: refAk.alloyModes, damping: 105, rand });
+          addTribologicalSteelSlide(pcm, 0.395, 118, refAk, { xStart: 0.2, xEnd: 0.95, amp: 0.92, rand });
+
+          markers.push({ t: 0.518, label: 'CLIC VERROU ARRIÈRE' });
+          addModalSteelHit(pcm, 0.518, { amp: 1.28, bodyHz: 450, modes: refAk.alloyModes, damping: 92, rand });
+          addModalSteelHit(pcm, 0.534, { amp: 0.74, bodyHz: 790, modes: refAk.alloyModes, damping: 135, rand });
+        } else if (itemId === 'mag_stanag') {
+          markers.push({ t: 0.02, label: 'FRICTION PUITS ALU' });
+          addTribologicalSteelSlide(pcm, 0.02, 155, refM16, { xStart: 0.1, xEnd: 0.95, amp: 0.92, rand });
+          addModalSteelHit(pcm, 0.178, { amp: 1.15, bodyHz: 540, modes: refM16.alloyModes, damping: 112, rand });
+          markers.push({ t: 0.42, label: 'TAPE PAUME' });
+          const tapIdx = Math.floor(0.42 * SR);
+          const bpTap = makeBiquad('bp', 360, 1.15);
+          for (let i = 0; i < Math.floor(SR * 0.028); i++) {
+            pcm[tapIdx + i] += bpTap.process(rand() * 2 - 1) * Math.exp(-i / (SR * 0.006)) * 1.15;
+          }
+          addModalSteelHit(pcm, 0.426, { amp: 0.55, bodyHz: 620, modes: refM16.alloyModes, damping: 125, rand });
+        } else if (itemId === 'selector_fire_click') {
+          pcm = new Float32Array(Math.ceil(SR * 0.70));
+          markers.push({ t: 0.03, label: 'LAME SÉLECTEUR' });
+          addTribologicalSteelSlide(pcm, 0.03, 52, refAk, { xStart: 0.2, xEnd: 0.7, amp: 0.75, rand });
+          addModalSteelHit(pcm, 0.082, { amp: 0.88, bodyHz: 780, modes: refAk.alloyModes, damping: 145, rand });
+          markers.push({ t: 0.34, label: 'PERCUTEUR À VIDE' });
+          addModalSteelHit(pcm, 0.34, { amp: 1.22, bodyHz: 620, modes: refM16.alloyModes, damping: 135, rand });
+        } else if (itemId === 'knife_kabar_draw') {
+          pcm = new Float32Array(Math.ceil(SR * 0.82));
+          const bladeProfile = {
+            combMinMs: 0.28, combMaxMs: 0.86, combFb: 0.76,
+            striationHz: 1620, fmDepth: 1.55, bodyHz: 780, springAmt: 0.15,
+            alloyModes: [1680, 2840, 4320, 6150, 8240, 10400], modalQ: 18.0, damping: 45
+          };
+          markers.push({ t: 0.03, label: 'FROTTEMENT GORGE ACIER' });
+          addTribologicalSteelSlide(pcm, 0.03, 310, bladeProfile, { xStart: 0.05, xEnd: 1.0, amp: 0.95, rand });
+          const tipIdx = Math.floor(0.32 * SR);
+          for (let i = 0; i < Math.floor(SR * 0.32); i++) {
+            const ts = i / SR;
+            pcm[tipIdx + i] += (Math.sin(2 * Math.PI * 2840 * ts) * 0.5 + Math.sin(2 * Math.PI * 5920 * ts) * 0.35) * Math.exp(-ts * 16) * 0.24;
+          }
+        } else if (itemId === 'sword_scabbard_draw') {
+          pcm = new Float32Array(Math.ceil(SR * 1.15));
+          const swordProfile = {
+            combMinMs: 0.35, combMaxMs: 1.42, combFb: 0.82,
+            striationHz: 1380, fmDepth: 1.45, bodyHz: 620, springAmt: 0.10,
+            alloyModes: [1180, 2140, 3480, 5190, 7280, 9450], modalQ: 22.0, damping: 24
+          };
+          markers.push({ t: 0.03, label: 'DÉGAINAGE LAME 85 CM' });
+          addTribologicalSteelSlide(pcm, 0.03, 560, swordProfile, { xStart: 0.0, xEnd: 1.0, amp: 1.05, rand });
+          const ringIdx = Math.floor(0.56 * SR);
+          for (let i = 0; i < Math.floor(SR * 0.48); i++) {
+            const ts = i / SR;
+            pcm[ringIdx + i] += (Math.sin(2 * Math.PI * 1940 * ts) * 0.55 + Math.sin(2 * Math.PI * 4210 * ts) * 0.35) * Math.exp(-ts * 9.5) * 0.28;
+          }
+        } else if (itemId === 'sword_parry_steel') {
+          pcm = new Float32Array(Math.ceil(SR * 1.25));
+          const parryProfile = {
+            combMinMs: 0.32, combMaxMs: 0.95, combFb: 0.84,
+            striationHz: 1850, fmDepth: 1.95, bodyHz: 640, springAmt: 0.1,
+            alloyModes: [1140, 1895, 2940, 4215, 5880, 7610], modalQ: 24.0, damping: 14
+          };
+          markers.push({ t: 0.025, label: 'CHOC PARADE' });
+          addModalSteelHit(pcm, 0.025, {
+            amp: 1.28, bodyHz: 590, modes: [1140, 1895, 2940, 4215, 5880, 7610, 9420], damping: 14, rand
+          });
+          markers.push({ t: 0.055, label: 'RIPAGE TRANCHANT SUR ACIER' });
+          addTribologicalSteelSlide(pcm, 0.055, 265, parryProfile, { xStart: 0.15, xEnd: 0.95, amp: 0.92, rand });
+        }
+
+        const clean = finalizePcmBuffer(pcm, 115);
+        return { pcm: applyEnvironmentAcoustics(clean, state.env, false), markers };
+      }
+
+      // =========================================================================
+      // 6. SYNTHÉTISEUR DE TIR BALISTIQUE COUPLÉ AU GLISSEMENT DE CULASSE V4
+      // =========================================================================
+      function synthesizeGunshotPcm(weapon, opts = {}) {
+        const includeOutdoorTail = opts.includeTail ?? (state.env === 'valley' || opts.forceTail);
+        const seed = opts.seed ?? Math.floor(Math.random() * 999999);
+        const rand = createRng(seed);
+        const b = weapon.ballistics || { subStart: 210, subEnd: 42, blastLo: 220, blastHi: 3500, crackHz: 3200, drive: 2.9 };
+
+        const pcm = new Float32Array(Math.ceil(SR * 0.30));
+        const markers = [{ t: 0.008, label: 'DÉTONATION' }, { t: 0.036, label: 'GLISSEMENT CULASSE' }];
+
+        const t0 = 0.008;
+        const idx0 = Math.floor(t0 * SR);
+
+        addModalSteelHit(pcm, t0 - 0.0025, { amp: 0.25, bodyHz: 1100, modes: [2800, 4900, 7400], damping: 210, rand });
+
+        const bpBlast = makeBiquad('bp', (b.blastLo + b.blastHi) * 0.36, 0.72);
+        const lpBlast = makeBiquad('lp', b.blastHi, 0.8);
+        const hpCrack = makeBiquad('hp', 1950, 0.9);
+        const bpCrack = makeBiquad('bp', b.crackHz, 1.5);
+
+        let subPhase = 0;
+        const blastLen = Math.min(pcm.length - idx0, Math.floor(SR * 0.19));
+        let pink0 = 0, pink1 = 0, pink2 = 0;
+
+        for (let i = 0; i < blastLen; i++) {
+          const t = i / SR;
+          const w = rand() * 2 - 1;
+          pink0 = 0.997 * pink0 + w * 0.05;
+          pink1 = 0.965 * pink1 + w * 0.14;
+          pink2 = 0.650 * pink2 + w * 0.45;
+          const pink = pink0 + pink1 + pink2 + w * 0.35;
+
+          const fSub = b.subEnd + (b.subStart - b.subEnd) * Math.exp(-t * 88);
+          subPhase += (2 * Math.PI * fSub) / SR;
+          const subSig = Math.sin(subPhase) * Math.exp(-t * 46) * 1.45;
+
+          if ((i & 31) === 0) lpBlast.update(Math.max(520, b.blastHi * Math.exp(-t * 22)), 0.8);
+          const blastEnv = (t < 0.0005 ? t / 0.0005 : 1.0) * Math.exp(-t * 26);
+          const blastSig = lpBlast.process(bpBlast.process(pink)) * blastEnv * 2.1;
+
+          const crackSig = bpCrack.process(hpCrack.process(w)) * Math.exp(-t * 105) * 1.55;
+          const rawMix = (subSig + blastSig + crackSig) * (b.drive * 0.55);
+          pcm[idx0 + i] += rawMix >= 0 ? Math.tanh(rawMix * 1.45) : Math.tanh(rawMix * 1.12) * 0.94;
+        }
+
+        // Coupled V4 high-speed steel bolt blowback + rail return slam!
+        addTribologicalSteelSlide(pcm, t0 + 0.024, 42, weapon, { xStart: 0.0, xEnd: 1.0, amp: 0.58, rand });
+        addModalSteelHit(pcm, t0 + 0.068, {
+          amp: 0.56, bodyHz: weapon.bodyHz, modes: weapon.alloyModes, damping: weapon.damping * 1.15, rand
+        });
+
+        const cleanDry = finalizePcmBuffer(pcm, 34, 0.97);
+        const envToApply = includeOutdoorTail ? 'valley' : (state.env === 'dry' ? 'urban' : state.env);
+        return { pcm: applyEnvironmentAcoustics(cleanDry, envToApply, true), markers };
+      }
+
+      function synthesizeOutdoorReleaseTailOnly() {
+        const rand = createRng(Math.floor(Math.random() * 999999));
+        const len = Math.ceil(SR * 2.30);
+        const out = new Float32Array(len);
+        const lp = makeBiquad('lp', 3400, 0.72);
+        const clusters = [
+          { t: 0.022, w: 0.032, a: 0.65 },
+          { t: 0.068, w: 0.048, a: 0.95 },
+          { t: 0.145, w: 0.065, a: 0.74 },
+          { t: 0.255, w: 0.090, a: 0.52 },
+          { t: 0.410, w: 0.120, a: 0.35 }
+        ];
+        for (let i = 0; i < len; i++) {
+          const t = i / SR;
+          if ((i & 63) === 0) lp.update(Math.max(320, 3600 * Math.exp(-t * 1.45)), 0.72);
+          let env = (1 - Math.exp(-t * 35)) * Math.exp(-t * 1.85) * 0.38;
+          for (let c = 0; c < clusters.length; c++) {
+            const dt = t - clusters[c].t;
+            if (dt >= 0 && dt < clusters[c].w) env += Math.sin((dt / clusters[c].w) * Math.PI) * clusters[c].a;
+          }
+          out[i] = lp.process((rand() * 2 - 1) * env);
+        }
+        return finalizePcmBuffer(out, 55, 0.52);
+      }
+
+      // =========================================================================
+      // 7. MOTEUR WEB AUDIO + MOTEUR TEMPS RÉEL CONTINU POUR LE SCRUBBING SOURIS
+      // =========================================================================
+      let audioCtx = null;
+      let analyser = null;
+      let masterOut = null;
+      let liveScrubNode = null;
+
+      // Live real-time scrubbing state shared with ScriptProcessor
+      const liveBolt = {
+        isDragging: false,
+        x: 0.0,               // Current visual & physical bolt position [0..1]
+        targetX: 0.0,         // Mouse target position [0..1]
+        audioX: 0.0,          // Sample-level smoothed x inside audio thread
+        velocityDisplay: 0.0, // Smoothed velocity for HUD & glowing friction sparks
+        autoAnim: null,       // Programmatic animation timeline when pressing [R] / [L]
+        passedHammer: false,
+        hitRearStop: false
+      };
+
+      function getSelectedWeapon() {
+        return WEAPONS_DB.find((w) => w.id === state.selectedWeaponId) || WEAPONS_DB[7];
+      }
+
+      function ensureAudio() {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new AC({ sampleRate: SR });
+          analyser = audioCtx.createAnalyser();
+          analyser.fftSize = 2048;
+          analyser.smoothingTimeConstant = 0.72;
+
+          masterOut = audioCtx.createGain();
+          masterOut.gain.value = 0.96;
+          masterOut.connect(analyser);
+          analyser.connect(audioCtx.destination);
+
+          initLiveTribologicalScrubProcessor(audioCtx);
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        return audioCtx;
+      }
+
+      // Continuous zero-gap real-time steel-on-steel synthesis driven directly by live mouse dx/dt!
+      function initLiveTribologicalScrubProcessor(ctx) {
+        const proc = ctx.createScriptProcessor(512, 0, 1);
+        const comb = makeMovingWaveguideComb(5.0, ctx.sampleRate);
+        const modalBank = [
+          makeBiquad('bp', 1100, 12, ctx.sampleRate),
+          makeBiquad('bp', 1950, 13, ctx.sampleRate),
+          makeBiquad('bp', 3100, 14, ctx.sampleRate),
+          makeBiquad('bp', 4600, 15, ctx.sampleRate),
+          makeBiquad('bp', 6300, 15, ctx.sampleRate)
+        ];
+        const bpBody = makeBiquad('bp', 520, 2.0, ctx.sampleRate);
+        const bpSpring = makeBiquad('bp', 2800, 8.0, ctx.sampleRate);
+        const hpClean = makeBiquad('hp', 120, 0.72, ctx.sampleRate);
+
+        let ph0 = 0, ph1 = 0, ph2 = 0, ph3 = 0;
+        let aspPhase = 0, stickTension = 0, coilPh = 0, coilImp = 0;
+        let cachedWeaponId = '';
+        let smoothVel = 0;
+
+        proc.onaudioprocess = (e) => {
+          const out = e.outputBuffer.getChannelData(0);
+          const sr = ctx.sampleRate;
+          const w = getSelectedWeapon();
+
+          if (w.id !== cachedWeaponId) {
+            cachedWeaponId = w.id;
+            const modes = w.alloyModes || [1100, 1950, 3100, 4600, 6200];
+            for (let m = 0; m < modalBank.length; m++) {
+              modalBank[m].update(Math.min(sr * 0.44, modes[m]), (w.modalQ || 12) * state.resonance);
+            }
+            bpBody.update(w.bodyHz || 500, 2.0);
+          }
+
+          if (!liveBolt.isDragging) {
+            liveBolt.audioX = liveBolt.x;
+            smoothVel *= 0.85;
+            out.fill(0);
+            return;
+          }
+
+          const rough = state.roughness;
+          const press = state.pressure;
+          const springAmt = (w.springAmt || 0.4) * state.springScrape;
+
+          for (let i = 0; i < out.length; i++) {
+            // Smoothly chase mouse targetX inside audio loop for sample-accurate dx/dt
+            const prevX = liveBolt.audioX;
+            liveBolt.audioX += (liveBolt.targetX - liveBolt.audioX) * 0.018;
+            const x = liveBolt.audioX;
+            const instVel = Math.abs(x - prevX) * sr; // units of full-rail-strokes per second
+            smoothVel = smoothVel * 0.96 + instVel * 0.04;
+
+            if (smoothVel < 0.012) {
+              out[i] = 0;
+              continue;
+            }
+
+            const vNorm = Math.min(2.4, smoothVel * 0.34);
+            const camLoad = x < 0.16 ? 1.35 : 1.0;
+            const hammerLoad = 1.0 + 0.55 * Math.exp(-Math.pow((x - 0.52) / 0.07, 2));
+            const load = camLoad * hammerLoad;
+
+            const striationF = (w.striationHz || 1050) * (0.28 + 0.95 * vNorm);
+            aspPhase += striationF / sr;
+            if (aspPhase >= 1.0) {
+              aspPhase -= 1.0;
+              stickTension = (0.55 + rough * 0.75) * (0.75 + Math.random() * 0.5);
+            }
+            stickTension *= (0.91 - rough * 0.05);
+
+            const fmIdx = (w.fmDepth || 1.75) * (0.55 + 0.75 * rough) * load;
+            ph0 += (2 * Math.PI * striationF * 0.52) / sr;
+            ph1 += (2 * Math.PI * striationF * 0.52 * 1.4142) / sr;
+            ph2 += (2 * Math.PI * striationF * 0.52 * 2.7321) / sr;
+            ph3 += (2 * Math.PI * striationF * 0.52 * 3.8910) / sr;
+
+            const fmMetal = Math.sin(ph0 + Math.sin(ph1 + Math.sin(ph2) * fmIdx + Math.sin(ph3) * 0.6) * fmIdx);
+            const gatedGrit = (Math.random() * 2 - 1) * stickTension * (0.35 + 0.65 * rough);
+            const shear = (fmMetal * 0.52 + stickTension * 0.85 + gatedGrit * 0.72) * load;
+
+            coilPh += ((130 + 250 * vNorm) * (0.7 + 0.6 * x)) / sr;
+            if (coilPh >= 1.0) {
+              coilPh -= 1.0;
+              coilImp = (0.5 + Math.random() * 0.5) * springAmt;
+            }
+            coilImp *= 0.88;
+            if ((i & 63) === 0) bpSpring.update(Math.min(sr * 0.42, 1800 + 2100 * x), 8.0);
+
+            const delayMs = w.combMinMs + (w.combMaxMs - w.combMinMs) * x;
+            const wg = comb.process(shear * 0.65, delayMs, Math.min(0.84, w.combFb), 0.34 - 0.16 * rough);
+
+            let mSum = 0;
+            const mIn = shear * 0.5 + wg * 0.5;
+            for (let m = 0; m < modalBank.length; m++) {
+              mSum += modalBank[m].process(mIn) * (0.95 - m * 0.15);
+            }
+
+            const body = bpBody.process(shear + wg * 0.6) * 0.92;
+            const sp = bpSpring.process(coilImp + fmMetal * 0.15) * 0.45 * springAmt;
+            const gainEnv = Math.min(1.15, Math.pow(vNorm, 0.62)) * press * 0.36;
+
+            out[i] = Math.tanh(hpClean.process((wg * 0.48 + mSum * 0.62 * state.resonance + body + sp) * gainEnv));
+          }
+
+          liveBolt.velocityDisplay = smoothVel;
+        };
+
+        proc.connect(masterOut);
+        liveScrubNode = proc;
+      }
+
+      function playOneShotHit(amp, freqMul = 1.0) {
+        const ctx = ensureAudio();
+        const w = getSelectedWeapon();
+        const buf = new Float32Array(Math.floor(SR * 0.085));
+        addModalSteelHit(buf, 0.002, {
+          amp,
+          bodyHz: w.bodyHz * freqMul,
+          modes: w.alloyModes,
+          damping: w.damping
+        });
+        finalizePcmBuffer(buf, w.hpHz, Math.min(0.92, amp * 0.78));
+        const ab = ctx.createBuffer(1, buf.length, SR);
+        ab.getChannelData(0).set(buf);
+        const s = ctx.createBufferSource();
+        s.buffer = ab;
+        s.connect(masterOut);
+        s.start();
+      }
+
+      function playPcmBuffer(pcmData, titleText = '', markers = []) {
+        const ctx = ensureAudio();
+        const audioBuf = ctx.createBuffer(1, pcmData.length, SR);
+        audioBuf.getChannelData(0).set(pcmData);
+
+        const src = ctx.createBufferSource();
+        src.buffer = audioBuf;
+        src.connect(masterOut);
+        src.start();
+
+        setOscilloscopeSnapshot(pcmData, markers, titleText);
+        return src;
+      }
+
+      // Animate the interactive schematic in perfect sync when playing automatic bolt cycles
+      function triggerAnimatedBoltAction(opts = {}) {
+        const w = getSelectedWeapon();
+        const res = synthesizeWeaponBoltPcm(w, opts);
+        const label = opts.includeMagReload
+          ? `${w.name} — CYCLE COMPLET`
+          : (opts.forceSlideRelease ? `${w.name} — SLIDE RELEASE` : (opts.speedOverride && opts.speedOverride < 0.6 ? `${w.name} — TIRAGE LENT DÉMONSTRATIF` : `${w.name} — CULASSE ACIER`));
+
+        playPcmBuffer(res.pcm, label, res.markers);
+
+        const prof = res.animProfile || { pullMs: 160, pauseMs: 70, retMs: 85, extraMagOffsetMs: 0 };
+        liveBolt.autoAnim = {
+          t0: performance.now() + (prof.extraMagOffsetMs || 0),
+          pullMs: prof.pullMs,
+          pauseMs: prof.pauseMs,
+          retMs: prof.retMs,
+          slideReleaseOnly: !!opts.forceSlideRelease,
+          openBoltLatch: w.kinematics === 'open_bolt_latch' && !opts.forceSlideRelease
+        };
+      }
+
+      // =========================================================================
+      // 8. ENCODEUR .WAV MONO 44.1 kHz 16-BIT
+      // =========================================================================
+      function encodeMonoWav16(pcmData) {
+        const len = pcmData.length;
+        const ab = new ArrayBuffer(44 + len * 2);
+        const view = new DataView(ab);
+        const writeStr = (off, s) => { for (let i = 0; i < s.length; i++) view.setUint8(off + i, s.charCodeAt(i)); };
+
+        writeStr(0, 'RIFF');
+        view.setUint32(4, 36 + len * 2, true);
+        writeStr(8, 'WAVE');
+        writeStr(12, 'fmt ');
+        view.setUint32(16, 16, true);
+        view.setUint16(20, 1, true);
+        view.setUint16(22, 1, true);
+        view.setUint32(24, SR, true);
+        view.setUint32(28, SR * 2, true);
+        view.setUint16(32, 2, true);
+        view.setUint16(34, 16, true);
+        writeStr(36, 'data');
+        view.setUint32(40, len * 2, true);
+
+        let off = 44;
+        for (let i = 0; i < len; i++) {
+          const s = Math.max(-1, Math.min(1, pcmData[i]));
+          view.setInt16(off, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
+          off += 2;
+        }
+        return new Blob([view], { type: 'audio/wav' });
+      }
+
+      function triggerDownloadBlob(blob, filename) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+      }
+
+      // =========================================================================
+      // 9. BANC MÉCANIQUE VISUEL INTERACTIF (COUPE D'ARMURIER ANIMÉE + SCRUBBING)
+      // =========================================================================
+      const mechCanvas = document.getElementById('mech-bench-canvas');
+      const mCtx = mechCanvas.getContext('2d');
+
+      function updateBoltHud(x, vel) {
+        const posEl = document.getElementById('hud-pos-x');
+        const velEl = document.getElementById('hud-vel-v');
+        const zoneEl = document.getElementById('hud-zone-state');
+
+        const pct = (x * 100).toFixed(0);
+        posEl.textContent = `${pct}%`;
+        velEl.textContent = `${(vel * 0.22).toFixed(2)} m/s`;
+
+        if (x < 0.05) {
+          zoneEl.textContent = 'TENONS VERROUILLÉS EN BATTERIE';
+          zoneEl.className = 'text-emerald-400 font-bold';
+        } else if (x < 0.18) {
+          zoneEl.textContent = 'DÉVERROUILLAGE CAME SOUS CONTRAINTE';
+          zoneEl.className = 'text-amber-300 font-bold';
+        } else if (Math.abs(x - 0.52) < 0.08) {
+          zoneEl.textContent = 'SURPRESSION CRÊTE DU MARTEAU (52%)';
+          zoneEl.className = 'text-red-400 font-extrabold';
+        } else if (x > 0.94) {
+          zoneEl.textContent = 'BUTÉE D\'ACIER ARRIÈRE (RELÂCHER = BATTERIE)';
+          zoneEl.className = 'text-cyan-300 font-extrabold';
+        } else {
+          zoneEl.textContent = 'GLISSEMENT FER-CONTRE-FER SUR RAILS';
+          zoneEl.className = 'text-amber-400 font-bold';
+        }
+      }
+
+      function bindMechanicalCanvasScrubbing() {
+        const getNormXFromPointer = (clientX) => {
+          const rect = mechCanvas.getBoundingClientRect();
+          const padL = rect.width * 0.16;
+          const travelW = rect.width * 0.58;
+          return Math.max(0, Math.min(1, (clientX - rect.left - padL) / Math.max(40, travelW)));
+        };
+
+        const onDown = (clientX) => {
+          ensureAudio();
+          liveBolt.autoAnim = null;
+          liveBolt.isDragging = true;
+          const nx = getNormXFromPointer(clientX);
+          liveBolt.targetX = nx;
+          liveBolt.passedHammer = nx > 0.54;
+          liveBolt.hitRearStop = nx > 0.96;
+        };
+
+        const onMove = (clientX) => {
+          if (!liveBolt.isDragging) return;
+          const nx = getNormXFromPointer(clientX);
+          const prev = liveBolt.targetX;
+          liveBolt.targetX = nx;
+          liveBolt.x = nx;
+
+          // Mechanical detent click when crossing hammer ridge at x = 0.52
+          if (prev < 0.52 && nx >= 0.52 && !liveBolt.passedHammer) {
+            liveBolt.passedHammer = true;
+            playOneShotHit(0.45, 1.35);
+          } else if (nx < 0.44) {
+            liveBolt.passedHammer = false;
+          }
+
+          // Solid steel clack when hitting rear trunnion stop at x >= 0.97
+          if (prev < 0.97 && nx >= 0.97 && !liveBolt.hitRearStop) {
+            liveBolt.hitRearStop = true;
+            playOneShotHit(0.92, 0.92);
+          } else if (nx < 0.90) {
+            liveBolt.hitRearStop = false;
+          }
+        };
+
+        const onUp = () => {
+          if (!liveBolt.isDragging) return;
+          liveBolt.isDragging = false;
+          const releasedAt = liveBolt.x;
+          liveBolt.velocityDisplay = 0;
+
+          if (releasedAt >= 0.20) {
+            // Spring violently slams the heavy steel bolt back into battery from releasedAt -> 0!
+            const w = getSelectedWeapon();
+            const scaledRetMs = Math.max(28, w.retMs * releasedAt);
+            const pcm = new Float32Array(Math.ceil(SR * (scaledRetMs / 1000 + 0.24)));
+            const rand = createRng(Math.floor(Math.random() * 999999));
+
+            addTribologicalSteelSlide(pcm, 0.004, scaledRetMs, w, {
+              xStart: releasedAt, xEnd: 0.0, amp: 1.08, rand
+            });
+            const tLock = 0.004 + scaledRetMs / 1000;
+            addModalSteelHit(pcm, tLock, {
+              amp: 1.28 * (0.5 + 0.5 * releasedAt), bodyHz: w.bodyHz, modes: w.alloyModes, damping: w.damping, rand
+            });
+            addModalSteelHit(pcm, tLock + w.lockDelayMs / 1000, {
+              amp: 0.80 * (0.5 + 0.5 * releasedAt), bodyHz: w.bodyHz * 1.4, modes: w.alloyModes, damping: w.damping * 1.2, rand
+            });
+
+            const clean = finalizePcmBuffer(pcm, w.hpHz);
+            playPcmBuffer(
+              applyEnvironmentAcoustics(clean, state.env, false),
+              `${w.name} — RETOUR RESSORT (${Math.round(releasedAt * 100)}% -> 0%)`,
+              [{ t: 0.004, label: 'GLISSEMENT RETOUR' }, { t: tLock, label: 'VERROUILLAGE BATTERIE' }]
+            );
+
+            liveBolt.autoAnim = {
+              t0: performance.now(),
+              pullMs: 1,
+              pauseMs: 1,
+              retMs: scaledRetMs,
+              startFromX: releasedAt,
+              slideReleaseOnly: true
+            };
+          } else {
+            liveBolt.x = 0;
+            liveBolt.targetX = 0;
+          }
+        };
+
+        mechCanvas.addEventListener('mousedown', (e) => { e.preventDefault(); onDown(e.clientX); });
+        window.addEventListener('mousemove', (e) => onMove(e.clientX));
+        window.addEventListener('mouseup', onUp);
+
+        mechCanvas.addEventListener('touchstart', (e) => {
+          if (e.touches.length > 0) { e.preventDefault(); onDown(e.touches[0].clientX); }
+        }, { passive: false });
+        window.addEventListener('touchmove', (e) => {
+          if (liveBolt.isDragging && e.touches.length > 0) onMove(e.touches[0].clientX);
+        }, { passive: true });
+        window.addEventListener('touchend', onUp);
+      }
+
+      function drawMechanicalCutaway(dpr) {
+        const cw = mechCanvas.width;
+        const ch = mechCanvas.height;
+        mCtx.fillStyle = '#06080c';
+        mCtx.fillRect(0, 0, cw, ch);
+
+        // Update programmatic bolt animation if active
+        if (liveBolt.autoAnim && !liveBolt.isDragging) {
+          const a = liveBolt.autoAnim;
+          const elapsed = performance.now() - a.t0;
+          if (elapsed < 0) {
+            liveBolt.x = 0;
+          } else if (a.slideReleaseOnly) {
+            const startX = a.startFromX ?? 1.0;
+            const u = Math.min(1, elapsed / Math.max(15, a.retMs));
+            liveBolt.x = startX * (1 - Math.pow(u, 1.55));
+            liveBolt.velocityDisplay = u < 1 ? 3.2 : 0;
+            if (u >= 1) { liveBolt.x = 0; liveBolt.autoAnim = null; liveBolt.velocityDisplay = 0; }
+          } else if (elapsed <= a.pullMs) {
+            const u = elapsed / Math.max(15, a.pullMs);
+            liveBolt.x = u;
+            liveBolt.velocityDisplay = 2.6;
+          } else if (elapsed <= a.pullMs + a.pauseMs) {
+            liveBolt.x = 1.0;
+            liveBolt.velocityDisplay = 0.0;
+          } else if (a.openBoltLatch) {
+            liveBolt.x = 1.0;
+            liveBolt.velocityDisplay = 0;
+            liveBolt.autoAnim = null;
+          } else {
+            const u = Math.min(1, (elapsed - a.pullMs - a.pauseMs) / Math.max(15, a.retMs));
+            liveBolt.x = 1.0 - Math.pow(u, 1.55);
+            liveBolt.velocityDisplay = 3.4;
+            if (u >= 1) { liveBolt.x = 0; liveBolt.autoAnim = null; liveBolt.velocityDisplay = 0; }
+          }
+        } else if (liveBolt.isDragging) {
+          liveBolt.x += (liveBolt.targetX - liveBolt.x) * 0.45;
+        }
+
+        const xNorm = Math.max(0, Math.min(1, liveBolt.x));
+        const shearGlow = Math.min(1, liveBolt.velocityDisplay * 0.35);
+        updateBoltHud(xNorm, liveBolt.velocityDisplay);
+
+        // Blueprint grid
+        mCtx.strokeStyle = 'rgba(38, 50, 68, 0.38)';
+        mCtx.lineWidth = 1;
+        const step = 24 * dpr;
+        mCtx.beginPath();
+        for (let gx = 0; gx < cw; gx += step) { mCtx.moveTo(gx, 0); mCtx.lineTo(gx, ch); }
+        for (let gy = 0; gy < ch; gy += step) { mCtx.moveTo(0, gy); mCtx.lineTo(cw, gy); }
+        mCtx.stroke();
+
+        const railLeft = cw * 0.14;
+        const railRight = cw * 0.88;
+        const railY = ch * 0.54;
+        const maxTravelPx = (railRight - railLeft) * 0.56;
+        const boltW = (railRight - railLeft) * 0.36;
+        const boltH = ch * 0.27;
+        const boltX = railLeft + xNorm * maxTravelPx;
+        const boltY = railY - boltH * 0.65;
+
+        // 1. BARREL & CHAMBER (Left Fixed Block)
+        const brlRight = railLeft + 6 * dpr;
+        mCtx.fillStyle = '#1b2432';
+        mCtx.strokeStyle = '#475569';
+        mCtx.lineWidth = 1.5 * dpr;
+        mCtx.fillRect(cw * 0.02, boltY + boltH * 0.22, brlRight - cw * 0.02, boltH * 0.52);
+        mCtx.strokeRect(cw * 0.02, boltY + boltH * 0.22, brlRight - cw * 0.02, boltH * 0.52);
+
+        // Brass 7.62 / 9mm Cartridge moving into chamber on return
+        const roundX = xNorm > 0.25
+          ? railLeft + 22 * dpr
+          : railLeft - (1 - xNorm / 0.25) * 26 * dpr;
+        const roundY = boltY + boltH * 0.38 + (xNorm > 0.3 ? 14 * dpr : xNorm * 35 * dpr);
+        mCtx.fillStyle = '#d97706';
+        mCtx.fillRect(roundX, roundY, 24 * dpr, 7 * dpr);
+        mCtx.fillStyle = '#b45309';
+        mCtx.beginPath();
+        mCtx.moveTo(roundX, roundY);
+        mCtx.lineTo(roundX - 10 * dpr, roundY + 3.5 * dpr);
+        mCtx.lineTo(roundX, roundY + 7 * dpr);
+        mCtx.fill();
+
+        // 2. FIXED STEEL RECEIVER GUIDE RAILS (Lower & Upper)
+        mCtx.fillStyle = '#1e293b';
+        mCtx.strokeStyle = '#64748b';
+        mCtx.fillRect(railLeft, railY + 6 * dpr, railRight - railLeft, 11 * dpr);
+        mCtx.strokeRect(railLeft, railY + 6 * dpr, railRight - railLeft, 11 * dpr);
+
+        // Machined micro-grooves drawn along fixed rail
+        mCtx.strokeStyle = 'rgba(148, 163, 184, 0.32)';
+        mCtx.beginPath();
+        for (let sx = railLeft + 4 * dpr; sx < railRight - 4 * dpr; sx += 5 * dpr) {
+          mCtx.moveTo(sx, railY + 6 * dpr);
+          mCtx.lineTo(sx, railY + 12 * dpr);
+        }
+        mCtx.stroke();
+
+        // Rear Steel Trunnion Buffer Stop Block
+        mCtx.fillStyle = xNorm > 0.96 ? '#f59e0b' : '#334155';
+        mCtx.fillRect(railRight - 14 * dpr, boltY - 4 * dpr, 16 * dpr, boltH + 22 * dpr);
+
+        // 3. HAMMER / SEAR CAM AT x = 0.52
+        const hammerPivotX = railLeft + maxTravelPx * 0.52 + boltW * 0.35;
+        const hammerPivotY = railY + 26 * dpr;
+        const cockAngle = Math.min(1, Math.max(0, (xNorm - 0.30) / 0.32)) * 1.05;
+        mCtx.save();
+        mCtx.translate(hammerPivotX, hammerPivotY);
+        mCtx.rotate(cockAngle);
+        mCtx.fillStyle = Math.abs(xNorm - 0.52) < 0.08 ? '#f87171' : '#64748b';
+        mCtx.fillRect(-5 * dpr, -26 * dpr, 10 * dpr, 26 * dpr);
+        mCtx.restore();
+
+        // 4. HELICAL RECOIL SPRING COILS COMPRESSING IN REAL TIME (Between Bolt Rear & Rear Trunnion)
+        const springStartX = boltX + boltW;
+        const springEndX = railRight - 14 * dpr;
+        const springY = boltY + boltH * 0.48;
+        const numCoils = 15;
+        const coilSpan = Math.max(12 * dpr, springEndX - springStartX);
+
+        // Guide Rod
+        mCtx.fillStyle = '#475569';
+        mCtx.fillRect(railLeft + boltW * 0.5, springY - 3 * dpr, railRight - (railLeft + boltW * 0.5) - 12 * dpr, 6 * dpr);
+
+        mCtx.strokeStyle = shearGlow > 0.15 ? '#34d399' : '#94a3b8';
+        mCtx.lineWidth = 2.2 * dpr;
+        mCtx.beginPath();
+        for (let c = 0; c <= numCoils; c++) {
+          const cx = springStartX + (c / numCoils) * coilSpan;
+          const cy = springY + (c % 2 === 0 ? -10 * dpr : 10 * dpr);
+          if (c === 0) mCtx.moveTo(cx, springY);
+          else mCtx.lineTo(cx, cy);
+        }
+        mCtx.stroke();
+
+        // 5. GLOWING TRIBOLOGICAL SHEAR INTERFACE (Lights up bright amber/orange with sliding friction v(t)!)
+        if (shearGlow > 0.04) {
+          const grad = mCtx.createLinearGradient(boltX, railY + 4 * dpr, boltX + boltW, railY + 4 * dpr);
+          grad.addColorStop(0, `rgba(245, 158, 11, ${0.15 + shearGlow * 0.55})`);
+          grad.addColorStop(0.5, `rgba(251, 191, 36, ${0.35 + shearGlow * 0.65})`);
+          grad.addColorStop(1, `rgba(239, 68, 68, ${0.20 + shearGlow * 0.55})`);
+          mCtx.fillStyle = grad;
+          mCtx.fillRect(boltX, railY + 2 * dpr, boltW, 7 * dpr);
+        }
+
+        // 6. HEAVY MOVING MACHINED STEEL BOLT CARRIER + CHARGING HANDLE KNOB
+        const boltGrad = mCtx.createLinearGradient(boltX, boltY, boltX, boltY + boltH);
+        boltGrad.addColorStop(0, '#64748b');
+        boltGrad.addColorStop(0.45, '#334155');
+        boltGrad.addColorStop(1, '#1e293b');
+        mCtx.fillStyle = boltGrad;
+        mCtx.strokeStyle = liveBolt.isDragging ? '#fbbf24' : '#cbd5e1';
+        mCtx.lineWidth = (liveBolt.isDragging ? 2.4 : 1.5) * dpr;
+
+        mCtx.beginPath();
+        mCtx.roundRect(boltX, boltY, boltW, boltH + 6 * dpr, 5 * dpr);
+        mCtx.fill();
+        mCtx.stroke();
+
+        // Ejection port cutout & locking lug detail on bolt carrier
+        mCtx.fillStyle = '#0f172a';
+        mCtx.fillRect(boltX + boltW * 0.14, boltY + boltH * 0.22, boltW * 0.42, boltH * 0.42);
+
+        // Knurled Charging Handle Knob (Grab Target)
+        const knobX = boltX + boltW * 0.72;
+        const knobY = boltY - 14 * dpr;
+        mCtx.fillStyle = liveBolt.isDragging ? '#f59e0b' : '#e2e8f0';
+        mCtx.beginPath();
+        mCtx.roundRect(knobX, knobY, 34 * dpr, 16 * dpr, 4 * dpr);
+        mCtx.fill();
+
+        mCtx.fillStyle = '#090c10';
+        mCtx.font = `bold ${Math.round(8.5 * dpr)}px ui-monospace, monospace`;
+        mCtx.fillText('TIRER', knobX + 4 * dpr, knobY + 11 * dpr);
+
+        // Bottom caption markers
+        mCtx.fillStyle = 'rgba(148, 163, 184, 0.75)';
+        mCtx.font = `bold ${Math.round(9 * dpr)}px ui-monospace, monospace`;
+        mCtx.fillText('BATTERIE (0%)', railLeft, ch - 8 * dpr);
+        mCtx.fillText('CRAN MARTEAU (52%)', hammerPivotX - 42 * dpr, ch - 8 * dpr);
+        mCtx.fillText('BUTÉE ACIER (100%)', railRight - 105 * dpr, ch - 8 * dpr);
+      }
+
+      // =========================================================================
+      // 10. BANC DE TIR BALISTIQUE TEMPS RÉEL (SEMI / x3 / FULL-AUTO)
+      // =========================================================================
+      let isTriggerHeld = false;
+      let autoFireTimer = null;
+      let currentBurstCount = 0;
+
+      function fireSingleRoundLive(weapon, withTail) {
+        const res = synthesizeGunshotPcm(weapon, { includeTail: withTail, forceTail: withTail });
+        playPcmBuffer(res.pcm, `${weapon.name} — TIR BALISTIQUE`, res.markers);
+        currentBurstCount++;
+        document.getElementById('shot-count').textContent = String(currentBurstCount);
+
+        // Recoil kick visual on bolt schematic!
+        liveBolt.autoAnim = {
+          t0: performance.now(),
+          pullMs: 26,
+          pauseMs: 8,
+          retMs: 36,
+          slideReleaseOnly: false
+        };
+      }
+
+      function startBallisticTrigger() {
+        if (isTriggerHeld) return;
+        ensureAudio();
+        const weapon = getSelectedWeapon();
+        const btn = document.getElementById('btn-live-fire');
+        btn.classList.add('trigger-active');
+        currentBurstCount = 0;
+
+        const rpm = (weapon.ballistics && weapon.ballistics.rpm) ? weapon.ballistics.rpm : 600;
+        const intervalMs = (60 / rpm) * 1000;
+
+        if (state.fireMode === 'semi') {
+          fireSingleRoundLive(weapon, true);
+          setTimeout(() => btn.classList.remove('trigger-active'), 140);
+          return;
+        }
+
+        if (state.fireMode === 'burst3') {
+          for (let i = 0; i < 3; i++) {
+            setTimeout(() => {
+              fireSingleRoundLive(weapon, i === 2);
+              if (i === 2) btn.classList.remove('trigger-active');
+            }, i * intervalMs);
+          }
+          return;
+        }
+
+        isTriggerHeld = true;
+        document.getElementById('echo-release-state').textContent = 'RAFALE — Queue extérieure retenue...';
+        document.getElementById('echo-release-state').className = 'text-[10px] text-red-400 font-bold';
+
+        const stepAuto = () => {
+          if (!isTriggerHeld) return;
+          fireSingleRoundLive(weapon, false);
+          autoFireTimer = setTimeout(stepAuto, Math.max(55, intervalMs + (Math.random() * 6 - 3)));
+        };
+        stepAuto();
+      }
+
+      function stopBallisticTrigger() {
+        if (!isTriggerHeld) return;
+        isTriggerHeld = false;
+        if (autoFireTimer) { clearTimeout(autoFireTimer); autoFireTimer = null; }
+        document.getElementById('btn-live-fire').classList.remove('trigger-active');
+
+        const tailPcm = synthesizeOutdoorReleaseTailOnly();
+        const ctx = ensureAudio();
+        const ab = ctx.createBuffer(1, tailPcm.length, SR);
+        ab.getChannelData(0).set(tailPcm);
+        const src = ctx.createBufferSource();
+        src.buffer = ab;
+        src.connect(masterOut);
+        src.start();
+
+        document.getElementById('echo-release-state').textContent = 'Queue extérieure (~2.2s) libérée !';
+        document.getElementById('echo-release-state').className = 'text-[10px] text-emerald-400 font-bold';
+      }
+
+      // =========================================================================
+      // 11. OSCILLOSCOPE + ANALYSEUR FFT FORMANTS D'ALLIAGE
+      // =========================================================================
+      const waveCanvas = document.getElementById('wave-canvas');
+      const fftCanvas = document.getElementById('fft-canvas');
+      const wCtx = waveCanvas.getContext('2d');
+      const fCtx = fftCanvas.getContext('2d');
+      let oscSnapshot = null;
+
+      function setOscilloscopeSnapshot(pcmData, markers = [], title = '') {
+        const bins = 560;
+        const mins = new Float32Array(bins);
+        const maxs = new Float32Array(bins);
+        const env = new Float32Array(bins);
+        const step = Math.max(1, Math.floor(pcmData.length / bins));
+
+        for (let b = 0; b < bins; b++) {
+          const s0 = b * step;
+          const s1 = Math.min(pcmData.length, s0 + step);
+          let mn = 0, mx = 0, sumSq = 0;
+          for (let i = s0; i < s1; i++) {
+            const v = pcmData[i];
+            if (v < mn) mn = v;
+            if (v > mx) mx = v;
+            sumSq += v * v;
+          }
+          mins[b] = mn;
+          maxs[b] = mx;
+          env[b] = Math.min(1, Math.sqrt(sumSq / Math.max(1, s1 - s0)) * 2.2);
+        }
+
+        const dur = pcmData.length / SR;
+        oscSnapshot = { mins, maxs, env, duration: dur, markers };
+        if (title) {
+          document.getElementById('osc-title').textContent = `${title.toUpperCase()} (${(dur * 1000).toFixed(0)} ms)`;
+        }
+      }
+
+      function resizeCanvases() {
+        const dpr = window.devicePixelRatio || 1;
+        [mechCanvas, waveCanvas, fftCanvas].forEach((c) => {
+          const r = c.parentElement.getBoundingClientRect();
+          c.width = Math.max(180, Math.floor(r.width * dpr));
+          c.height = Math.max(90, Math.floor(r.height * dpr));
+        });
+      }
+
+      function drawLoop() {
+        requestAnimationFrame(drawLoop);
+        const dpr = window.devicePixelRatio || 1;
+
+        // 1. Interactive Mechanical Cutaway
+        drawMechanicalCutaway(dpr);
+
+        // 2. Waveform Oscilloscope
+        const ww = waveCanvas.width;
+        const wh = waveCanvas.height;
+        const midY = wh * 0.54;
+
+        wCtx.fillStyle = '#06080c';
+        wCtx.fillRect(0, 0, ww, wh);
+        wCtx.strokeStyle = 'rgba(39, 50, 68, 0.5)';
+        wCtx.lineWidth = 1;
+        wCtx.beginPath();
+        wCtx.moveTo(0, midY); wCtx.lineTo(ww, midY);
+        for (let g = 1; g < 5; g++) { const gx = (ww / 5) * g; wCtx.moveTo(gx, 0); wCtx.lineTo(gx, wh); }
+        wCtx.stroke();
+
+        if (oscSnapshot) {
+          const bins = oscSnapshot.mins.length;
+          const colW = ww / bins;
+          for (let b = 0; b < bins; b++) {
+            const mn = oscSnapshot.mins[b];
+            const mx = oscSnapshot.maxs[b];
+            const pk = Math.max(Math.abs(mn), Math.abs(mx));
+            const y1 = midY - mx * (wh * 0.42);
+            const y2 = midY - mn * (wh * 0.42);
+            wCtx.fillStyle = pk > 0.84 ? '#ef4444' : (pk > 0.24 ? '#f59e0b' : '#10b981');
+            wCtx.fillRect(b * colW, y1, Math.max(1.1, colW - 0.2), Math.max(1.2, y2 - y1));
+          }
+
+          wCtx.strokeStyle = '#38bdf8';
+          wCtx.lineWidth = 1.5 * dpr;
+          wCtx.beginPath();
+          for (let b = 0; b < bins; b++) {
+            const x = b * colW;
+            const y = midY - oscSnapshot.env[b] * (wh * 0.42);
+            if (b === 0) wCtx.moveTo(x, y); else wCtx.lineTo(x, y);
+          }
+          wCtx.stroke();
+
+          wCtx.font = `bold ${Math.round(9 * dpr)}px ui-monospace, monospace`;
+          oscSnapshot.markers.forEach((mk, idx) => {
+            const x = Math.min(ww - 80 * dpr, Math.max(4 * dpr, (mk.t / oscSnapshot.duration) * ww));
+            wCtx.strokeStyle = 'rgba(245, 158, 11, 0.78)';
+            wCtx.beginPath(); wCtx.moveTo(x, 0); wCtx.lineTo(x, wh); wCtx.stroke();
+            const tagY = (13 + (idx % 2) * 13) * dpr;
+            const tw = wCtx.measureText(mk.label).width + 8 * dpr;
+            wCtx.fillStyle = 'rgba(9, 12, 16, 0.9)';
+            wCtx.fillRect(x + 2 * dpr, tagY - 9 * dpr, tw, 12 * dpr);
+            wCtx.fillStyle = '#fbbf24';
+            wCtx.fillText(mk.label, x + 6 * dpr, tagY);
+          });
+        }
+
+        // 3. FFT Formants & VU Peak Meter
+        const fw = fftCanvas.width;
+        const fh = fftCanvas.height;
+        fCtx.fillStyle = '#06080c';
+        fCtx.fillRect(0, 0, fw, fh);
+
+        if (analyser) {
+          const td = new Float32Array(analyser.fftSize);
+          analyser.getFloatTimeDomainData(td);
+          let pk = 0;
+          for (let i = 0; i < td.length; i++) { const a = Math.abs(td[i]); if (a > pk) pk = a; }
+          const vuBar = document.getElementById('vu-bar');
+          const vuTxt = document.getElementById('vu-db-text');
+          if (pk > 0.002) {
+            const db = Math.max(-48, 20 * Math.log10(Math.min(1, pk)));
+            vuBar.style.width = `${Math.min(100, Math.max(2, ((db + 48) / 48) * 100))}%`;
+            vuTxt.textContent = `${db.toFixed(1)} dBFS`;
+          } else {
+            vuBar.style.width = '0%';
+          }
+
+          const freq = new Uint8Array(analyser.frequencyBinCount);
+          analyser.getByteFrequencyData(freq);
+          const bars = 52;
+          const usable = Math.floor(freq.length * 0.68);
+          const barW = (fw / bars) - 2;
+
+          for (let b = 0; b < bars; b++) {
+            const i0 = Math.floor(Math.pow(b / bars, 1.75) * usable);
+            const i1 = Math.max(i0 + 1, Math.floor(Math.pow((b + 1) / bars, 1.75) * usable));
+            let sum = 0;
+            for (let k = i0; k < i1; k++) sum += freq[k] || 0;
+            const val = sum / (i1 - i0);
+            const bh = Math.max(2, (val / 255) * (fh - 22));
+            const x = b * (barW + 2) + 1;
+            const y = fh - 16 - bh;
+            fCtx.fillStyle = val > 180 ? '#ef4444' : (val > 110 ? '#f59e0b' : '#10b981');
+            fCtx.fillRect(x, y, Math.max(1.5, barW), bh);
+          }
+        }
+      }
+
+      // =========================================================================
+      // 12. GRILLE DES CARTES, EXPORT PACK & ÉVÉNEMENTS UI
+      // =========================================================================
+      let toastTimer = null;
+      function showToast(msg) {
+        const t = document.getElementById('toast');
+        document.getElementById('toast-msg').textContent = msg;
+        t.classList.remove('opacity-0', 'translate-y-3');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => t.classList.add('opacity-0', 'translate-y-3'), 2600);
+      }
+
+      function populateWeaponSelect() {
+        const sel = document.getElementById('active-weapon-select');
+        sel.innerHTML = '';
+        WEAPONS_DB.forEach((w) => {
+          const opt = document.createElement('option');
+          opt.value = w.id;
+          opt.textContent = `[${w.bloc}] ${w.name}`;
+          if (w.id === state.selectedWeaponId) opt.selected = true;
+          sel.appendChild(opt);
+        });
+      }
+
+      function blocBadgeHtml(bloc) {
+        if (bloc.includes('ÉTALON')) return `<span class="text-[9px] font-extrabold px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/40">${bloc}</span>`;
+        if (bloc.includes('URSS')) return `<span class="text-[9px] font-extrabold px-2 py-0.5 rounded bg-red-500/15 text-red-300 border border-red-500/40">${bloc}</span>`;
+        return `<span class="text-[9px] font-extrabold px-2 py-0.5 rounded bg-sky-500/15 text-sky-300 border border-sky-500/40">${bloc}</span>`;
+      }
+
+      function renderCardsGrid() {
+        const grid = document.getElementById('cards-grid');
+        grid.innerHTML = '';
+
+        if (state.activeTab === 'bolts' || state.activeTab === 'all_weapons') {
+          WEAPONS_DB.forEach((w) => {
+            const card = document.createElement('div');
+            card.className = 'bg-[#151b25] border border-[#273244] hover:border-amber-500/50 rounded-xl p-4 flex flex-col justify-between gap-3.5 shadow-lg transition';
+            const activeFile = state.activeTab === 'bolts' ? w.boltFile : `${w.boltFile} + ${w.shootFile}`;
+
+            card.innerHTML = `
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  ${blocBadgeHtml(w.bloc)}
+                  <span class="text-[10px] text-amber-300 font-bold">${w.caliber}</span>
+                </div>
+                <h3 class="text-xs sm:text-sm font-extrabold text-slate-100 leading-snug">${w.name}</h3>
+                <p class="text-[11px] text-slate-400 mt-1 leading-relaxed">${w.mech}</p>
+                <div class="mt-2.5 px-2.5 py-1.5 rounded bg-[#070a0e] border border-[#222d3d] text-[10px] text-emerald-300 truncate" title="${activeFile}">
+                  ${activeFile}
+                </div>
+              </div>
+              <div class="grid grid-cols-4 gap-1.5">
+                <button type="button" class="btn-card-bolt py-2 px-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-[11px] transition active:scale-95 cursor-pointer">
+                  Culasse
+                </button>
+                <button type="button" class="btn-card-slow py-2 px-2 rounded-lg bg-[#1c2636] hover:bg-[#263449] border border-amber-500/40 text-amber-300 font-bold text-[11px] transition active:scale-95 cursor-pointer" title="Tirage lent pour bien entendre l'acier glisser">
+                  Glissé Lent
+                </button>
+                <button type="button" class="btn-card-fire py-2 px-2 rounded-lg bg-red-600/90 hover:bg-red-500 text-white font-extrabold text-[11px] transition active:scale-95 cursor-pointer">
+                  Tir
+                </button>
+                <button type="button" class="btn-card-wav py-2 px-2 rounded-lg bg-[#1d2635] hover:bg-[#283548] border border-[#36455c] text-emerald-300 font-bold text-[11px] transition active:scale-95 cursor-pointer">
+                  .WAV
+                </button>
+              </div>
+            `;
+
+            const selectAndFlash = () => {
+              state.selectedWeaponId = w.id;
+              document.getElementById('active-weapon-select').value = w.id;
+              card.classList.add('card-active');
+              setTimeout(() => card.classList.remove('card-active'), 520);
+            };
+
+            card.querySelector('.btn-card-bolt').addEventListener('click', () => {
+              selectAndFlash();
+              triggerAnimatedBoltAction();
+            });
+
+            card.querySelector('.btn-card-slow').addEventListener('click', () => {
+              selectAndFlash();
+              triggerAnimatedBoltAction({ speedOverride: 0.48 });
+            });
+
+            card.querySelector('.btn-card-fire').addEventListener('click', () => {
+              selectAndFlash();
+              const res = synthesizeGunshotPcm(w, { includeTail: true });
+              playPcmBuffer(res.pcm, `${w.name} — TIR`, res.markers);
+            });
+
+            card.querySelector('.btn-card-wav').addEventListener('click', () => {
+              selectAndFlash();
+              const res = synthesizeWeaponBoltPcm(w);
+              setOscilloscopeSnapshot(res.pcm, res.markers, `EXPORT : ${w.boltFile}`);
+              triggerDownloadBlob(encodeMonoWav16(res.pcm), w.boltFile);
+              showToast(`Téléchargé : ${w.boltFile} (Mono 44.1 kHz)`);
+            });
+
+            grid.appendChild(card);
+          });
+          return;
+        }
+
+        const extraList = EXTRA_FOLEY_DB.filter((item) => item.tab === state.activeTab);
+        extraList.forEach((item) => {
+          const card = document.createElement('div');
+          card.className = 'bg-[#151b25] border border-[#273244] hover:border-amber-500/50 rounded-xl p-4 flex flex-col justify-between gap-3.5 shadow-lg transition';
+          card.innerHTML = `
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                ${blocBadgeHtml(item.bloc)}
+                <span class="text-[10px] text-amber-300 font-bold">${item.caliber}</span>
+              </div>
+              <h3 class="text-xs sm:text-sm font-extrabold text-slate-100 leading-snug">${item.name}</h3>
+              <p class="text-[11px] text-slate-400 mt-1 leading-relaxed">${item.mech}</p>
+              <div class="mt-2.5 px-2.5 py-1.5 rounded bg-[#070a0e] border border-[#222d3d] text-[10px] text-emerald-300 truncate">
+                ${item.file}
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" class="btn-ex-play py-2 px-3 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs transition active:scale-95 cursor-pointer">
+                Écouter Frottement Acier
+              </button>
+              <button type="button" class="btn-ex-wav py-2 px-3 rounded-lg bg-[#1d2635] hover:bg-[#283548] border border-[#36455c] text-emerald-300 font-bold text-xs transition active:scale-95 cursor-pointer">
+                .WAV 44.1k
+              </button>
+            </div>
+          `;
+
+          card.querySelector('.btn-ex-play').addEventListener('click', () => {
+            const res = synthesizeExtraFoleyPcm(item.id);
+            playPcmBuffer(res.pcm, item.name, res.markers);
+            card.classList.add('card-active');
+            setTimeout(() => card.classList.remove('card-active'), 520);
+          });
+
+          card.querySelector('.btn-ex-wav').addEventListener('click', () => {
+            const res = synthesizeExtraFoleyPcm(item.id);
+            setOscilloscopeSnapshot(res.pcm, res.markers, `EXPORT : ${item.file}`);
+            triggerDownloadBlob(encodeMonoWav16(res.pcm), item.file);
+            showToast(`Téléchargé : ${item.file}`);
+          });
+
+          grid.appendChild(card);
+        });
+      }
+
+      async function exportBoltPackWav() {
+        const btn = document.getElementById('btn-export-bolts');
+        const origHtml = btn.innerHTML;
+        btn.disabled = true;
+        const pack = WEAPONS_DB.filter((w) => w.inBoltPack);
+        try {
+          for (let i = 0; i < pack.length; i++) {
+            const w = pack[i];
+            btn.innerHTML = `<span>Export (${i + 1}/${pack.length}) : ${w.boltFile}</span>`;
+            const res = synthesizeWeaponBoltPcm(w);
+            setOscilloscopeSnapshot(res.pcm, res.markers, `PACK : ${w.boltFile}`);
+            triggerDownloadBlob(encodeMonoWav16(res.pcm), w.boltFile);
+            await new Promise((r) => setTimeout(r, 260));
+          }
+          showToast(`${pack.length} bruits de culasse acier-sur-acier (.WAV Mono) exportés !`);
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = origHtml;
+        }
+      }
+
+      function surfaceLabel(v) {
+        if (v < 35) return `Acier Huilé Fluide (${v}%)`;
+        if (v < 75) return `Acier Usiné (${v}%)`;
+        return `Acier Brut Rugueux (${v}%)`;
+      }
+
+      function bindEvents() {
+        document.getElementById('active-weapon-select').addEventListener('change', (e) => {
+          state.selectedWeaponId = e.target.value;
+          const w = getSelectedWeapon();
+          const preview = synthesizeWeaponBoltPcm(w, { seed: 4040 });
+          setOscilloscopeSnapshot(preview.pcm, preview.markers, `PRÊT : ${w.name}`);
+        });
+
+        document.getElementById('btn-rack-tactical').addEventListener('click', () => triggerAnimatedBoltAction());
+        document.getElementById('btn-rack-slow').addEventListener('click', () => triggerAnimatedBoltAction({ speedOverride: 0.46 }));
+        document.getElementById('btn-slide-release').addEventListener('click', () => triggerAnimatedBoltAction({ forceSlideRelease: true }));
+        document.getElementById('btn-full-reload').addEventListener('click', () => triggerAnimatedBoltAction({ includeMagReload: true }));
+
+        // Fire modes
+        document.querySelectorAll('.fmode-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.fireMode = btn.dataset.fmode;
+            document.querySelectorAll('.fmode-btn').forEach((b) => {
+              b.className = b.dataset.fmode === state.fireMode
+                ? 'fmode-btn px-2 py-1.5 rounded text-[11px] font-bold bg-red-600 text-white shadow transition cursor-pointer'
+                : 'fmode-btn px-2 py-1.5 rounded text-[11px] font-bold text-slate-400 hover:text-slate-200 transition cursor-pointer';
+            });
+          });
+        });
+
+        const fireBtn = document.getElementById('btn-live-fire');
+        fireBtn.addEventListener('mousedown', (e) => { e.preventDefault(); startBallisticTrigger(); });
+        window.addEventListener('mouseup', stopBallisticTrigger);
+        fireBtn.addEventListener('touchstart', (e) => { e.preventDefault(); startBallisticTrigger(); }, { passive: false });
+        window.addEventListener('touchend', stopBallisticTrigger);
+
+        // Keyboard shortcuts: [R] Tactical Rack, [L] Slow Glide Demo, [Space] Fire
+        window.addEventListener('keydown', (e) => {
+          const tag = document.activeElement ? document.activeElement.tagName : '';
+          if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
+          if (e.code === 'KeyR' && !e.repeat) {
+            e.preventDefault();
+            triggerAnimatedBoltAction();
+          } else if (e.code === 'KeyL' && !e.repeat) {
+            e.preventDefault();
+            triggerAnimatedBoltAction({ speedOverride: 0.46 });
+          } else if (e.code === 'Space' && !e.repeat) {
+            e.preventDefault();
+            startBallisticTrigger();
+          }
+        });
+        window.addEventListener('keyup', (e) => {
+          if (e.code === 'Space') stopBallisticTrigger();
+        });
+
+        // 5 Tribological Sliders
+        document.getElementById('sl-pressure').addEventListener('input', (e) => {
+          const v = parseInt(e.target.value, 10);
+          state.pressure = v / 100;
+          document.getElementById('val-pressure').textContent = `${v}%`;
+        });
+        document.getElementById('sl-roughness').addEventListener('input', (e) => {
+          const v = parseInt(e.target.value, 10);
+          state.roughness = v / 100;
+          document.getElementById('val-roughness').textContent = surfaceLabel(v);
+        });
+        document.getElementById('sl-speed').addEventListener('input', (e) => {
+          const v = parseFloat(e.target.value);
+          state.pullSpeed = v;
+          document.getElementById('val-speed').textContent = `${v.toFixed(2)}x`;
+        });
+        document.getElementById('sl-spring').addEventListener('input', (e) => {
+          const v = parseInt(e.target.value, 10);
+          state.springScrape = v / 100;
+          document.getElementById('val-spring').textContent = `${v}%`;
+        });
+        document.getElementById('sl-resonance').addEventListener('input', (e) => {
+          const v = parseInt(e.target.value, 10);
+          state.resonance = v / 100;
+          document.getElementById('val-resonance').textContent = `${v}%`;
+        });
+        document.getElementById('env-select').addEventListener('change', (e) => {
+          state.env = e.target.value;
+          showToast(`Acoustique : ${e.target.options[e.target.selectedIndex].text}`);
+        });
+
+        document.getElementById('btn-reset-params').addEventListener('click', () => {
+          state.pressure = 1.15; state.roughness = 0.62; state.pullSpeed = 0.88; state.springScrape = 1.10; state.resonance = 1.20; state.env = 'dry';
+          document.getElementById('sl-pressure').value = 115;
+          document.getElementById('sl-roughness').value = 62;
+          document.getElementById('sl-speed').value = 0.88;
+          document.getElementById('sl-spring').value = 110;
+          document.getElementById('sl-resonance').value = 120;
+          document.getElementById('env-select').value = 'dry';
+          document.getElementById('val-pressure').textContent = '115%';
+          document.getElementById('val-roughness').textContent = surfaceLabel(62);
+          document.getElementById('val-speed').textContent = '0.88x (Réaliste)';
+          document.getElementById('val-spring').textContent = '110%';
+          document.getElementById('val-resonance').textContent = '120%';
+          showToast('Étalon tribologique Acier-sur-Acier restauré');
+        });
+
+        // Tabs
+        document.querySelectorAll('.tab-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.activeTab = btn.dataset.tab;
+            document.querySelectorAll('.tab-btn').forEach((b) => {
+              b.className = b.dataset.tab === state.activeTab
+                ? 'tab-btn px-3.5 py-2 rounded-lg text-xs font-extrabold bg-amber-500 text-slate-950 shadow transition cursor-pointer'
+                : 'tab-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-[#151b25] hover:bg-[#1f2837] text-slate-300 border border-[#273244] transition cursor-pointer';
+            });
+            renderCardsGrid();
+          });
+        });
+
+        document.getElementById('btn-export-bolts').addEventListener('click', exportBoltPackWav);
+
+        document.getElementById('btn-copy-cmd').addEventListener('click', () => {
+          const cmd = document.getElementById('ffmpeg-code').textContent;
+          const ta = document.createElement('textarea');
+          ta.value = cmd;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            document.execCommand('copy');
+            showToast('Commande FFmpeg copiée !');
+          } catch (_) {
+            showToast('Sélectionnez la commande pour la copier');
+          }
+          document.body.removeChild(ta);
+        });
+      }
+
+      window.addEventListener('load', () => {
+        populateWeaponSelect();
+        renderCardsGrid();
+        bindEvents();
+        bindMechanicalCanvasScrubbing();
+        resizeCanvases();
+        drawLoop();
+
+        const ak = getSelectedWeapon();
+        const preview = synthesizeWeaponBoltPcm(ak, { seed: 1947 });
+        setOscilloscopeSnapshot(preview.pcm, preview.markers, `APERÇU TRIBOLOGIQUE : ${ak.name}`);
+      });
+
+      window.addEventListener('resize', resizeCanvases);
+    })();
+  </script>
+</body>
+</html>

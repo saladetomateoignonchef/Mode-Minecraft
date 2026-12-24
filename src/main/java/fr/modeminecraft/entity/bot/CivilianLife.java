@@ -312,15 +312,15 @@ public final class CivilianLife {
     }
 
     // ------------------------------------------------------------------ commerçants
-    /** Rations, boissons, bandages, piles CR123A et outils, payés en liasses de billets. */
+    /** Rations, boissons, bandages et outils, payés en liasses de billets ; piles CR123A et pied-de-biche en lingots d'or. */
     static MerchantOffers shopOffers(net.minecraft.util.RandomSource r) {
         ItemStack cash = new ItemStack(fr.modeminecraft.registry.ModItems.CASH_BUNDLE.get());
         java.util.List<MerchantOffer> all = new java.util.ArrayList<>(java.util.List.of(
                 offer(1, new ItemStack(Items.BREAD, 3)), offer(1, new ItemStack(Items.COOKED_BEEF, 2)), offer(1, new ItemStack(Items.BAKED_POTATO, 4)),
                 offer(1, new ItemStack(Items.HONEY_BOTTLE, 2)), offer(1, new ItemStack(Items.MILK_BUCKET)), offer(2, new ItemStack(Items.GOLDEN_CARROT, 3)),
                 offer(2, new ItemStack(HumanBotEntity.item("bandage"), 3)), offer(4, new ItemStack(HumanBotEntity.item("first_aid_kit"))),
-                offer(2, new ItemStack(HumanBotEntity.item("tactical_battery"), 2)), offer(3, new ItemStack(Items.IRON_PICKAXE)),
-                offer(2, new ItemStack(Items.IRON_SHOVEL)), offer(3, new ItemStack(HumanBotEntity.item("crowbar"))), offer(1, new ItemStack(Items.TORCH, 8)),
+                new MerchantOffer(new ItemCost(Items.GOLD_INGOT, 3), new ItemStack(HumanBotEntity.item("tactical_battery"), 2), 16, 1, 0.05f), offer(3, new ItemStack(Items.IRON_PICKAXE)),
+                offer(2, new ItemStack(Items.IRON_SHOVEL)), new MerchantOffer(new ItemCost(Items.GOLD_INGOT, 4), new ItemStack(HumanBotEntity.item("crowbar")), 16, 1, 0.05f), offer(1, new ItemStack(Items.TORCH, 8)),
                 offer(2, new ItemStack(Items.FLINT_AND_STEEL))));
         java.util.Collections.shuffle(all, new java.util.Random(r.nextLong()));
         MerchantOffers out = new MerchantOffers();

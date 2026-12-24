@@ -162,7 +162,22 @@ public final class Tasks {
     static void tick(ServerPlayer p, CompoundTag e) {
         if (e.getString("Kind").equals("deliver")) {
             Item it = BuiltInRegistries.ITEM.get(ResourceLocation.parse(e.getString("Item")));
+            restock(p, e, it);
             e.putInt("Progress", Math.min(e.getInt("Goal"), Missions.count(p, it)));
+        }
+    }
+
+    /** Livraison de vivres : la cantine de la base est réapprovisionnée une fois par tâche (dès qu'elle est chargée). */
+    private static void restock(ServerPlayer p, CompoundTag e, Item wanted) {
+        if (e.getBoolean("Stocked") || !MessStock.isFood(wanted)) {
+            return;
+        }
+        Side side = Scenario.side(p);
+        CityPlanner.City c = Quarters.base(p);
+        if (side != null && c != null && MessStock.restock(p.serverLevel(), c, side)) {
+            e.putBoolean("Stocked", true);
+            p.sendSystemMessage(Component.translatable("message.modeminecraft.task.mess_hint").withStyle(ChatFormatting.GRAY));
+            ScenarioData.get(p.serverLevel()).setDirty();
         }
     }
 

@@ -132,12 +132,12 @@ public final class BlackMarketVan {
                 offer(Items.EMERALD, 6, null, 0, new ItemStack(item("oil_barrel"))),
                 offer(Items.EMERALD, 3, null, 0, new ItemStack(item("jerrycan"))),
                 offer(Items.EMERALD, 20, Items.DIAMOND, 3, new ItemStack(item("uranium_canister"))),
-                offer(Items.EMERALD, 10, null, 0, new ItemStack(item("portable_jammer"))),
-                offer(Items.EMERALD, 3, null, 0, new ItemStack(item("tactical_battery"), 4)),
-                offer(Items.EMERALD, 2, null, 0, new ItemStack(item("zip_ties"), 4)),
-                offer(Items.DIAMOND, 6, Items.EMERALD, 6, new ItemStack(item("ak47"))),
-                offer(Items.DIAMOND, 6, Items.EMERALD, 6, new ItemStack(item("m4"))),
-                offer(Items.DIAMOND, 4, Items.EMERALD, 4, new ItemStack(item("dragunov"))),
+                offer(Items.GOLD_INGOT, 10, null, 0, new ItemStack(item("portable_jammer"))),
+                offer(Items.GOLD_INGOT, 4, null, 0, new ItemStack(item("tactical_battery"), 4)),
+                offer(Items.GOLD_INGOT, 3, null, 0, new ItemStack(item("zip_ties"), 4)),
+                offer(Items.DIAMOND, 5, null, 0, new ItemStack(item("ak47"))),
+                offer(Items.DIAMOND, 5, null, 0, new ItemStack(item("m4"))),
+                offer(Items.DIAMOND, 8, null, 0, new ItemStack(item("dragunov"))),
                 offer(Items.EMERALD, 24, null, 0, new ItemStack(item("red_access_card"))),
                 new MerchantOffer(new ItemCost(Items.GOLD_INGOT, 3), new ItemStack(Items.EMERALD, 2), 16, 0, 0f))) {
             if (!m.getResult().isEmpty() && m.getResult().getItem() != Items.AIR) {

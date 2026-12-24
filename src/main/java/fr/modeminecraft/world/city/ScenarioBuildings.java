@@ -136,6 +136,7 @@ public final class ScenarioBuildings {
         HomeInteriors.squadCorner(b, 23, 0, 6, Direction.WEST, !us);
         HomeInteriors.floor(b, "collective_sink", 24, 0, 9, Direction.WEST);
         HomeInteriors.hang(b, "wall_extinguisher", 6, 1, 5, Direction.EAST);
+        b.messStock(fr.modeminecraft.scenario.ScenarioSites.Site.DORMITORY);
     }
 
     /** Drapeau national (bannière murale) : bannière étoilée / drapeau rouge frappé de l'étoile. */
@@ -340,6 +341,7 @@ public final class ScenarioBuildings {
         if (side == Side.US) {
             UsDecor.canteen(b);
         }
+        b.messStock(fr.modeminecraft.scenario.ScenarioSites.Site.CANTEEN);     // vivres garantis des livraisons
     }
 
     // ------------------------------------------------------------------ infirmerie
