@@ -677,14 +677,23 @@ public class MilVehicleEntity extends Entity {
         if (!t.has(MilType.Flag.SNOW) && t.tracked() && level().getBlockState(blockPosition()).is(Blocks.SNOW)) {
             max *= 0.85f;
         }
+        // chenilles et transmissions intégrales gardent leur motricité ; la glace allonge le freinage
+        var ground = fr.modeminecraft.world.nature.GroundPhysics.under(this);
+        if (!t.tracked() && ground == fr.modeminecraft.world.nature.GroundPhysics.Ground.MUD) {
+            max *= 0.85f;
+        } else if (!t.tracked() && ground == fr.modeminecraft.world.nature.GroundPhysics.Ground.SOFT) {
+            max *= 0.9f;
+        }
+        boolean ice = ground == fr.modeminecraft.world.nature.GroundPhysics.Ground.ICE;
+        fr.modeminecraft.world.nature.GroundPhysics.spray(this, ground, speed, dims(t)[1] * 0.45f);
         float accel = t.maxSpeed() / (t.tracked() ? 55f : 38f);
         float reverse = t.has(MilType.Flag.FAST_REVERSE) ? 0.75f : 0.35f;
         if (forward > 0) {
             speed = Math.min(max, speed + accel);
         } else if (forward < 0) {
-            speed = speed > 0 ? Math.max(0, speed - accel * 3) : Math.max(-max * reverse, speed - accel * 0.7f);
+            speed = speed > 0 ? Math.max(0, speed - accel * (ice ? 0.8f : 3f)) : Math.max(-max * reverse, speed - accel * 0.7f);
         } else {
-            speed *= onGround() || deep ? 0.95f : 0.99f;
+            speed *= ice ? 0.99f : onGround() || deep ? 0.95f : 0.99f;
             if (Math.abs(speed) < 0.003f) {
                 speed = 0;
             }
@@ -2625,6 +2634,29 @@ public class MilVehicleEntity extends Entity {
         }
     }
 
+    /** La glace mince ne porte pas plus de 40 tonnes : un craquement, puis elle cède sous l'engin. */
+    private int onThinIce;
+
+    private void crackIce(ServerLevel level) {
+        BlockPos under = BlockPos.containing(getX(), getY() - 0.3, getZ());
+        boolean thin = (level.getBlockState(under).is(Blocks.ICE) || level.getBlockState(under).is(Blocks.FROSTED_ICE))
+                && level.getFluidState(under.below()).is(net.minecraft.tags.FluidTags.WATER);
+        if (!thin) {
+            onThinIce = 0;
+            return;
+        }
+        level.playSound(null, under, fr.modeminecraft.registry.ModSounds.ICE_CRACK.get(), SoundSource.BLOCKS, 1.5f, 0.6f);
+        if (++onThinIce < 4) {
+            return;                                                             // environ deux secondes pour dégager
+        }
+        for (BlockPos p : BlockPos.betweenClosed(under.offset(-2, 0, -2), under.offset(2, 0, 2))) {
+            if (level.getBlockState(p).is(Blocks.ICE) || level.getBlockState(p).is(Blocks.FROSTED_ICE)) {
+                level.levelEvent(2001, p, net.minecraft.world.level.block.Block.getId(level.getBlockState(p)));
+                level.setBlock(p, Blocks.WATER.defaultBlockState(), 3);
+            }
+        }
+    }
+
     private void serverTick() {
         if (returnPlayer != null) {
             if (level() instanceof ServerLevel rl && rl.getPlayerByUUID(returnPlayer) instanceof net.minecraft.server.level.ServerPlayer rp
@@ -2637,6 +2669,9 @@ public class MilVehicleEntity extends Entity {
         MilType t = type();
         ServerLevel sl = (ServerLevel) level();
         long now = sl.getGameTime();
+        if (now % 10 == 0 && (t.has(MilType.Flag.HEAVY) || t.has(MilType.Flag.STRATEGIC))) {
+            crackIce(sl);
+        }
         // patrouille sans joueur à proximité : disparaît avec son équipage
         if (patrol && tickCount % 200 == 0 && sl.getNearestPlayer(this, t.plane() ? 640 : t.naval() ? 420 : 192) == null) {
             for (Entity p : List.copyOf(getPassengers())) {

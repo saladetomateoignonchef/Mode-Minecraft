@@ -72,6 +72,7 @@ public final class RadiationClient {
             intensity = Math.max(intensity, k);
             nearest = Math.min(nearest, d - z.radius());
         }
+        intensity = Math.max(intensity, fr.modeminecraft.world.nature.Hotspots.intensity(p.level(), p.getX(), p.getY(), p.getZ()));
     }
 
     private static boolean hasGeiger(Player p) {
@@ -173,6 +174,8 @@ public final class RadiationClient {
         if (current != null && intensity > 0) {
             long left = Math.max(0, current.expire() - mc.level.getGameTime());
             g.drawString(font, Component.translatable("hud.modeminecraft.geiger.left", left / 24000, (left % 24000) / 1000), x, y + 31, 0xFFD0D0D0);
+        } else if (intensity > 0.01) {
+            g.drawString(font, Component.translatable("hud.modeminecraft.geiger.hotspot"), x, y + 31, 0xFFE0E040);
         } else {
             g.drawString(font, Component.translatable(nearest < 20 ? "hud.modeminecraft.geiger.near" : "hud.modeminecraft.geiger.safe"), x, y + 31,
                     nearest < 20 ? 0xFFE0E040 : 0xFF90B090);

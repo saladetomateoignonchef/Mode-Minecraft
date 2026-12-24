@@ -38,6 +38,12 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import net.neoforged.neoforge.client.event.ViewportEvent;
+import net.neoforged.neoforge.client.event.RenderGuiEvent;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.client.gui.GuiGraphics;
+import com.mojang.blaze3d.systems.RenderSystem;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
@@ -53,14 +59,32 @@ import java.util.Map;
 @EventBusSubscriber(modid = ModeMinecraft.MODID, value = Dist.CLIENT)
 public final class NatureClient {
     // intensités lissées (0 à 1), pour que le passage d'un biome à l'autre soit progressif
-    private static float sand, fog, blizzard, haze, aurora;
+    private static float sand, fog, blizzard, haze, aurora, mist, storm;
+    private static int boltCooldown = 100;
     private static int surfCooldown, fallCooldown, butterflyCooldown;
     private static final Map<Integer, double[]> LAST_PRINT = new HashMap<>();
 
     private NatureClient() {}
 
+    private static ResourceKey<Biome> mod(String id) {
+        return ResourceKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath(ModeMinecraft.MODID, id));
+    }
+
+    private static final ResourceKey<Biome> ARAL = mod("aral_steppe"), BAYOU = mod("bayou"), SEQUOIA = mod("sequoia_forest");
+
     private static boolean isDesert(Holder<Biome> b) {
-        return b.is(Biomes.DESERT) || b.is(BiomeTags.IS_BADLANDS);
+        return b.is(Biomes.DESERT) || b.is(BiomeTags.IS_BADLANDS) || b.is(ARAL);
+    }
+
+    /** Brume basse : permanente sur le bayou et les mangroves, matin et soir sous les séquoias. */
+    private static float lowMist(Holder<Biome> b, long tod) {
+        if (b.is(BAYOU) || b.is(Biomes.MANGROVE_SWAMP)) {
+            return 0.9f;
+        }
+        if (b.is(SEQUOIA)) {
+            return tod > 22000 || tod < 4000 ? 0.85f : tod > 11000 && tod < 14000 ? 0.6f : 0.3f;
+        }
+        return 0f;
     }
 
     private static boolean isMistyBiome(Holder<Biome> b) {
@@ -85,7 +109,7 @@ public final class NatureClient {
             return;
         }
         if (level.dimension() == fr.modeminecraft.world.moon.MoonPhysics.MOON) {
-            sand = fog = blizzard = haze = aurora = 0;                  // ni vent, ni brume, ni aurore dans le vide
+            sand = fog = blizzard = haze = aurora = mist = storm = 0;                  // ni vent, ni brume, ni aurore dans le vide
             return;
         }
         BlockPos pos = p.blockPosition();
@@ -101,7 +125,11 @@ public final class NatureClient {
         // ----- intensités cibles
         float sandT = isDesert(biome) && rain < 0.2f ? NatureClock.sandstorm(dt) * (outdoor ? 1f : 0.25f) : 0f;
         float fogT = isMistyBiome(biome) && rain < 0.6f ? NatureClock.morningFog(dt) * Mth.clamp(1f - (float) (p.getY() - level.getSeaLevel() - 6) / 45f, 0f, 1f) : 0f;
-        float blizT = biome.value().coldEnoughToSnow(pos) ? Mth.clamp((rain - 0.2f) / 0.6f, 0f, 1f) * (outdoor ? 1f : 0.3f) : 0f;
+        // blizzard : par temps de neige, ou tempête sèche certains jours dans la toundra, la banquise et les hauts sommets
+        float blizT = biome.value().coldEnoughToSnow(pos)
+                ? Math.max(Mth.clamp((rain - 0.2f) / 0.6f, 0f, 1f), NatureClock.sandstorm(dt + 24000L * 4099 + 7000)) * (outdoor ? 1f : 0.3f) : 0f;
+        float stormT = outdoor && (biome.is(Biomes.PLAINS) || biome.is(Biomes.SUNFLOWER_PLAINS) || biome.is(BiomeTags.IS_OCEAN) || biome.is(BiomeTags.IS_BEACH))
+                ? level.getThunderLevel(1f) : 0f;
         float hazeT = isDesert(biome) && rain < 0.1f ? NatureClock.heatHaze(dt) : 0f;
         float nightF = Mth.clamp(level.getStarBrightness(1f) * 2.5f, 0f, 1f);
         float auroraT = biome.value().getBaseTemperature() <= 0.15f && rain < 0.3f ? nightF * (1f - rain) : 0f;
@@ -110,9 +138,22 @@ public final class NatureClient {
         blizzard = approach(blizzard, blizT, 0.01f);
         haze = approach(haze, hazeT, 0.01f);
         aurora = approach(aurora, auroraT, 0.004f);
+        mist = approach(mist, lowMist(biome, tod), 0.006f);
+        storm = approach(storm, stormT, 0.01f);
+
+        // ----- orage spectaculaire sur les plaines et la mer : éclairs lointains, tonnerre différé
+        if (storm > 0.6f && --boltCooldown <= 0) {
+            boltCooldown = 60 + rnd.nextInt(140);
+            level.setSkyFlashTime(2 + rnd.nextInt(3));
+            double a = rnd.nextDouble() * Math.PI * 2;
+            level.playLocalSound(p.getX() + Math.cos(a) * 40, p.getY() + 20, p.getZ() + Math.sin(a) * 40,
+                    net.minecraft.sounds.SoundEvents.LIGHTNING_BOLT_THUNDER, SoundSource.WEATHER, 4f, 0.6f + rnd.nextFloat() * 0.3f, false);
+        }
 
         // ----- vent : léger poussée latérale des joueurs à découvert pendant une tempête de sable ou un blizzard
-        float windy = Math.max(sand, blizzard);
+        float windy = Math.max(Math.max(sand, blizzard), storm * 0.6f);
+        // rafales : le vent force et retombe
+        windy *= 0.65f + 0.5f * Mth.sin((level.getGameTime() % 24000) * 0.05f) * Mth.sin((level.getGameTime() % 24000) * 0.013f);
         if (windy > 0.3f && outdoor && !p.isSpectator() && !p.getAbilities().flying) {
             Vec3 dm = p.getDeltaMovement();
             p.setDeltaMovement(dm.x + wx * 0.0045 * windy, dm.y, dm.z + wz * 0.0045 * windy);
@@ -266,6 +307,13 @@ public final class NatureClient {
             newFar = Math.min(newFar, Mth.lerp(fog, far, 48f));
             newNear = Mth.lerp(fog, newNear, 0f);
         }
+        if (mist > 0.01f) {
+            newFar = Math.min(newFar, Mth.lerp(mist, far, 56f));
+            newNear = Mth.lerp(mist, newNear, 0f);
+        }
+        if (storm > 0.01f) {
+            newFar = Math.min(newFar, Mth.lerp(storm, far, 110f));
+        }
         if (newFar < far) {
             event.setFarPlaneDistance(newFar);
             event.setNearPlaneDistance(newNear);
@@ -286,7 +334,9 @@ public final class NatureClient {
             g = Mth.lerp(blizzard * 0.8f, g, 0.9f);
             b = Mth.lerp(blizzard * 0.8f, b, 0.95f);
         }
-        if (fog > 0.01f) {
+        float veil = Math.max(fog, mist * 0.8f);
+        if (veil > 0.01f) {
+            float fog = veil;
             r = Mth.lerp(fog * 0.7f, r, 0.8f);
             g = Mth.lerp(fog * 0.7f, g, 0.84f);
             b = Mth.lerp(fog * 0.7f, b, 0.88f);
@@ -305,6 +355,22 @@ public final class NatureClient {
             event.setFOV(event.getFOV() + (Math.sin(t * 0.11) * 0.45 + Math.sin(t * 0.27) * 0.2) * haze);
         }
     }
+
+    /** Givre sur les bords de l'écran pendant un blizzard. */
+    @SubscribeEvent
+    public static void onFrost(RenderGuiEvent.Pre event) {
+        if (blizzard < 0.05f || Minecraft.getInstance().options.hideGui) {
+            return;
+        }
+        GuiGraphics g = event.getGuiGraphics();
+        int w = g.guiWidth(), h = g.guiHeight();
+        RenderSystem.enableBlend();
+        g.setColor(1f, 1f, 1f, Mth.clamp(blizzard * 0.8f, 0f, 1f));
+        g.blit(FROST, 0, 0, -90, 0f, 0f, w, h, w, h);
+        g.setColor(1f, 1f, 1f, 1f);
+    }
+
+    private static final ResourceLocation FROST = ResourceLocation.withDefaultNamespace("textures/misc/powder_snow_outline.png");
 
     // =================================================================================================== [6] aurores boréales
     @SubscribeEvent
