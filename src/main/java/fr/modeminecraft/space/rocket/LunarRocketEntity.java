@@ -341,6 +341,7 @@ public class LunarRocketEntity extends Entity {
         } else {
             homePad = blockPosition();
             sound(ModSounds.ROCKET_SIREN.get(), 1.0f);
+            fr.modeminecraft.winter.Campaign.onCountdown((ServerLevel) level(), homePad);
         }
         sound(ModSounds.EVA_QUINDAR.get(), 1.0f);
     }
@@ -431,6 +432,7 @@ public class LunarRocketEntity extends Entity {
             if (!onMoon()) {
                 sound(ModSounds.ROCKET_CLAMPS.get(), 1.0f);
                 LaunchPads.retractFuelArms(level, blockPosition());
+                fr.modeminecraft.winter.Campaign.onLiftoff(level, blockPosition());
             }
             radio(Component.translatable("message.modeminecraft.rocket.liftoff"));
             entityData.set(STATE, ASCENT);

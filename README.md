@@ -240,6 +240,24 @@ Il se construit en 5 paliers avec `/mmpad <1-5> [us|urss]` (placez-vous à l'emp
 5. Sur la Lune : **Maj** pour descendre, clic droit au pied pour remonter, **Maj + clic droit** pour la soute.
 6. Retour : il faut au moins 30 % de carburant (la **cellule de carburant** rend 30 %). La fusée revient se poser sur sa table.
 
+### L'hiver nucléaire : quinze quêtes jusqu'au décollage
+
+Après la frappe victorieuse (ou avec `/mmwinter start [us|urss]`), le monde bascule : ciel gris ocre, pluie de cendres puis blizzard,
+brouillard qui s'épaissit. Plus personne ne vous tire dessus : l'ennemi, c'est le froid, la distance et la science.
+
+| Phase | Quêtes | Ce qui se construit |
+|---|---|---|
+| 1. Le voile de cendres | 1 à 3 : réquisition du terrain, calculateurs d'un silo, acier d'une friche | clôture, préfabriqués, table de tir |
+| 2. Les premières gelées | 4 à 6 : transformateurs de la base navale, ascenseur et tuyaux, radars | bunker, projecteurs, tour ombilicale |
+| 3. Le carburant | 7 à 9 : alliages, plateforme pétrolière, compresseurs du laboratoire | étages, cuves cryogéniques |
+| 4. Le vivant | 10 à 12 : l'Arche, trois stations météo, zone zéro en tenue NBC | module hélium-3, fusée complète |
+| 5. Le décollage | 13 à 15 : sas EVA, dégivrage chronométré au sommet de la tour, allumage | lancement vers la Lune |
+
+- **Six spécialistes** (officier, directeur scientifique, ingénieur, chimiste, biologiste, physicien), avec techniciens et opérateurs,
+  arrivent sur le pas de tir au fil de l'avancement. « ! » : quête disponible, « ? » : quête à rendre.
+- Un **panneau d'objectif** à gauche de l'écran indique la quête, les compteurs, la direction et la distance.
+- Administration : `/mmwinter status`, `/mmwinter next` (passer la quête), `/mmwinter stop`.
+
 ## Installation et mises à jour automatiques
 1. **Une seule fois** : télécharge le dernier `.jar` sur la page
    [Releases](https://github.com/saladetomateoignonchef/Mode-Minecraft/releases/latest) et mets-le dans le dossier `mods`

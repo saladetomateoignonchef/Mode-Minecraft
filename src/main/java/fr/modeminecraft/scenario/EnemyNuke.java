@@ -76,6 +76,9 @@ public final class EnemyNuke {
     @SubscribeEvent
     public static void onTick(ServerTickEvent.Post event) {
         ServerLevel level = event.getServer().overworld();
+        if (fr.modeminecraft.winter.Campaign.active(level)) {
+            return;                                                       // plus de programme adverse après la frappe
+        }
         long now = level.getGameTime();
         if (now % 20 != 0 || !level.getGameRules().getBoolean(Scenario.RULE) || ScenarioData.get(level).global.contains("Winner")) {
             return;

@@ -74,6 +74,30 @@ public final class LaunchComplex {
         LaunchPads.get(level).put(origin, soviet, stage);
     }
 
+    /** Avancées intermédiaires du chantier, entre deux paliers (quêtes de l'Acte II). */
+    public static void part(ServerLevel level, BlockPos origin, boolean soviet, String part) {
+        LaunchComplex c = new LaunchComplex(builder(level, origin), soviet);
+        switch (part) {
+            case "table" -> c.table();
+            case "power" -> {
+                c.bunker();
+                c.floodMast(24, 16);
+                c.floodMast(68, 30);
+                c.floodMast(24, 52);
+                c.floodMast(58, 52);
+            }
+            case "radars" -> {
+                c.b.set(52, 6, 76, ModBlocks.ROTATING_RADAR.get());
+                c.b.set(68, 6, 66, ModBlocks.ROTATING_RADAR.get());
+                for (int x = 55; x <= 63; x += 4) {
+                    c.b.set(x, 2, 79, B.facing(ModBlocks.GIANT_SCREEN.get(), Direction.NORTH));
+                }
+            }
+            case "rocket_body" -> rocket(level, origin, 3, soviet);
+            default -> {}
+        }
+    }
+
     private static void rocket(ServerLevel level, BlockPos origin, int stage, boolean soviet) {
         double x = origin.getX() + RX + 0.5, y = origin.getY() + RY, z = origin.getZ() + RZ + 0.5;
         AABB around = new AABB(x - 3, y - 2, z - 3, x + 3, y + 40, z + 3);

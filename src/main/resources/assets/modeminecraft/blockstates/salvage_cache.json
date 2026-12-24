@@ -1,0 +1,148 @@
+{
+ "variants": {
+  "done=false,kind=debris": {
+   "model": "modeminecraft:block/winter/debris"
+  },
+  "done=true,kind=debris": {
+   "model": "modeminecraft:block/winter/debris_done"
+  },
+  "done=false,kind=computer": {
+   "model": "modeminecraft:block/winter/computer"
+  },
+  "done=true,kind=computer": {
+   "model": "modeminecraft:block/winter/computer_done"
+  },
+  "done=false,kind=schematics": {
+   "model": "modeminecraft:block/winter/schematics"
+  },
+  "done=true,kind=schematics": {
+   "model": "modeminecraft:block/winter/schematics_done"
+  },
+  "done=false,kind=steel": {
+   "model": "modeminecraft:block/winter/steel"
+  },
+  "done=true,kind=steel": {
+   "model": "modeminecraft:block/winter/steel_done"
+  },
+  "done=false,kind=jack": {
+   "model": "modeminecraft:block/winter/jack"
+  },
+  "done=true,kind=jack": {
+   "model": "modeminecraft:block/winter/jack_done"
+  },
+  "done=false,kind=cable": {
+   "model": "modeminecraft:block/winter/cable"
+  },
+  "done=true,kind=cable": {
+   "model": "modeminecraft:block/winter/cable_done"
+  },
+  "done=false,kind=transformer": {
+   "model": "modeminecraft:block/winter/transformer"
+  },
+  "done=true,kind=transformer": {
+   "model": "modeminecraft:block/winter/transformer_done"
+  },
+  "done=false,kind=generator": {
+   "model": "modeminecraft:block/winter/generator"
+  },
+  "done=true,kind=generator": {
+   "model": "modeminecraft:block/winter/generator_done"
+  },
+  "done=false,kind=elevator": {
+   "model": "modeminecraft:block/winter/elevator"
+  },
+  "done=true,kind=elevator": {
+   "model": "modeminecraft:block/winter/elevator_done"
+  },
+  "done=false,kind=pipe": {
+   "model": "modeminecraft:block/winter/pipe"
+  },
+  "done=true,kind=pipe": {
+   "model": "modeminecraft:block/winter/pipe_done"
+  },
+  "done=false,kind=antenna": {
+   "model": "modeminecraft:block/winter/antenna"
+  },
+  "done=true,kind=antenna": {
+   "model": "modeminecraft:block/winter/antenna_done"
+  },
+  "done=false,kind=console": {
+   "model": "modeminecraft:block/winter/console"
+  },
+  "done=true,kind=console": {
+   "model": "modeminecraft:block/winter/console_done"
+  },
+  "done=false,kind=alloy": {
+   "model": "modeminecraft:block/winter/alloy"
+  },
+  "done=true,kind=alloy": {
+   "model": "modeminecraft:block/winter/alloy_done"
+  },
+  "done=false,kind=pump": {
+   "model": "modeminecraft:block/winter/pump"
+  },
+  "done=true,kind=pump": {
+   "model": "modeminecraft:block/winter/pump_done"
+  },
+  "done=false,kind=fuel": {
+   "model": "modeminecraft:block/winter/fuel"
+  },
+  "done=true,kind=fuel": {
+   "model": "modeminecraft:block/winter/fuel_done"
+  },
+  "done=false,kind=compressor": {
+   "model": "modeminecraft:block/winter/compressor"
+  },
+  "done=true,kind=compressor": {
+   "model": "modeminecraft:block/winter/compressor_done"
+  },
+  "done=false,kind=valve": {
+   "model": "modeminecraft:block/winter/valve"
+  },
+  "done=true,kind=valve": {
+   "model": "modeminecraft:block/winter/valve_done"
+  },
+  "done=false,kind=seeds": {
+   "model": "modeminecraft:block/winter/seeds"
+  },
+  "done=true,kind=seeds": {
+   "model": "modeminecraft:block/winter/seeds_done"
+  },
+  "done=false,kind=water": {
+   "model": "modeminecraft:block/winter/water"
+  },
+  "done=true,kind=water": {
+   "model": "modeminecraft:block/winter/water_done"
+  },
+  "done=false,kind=station": {
+   "model": "modeminecraft:block/winter/station"
+  },
+  "done=true,kind=station": {
+   "model": "modeminecraft:block/winter/station_done"
+  },
+  "done=false,kind=isotope": {
+   "model": "modeminecraft:block/winter/isotope"
+  },
+  "done=true,kind=isotope": {
+   "model": "modeminecraft:block/winter/isotope_done"
+  },
+  "done=false,kind=chip": {
+   "model": "modeminecraft:block/winter/chip"
+  },
+  "done=true,kind=chip": {
+   "model": "modeminecraft:block/winter/chip_done"
+  },
+  "done=false,kind=drill": {
+   "model": "modeminecraft:block/winter/drill"
+  },
+  "done=true,kind=drill": {
+   "model": "modeminecraft:block/winter/drill_done"
+  },
+  "done=false,kind=frozen_valve": {
+   "model": "modeminecraft:block/winter/frozen_valve"
+  },
+  "done=true,kind=frozen_valve": {
+   "model": "modeminecraft:block/winter/frozen_valve_done"
+  }
+ }
+}

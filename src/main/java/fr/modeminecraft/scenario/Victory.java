@@ -20,5 +20,6 @@ public final class Victory {
         }
         net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(p, new ScenarioPayloads.VictoryScreen(s == null ? "us" : s.id,
                 Scenario.record(p).reputation, (int) (p.level().getGameTime() / 24000)));
+        fr.modeminecraft.winter.Campaign.start(p, null);                  // Acte II : l'hiver nucléaire commence
     }
 }

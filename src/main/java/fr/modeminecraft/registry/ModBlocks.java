@@ -217,6 +217,11 @@ public final class ModBlocks {
     public static final DeferredBlock<Block> CRYO_SPHERE = BLOCKS.register("cryo_sphere",
             () -> new fr.modeminecraft.space.rocket.CryoSphereBlock(pad().noOcclusion()));
 
+    /** Matériel des quêtes de l'Acte II (posé par la campagne, indestructible). */
+    public static final DeferredBlock<Block> SALVAGE_CACHE = BLOCKS.register("salvage_cache",
+            () -> new fr.modeminecraft.winter.SalvageBlock(BlockBehaviour.Properties.of().mapColor(net.minecraft.world.level.material.MapColor.METAL)
+                    .strength(-1f, 3600000f).noOcclusion().noLootTable().sound(net.minecraft.world.level.block.SoundType.METAL)));
+
     /** Éclairage de ville (allumé la nuit, éteint par les pannes de secteur) et transformateur haute tension. */
     public static final DeferredBlock<Block> CITY_LAMP = BLOCKS.register("city_lamp",
             () -> new fr.modeminecraft.world.night.CityLightBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.REDSTONE_LAMP)));

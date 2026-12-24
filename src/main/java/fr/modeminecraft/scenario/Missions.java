@@ -609,7 +609,7 @@ public final class Missions {
         return new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath(ModeMinecraft.MODID, id)), n);
     }
 
-    static void give(ServerPlayer p, ItemStack... stacks) {
+    public static void give(ServerPlayer p, ItemStack... stacks) {
         for (ItemStack s : stacks) {
             if (!s.isEmpty() && !p.getInventory().add(s)) {
                 p.drop(s, false);
