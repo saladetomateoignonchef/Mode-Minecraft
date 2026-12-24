@@ -45,6 +45,8 @@ public final class ModArmorMaterials {
     public static final Holder<ArmorMaterial> HAZMAT = outfit("hazmat_suit", 1, 2, 2, 1, 0f);
     /** Tenue de combat NBC : doublée de plomb et de plaques, excellente protection balistique. */
     public static final Holder<ArmorMaterial> NBC = outfit("nbc_suit", 3, 8, 6, 3, 2.5f);
+    /** Blouse blanche de laboratoire. */
+    public static final Holder<ArmorMaterial> LAB_COAT = outfit("lab_coat", 1, 2, 1, 1, 0f);
 
     private static Holder<ArmorMaterial> outfit(String name, int helmet, int chest, int legs, int boots, float toughness) {
         return ARMOR_MATERIALS.register(name, () -> new ArmorMaterial(

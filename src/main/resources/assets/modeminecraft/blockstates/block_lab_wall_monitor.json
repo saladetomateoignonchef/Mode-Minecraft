@@ -1,0 +1,34 @@
+{
+ "variants": {
+  "facing=north,powered=false": {
+   "model": "modeminecraft:block/block_lab_wall_monitor_0"
+  },
+  "facing=east,powered=false": {
+   "model": "modeminecraft:block/block_lab_wall_monitor_0",
+   "y": 90
+  },
+  "facing=south,powered=false": {
+   "model": "modeminecraft:block/block_lab_wall_monitor_0",
+   "y": 180
+  },
+  "facing=west,powered=false": {
+   "model": "modeminecraft:block/block_lab_wall_monitor_0",
+   "y": 270
+  },
+  "facing=north,powered=true": {
+   "model": "modeminecraft:block/block_lab_wall_monitor_1"
+  },
+  "facing=east,powered=true": {
+   "model": "modeminecraft:block/block_lab_wall_monitor_1",
+   "y": 90
+  },
+  "facing=south,powered=true": {
+   "model": "modeminecraft:block/block_lab_wall_monitor_1",
+   "y": 180
+  },
+  "facing=west,powered=true": {
+   "model": "modeminecraft:block/block_lab_wall_monitor_1",
+   "y": 270
+  }
+ }
+}

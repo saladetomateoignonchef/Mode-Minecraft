@@ -156,7 +156,9 @@ public final class DecoInteractions {
                 return InteractionResult.CONSUME;
             }
         }
-        if (id.equals("bell_rope")) {                                            // la corde sonne la cloche au-dessus
+        if (BOATS.contains(id)) {                                                // la barque se met à l'eau : on embarque
+            launch(server, pos, player);
+        } else if (id.equals("bell_rope")) {                                            // la corde sonne la cloche au-dessus
             for (int k = 1; k <= 24; k++) {
                 BlockPos up = pos.above(k);
                 if (level.getBlockState(up).getBlock() instanceof net.minecraft.world.level.block.BellBlock bell) {
@@ -220,6 +222,17 @@ public final class DecoInteractions {
             done(level, pos, state.getSoundType(level, pos, player).getHitSound(), 1f);
         }
         return InteractionResult.CONSUME;
+    }
+
+    private static final Set<String> BOATS = set("canoe pedalo moored_rowboat");
+
+    private static void launch(ServerLevel level, BlockPos pos, Player player) {
+        var boat = new net.minecraft.world.entity.vehicle.Boat(level, pos.getX() + 0.5, pos.getY() + 0.1, pos.getZ() + 0.5);
+        boat.setYRot(player.getYRot());
+        level.removeBlock(pos, false);
+        level.addFreshEntity(boat);
+        player.startRiding(boat);
+        done(level, pos, SoundEvents.BOAT_PADDLE_WATER, 1f);
     }
 
     private static void say(Player player, Component text) {

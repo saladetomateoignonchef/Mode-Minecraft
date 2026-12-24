@@ -194,26 +194,19 @@ public final class LaunchComplex {
         b.fill(45, 2, 30, 45, 2, 36, brick);
     }
 
+    /** Grue de chantier pilotable, flèche tournée vers la table de lancement. */
     private void crane(int x, int z) {
-        BlockState truss = Blocks.YELLOW_CONCRETE.defaultBlockState();
         b.fill(x - 1, -1, z - 1, x + 1, -1, z + 1, ModBlocks.LAUNCH_CONCRETE.get().defaultBlockState());
-        b.fill(x, 0, z, x, 22, z, ModBlocks.LAUNCH_TRUSS.get().defaultBlockState());
-        b.set(x, 23, z, truss);
-        for (int i = 1; i <= 9; i++) {
-            b.set(x - i, 23, z, ModBlocks.LAUNCH_TRUSS.get());                     // flèche vers la table
-        }
-        for (int i = 1; i <= 3; i++) {
-            b.set(x + i, 23, z, truss);                                            // contrepoids
-        }
-        b.set(x + 3, 22, z, Blocks.IRON_BLOCK);
-        b.fill(x - 8, 17, z, x - 8, 22, z, Blocks.CHAIN.defaultBlockState());
-        b.set(x - 8, 16, z, Blocks.ANVIL);
-        b.set(x, 24, z, Blocks.REDSTONE_LAMP);
+        b.crane(x, 0, z, 90);
+        b.pallet(x - 4, 0, z + 3, 0);
     }
 
     private void removeCranes() {
         for (int z : new int[]{16, 46}) {
             b.fill(54, 0, z, 67, 24, z, Blocks.AIR);
+            BlockPos at = b.pos(64, 0, z);
+            b.level.getLevel().getEntitiesOfClass(fr.modeminecraft.entity.crane.CraneEntity.class,
+                    new net.minecraft.world.phys.AABB(at).inflate(5)).forEach(net.minecraft.world.entity.Entity::discard);
         }
     }
 

@@ -61,10 +61,8 @@ final class CityGenRegions2 {
                 Deco.explosiveBarrel(b, 14, 0, 14);
             }
             default -> {                                                             // grue
-                b.fill(7, 0, 7, 8, 11, 8, Blocks.IRON_BARS);
-                b.fill(7, 12, 1, 8, 12, 14, Blocks.YELLOW_CONCRETE);
-                b.fill(7, 8, 2, 7, 11, 2, Blocks.CHAIN);
-                b.set(7, 7, 2, Blocks.IRON_BLOCK);
+                b.crane(7, 0, 7, 180);                                          // grue pilotable
+                b.pallet(7, 0, 2, 0);
                 b.fill(3, 0, 12, 5, 1, 14, Blocks.COBBLESTONE);
                 Deco.lampPost(b, 13, 0, 3, Direction.WEST);
             }

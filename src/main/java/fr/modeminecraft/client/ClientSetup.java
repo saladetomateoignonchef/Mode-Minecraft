@@ -84,6 +84,9 @@ public final class ClientSetup {
         event.registerEntityRenderer(fr.modeminecraft.space.rocket.RocketRegistry.ROCKET_URSS.get(), fr.modeminecraft.client.space.LunarRocketRenderer::new);
         event.registerBlockEntityRenderer(fr.modeminecraft.space.rocket.RocketRegistry.CRYO_SPHERE.get(), fr.modeminecraft.client.space.CryoSphereRenderer::new);
         event.registerEntityRenderer(fr.modeminecraft.supercar.CarRegistry.SUPERCAR.get(), fr.modeminecraft.client.supercar.CarRenderer::new);
+        event.registerEntityRenderer(fr.modeminecraft.entity.cargo.CargoRegistry.CARGO.get(), fr.modeminecraft.client.cargo.CargoRenderer::new);
+        event.registerEntityRenderer(fr.modeminecraft.entity.cargo.CargoRegistry.FORKLIFT.get(), fr.modeminecraft.client.cargo.ForkliftRenderer::new);
+        event.registerEntityRenderer(fr.modeminecraft.entity.cargo.CargoRegistry.GANTRY.get(), fr.modeminecraft.client.cargo.GantryRenderer::new);
         event.registerEntityRenderer(fr.modeminecraft.winter.WinterRegistry.NPC.get(), fr.modeminecraft.client.winter.CampaignNpcRenderer::new);
         event.registerEntityRenderer(ModEntities.SEAT.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);
         event.registerEntityRenderer(ModEntities.BULLET.get(), BulletRenderer::new);
@@ -197,6 +200,22 @@ public final class ClientSetup {
     /** Couleurs des œufs d'apparition des bots (celle de la faction). */
     @SubscribeEvent
     public static void itemColors(net.neoforged.neoforge.client.event.RegisterColorHandlersEvent.Item event) {
+        for (var egg : ModItems.WILD_EGGS) {
+            event.register((stack, tint) -> {
+                int c = switch (((fr.modeminecraft.item.WildEggItem) stack.getItem()).kind) {
+                    case EAGLE -> 0x6A4A28; case GULL -> 0xE8ECEE; case SCORPION -> 0xC89A50; case SNAKE -> 0x6A8A3A;
+                    case DEER -> 0x9A6A3A; case CROW -> 0x202226; case VULTURE -> 0x4A3A30; case COYOTE -> 0xB0905A;
+                    case BEAR -> 0x5A3A22; case SEAL -> 0x8A929A;
+                };
+                return 0xFF000000 | (tint == 0 ? c : (c >> 1 & 0x7F7F7F) + 0x202020);
+            }, egg.get());
+        }
+        for (var egg : ModItems.NPC_EGGS) {
+            event.register((stack, tint) -> {
+                var f = ((fr.modeminecraft.item.BotSpawnEggItem) stack.getItem()).faction();
+                return 0xFF000000 | (tint == 0 ? 0xE8ECF0 : f.color);
+            }, egg.get());
+        }
         for (var egg : ModItems.BOT_EGGS) {
             event.register((stack, tint) -> {
                 var f = ((fr.modeminecraft.item.BotSpawnEggItem) stack.getItem()).faction();

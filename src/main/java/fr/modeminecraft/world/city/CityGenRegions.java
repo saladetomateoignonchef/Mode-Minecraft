@@ -778,11 +778,10 @@ final class CityGenRegions {
         b.set(x + 1, y + 2, z + 1, Blocks.IRON_BARS);
     }
 
+    /** Chariot élévateur réel, fourches vers +x, et sa palette. */
     static void forklift(B b, int x, int y, int z) {
-        b.fill(x, y, z, x + 1, y + 1, z + 1, Blocks.YELLOW_CONCRETE);
-        b.fill(x + 2, y, z, x + 2, y + 3, z, Blocks.IRON_BARS);
-        b.fill(x + 2, y, z + 1, x + 2, y + 3, z + 1, Blocks.IRON_BARS);
-        b.fill(x + 3, y, z, x + 4, y, z + 1, B.slab(Blocks.SMOOTH_STONE_SLAB, false));
+        b.forklift(x + 1, y, z + 1, -90);
+        b.pallet(x + 4, y, z + 1, -90);
     }
 
     // =====================================================================================================

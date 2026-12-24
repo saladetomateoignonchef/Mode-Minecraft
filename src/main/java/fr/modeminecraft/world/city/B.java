@@ -90,6 +90,9 @@ public final class B {
 
     void set(int x, int y, int z, BlockState s) {
         place(x, y, z, s);
+        if (s.getBlock() instanceof fr.modeminecraft.lab.LabBlocks.Tall) {
+            place(x, y + 1, z, fr.modeminecraft.lab.LabRegistry.UPPER.get().defaultBlockState());
+        }
         // toute porte en fer reçoit un bouton de chaque côté (posé avec le battant du haut, les murs sont déjà là)
         if (s.is(Blocks.IRON_DOOR) && s.getValue(BlockStateProperties.DOUBLE_BLOCK_HALF)
                 == net.minecraft.world.level.block.state.properties.DoubleBlockHalf.UPPER) {
@@ -402,6 +405,67 @@ public final class B {
         setup.accept(v);                                   // avant l'ajout : la génération enregistre l'entité aussitôt
         level.addFreshEntity(v);
         return v;
+    }
+
+    // ------------------------------------------------------------------ manutention : engins pilotables
+    /** Charge (palette, conteneur) posée au point monde (le bas), tournée vers `yaw` monde. */
+    void cargoAt(double x, double y, double z, fr.modeminecraft.entity.cargo.CargoEntity.Kind kind, int color, float yaw, String loot) {
+        if (!clip.isInside(BlockPos.containing(x, y, z))) {
+            return;
+        }
+        var c = fr.modeminecraft.entity.cargo.CargoRegistry.CARGO.get().create(level.getLevel());
+        if (c != null) {
+            c.setPos(x, y, z);
+            c.setup(kind, color, yaw, loot);
+            level.addFreshEntity(c);
+        }
+    }
+
+    void pallet(int x, int y, int z, float yaw) {
+        BlockPos p = pos(x, y, z);
+        cargoAt(p.getX() + 0.5, p.getY(), p.getZ() + 0.5, fr.modeminecraft.entity.cargo.CargoEntity.Kind.PALLET, 0, yaw(yaw), "military_base");
+    }
+
+    /** Chariot élévateur, fourches vers `yaw`. */
+    void forklift(int x, int y, int z, float yaw) {
+        if (!inside(x, y, z)) {
+            return;
+        }
+        var f = fr.modeminecraft.entity.cargo.CargoRegistry.FORKLIFT.get().create(level.getLevel());
+        if (f != null) {
+            BlockPos p = pos(x, y, z);
+            f.setPos(p.getX() + 0.5, p.getY(), p.getZ() + 0.5);
+            f.setup(yaw(yaw));
+            level.addFreshEntity(f);
+        }
+    }
+
+    /** Portique ou pont roulant ancré au point local, « avant » vers `yaw`. */
+    void gantry(int x, int y, int z, float yaw, fr.modeminecraft.entity.cargo.GantryEntity.Kind kind, float height, float span, float travel) {
+        if (!inside(x, y, z)) {
+            return;
+        }
+        var g = fr.modeminecraft.entity.cargo.CargoRegistry.GANTRY.get().create(level.getLevel());
+        if (g != null) {
+            BlockPos p = pos(x, y, z);
+            g.setPos(p.getX() + 0.5, p.getY(), p.getZ() + 0.5);
+            g.setup(kind, yaw(yaw), height, span, travel);
+            level.addFreshEntity(g);
+        }
+    }
+
+    /** Grue hydraulique pilotable (chantiers, quais, ponts), flèche vers `yaw`. */
+    void crane(int x, int y, int z, float yaw) {
+        if (!inside(x, y, z)) {
+            return;
+        }
+        var crane = fr.modeminecraft.registry.ModEntities.OFFSHORE_CRANE.get().create(level.getLevel());
+        if (crane != null) {
+            BlockPos p = pos(x, y, z);
+            crane.moveTo(p.getX() + 0.5, p.getY(), p.getZ() + 0.5, yaw(yaw), 0);
+            crane.setTurret(yaw(yaw));
+            level.addFreshEntity(crane);
+        }
     }
 
     /** Supercar garée au point local (x + dx, y + dy, z + dz), nez selon `yaw`. */

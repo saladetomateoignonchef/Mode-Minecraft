@@ -265,9 +265,6 @@ DECOS5 = [
         (0, 0, 1, 8, 10, 9, "us_olive"), (8, 0, 3, 16, 10, 11, "us_olive"), (3, 10, 3, 11, 20, 11, "us_olive"), (0, 3, 1, 8, 4, 9, "steel"), (8, 3, 3, 16, 4, 11, "steel"), (3, 14, 3, 11, 15, 11, "steel"), (2, 10, 3, 6, 11, 7, "chrome"),
         (10, 10, 5, 14, 11, 9, "chrome"), (5, 20, 5, 9, 21, 9, "chrome"), (1, 5, 0.6, 7, 8, 1, "mustard"), (9, 5, 2.6, 15, 8, 3, "mustard")]),
     # ================================================== HANGAR ET AVIATION
-    dict(id="aircraft_tug", fr="Tracteur de remorquage d'avion", en="Aircraft tug", elements=[
-        (1, 2, 2, 15, 6, 14, "mustard"), (2, 6, 3, 10, 12, 13, "mustard"), (3, 12, 4, 9, 14, 12, "carbon"), (3.4, 8, 2.6, 8.6, 12, 3, "glass"), (11, 6, 5, 14, 9, 11, "dgray"), (0, 3, 6, 2, 5, 10, "carbon"), (1, 0, 1, 5, 4, 4, "wheel"),
-        (10, 0, 1, 14, 4, 4, "wheel"), (1, 0, 12, 5, 4, 15, "wheel"), (10, 0, 12, 14, 4, 15, "wheel"), (4, 14, 6, 8, 16, 10, "usa_red")]),
     dict(id="aircraft_boarding_ladder", fr="Escabeau d'avion", en="Aircraft step ladder", elements=[
         (0, 0, 2, 3, 4, 14, "steel"), (3, 0, 2, 6, 8, 14, "steel"), (6, 0, 2, 9, 12, 14, "steel"), (9, 0, 2, 12, 16, 14, "steel"), (12, 0, 2, 16, 20, 14, "steel"), (12, 20, 2, 16, 22, 14, "usa_red"), (12, 22, 2, 14, 30, 3, "steel"),
         (12, 22, 13, 14, 30, 14, "steel"), (0, 0, 0, 2, 3, 2, "wheel"), (14, 0, 0, 16, 3, 2, "wheel"), (0, 0, 14, 2, 3, 16, "wheel"), (14, 0, 14, 16, 3, 16, "wheel")]),

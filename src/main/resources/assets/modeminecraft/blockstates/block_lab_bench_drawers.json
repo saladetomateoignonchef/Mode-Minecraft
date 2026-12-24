@@ -1,0 +1,79 @@
+{
+ "variants": {
+  "facing=north,drawer=0": {
+   "model": "modeminecraft:block/block_lab_bench_drawers_0"
+  },
+  "facing=east,drawer=0": {
+   "model": "modeminecraft:block/block_lab_bench_drawers_0",
+   "y": 90
+  },
+  "facing=south,drawer=0": {
+   "model": "modeminecraft:block/block_lab_bench_drawers_0",
+   "y": 180
+  },
+  "facing=west,drawer=0": {
+   "model": "modeminecraft:block/block_lab_bench_drawers_0",
+   "y": 270
+  },
+  "facing=north,drawer=1": {
+   "model": "modeminecraft:block/block_lab_bench_drawers_1"
+  },
+  "facing=east,drawer=1": {
+   "model": "modeminecraft:block/block_lab_bench_drawers_1",
+   "y": 90
+  },
+  "facing=south,drawer=1": {
+   "model": "modeminecraft:block/block_lab_bench_drawers_1",
+   "y": 180
+  },
+  "facing=west,drawer=1": {
+   "model": "modeminecraft:block/block_lab_bench_drawers_1",
+   "y": 270
+  },
+  "facing=north,drawer=2": {
+   "model": "modeminecraft:block/block_lab_bench_drawers_2"
+  },
+  "facing=east,drawer=2": {
+   "model": "modeminecraft:block/block_lab_bench_drawers_2",
+   "y": 90
+  },
+  "facing=south,drawer=2": {
+   "model": "modeminecraft:block/block_lab_bench_drawers_2",
+   "y": 180
+  },
+  "facing=west,drawer=2": {
+   "model": "modeminecraft:block/block_lab_bench_drawers_2",
+   "y": 270
+  },
+  "facing=north,drawer=3": {
+   "model": "modeminecraft:block/block_lab_bench_drawers_3"
+  },
+  "facing=east,drawer=3": {
+   "model": "modeminecraft:block/block_lab_bench_drawers_3",
+   "y": 90
+  },
+  "facing=south,drawer=3": {
+   "model": "modeminecraft:block/block_lab_bench_drawers_3",
+   "y": 180
+  },
+  "facing=west,drawer=3": {
+   "model": "modeminecraft:block/block_lab_bench_drawers_3",
+   "y": 270
+  },
+  "facing=north,drawer=4": {
+   "model": "modeminecraft:block/block_lab_bench_drawers_4"
+  },
+  "facing=east,drawer=4": {
+   "model": "modeminecraft:block/block_lab_bench_drawers_4",
+   "y": 90
+  },
+  "facing=south,drawer=4": {
+   "model": "modeminecraft:block/block_lab_bench_drawers_4",
+   "y": 180
+  },
+  "facing=west,drawer=4": {
+   "model": "modeminecraft:block/block_lab_bench_drawers_4",
+   "y": 270
+  }
+ }
+}

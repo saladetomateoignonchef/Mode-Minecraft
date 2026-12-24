@@ -40,7 +40,7 @@ import net.minecraft.world.phys.Vec3;
  * treuil jusqu'à 25 blocs. Saisit conteneurs, caisses, fûts, matériel et petits véhicules ou bateaux ; la charge se balance
  * et ralentit la rotation selon son poids.
  */
-public class CraneEntity extends Entity {
+public class CraneEntity extends Entity implements fr.modeminecraft.entity.cargo.PilotCrane {
     public static final float BOOM_LENGTH = 17f, PIVOT_Y = 2.4f, MAX_CABLE = 25f;
 
     private static final EntityDataAccessor<Float> TURRET = SynchedEntityData.defineId(CraneEntity.class, EntityDataSerializers.FLOAT);
@@ -151,11 +151,41 @@ public class CraneEntity extends Entity {
     }
 
     // ------------------------------------------------------------------ commandes
-    public void input(int rotate, int boom, int winch) {
-        rotateInput = Mth.clamp(rotate, -1, 1);
-        boomInput = Mth.clamp(boom, -1, 1);
-        winchInput = Mth.clamp(winch, -1, 1);
+    @Override
+    public void input(int x, int z, int y, boolean grab) {
+        rotateInput = Mth.clamp(x, -1, 1);                          // Q / D : la tourelle tourne
+        boomInput = -Mth.clamp(z, -1, 1);                           // Z : la flèche s'abaisse et porte plus loin
+        winchInput = Mth.clamp(y, -1, 1);                           // molette : treuil
         inputAge = 0;
+        if (grab && operator() != null) {
+            toggleGrab(operator());
+        }
+    }
+
+    @Override
+    public Vec3 loadBottom(float partial) {
+        double yaw = Math.toRadians(Mth.rotLerp(partial, turretO, turret()));
+        float c = Mth.lerp(partial, cableO, cable());
+        Vec3 side = new Vec3(Math.cos(yaw), 0, Math.sin(yaw)).scale(Mth.lerp(partial, swingO, swing) * c);
+        Vec3 h = position().add(boomTip(Mth.rotLerp(partial, turretO, turret()), Mth.lerp(partial, boomO, boom()))).add(side.x, -c, side.z);
+        Entity e = loadEntity();
+        return h.add(0, e != null ? -e.getBbHeight() - 0.1 : loadBlock().isAir() ? -0.4 : -1.4, 0);
+    }
+
+    @Override
+    public AABB loadBox(Vec3 at) {
+        Entity e = loadEntity();
+        if (e instanceof fr.modeminecraft.entity.cargo.CargoEntity c) {
+            return c.footprint(at.x, at.y, at.z, c.getYRot());
+        }
+        double w = e != null ? e.getBbWidth() / 2 : loadBlock().isAir() ? 0.4 : 0.5;
+        double h = e != null ? e.getBbHeight() : loadBlock().isAir() ? 0.4 : 1;
+        return new AABB(at.x - w, at.y, at.z - w, at.x + w, at.y + h, at.z + w);
+    }
+
+    @Override
+    public Entity heldLoad() {
+        return loadEntity();
     }
 
     private float weight() {
@@ -220,7 +250,8 @@ public class CraneEntity extends Entity {
         Vec3 h = hook();
         Entity e = loadEntity();
         double below = e != null ? e.getBbHeight() + 0.35 : loadBlock().isAir() ? 0.4 : 1.25;
-        return level().getBlockState(BlockPos.containing(h.x, h.y - below, h.z)).blocksMotion();
+        return level().getBlockState(BlockPos.containing(h.x, h.y - below, h.z)).blocksMotion()
+                || fr.modeminecraft.entity.cargo.PilotCrane.hitsCargo(this, loadBox(loadBottom(1)).move(0, -0.15, 0));
     }
 
     // ------------------------------------------------------------------ saisir / lâcher
@@ -232,7 +263,7 @@ public class CraneEntity extends Entity {
             MilType t = m.type();
             return t == MilType.RHIB || t == MilType.INTERCEPTOR_BOAT || t == MilType.EXPLOSIVE_USV;
         }
-        return e instanceof VehicleEntity || e instanceof Boat || e instanceof net.minecraft.world.entity.item.ItemEntity;
+        return e instanceof VehicleEntity || e instanceof fr.modeminecraft.entity.cargo.CargoEntity || e instanceof Boat || e instanceof net.minecraft.world.entity.item.ItemEntity;
     }
 
     private static boolean loadable(Level level, BlockPos pos, BlockState s) {

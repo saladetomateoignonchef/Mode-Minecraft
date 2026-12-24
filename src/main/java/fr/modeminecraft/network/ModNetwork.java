@@ -11,6 +11,10 @@ public final class ModNetwork {
     @SubscribeEvent
     public static void register(RegisterPayloadHandlersEvent event) {
         event.registrar("1")
+                .playToClient(fr.modeminecraft.lab.LabScreenPayload.TYPE, fr.modeminecraft.lab.LabScreenPayload.STREAM_CODEC,
+                        fr.modeminecraft.lab.LabScreenPayload::handle)
+                .playToServer(fr.modeminecraft.lab.LabActionPayload.TYPE, fr.modeminecraft.lab.LabActionPayload.STREAM_CODEC,
+                        fr.modeminecraft.lab.LabActionPayload::handle)
                 .playToServer(ReloadPayload.TYPE, ReloadPayload.STREAM_CODEC, ReloadPayload::handle)
                 .playToServer(DroneControlPayload.TYPE, DroneControlPayload.STREAM_CODEC, DroneControlPayload::handle)
                 .playToClient(DronePilotPayload.TYPE, DronePilotPayload.STREAM_CODEC, DronePilotPayload::handle)

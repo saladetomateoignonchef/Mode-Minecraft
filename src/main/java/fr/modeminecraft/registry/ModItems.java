@@ -1446,6 +1446,20 @@ public final class ModItems {
             () -> new fr.modeminecraft.item.VehicleItem(fr.modeminecraft.entity.VehicleEntity.Type.EV_SEDAN, new Item.Properties()));
     public static final DeferredItem<Item> TRACTOR = ITEMS.register("tractor",
             () -> new fr.modeminecraft.item.VehicleItem(fr.modeminecraft.entity.VehicleEntity.Type.TRACTOR, new Item.Properties()));
+    // ------------------------------------------------------------------ manutention (grues, chariot, charges)
+    public static final DeferredItem<Item> CARGO_PALLET = ITEMS.register("cargo_pallet",
+            () -> new fr.modeminecraft.item.CargoItem(fr.modeminecraft.item.CargoItem.What.PALLET, new Item.Properties().stacksTo(16)));
+    public static final DeferredItem<Item> CONTAINER_20 = ITEMS.register("cargo_container_20",
+            () -> new fr.modeminecraft.item.CargoItem(fr.modeminecraft.item.CargoItem.What.CONTAINER_20, new Item.Properties().stacksTo(16)));
+    public static final DeferredItem<Item> CONTAINER_40 = ITEMS.register("cargo_container_40",
+            () -> new fr.modeminecraft.item.CargoItem(fr.modeminecraft.item.CargoItem.What.CONTAINER_40, new Item.Properties().stacksTo(16)));
+    public static final DeferredItem<Item> FORKLIFT = ITEMS.register("forklift_truck",
+            () -> new fr.modeminecraft.item.CargoItem(fr.modeminecraft.item.CargoItem.What.FORKLIFT, new Item.Properties().stacksTo(16)));
+    public static final DeferredItem<Item> PORT_GANTRY = ITEMS.register("port_gantry",
+            () -> new fr.modeminecraft.item.CargoItem(fr.modeminecraft.item.CargoItem.What.PORT_GANTRY, new Item.Properties().stacksTo(16)));
+    public static final DeferredItem<Item> BRIDGE_CRANE = ITEMS.register("bridge_crane",
+            () -> new fr.modeminecraft.item.CargoItem(fr.modeminecraft.item.CargoItem.What.BRIDGE_CRANE, new Item.Properties().stacksTo(16)));
+
     public static final DeferredItem<Item> OFFSHORE_CRANE = ITEMS.register("item_offshore_crane",
             () -> new fr.modeminecraft.item.CraneItem(new Item.Properties().stacksTo(1)));
     public static final DeferredItem<Item> FARM_TRAILER = ITEMS.register("farm_trailer", () -> new Item(new Item.Properties().stacksTo(1)) {
@@ -1502,6 +1516,27 @@ public final class ModItems {
                 fr.modeminecraft.entity.bot.Faction.FALCON, fr.modeminecraft.entity.bot.BotRole.CHIEF, new Item.Properties())));
         BOT_EGGS.add(ITEMS.register("bot_egg_falcon_squad", () -> new fr.modeminecraft.item.BotSpawnEggItem(
                 fr.modeminecraft.entity.bot.Faction.FALCON, fr.modeminecraft.entity.bot.BotRole.COMMANDER, new Item.Properties())));
+    }
+
+    // Personnel nommé et faune sauvage (onglet « PNJ et entités »)
+    public static final java.util.List<DeferredItem<Item>> NPC_EGGS = new java.util.ArrayList<>();
+    public static final java.util.List<DeferredItem<Item>> WILD_EGGS = new java.util.ArrayList<>();
+    static {
+        npcEgg("command_officer", fr.modeminecraft.entity.bot.Faction.GARRISON, fr.modeminecraft.entity.bot.BotRole.OFFICER);
+        npcEgg("science_director", fr.modeminecraft.entity.bot.Faction.CIVILIAN, fr.modeminecraft.entity.bot.BotRole.SCIENTIST);
+        npcEgg("propulsion_engineer", fr.modeminecraft.entity.bot.Faction.CIVILIAN, fr.modeminecraft.entity.bot.BotRole.SCIENTIST);
+        npcEgg("chemist", fr.modeminecraft.entity.bot.Faction.CIVILIAN, fr.modeminecraft.entity.bot.BotRole.SCIENTIST);
+        npcEgg("biologist", fr.modeminecraft.entity.bot.Faction.CIVILIAN, fr.modeminecraft.entity.bot.BotRole.SCIENTIST);
+        npcEgg("nuclear_physicist", fr.modeminecraft.entity.bot.Faction.CIVILIAN, fr.modeminecraft.entity.bot.BotRole.SCIENTIST);
+        npcEgg("soldier_us", fr.modeminecraft.entity.bot.Faction.GARRISON, fr.modeminecraft.entity.bot.BotRole.SOLDIER);
+        npcEgg("soldier_ussr", fr.modeminecraft.entity.bot.Faction.SOVIET, fr.modeminecraft.entity.bot.BotRole.SOLDIER);
+        for (var kind : fr.modeminecraft.entity.wild.WildlifeEntity.Kind.values()) {
+            WILD_EGGS.add(ITEMS.register("wild_egg_" + kind.id(), () -> new fr.modeminecraft.item.WildEggItem(kind, new Item.Properties())));
+        }
+    }
+
+    private static void npcEgg(String id, fr.modeminecraft.entity.bot.Faction f, fr.modeminecraft.entity.bot.BotRole role) {
+        NPC_EGGS.add(ITEMS.register("npc_egg_" + id, () -> new fr.modeminecraft.item.BotSpawnEggItem(f, role, id, new Item.Properties())));
     }
 
     private static DeferredItem<AttachmentItem> attachment(String name, AttachmentItem.Stats stats) {

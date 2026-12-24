@@ -10,6 +10,7 @@ import fr.modeminecraft.entity.bot.BotRole;
 import fr.modeminecraft.entity.bot.Faction;
 import fr.modeminecraft.entity.military.MilType;
 import fr.modeminecraft.registry.ModBlocks;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
@@ -146,6 +147,19 @@ final class NavalBase {
         set(u, 6, v, ModBlocks.CONCERTINA_WIRE.get().defaultBlockState()
                 .setValue(ConcertinaBlock.AXIS, dir(sides && v > -60 ? 0 : 1, sides && v > -60 ? 1 : 0).getAxis())
                 .setValue(ConcertinaBlock.BRACKET, true));
+    }
+
+    /** Chariot élévateur, fourches vers (du, dv). */
+    private void forklift(int u, int y, int v, int du, int dv) {
+        if (r.inside(u, y, v)) {
+            var f = fr.modeminecraft.entity.cargo.CargoRegistry.FORKLIFT.get().create(r.b.level.getLevel());
+            if (f != null) {
+                var p = r.pos(u, y, v);
+                f.setPos(p.getX() + 0.5, p.getY(), p.getZ() + 0.5);
+                f.setup(r.yaw(du, dv));
+                r.b.level.addFreshEntity(f);
+            }
+        }
     }
 
     /** Décor du mod, tourné vers (du, dv). */
@@ -564,16 +578,16 @@ final class NavalBase {
                 }
             }
         }
-        // pont roulant jaune et son treuil avec une pièce de moteur
-        for (int v = HV0 + 1; v <= HV1 - 1; v++) {
-            set(124, 15, v, Blocks.YELLOW_CONCRETE);
-            set(152, 15, v, Blocks.YELLOW_CONCRETE);
+        // pont roulant du hangar (pilotable au boîtier) et palette à lever
+        if (r.inside(138, 3, (HV0 + HV1) / 2)) {
+            var bridge = fr.modeminecraft.entity.cargo.CargoRegistry.GANTRY.get().create(r.b.level.getLevel());
+            if (bridge != null) {
+                var p = r.pos(138, 3, (HV0 + HV1) / 2);
+                bridge.setPos(p.getX() + 0.5, p.getY(), p.getZ() + 0.5);
+                bridge.setup(fr.modeminecraft.entity.cargo.GantryEntity.Kind.BRIDGE, r.yaw(0, 1), 12, 13.5f, (HV1 - HV0) / 2f - 4);
+                r.b.level.addFreshEntity(bridge);
+            }
         }
-        fill(124, 15, -34, 152, 15, -33, Blocks.YELLOW_CONCRETE);
-        fill(133, 14, -34, 135, 14, -33, Blocks.BLACK_CONCRETE);
-        fill(134, 9, -34, 134, 13, -34, Blocks.CHAIN);
-        fill(133, 7, -35, 135, 8, -33, Blocks.IRON_BLOCK);
-        set(134, 8, -36, Blocks.PISTON);
         prop("chain_hoist", 144, 14, -34, 0, 1);
         // ateliers le long des deux quais intérieurs
         String[] left = {"industrial_workbench", "toolbox", "repair_bench", "toolbox", "crate_stack", "oil_drum", "ammo_crate_stack", "site_generator"};
@@ -582,8 +596,8 @@ final class NavalBase {
             prop(left[k], 123, 3, -38 + k * 4, 1, 0);
             prop(right[k], 153, 3, -38 + k * 4, -1, 0);
         }
-        prop("forklift", 126, 3, -8, 0, -1);
-        prop("forklift", 150, 3, -16, 0, 1);
+        forklift(126, 3, -8, 0, -1);
+        forklift(150, 3, -16, 0, 1);
         r.chest(123, 3, -42, "naval_depot");
         // sous-marin de 114 m (échelle 1:1) : trop long pour l'abri, mouillé au large
         r.anchored(HC, -24, -30, 220, soviet ? MilType.BUYAN : MilType.VIRGINIA, r.yaw(0, 1), f, 3, 80, 70);
@@ -955,7 +969,7 @@ final class NavalBase {
         for (int v = -45; v <= -38; v++) {
             set(20, Q, v, hazard(v));
         }
-        prop("forklift", 11, 3, -40, 1, 0);
+        forklift(11, 3, -40, 1, 0);
         prop("tire_stack", 6, 3, -38, 1, 0);
         prop("toolbox", 6, 3, -41, 1, 0);
         prop("wooden_pallet", 18, 4, -39, 1, 0);
@@ -1018,102 +1032,50 @@ final class NavalBase {
         r.bot(15, 3, -48, f, BotRole.OFFICER, 10);
     }
 
-    // ------------------------------------------------------------------ grues en treillis
+    // ------------------------------------------------------------------ portiques à conteneurs (pilotables)
     private void cranes() {
-        crane(29, Blocks.RED_CONCRETE, Blocks.RED_TERRACOTTA);
-        crane(72, Blocks.BLUE_CONCRETE, Blocks.BLUE_WOOL);
-    }
-
-    private void crane(int u0, Block box, Block rib) {
-        int u1 = u0 + 10;
-        // quatre pieds en treillis et leurs contreventements
-        for (int[] leg : new int[][]{{u0, -11}, {u1, -11}, {u0, -3}, {u1, -3}}) {
-            fill(leg[0], 3, leg[1], leg[0], 3, leg[1], Blocks.BLACK_CONCRETE);
-            for (int y = 4; y <= 19; y++) {
-                set(leg[0], y, leg[1], y % 3 == 0 ? Blocks.BLACK_CONCRETE : Blocks.YELLOW_CONCRETE);
-            }
-        }
-        // ceintures en treillis (barreaux raccordés sur deux rangs : des diagonales resteraient en morceaux)
-        for (int y : new int[]{9, 10, 15, 16}) {
-            for (int k = 1; k < 10; k++) {
-                set(u0 + k, y, -11, bars(true, false));
-                set(u0 + k, y, -3, bars(true, false));
-            }
-            for (int k = 1; k < 8; k++) {
-                set(u0, y, -11 + k, bars(false, true));
-                set(u1, y, -11 + k, bars(false, true));
-            }
-        }
-        for (int u = u0; u <= u1; u++) {
-            set(u, 20, -11, Blocks.YELLOW_CONCRETE);
-            set(u, 20, -3, Blocks.YELLOW_CONCRETE);
-        }
-        for (int v = -11; v <= -3; v++) {
-            set(u0, 20, v, Blocks.YELLOW_CONCRETE);
-            set(u1, 20, v, Blocks.YELLOW_CONCRETE);
-        }
-        // flèche : deux poutres, traverses, haubans en treillis
-        for (int v = -22; v <= 17; v++) {
-            for (int u : new int[]{u0 + 3, u0 + 7}) {
-                set(u, 21, v, Blocks.YELLOW_CONCRETE);
-                set(u, 22, v, bars(false, true));
-                if (v % 4 == 0) {
-                    set(u, 23, v, Blocks.YELLOW_CONCRETE);
+        for (int[] c : new int[][]{{34, 0}, {77, 1}}) {
+            int u = c[0];
+            if (r.inside(u, 3, -7)) {
+                var g = fr.modeminecraft.entity.cargo.CargoRegistry.GANTRY.get().create(r.b.level.getLevel());
+                if (g != null) {
+                    var p = r.pos(u, 3, -7);
+                    g.setPos(p.getX() + 0.5, p.getY(), p.getZ() + 0.5);
+                    g.setup(fr.modeminecraft.entity.cargo.GantryEntity.Kind.PORT, r.yaw(0, 1), 19, 5, 9);
+                    r.b.level.addFreshEntity(g);
                 }
             }
-            if (v % 4 == 0) {
-                fill(u0 + 4, 23, v, u0 + 6, 23, v, Blocks.YELLOW_CONCRETE);
-            }
+            // une charge prête sous la flèche, à quai
+            container(u - 3, 3, 1, 6, c[1]);
         }
-        for (int u : new int[]{u0 + 3, u0 + 7}) {                            // pylône et tirants
-            fill(u, 23, -7, u, 28, -7, Blocks.YELLOW_CONCRETE);
-            for (int k = 1; k <= 12; k++) {
-                set(u, 28 - (k * 5 + 6) / 12, -7 + k * 2, Blocks.CHAIN);
-                set(u, 28 - (k * 5 + 6) / 12, -7 - k, Blocks.CHAIN);
-            }
-        }
-        fill(u0 + 3, 29, -7, u0 + 7, 29, -7, Blocks.YELLOW_CONCRETE);
-        set(u0 + 5, 30, -7, Blocks.REDSTONE_LAMP);
-        fill(u0 + 2, 19, -22, u0 + 8, 21, -18, Blocks.GRAY_CONCRETE);        // contrepoids
-        fill(u0 + 2, 20, -22, u0 + 8, 20, -18, Blocks.BLACK_CONCRETE);
-        // cabine vitrée du grutier
-        fill(u0 + 8, 17, -6, u0 + 10, 17, -4, Blocks.YELLOW_CONCRETE);
-        fill(u0 + 8, 18, -6, u0 + 10, 19, -4, Blocks.LIGHT_BLUE_STAINED_GLASS);
-        set(u0 + 9, 18, -5, Blocks.AIR);
-        fill(u0 + 8, 20, -6, u0 + 10, 20, -4, Blocks.YELLOW_CONCRETE);
-        // chariot, câbles et conteneur en plein levage au-dessus de l'eau
-        fill(u0 + 3, 20, 7, u0 + 7, 20, 9, Blocks.IRON_BLOCK);
-        for (int u : new int[]{u0 + 3, u0 + 7}) {
-            fill(u, 12, 8, u, 19, 8, Blocks.CHAIN);
-        }
-        container(u0 + 2, 9, 7, 9, box, rib);
     }
 
-    /** Conteneur maritime : nervures, portes à une extrémité. Allongé le long de u, 3 de large et 3 de haut. */
-    private void container(int u, int y, int v, int length, Block color, Block rib) {
-        for (int du = 0; du < length; du++) {
-            Block b = du % 2 == 0 ? color : rib;
-            fill(u + du, y, v, u + du, y + 2, v + 2, du == 0 || du == length - 1 ? rib : b);
-        }
-        for (int dv = 0; dv < 3; dv++) {
-            set(u + length - 1, y + 1, v + dv, dv == 1 ? Blocks.IRON_BLOCK : color);
-        }
+    /** Conteneur maritime réel, allongé le long de u à partir de (u, v). */
+    private void container(int u, int y, int v, int length, int color) {
+        BlockPos a = r.pos(u, y, v), du = r.pos(u + 1, y, v).subtract(a), dv = r.pos(u, y, v + 1).subtract(a);
+        double half = length / 2.0 - 0.5;
+        r.b.cargoAt(a.getX() + 0.5 + du.getX() * half + dv.getX(), a.getY(), a.getZ() + 0.5 + du.getZ() * half + dv.getZ(),
+                length > 8 ? fr.modeminecraft.entity.cargo.CargoEntity.Kind.CONTAINER_40 : fr.modeminecraft.entity.cargo.CargoEntity.Kind.CONTAINER_20,
+                color, r.yaw(1, 0), "naval_depot");
     }
 
     // ------------------------------------------------------------------ parcs à conteneurs, palettes et munitions
     private void yards() {
-        Block[][] colors = {{Blocks.BLUE_CONCRETE, Blocks.BLUE_WOOL}, {Blocks.RED_TERRACOTTA, Blocks.BROWN_TERRACOTTA},
-                {Blocks.GREEN_CONCRETE, Blocks.GREEN_TERRACOTTA}, {Blocks.LIGHT_GRAY_CONCRETE, Blocks.GRAY_CONCRETE},
-                {Blocks.ORANGE_TERRACOTTA, Blocks.TERRACOTTA}};
         // u, v, longueur (6 ou 12), étages, couleur
         int[][] stacks = {{62, -24, 12, 2, 0}, {62, -19, 6, 1, 1}, {69, -19, 6, 2, 2}, {86, -24, 12, 1, 3},
                 {86, -19, 6, 2, 4}, {93, -19, 6, 1, 0}, {86, -14, 6, 1, 1}, {108, -24, 12, 2, 2}, {108, -19, 6, 1, 0},
                 {115, -19, 6, 2, 1}, {108, -14, 12, 1, 4}, {142, -59, 12, 1, 3}, {126, -59, 6, 2, 0}};
         for (int[] s : stacks) {
             for (int e = 0; e < s[3]; e++) {
-                Block[] c = colors[(s[4] + e) % colors.length];
                 boolean half = e == 1 && s[2] == 12;                             // en quinconce
-                container(s[0] + (half ? 2 : 0), 3 + e * 3, s[1], half ? 6 : s[2], c[0], c[1]);
+                container(s[0] + (half ? 2 : 0), 3 + e * 3, s[1], half ? 6 : s[2], (s[4] + e) % 6);
+            }
+        }
+        // palettes levables près des portiques
+        for (int u : new int[]{26, 28, 44, 70, 84}) {
+            if (r.inside(u, 3, -2)) {
+                r.b.cargoAt(r.pos(u, 3, -2).getX() + 0.5, r.pos(u, 3, -2).getY(), r.pos(u, 3, -2).getZ() + 0.5,
+                        fr.modeminecraft.entity.cargo.CargoEntity.Kind.PALLET, 0, r.yaw(0, 1), "naval_depot");
             }
         }
         // palettes, caisses et fûts
@@ -1251,12 +1213,12 @@ final class NavalBase {
         }
         r.ship(34, 24, soviet ? MilType.RHIB : MilType.INTERCEPTOR_BOAT, sea, f, 0, true, 34, 24);
         r.ship(74, 30, MilType.RHIB, sea, f, 0, true, 74, 30);
-        int[] tug = r.d(32, -12);
+        int[] tug = r.d(32, -17);
         r.b.vehicle(tug[0], Q + 1, tug[1], fr.modeminecraft.entity.VehicleEntity.Type.TRACTOR, r.yaw(1, 0));
-        if (r.inside(50, Q + 1, -4)) {                                     // grue de quai pilotable
+        if (r.inside(55, Q + 1, -4)) {                                     // grue de quai pilotable
             var crane = fr.modeminecraft.registry.ModEntities.OFFSHORE_CRANE.get().create(r.b.level.getLevel());
             if (crane != null) {
-                var p = r.pos(50, Q + 1, -4);
+                var p = r.pos(55, Q + 1, -4);
                 crane.moveTo(p.getX() + 0.5, p.getY(), p.getZ() + 0.5, sea, 0);
                 crane.setTurret(sea);
                 r.b.level.addFreshEntity(crane);

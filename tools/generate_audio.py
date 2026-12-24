@@ -1002,6 +1002,68 @@ def environment():
 
 
 # ------------------------------------------------------------------ écriture
+def equipment():
+    """Engins de manutention et laboratoire secret."""
+    S = subtitle("handling", "Engin de levage", "Handling equipment")
+    L = subtitle("lab", "Appareil de laboratoire", "Laboratory equipment")
+
+    def one(name, x, peak, sub, loop=False):
+        path = "equipment/" + name.replace(".", "_")
+        add(path, x, peak, drive=0, loop=loop)
+        event(name, [path], sub)
+
+    def hydraulic(r, d, pitch):
+        t = T(d)
+        shape = np.minimum(1, np.minimum(t / 0.08, (d - t) / 0.15))
+        whine = np.sin(2 * np.pi * pitch * t + 0.6 * np.sin(2 * np.pi * 11 * t)) * 0.35 + np.sin(2 * np.pi * pitch * 2.02 * t) * 0.15
+        return (whine + band(noise(len(t), r), 250, 2200) * 0.45) * shape
+
+    r = rng_of("forklift", "motor")
+    t = T(1.0)
+    chug = 0.6 + 0.4 * np.abs(np.sin(2 * np.pi * 14 * t))
+    one("forklift.motor", (np.sin(2 * np.pi * 56 * t) * 0.6 + np.sin(2 * np.pi * 112 * t) * 0.25
+                           + band(noise(len(t), r), 60, 700) * 0.5) * chug, .4, S, loop=True)
+    t = T(0.45)
+    beep = np.where(t < 0.3, np.sin(2 * np.pi * 1180 * t) + 0.3 * np.sin(2 * np.pi * 2360 * t), 0.0)
+    one("forklift.beep", beep * np.minimum(1, np.minimum(t / 0.005, np.abs(0.3 - t) / 0.01)), .5, S)
+    one("forklift.hydraulic", hydraulic(rng_of("forklift", "hyd"), 0.6, 310), .45, S)
+    r = rng_of("crane", "hyd")
+    one("crane.hydraulic", mix(hydraulic(r, 1.1, 150), burst(r, 0.4, 40, 300, 0.05, 0.2, 0.3)), .55, S)
+    r = rng_of("crane", "lock")
+    one("crane.lock", mix(clank(r, [140, 380, 860, 1900], 0.16, 1.0),
+                          place(np.zeros(int(SR * .8)), clank(r, [620, 1500, 3100], 0.05, 0.6), 0.22)), .75, S)
+    r = rng_of("crane", "lift")
+    one("crane.lift", mix(hydraulic(r, 1.6, 118), clank(r, [75, 160, 330], 0.3, 0.6)), .65, S)
+    r = rng_of("crane", "door")
+    x = place(np.zeros(int(SR * 1.6)), scrape(r, 1.0, 300, 3200, 0.35, 24), 0.12)
+    one("crane.container_door", mix(clank(r, [180, 450, 1100], 0.09, 0.8), x,
+                                    place(np.zeros(int(SR * 1.6)), clank(r, [120, 300, 700], 0.14, 0.9), 1.15)), .65, S)
+    r = rng_of("lab", "drawer")
+    x = place(np.zeros(int(SR * .55)), scrape(r, 0.32, 700, 5200, 0.3, 70), 0.02)
+    one("lab.drawer", mix(x, place(np.zeros(int(SR * .55)), mix(modes(r, [240, 610, 1650], 0.03, amp=0.6),
+                                                               modes(r, [2900, 4300], 0.02, amp=0.25)), 0.34)), .45, L)
+    r = rng_of("lab", "hood")
+    t = T(3.0)
+    air = band(noise(len(t), r), 180, 2600) * 0.55 + band(noise(len(t), r), 2600, 7000) * 0.12 + np.sin(2 * np.pi * 122 * t) * 0.14
+    one("lab.hood", air * np.minimum(1, np.minimum(t / 0.3, (3.0 - t) / 0.3)), .4, L)
+    r = rng_of("lab", "centrifuge")
+    t = T(4.5)
+    f = 60 + 720 * np.clip(t / 1.2, 0, 1) * np.clip((4.5 - t) / 1.4, 0, 1)
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    whirr = np.sin(ph) * 0.45 + np.sin(ph * 2) * 0.2 + np.sin(ph * 3.01) * 0.08 + band(noise(len(t), r), 800, 4000) * 0.12 * f / 780
+    one("lab.centrifuge", whirr * np.minimum(1, np.minimum(t / 0.2, (4.5 - t) / 0.4)), .5, L)
+    r = rng_of("lab", "mist")
+    t = T(2.0)
+    hiss = band(noise(len(t), r), 1800, 11000) * np.minimum(1, t / 0.04) * np.exp(-np.maximum(0, t - 1.3) / 0.2)
+    one("lab.mist", hiss, .45, L)
+    r = rng_of("lab", "switch")
+    one("lab.switch", mix(modes(r, [1400, 3200, 5200], 0.012, amp=0.8), burst(r, 0.05, 2000, 9000, 0.0001, 0.004, 0.6)), .4, L)
+    r = rng_of("lab", "sas")
+    t = T(1.3)
+    slide = band(noise(len(t), r), 500, 6000) * np.exp(-t / 0.25) * 0.6 + np.sin(2 * np.pi * 74 * t) * 0.25 * np.sin(np.pi * t / 1.3)
+    one("lab.sas_door", mix(slide, place(np.zeros(len(t) + 8000), clank(r, [110, 260, 640], 0.12, 0.7), 0.95)), .6, L)
+
+
 def encode(job):
     path, x, tmp, i = job
     wav = os.path.join(tmp, "%d.wav" % i)
@@ -1030,6 +1092,7 @@ def main():
     vehicles()
     shared_vehicle_sounds()
     environment()
+    equipment()
     for folder in ("weapons", "vehicles", "environment"):
         shutil.rmtree(os.path.join(SOUNDS, folder), ignore_errors=True)
     with tempfile.TemporaryDirectory() as tmp, ThreadPoolExecutor(os.cpu_count()) as pool:

@@ -28,6 +28,11 @@ public class FacingDecoBlock extends HorizontalDirectionalBlock {
         this(properties, Block.box(0, 0, 0, 16, 16, 16));
     }
 
+    /** Fait pivoter une forme donnée face au nord. */
+    public static VoxelShape turn(VoxelShape s, Direction to) {
+        return rotate(s, to);
+    }
+
     static VoxelShape rotate(VoxelShape s, Direction to) {
         VoxelShape[] out = {net.minecraft.world.phys.shapes.Shapes.empty()};
         s.forAllBoxes((x0, y0, z0, x1, y1, z1) -> {

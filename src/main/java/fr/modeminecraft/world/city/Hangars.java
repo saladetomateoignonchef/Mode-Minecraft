@@ -65,9 +65,9 @@ final class Hangars {
         // pont roulant : deux chemins de roulement, une poutre, un palan
         b.fill(x0 + 1, 12, z0 + 1, x0 + 1, 12, z1 - 1, Blocks.IRON_BLOCK);
         b.fill(x1 - 1, 12, z0 + 1, x1 - 1, 12, z1 - 1, Blocks.IRON_BLOCK);
-        b.fill(x0 + 2, 12, z0 + 22, x1 - 2, 12, z0 + 22, Blocks.POLISHED_DEEPSLATE);
-        b.fill(x0 + 12, 8, z0 + 22, x0 + 12, 11, z0 + 22, Blocks.CHAIN);
-        b.set(x0 + 12, 7, z0 + 22, Blocks.IRON_BLOCK);
+        b.gantry((x0 + x1) / 2, 0, (z0 + z1) / 2, 0, fr.modeminecraft.entity.cargo.GantryEntity.Kind.BRIDGE,
+                11.3f, (x1 - x0) / 2f - 1, Math.max(3, (z1 - z0) / 2f - 4));
+        b.pallet(x0 + 3, 0, z0 + 22, 0);
         // fosse de maintenance (2 de profondeur, échelle)
         b.fill(x0 + 10, -3, z0 + 25, x0 + 12, -2, z0 + 33, Blocks.STONE);
         b.fill(x0 + 11, -2, z0 + 26, x0 + 11, -1, z0 + 32, Blocks.AIR.defaultBlockState());
@@ -100,9 +100,7 @@ final class Hangars {
     static void baseFittings(B b) {
         b.fill(6, 10, 9, 26, 10, 9, Blocks.IRON_BLOCK);                                         // chemins de roulement
         b.fill(6, 10, 23, 26, 10, 23, Blocks.IRON_BLOCK);
-        b.fill(18, 10, 10, 18, 10, 22, Blocks.POLISHED_DEEPSLATE);                              // poutre
-        b.fill(18, 7, 16, 18, 9, 16, Blocks.CHAIN);
-        b.set(18, 6, 16, Blocks.IRON_BLOCK);
+        b.gantry(16, 0, 16, -90, fr.modeminecraft.entity.cargo.GantryEntity.Kind.BRIDGE, 9.3f, 7, 8);   // pont roulant
         b.fill(21, -3, 20, 23, -2, 26, Blocks.STONE);                                            // fosse
         b.fill(22, -2, 21, 22, -1, 25, Blocks.AIR.defaultBlockState());
         b.set(22, -2, 21, Blocks.LADDER.defaultBlockState().setValue(LadderBlock.FACING, Direction.SOUTH));

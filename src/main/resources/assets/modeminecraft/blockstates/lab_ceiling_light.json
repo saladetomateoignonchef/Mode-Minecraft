@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "mode=white": {
+   "model": "modeminecraft:block/lab_ceiling_light_white"
+  },
+  "mode=uv": {
+   "model": "modeminecraft:block/lab_ceiling_light_uv"
+  },
+  "mode=off": {
+   "model": "modeminecraft:block/lab_ceiling_light_off"
+  }
+ }
+}

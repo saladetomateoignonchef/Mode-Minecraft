@@ -534,25 +534,28 @@ final class Landmarks {
     /** Laboratoire sous la cabane, version agrandie : une galerie et deux salles de plus à l'est du laboratoire. */
     static void labWing(B b) {
         // repère du site « secret_lab » (48 x 48) : le laboratoire s'arrête au mur x = 37
-        b.fill(38, -14, 14, 82, -7, 34, Blocks.WHITE_CONCRETE);
+        net.minecraft.world.level.block.Block panel = fr.modeminecraft.lab.LabRegistry.WALL_PANEL.get();
+        b.fill(38, -14, 14, 82, -7, 34, panel);
         b.fill(37, -12, 22, 50, -10, 24, Blocks.AIR);
         b.fill(51, -12, 15, 65, -9, 33, Blocks.AIR);
         b.fill(67, -12, 15, 81, -9, 33, Blocks.AIR);
         b.fill(66, -12, 22, 66, -10, 24, Blocks.AIR);
-        b.fill(38, -13, 14, 82, -13, 34, Blocks.SMOOTH_QUARTZ);
+        b.fill(38, -13, 14, 82, -13, 34, fr.modeminecraft.lab.LabRegistry.EPOXY_FLOOR.get());
         for (int x = 42; x <= 80; x += 6) {
-            b.set(x, -8, 24, Blocks.SEA_LANTERN);
-            b.set(x, -8, 17, Blocks.SEA_LANTERN);
+            b.set(x, -8, 24, fr.modeminecraft.lab.LabRegistry.CEILING_LIGHT.get());
+            b.set(x, -8, 17, fr.modeminecraft.lab.LabRegistry.CEILING_LIGHT.get());
         }
         for (int x = 53; x <= 63; x += 5) {
             b.fill(x, -12, 17, x + 1, -12, 18, Blocks.IRON_BLOCK);
             b.fill(x, -11, 17, x + 1, -10, 18, Blocks.LIME_STAINED_GLASS);
-            b.fill(x, -12, 29, x + 2, -12, 29, Blocks.SMOOTH_STONE);
-            b.set(x, -11, 29, Blocks.BREWING_STAND);
+            for (int k = 0; k < 3; k++) {
+                b.set(x + k, -12, 29, B.facing(fr.modeminecraft.lab.LabRegistry.BENCH_DRAWERS.get(), Direction.NORTH));
+            }
+            b.set(x, -11, 29, B.facing(fr.modeminecraft.lab.LabRegistry.GLASSWARE.get(), Direction.NORTH));
+            b.set(x + 2, -11, 29, B.facing(fr.modeminecraft.lab.LabRegistry.CENTRIFUGE.get(), Direction.NORTH));
         }
         for (int z = 17; z <= 31; z += 2) {
-            b.fill(80, -12, z, 80, -12, z, Blocks.OBSERVER);
-            b.fill(80, -11, z, 80, -11, z, Blocks.IRON_BLOCK);
+            b.set(81, -12, z, B.facing(fr.modeminecraft.lab.LabRegistry.SERVER_RACK.get(), Direction.WEST));
         }
         b.fill(68, -12, 15, 74, -10, 15, Blocks.BOOKSHELF);
         b.chest(70, -12, 32, Direction.NORTH, "lab", false);

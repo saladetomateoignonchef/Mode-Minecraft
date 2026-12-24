@@ -122,7 +122,7 @@ public class SupercarEntity extends Entity {
     public void setup(CarModel model, float yaw) {
         entityData.set(MODEL, model.ordinal());
         entityData.set(HEALTH, MAX_HEALTH);
-        entityData.set(ENERGY, model.electric ? 82f : CarModel.TANK * 0.7f);
+        entityData.set(ENERGY, model.electric ? 100f : CarModel.TANK);
         setYRot(yaw);
         yRotO = yaw;
         placeParts();
@@ -495,6 +495,11 @@ public class SupercarEntity extends Entity {
         float forward = 0;
         if (getControllingPassenger() instanceof ServerPlayer p) {
             forward = p.zza;
+            // pied sur l'accélérateur : le moteur démarre tout seul (la touche I reste disponible)
+            if (Math.abs(forward) > 0.1f && !flag(ENGINE) && tickCount - lastAutoStart > 30) {
+                lastAutoStart = tickCount;
+                action(CarActionPayload.ENGINE, p);
+            }
         }
         entityData.set(THROTTLE, forward > 0.1f ? 1f : forward < -0.1f ? -1f : 0f);
         float v = Math.abs(entityData.get(SPEED));
@@ -736,9 +741,15 @@ public class SupercarEntity extends Entity {
         Vec3 f = forward(), d = world.subtract(position());
         double ahead = d.x * f.x + d.z * f.z, right = -d.x * f.z + d.z * f.x;
         CarModel m = model();
+        boolean sneak = player.isSecondaryUseActive();
+        // la clé ne sert à verrouiller qu'en s'accroupissant (ou à distance) ; voiture verrouillée, elle ouvre et fait monter
         if (held.getItem() instanceof KeyfobItem) {
-            KeyfobItem.bindOrToggle(player, held, this);
-            return InteractionResult.CONSUME;
+            if (sneak || flag(LOCKED)) {
+                KeyfobItem.bindOrToggle(player, held, this);
+                if (sneak || flag(LOCKED)) {
+                    return InteractionResult.CONSUME;
+                }
+            }
         }
         if (flag(LOCKED)) {
             say(player, "message.modeminecraft.car.locked");
@@ -759,9 +770,9 @@ public class SupercarEntity extends Entity {
             }
             return InteractionResult.CONSUME;
         }
-        boolean sneak = player.isSecondaryUseActive();
         boolean rearQuarter = ahead < -0.55 && ahead > -1.7 && Math.abs(right) > 0.6 && right < 0;
-        if (!sneak && rearQuarter) {
+        // trappe : Maj + clic pour l'ouvrir ; une fois ouverte, un clic branche, débranche ou referme
+        if (rearQuarter && (sneak || flag(FLAP) || plug().isPresent())) {
             fuelFlap(player, m);
             return InteractionResult.CONSUME;
         }
@@ -769,16 +780,20 @@ public class SupercarEntity extends Entity {
             if (sneak) {
                 toggle(HOOD);
                 sound(ModSounds.CAR_FLAP.get(), 1f, 0.7f);
-            } else if (flag(HOOD)) {
-                open(player, frunk, "container.modeminecraft.frunk");
+                return InteractionResult.CONSUME;
             }
-            return InteractionResult.CONSUME;
+            if (flag(HOOD)) {
+                open(player, frunk, "container.modeminecraft.frunk");
+                return InteractionResult.CONSUME;
+            }
         }
         if (ahead < -1.15) {                                                   // capot moteur ou coffre arrière
             if (sneak) {
                 toggle(REAR);
                 sound(ModSounds.CAR_FLAP.get(), 1f, 0.6f);
-            } else if (flag(REAR)) {
+                return InteractionResult.CONSUME;
+            }
+            if (flag(REAR)) {
                 if (m.electric) {
                     open(player, trunk, "container.modeminecraft.trunk");
                 } else if (held.is(Items.IRON_INGOT) && health() < MAX_HEALTH) {
@@ -791,30 +806,36 @@ public class SupercarEntity extends Entity {
                 } else {
                     say(player, "message.modeminecraft.car.engine", Math.round(health() * 100 / MAX_HEALTH));
                 }
+                return InteractionResult.CONSUME;
             }
+        }
+        int side = right < 0 ? DOOR_L : DOOR_R;
+        if (sneak) {
+            toggle(side);
+            sound(flag(side) ? ModSounds.CAR_DOOR_OPEN.get() : ModSounds.CAR_DOOR_CLOSE.get(), 1f, 1f);
             return InteractionResult.CONSUME;
         }
-        // portières
-        boolean left = right < 0;
-        int door = left ? DOOR_L : DOOR_R;
+        board(player, side);
+        return InteractionResult.CONSUME;
+    }
+
+    /** Ouvre la portière et installe le joueur : au volant s'il est libre, sinon à la place du passager. */
+    public boolean board(Player player, int door) {
+        if (getPassengers().size() >= 2) {
+            return false;
+        }
+        if (flag(DISPLAY)) {                                                   // modèle d'exposition : on le descend du plateau
+            setFlag(DISPLAY, false);
+            setEnergy(model().electric ? 100 : CarModel.TANK);
+        }
         if (!flag(door)) {
             setFlag(door, true);
             sound(ModSounds.CAR_DOOR_OPEN.get(), 1f, 1f);
-        } else if (sneak) {
-            setFlag(door, false);
-            sound(ModSounds.CAR_DOOR_CLOSE.get(), 1f, 1f);
-        } else {
-            int seat = left ? 0 : 1;
-            if (seatTaken(seat)) {
-                seat = 1 - seat;
-            }
-            if (getPassengers().size() < 2) {
-                boarding = seat;
-                player.startRiding(this);
-                boarding = -1;
-            }
         }
-        return InteractionResult.CONSUME;
+        boarding = seatTaken(0) ? 1 : 0;
+        boolean mounted = player.startRiding(this);
+        boarding = -1;
+        return mounted;
     }
 
     private void fuelFlap(Player player, CarModel m) {
@@ -853,6 +874,7 @@ public class SupercarEntity extends Entity {
 
     // ------------------------------------------------------------------ places
     private int boarding = -1;
+    private int lastAutoStart = -100;
     private static final EntityDataAccessor<Integer> DRIVER_SEAT = SynchedEntityData.defineId(SupercarEntity.class, EntityDataSerializers.INT);
 
     private boolean seatTaken(int seat) {
@@ -875,7 +897,7 @@ public class SupercarEntity extends Entity {
 
     @Override
     protected boolean canAddPassenger(Entity passenger) {
-        return getPassengers().size() < 2 && !flag(DISPLAY);
+        return getPassengers().size() < 2;
     }
 
     @Override
@@ -885,8 +907,8 @@ public class SupercarEntity extends Entity {
             if (getPassengers().size() == 1) {
                 entityData.set(DRIVER_SEAT, boarding == 1 ? 1 : 0);
             }
-            if (passenger instanceof Player p && boarding != 1) {
-                say(p, "message.modeminecraft.car.drive");
+            if (passenger instanceof Player p) {
+                say(p, boarding == 1 ? "message.modeminecraft.car.passenger" : "message.modeminecraft.car.drive");
             }
         }
     }
@@ -911,7 +933,7 @@ public class SupercarEntity extends Entity {
         if (!hasPassenger(passenger)) {
             return;
         }
-        Vec3 p = local(seatOf(passenger) == 0 ? -0.4 : 0.4, model().height - 1.80, -0.25);
+        Vec3 p = local(seatOf(passenger) == 0 ? -0.4 : 0.4, model().height - 1.92, -0.25);
         move.accept(passenger, p.x, p.y, p.z);
     }
 

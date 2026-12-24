@@ -305,14 +305,52 @@ visible sous la lunette, aileron, habitacle complet et deux places.
 | Toro SV V12 | 75 L | 350 km/h | V12 atmosphérique |
 | Aero Spider V8 | 75 L | 335 km/h | aérofrein actif, propulsion |
 
-- **Au volant** : `I` démarrer, `Z/S/Q/D`, `Espace` frein à main, `G` mode (confort, sport, piste), `L` phares, `,` `;` `:`
-  clignotants et warnings, `K` klaxon, `H` capote, `B` antipatinage, touche de sprint pour le surboost.
-- **À pied** : clic droit sur une portière pour l'ouvrir puis monter ; clic droit accroupi à l'avant ou à l'arrière pour les capots ;
-  clic droit sur l'aile arrière gauche pour la trappe, puis de nouveau pour se brancher à la borne ou à la pompe la plus proche.
-  La clé électronique verrouille à distance.
+- **Au volant** : un clic droit sur la voiture fait monter ; `Z` démarre le moteur tout seul et accélère, `S` freine puis
+  recule, `Q/D` tournent, `Espace` frein à main, `G` mode (confort, sport, piste), `L` phares, `,` `;` `:` clignotants et
+  warnings, `K` klaxon, `H` capote, `B` antipatinage, touche de sprint pour le surboost (`I` coupe ou relance le moteur).
+  Batterie ou réservoir pleins à la pose.
+- **À pied** : clic droit accroupi sur une portière pour l'ouvrir ou la fermer, à l'avant ou à l'arrière pour les capots, sur
+  l'aile arrière gauche pour la trappe (puis clic pour se brancher à la borne ou à la pompe). La clé électronique verrouille
+  à distance.
 - **Sons** : couches moteur fondues selon le régime, variantes étouffée (habitacle) et réverbérée (tunnel, parking), effet Doppler.
 - **Dans le monde** : parkings (les électriques branchées sur les places vertes), stations de recharge et concessions à plateau
   tournant.
+
+## Grues, chariot élévateur et conteneurs
+
+![Vue depuis la cabine du portique](docs/images/portique.png)
+
+Portiques à conteneurs, ponts roulants et grues mobiles se pilotent : clic droit sur un pied (ou sur le boîtier pendant)
+pour s'installer. Le portique a une cabine suspendue à plancher vitré.
+
+| Commande | Effet |
+|---|---|
+| `Z` / `S` | chariot vers l'avant / l'arrière |
+| `Q` / `D` | translation latérale |
+| molette, `R` / `F` ou flèches | monter / descendre |
+| `Espace` ou clic gauche | accrocher / décrocher |
+
+Un **marqueur translucide** montre au sol le point de pose : vert si la place est libre, rouge s'il y a un obstacle. Les
+conteneurs 20 et 40 pieds ont des portes qui s'ouvrent et un contenu à fouiller.
+
+![Chariot élévateur et sa palette](docs/images/chariot.png)
+
+Le **chariot élévateur** à l'échelle 1:1 (3,4 m avec les fourches) se conduit avec `Z/Q/S/D`, lève ses fourches de 0,05 à
+3,5 m (`R` / `F`, flèches ou molette) et prend ou pose une palette avec `G` ou `Espace`. Bip de recul et gyrophare.
+
+## Laboratoire secret
+
+![La salle de chimie](docs/images/laboratoire.png)
+
+Sous une cabane de trappeur : vestiaire, sas à double porte interverrouillée avec brumisateurs, salle de chimie,
+microscopie, serveurs et archives. Chaque objet réagit au clic droit : tiroirs fouillables, microscope (analyses et
+rapports), verrerie à remplir et synthèses, sorbonne (vitre et ventilation), centrifugeuse, ordinateur portable, moniteur
+mural, coffre biométrique et interrupteur blanc / UV / éteint.
+
+## Menu créatif
+
+Huit onglets : armes et munitions ; véhicules terrestres et supercars ; aviation et programme spatial ; naval, ports et
+grues ; laboratoire et objets 3D ; architecture et blocs ; équipements, tenues et médical ; PNJ et créatures du mod.
 
 ## Son 3D
 

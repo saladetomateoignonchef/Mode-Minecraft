@@ -1,0 +1,75 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": {
+    "min": 5,
+    "max": 8
+   },
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:paper",
+     "weight": 5,
+     "functions": [
+      {
+       "function": "minecraft:set_name",
+       "target": "custom_name",
+       "name": {
+        "translate": "item.modeminecraft.secret_file"
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "modeminecraft:isotope_sample",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "modeminecraft:blood_plasma",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "modeminecraft:morphine",
+     "weight": 3,
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 1,
+        "max": 2
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:map",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:gold_ingot",
+     "weight": 2,
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 2,
+        "max": 6
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "modeminecraft:uranium_ingot",
+     "weight": 1
+    }
+   ]
+  }
+ ]
+}

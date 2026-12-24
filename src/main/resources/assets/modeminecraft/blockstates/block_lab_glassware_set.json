@@ -1,0 +1,319 @@
+{
+ "variants": {
+  "facing=north,content=empty,level=1": {
+   "model": "modeminecraft:block/block_lab_glassware_empty_1"
+  },
+  "facing=east,content=empty,level=1": {
+   "model": "modeminecraft:block/block_lab_glassware_empty_1",
+   "y": 90
+  },
+  "facing=south,content=empty,level=1": {
+   "model": "modeminecraft:block/block_lab_glassware_empty_1",
+   "y": 180
+  },
+  "facing=west,content=empty,level=1": {
+   "model": "modeminecraft:block/block_lab_glassware_empty_1",
+   "y": 270
+  },
+  "facing=north,content=empty,level=2": {
+   "model": "modeminecraft:block/block_lab_glassware_empty_2"
+  },
+  "facing=east,content=empty,level=2": {
+   "model": "modeminecraft:block/block_lab_glassware_empty_2",
+   "y": 90
+  },
+  "facing=south,content=empty,level=2": {
+   "model": "modeminecraft:block/block_lab_glassware_empty_2",
+   "y": 180
+  },
+  "facing=west,content=empty,level=2": {
+   "model": "modeminecraft:block/block_lab_glassware_empty_2",
+   "y": 270
+  },
+  "facing=north,content=empty,level=3": {
+   "model": "modeminecraft:block/block_lab_glassware_empty_3"
+  },
+  "facing=east,content=empty,level=3": {
+   "model": "modeminecraft:block/block_lab_glassware_empty_3",
+   "y": 90
+  },
+  "facing=south,content=empty,level=3": {
+   "model": "modeminecraft:block/block_lab_glassware_empty_3",
+   "y": 180
+  },
+  "facing=west,content=empty,level=3": {
+   "model": "modeminecraft:block/block_lab_glassware_empty_3",
+   "y": 270
+  },
+  "facing=north,content=water,level=1": {
+   "model": "modeminecraft:block/block_lab_glassware_water_1"
+  },
+  "facing=east,content=water,level=1": {
+   "model": "modeminecraft:block/block_lab_glassware_water_1",
+   "y": 90
+  },
+  "facing=south,content=water,level=1": {
+   "model": "modeminecraft:block/block_lab_glassware_water_1",
+   "y": 180
+  },
+  "facing=west,content=water,level=1": {
+   "model": "modeminecraft:block/block_lab_glassware_water_1",
+   "y": 270
+  },
+  "facing=north,content=water,level=2": {
+   "model": "modeminecraft:block/block_lab_glassware_water_2"
+  },
+  "facing=east,content=water,level=2": {
+   "model": "modeminecraft:block/block_lab_glassware_water_2",
+   "y": 90
+  },
+  "facing=south,content=water,level=2": {
+   "model": "modeminecraft:block/block_lab_glassware_water_2",
+   "y": 180
+  },
+  "facing=west,content=water,level=2": {
+   "model": "modeminecraft:block/block_lab_glassware_water_2",
+   "y": 270
+  },
+  "facing=north,content=water,level=3": {
+   "model": "modeminecraft:block/block_lab_glassware_water_3"
+  },
+  "facing=east,content=water,level=3": {
+   "model": "modeminecraft:block/block_lab_glassware_water_3",
+   "y": 90
+  },
+  "facing=south,content=water,level=3": {
+   "model": "modeminecraft:block/block_lab_glassware_water_3",
+   "y": 180
+  },
+  "facing=west,content=water,level=3": {
+   "model": "modeminecraft:block/block_lab_glassware_water_3",
+   "y": 270
+  },
+  "facing=north,content=saline,level=1": {
+   "model": "modeminecraft:block/block_lab_glassware_saline_1"
+  },
+  "facing=east,content=saline,level=1": {
+   "model": "modeminecraft:block/block_lab_glassware_saline_1",
+   "y": 90
+  },
+  "facing=south,content=saline,level=1": {
+   "model": "modeminecraft:block/block_lab_glassware_saline_1",
+   "y": 180
+  },
+  "facing=west,content=saline,level=1": {
+   "model": "modeminecraft:block/block_lab_glassware_saline_1",
+   "y": 270
+  },
+  "facing=north,content=saline,level=2": {
+   "model": "modeminecraft:block/block_lab_glassware_saline_2"
+  },
+  "facing=east,content=saline,level=2": {
+   "model": "modeminecraft:block/block_lab_glassware_saline_2",
+   "y": 90
+  },
+  "facing=south,content=saline,level=2": {
+   "model": "modeminecraft:block/block_lab_glassware_saline_2",
+   "y": 180
+  },
+  "facing=west,content=saline,level=2": {
+   "model": "modeminecraft:block/block_lab_glassware_saline_2",
+   "y": 270
+  },
+  "facing=north,content=saline,level=3": {
+   "model": "modeminecraft:block/block_lab_glassware_saline_3"
+  },
+  "facing=east,content=saline,level=3": {
+   "model": "modeminecraft:block/block_lab_glassware_saline_3",
+   "y": 90
+  },
+  "facing=south,content=saline,level=3": {
+   "model": "modeminecraft:block/block_lab_glassware_saline_3",
+   "y": 180
+  },
+  "facing=west,content=saline,level=3": {
+   "model": "modeminecraft:block/block_lab_glassware_saline_3",
+   "y": 270
+  },
+  "facing=north,content=serum,level=1": {
+   "model": "modeminecraft:block/block_lab_glassware_serum_1"
+  },
+  "facing=east,content=serum,level=1": {
+   "model": "modeminecraft:block/block_lab_glassware_serum_1",
+   "y": 90
+  },
+  "facing=south,content=serum,level=1": {
+   "model": "modeminecraft:block/block_lab_glassware_serum_1",
+   "y": 180
+  },
+  "facing=west,content=serum,level=1": {
+   "model": "modeminecraft:block/block_lab_glassware_serum_1",
+   "y": 270
+  },
+  "facing=north,content=serum,level=2": {
+   "model": "modeminecraft:block/block_lab_glassware_serum_2"
+  },
+  "facing=east,content=serum,level=2": {
+   "model": "modeminecraft:block/block_lab_glassware_serum_2",
+   "y": 90
+  },
+  "facing=south,content=serum,level=2": {
+   "model": "modeminecraft:block/block_lab_glassware_serum_2",
+   "y": 180
+  },
+  "facing=west,content=serum,level=2": {
+   "model": "modeminecraft:block/block_lab_glassware_serum_2",
+   "y": 270
+  },
+  "facing=north,content=serum,level=3": {
+   "model": "modeminecraft:block/block_lab_glassware_serum_3"
+  },
+  "facing=east,content=serum,level=3": {
+   "model": "modeminecraft:block/block_lab_glassware_serum_3",
+   "y": 90
+  },
+  "facing=south,content=serum,level=3": {
+   "model": "modeminecraft:block/block_lab_glassware_serum_3",
+   "y": 180
+  },
+  "facing=west,content=serum,level=3": {
+   "model": "modeminecraft:block/block_lab_glassware_serum_3",
+   "y": 270
+  },
+  "facing=north,content=acid,level=1": {
+   "model": "modeminecraft:block/block_lab_glassware_acid_1"
+  },
+  "facing=east,content=acid,level=1": {
+   "model": "modeminecraft:block/block_lab_glassware_acid_1",
+   "y": 90
+  },
+  "facing=south,content=acid,level=1": {
+   "model": "modeminecraft:block/block_lab_glassware_acid_1",
+   "y": 180
+  },
+  "facing=west,content=acid,level=1": {
+   "model": "modeminecraft:block/block_lab_glassware_acid_1",
+   "y": 270
+  },
+  "facing=north,content=acid,level=2": {
+   "model": "modeminecraft:block/block_lab_glassware_acid_2"
+  },
+  "facing=east,content=acid,level=2": {
+   "model": "modeminecraft:block/block_lab_glassware_acid_2",
+   "y": 90
+  },
+  "facing=south,content=acid,level=2": {
+   "model": "modeminecraft:block/block_lab_glassware_acid_2",
+   "y": 180
+  },
+  "facing=west,content=acid,level=2": {
+   "model": "modeminecraft:block/block_lab_glassware_acid_2",
+   "y": 270
+  },
+  "facing=north,content=acid,level=3": {
+   "model": "modeminecraft:block/block_lab_glassware_acid_3"
+  },
+  "facing=east,content=acid,level=3": {
+   "model": "modeminecraft:block/block_lab_glassware_acid_3",
+   "y": 90
+  },
+  "facing=south,content=acid,level=3": {
+   "model": "modeminecraft:block/block_lab_glassware_acid_3",
+   "y": 180
+  },
+  "facing=west,content=acid,level=3": {
+   "model": "modeminecraft:block/block_lab_glassware_acid_3",
+   "y": 270
+  },
+  "facing=north,content=fuel,level=1": {
+   "model": "modeminecraft:block/block_lab_glassware_fuel_1"
+  },
+  "facing=east,content=fuel,level=1": {
+   "model": "modeminecraft:block/block_lab_glassware_fuel_1",
+   "y": 90
+  },
+  "facing=south,content=fuel,level=1": {
+   "model": "modeminecraft:block/block_lab_glassware_fuel_1",
+   "y": 180
+  },
+  "facing=west,content=fuel,level=1": {
+   "model": "modeminecraft:block/block_lab_glassware_fuel_1",
+   "y": 270
+  },
+  "facing=north,content=fuel,level=2": {
+   "model": "modeminecraft:block/block_lab_glassware_fuel_2"
+  },
+  "facing=east,content=fuel,level=2": {
+   "model": "modeminecraft:block/block_lab_glassware_fuel_2",
+   "y": 90
+  },
+  "facing=south,content=fuel,level=2": {
+   "model": "modeminecraft:block/block_lab_glassware_fuel_2",
+   "y": 180
+  },
+  "facing=west,content=fuel,level=2": {
+   "model": "modeminecraft:block/block_lab_glassware_fuel_2",
+   "y": 270
+  },
+  "facing=north,content=fuel,level=3": {
+   "model": "modeminecraft:block/block_lab_glassware_fuel_3"
+  },
+  "facing=east,content=fuel,level=3": {
+   "model": "modeminecraft:block/block_lab_glassware_fuel_3",
+   "y": 90
+  },
+  "facing=south,content=fuel,level=3": {
+   "model": "modeminecraft:block/block_lab_glassware_fuel_3",
+   "y": 180
+  },
+  "facing=west,content=fuel,level=3": {
+   "model": "modeminecraft:block/block_lab_glassware_fuel_3",
+   "y": 270
+  },
+  "facing=north,content=reagent,level=1": {
+   "model": "modeminecraft:block/block_lab_glassware_reagent_1"
+  },
+  "facing=east,content=reagent,level=1": {
+   "model": "modeminecraft:block/block_lab_glassware_reagent_1",
+   "y": 90
+  },
+  "facing=south,content=reagent,level=1": {
+   "model": "modeminecraft:block/block_lab_glassware_reagent_1",
+   "y": 180
+  },
+  "facing=west,content=reagent,level=1": {
+   "model": "modeminecraft:block/block_lab_glassware_reagent_1",
+   "y": 270
+  },
+  "facing=north,content=reagent,level=2": {
+   "model": "modeminecraft:block/block_lab_glassware_reagent_2"
+  },
+  "facing=east,content=reagent,level=2": {
+   "model": "modeminecraft:block/block_lab_glassware_reagent_2",
+   "y": 90
+  },
+  "facing=south,content=reagent,level=2": {
+   "model": "modeminecraft:block/block_lab_glassware_reagent_2",
+   "y": 180
+  },
+  "facing=west,content=reagent,level=2": {
+   "model": "modeminecraft:block/block_lab_glassware_reagent_2",
+   "y": 270
+  },
+  "facing=north,content=reagent,level=3": {
+   "model": "modeminecraft:block/block_lab_glassware_reagent_3"
+  },
+  "facing=east,content=reagent,level=3": {
+   "model": "modeminecraft:block/block_lab_glassware_reagent_3",
+   "y": 90
+  },
+  "facing=south,content=reagent,level=3": {
+   "model": "modeminecraft:block/block_lab_glassware_reagent_3",
+   "y": 180
+  },
+  "facing=west,content=reagent,level=3": {
+   "model": "modeminecraft:block/block_lab_glassware_reagent_3",
+   "y": 270
+  }
+ }
+}

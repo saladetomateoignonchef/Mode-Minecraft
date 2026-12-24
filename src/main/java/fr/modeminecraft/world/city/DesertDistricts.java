@@ -165,10 +165,7 @@ final class DesertDistricts {
         b.set(6, 0, 9, Blocks.BARREL.defaultBlockState().setValue(BlockStateProperties.FACING, Direction.UP));
         b.set(6, 1, 9, Blocks.BARREL.defaultBlockState().setValue(BlockStateProperties.FACING, Direction.UP));
         // grue : mât, flèche, câble
-        b.fill(13, 0, 13, 13, 11, 13, Blocks.IRON_BARS);
-        b.fill(8, 11, 13, 13, 11, 13, Blocks.SPRUCE_FENCE);
-        b.fill(9, 5, 13, 9, 10, 13, Blocks.CHAIN);
-        b.set(9, 4, 13, Blocks.SPRUCE_PLANKS);
+        b.crane(13, 0, 13, 135);                                        // grue pilotable, flèche sur le chantier
         b.set(7, 12, 13, Blocks.LANTERN.defaultBlockState().setValue(BlockStateProperties.HANGING, false));
         if (b.chance(0.6f)) {
             b.bot(9, 0, 10, Faction.CIVILIAN, BotRole.CONTRACTOR, 6);

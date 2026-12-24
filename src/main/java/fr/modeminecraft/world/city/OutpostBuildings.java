@@ -1,5 +1,10 @@
 package fr.modeminecraft.world.city;
 
+import net.neoforged.neoforge.registries.DeferredBlock;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
+import net.minecraft.world.level.block.state.properties.DoorHingeSide;
+import net.minecraft.world.level.block.DoorBlock;
+import fr.modeminecraft.lab.LabRegistry;
 import fr.modeminecraft.entity.MountedGunEntity;
 import fr.modeminecraft.entity.bot.BotRole;
 import fr.modeminecraft.entity.bot.Faction;
@@ -111,6 +116,180 @@ public final class OutpostBuildings {
     }
 
     // ------------------------------------------------------------------ laboratoire secret
+    /** Volume d'une pièce du laboratoire : sol époxy en -13, air de -12 à -8, plafond technique en -7. */
+    private static void cleanRoom(B b, int x0, int z0, int x1, int z1) {
+        b.fill(x0, -13, z0, x1, -13, z1, LabRegistry.EPOXY_FLOOR.get());
+        b.fill(x0, -12, z0, x1, -8, z1, Blocks.AIR);
+        b.fill(x0, -7, z0, x1, -7, z1, LabRegistry.CEILING.get());
+        for (int x = x0 + 1; x <= x1; x += 3) {
+            for (int z = z0 + 1; z <= z1; z += 3) {
+                b.set(x, -7, z, LabRegistry.CEILING_LIGHT.get());
+            }
+        }
+        for (int x = x0 + 3; x <= x1; x += 8) {
+            for (int z = z0 + 3; z <= z1; z += 8) {
+                b.set(x, -7, z, LabRegistry.HEPA_VENT.get());
+            }
+        }
+    }
+
+    private static void put(B b, DeferredBlock<Block> block, int x, int y, int z, Direction facing) {
+        b.set(x, y, z, B.facing(block.get(), facing));
+    }
+
+    /** Porte double (deux battants jumeaux) dans un mur est-ouest, ouverture vers le sud. */
+    private static void doubleDoor(B b, Block door, int x, int z) {
+        for (int i = 0; i < 2; i++) {
+            BlockState s = door.defaultBlockState().setValue(DoorBlock.FACING, Direction.SOUTH)
+                    .setValue(DoorBlock.HINGE, i == 0 ? DoorHingeSide.RIGHT : DoorHingeSide.LEFT);
+            b.set(x + i, -12, z, s.setValue(DoorBlock.HALF, DoubleBlockHalf.LOWER));
+            b.set(x + i, -11, z, s.setValue(DoorBlock.HALF, DoubleBlockHalf.UPPER));
+        }
+    }
+
+    private static void ironDoor(B b, int x, int z, Direction facing) {
+        BlockState s = Blocks.IRON_DOOR.defaultBlockState().setValue(DoorBlock.FACING, facing);
+        b.set(x, -12, z, s.setValue(DoorBlock.HALF, DoubleBlockHalf.LOWER));
+        b.set(x, -11, z, s.setValue(DoorBlock.HALF, DoubleBlockHalf.UPPER));
+    }
+
+    /**
+     * Salle blanche souterraine, parcours logique : échelle → vestiaire → sas interverrouillé → laboratoire de chimie (18 × 14)
+     * → microscopie (10 × 10) → serveurs et archives (8 × 8). Galerie d'observation vitrée et cellule à part.
+     */
+    private static void secretLab(B b) {
+        b.fill(11, -14, 11, 37, -7, 47, LabRegistry.WALL_PANEL.get());
+        cleanRoom(b, 12, 17, 25, 24);                                                    // vestiaire
+        cleanRoom(b, 12, 12, 25, 15);                                                    // réserve de réactifs
+        cleanRoom(b, 18, 26, 23, 31);                                                    // sas 6 × 6
+        cleanRoom(b, 12, 26, 16, 31);                                                    // galerie d'observation
+        cleanRoom(b, 12, 33, 29, 46);                                                    // chimie 18 × 14
+        cleanRoom(b, 27, 22, 36, 31);                                                    // microscopie 10 × 10
+        cleanRoom(b, 29, 13, 36, 20);                                                    // serveurs et archives 8 × 8
+        cleanRoom(b, 31, 33, 36, 46);                                                    // cellule et cultures
+
+        // passages
+        b.fill(14, -12, 16, 15, -10, 16, Blocks.AIR);                                    // réserve
+        b.fill(13, -12, 25, 15, -10, 25, Blocks.AIR);                                    // galerie
+        doubleDoor(b, LabRegistry.AIRLOCK_DOOR.get(), 20, 25);                           // sas : porte extérieure
+        doubleDoor(b, LabRegistry.AIRLOCK_DOOR.get(), 20, 32);                           // sas : porte intérieure
+        ironDoor(b, 28, 32, Direction.NORTH);                                            // chimie → microscopie
+        ironDoor(b, 32, 21, Direction.NORTH);                                            // microscopie → serveurs
+        ironDoor(b, 30, 39, Direction.EAST);                                             // chimie → cellule
+        // baies d'observation
+        b.fill(12, -11, 32, 16, -10, 32, LabRegistry.WINDOW.get());
+        b.fill(23, -11, 32, 26, -10, 32, LabRegistry.WINDOW.get());
+        b.fill(30, -11, 34, 30, -10, 37, LabRegistry.WINDOW.get());
+
+        // trappe et échelle cachées sous la cabane
+        b.fill(22, -12, 21, 22, -2, 21, LabRegistry.WALL_PANEL.get());
+        b.fill(22, -12, 22, 22, -2, 22, B.facing(Blocks.LADDER, Direction.SOUTH));
+        b.set(22, -1, 22, Blocks.SPRUCE_TRAPDOOR.defaultBlockState().setValue(BlockStateProperties.HALF, Half.TOP));
+
+        // vestiaire : armoires, banc, moniteur d'état, commutateur
+        for (int x : new int[]{17, 18, 19, 24, 25}) {
+            put(b, LabRegistry.WARDROBE, x, -12, 17, Direction.SOUTH);
+        }
+        for (int z = 19; z <= 21; z++) {
+            b.set(12, -12, z, B.stairs(Blocks.QUARTZ_STAIRS, Direction.WEST));
+        }
+        put(b, LabRegistry.WALL_MONITOR, 25, -11, 20, Direction.WEST);
+        put(b, LabRegistry.LIGHT_SWITCH, 18, -11, 24, Direction.NORTH);
+        // réserve
+        for (int x = 17; x <= 24; x++) {
+            put(b, LabRegistry.REAGENT_SHELF, x, -12, 12, Direction.SOUTH);
+            put(b, LabRegistry.REAGENT_SHELF, x, -11, 12, Direction.SOUTH);
+        }
+        b.chest(12, -12, 14, Direction.EAST, "lab", false);
+        // sas : brumisateurs et vestiaires stériles
+        for (int[] n : new int[][]{{20, 28}, {21, 28}, {20, 29}, {21, 29}}) {
+            b.set(n[0], -8, n[1], LabRegistry.MIST_NOZZLE.get());
+        }
+        put(b, LabRegistry.WARDROBE, 18, -12, 28, Direction.EAST);
+        put(b, LabRegistry.WARDROBE, 23, -12, 28, Direction.WEST);
+
+        // chimie : paillasses à tiroirs en U autour de l'allée centrale
+        for (int z = 36; z <= 41; z++) {
+            put(b, LabRegistry.BENCH_DRAWERS, 16, -12, z, Direction.EAST);
+            put(b, LabRegistry.BENCH_DRAWERS, 25, -12, z, Direction.WEST);
+        }
+        for (int x = 17; x <= 24; x++) {
+            put(b, LabRegistry.BENCH_DRAWERS, x, -12, 41, Direction.NORTH);
+        }
+        put(b, LabRegistry.MICROSCOPE, 16, -11, 37, Direction.EAST);
+        put(b, LabRegistry.GLASSWARE, 16, -11, 39, Direction.EAST);
+        put(b, LabRegistry.CENTRIFUGE, 25, -11, 37, Direction.WEST);
+        put(b, LabRegistry.GLASSWARE, 25, -11, 39, Direction.WEST);
+        put(b, LabRegistry.GLASSWARE, 19, -11, 41, Direction.NORTH);
+        put(b, LabRegistry.LAPTOP, 22, -11, 41, Direction.NORTH);
+        // au fond, les sorbonnes ; sur les côtés, paillasses murales et étagères suspendues
+        for (int x = 18; x <= 23; x++) {
+            put(b, LabRegistry.FUME_HOOD, x, -12, 46, Direction.NORTH);
+        }
+        for (int z = 36; z <= 44; z++) {
+            put(b, LabRegistry.BENCH, 12, -12, z, Direction.EAST);
+            if (z % 3 != 2) {
+                put(b, LabRegistry.REAGENT_SHELF, 12, -10, z, Direction.EAST);
+            }
+        }
+        put(b, LabRegistry.CENTRIFUGE, 12, -11, 38, Direction.EAST);
+        put(b, LabRegistry.GLASSWARE, 12, -11, 42, Direction.EAST);
+        for (int x = 13; x <= 29; x++) {
+            put(b, LabRegistry.PIPES, x, -8, 46, Direction.NORTH);
+        }
+        put(b, LabRegistry.LIGHT_SWITCH, 18, -11, 33, Direction.SOUTH);
+        put(b, LabRegistry.WALL_MONITOR, 25, -11, 33, Direction.SOUTH);
+
+        // microscopie et analyse numérique
+        for (int z = 23; z <= 30; z++) {
+            put(b, z % 2 == 0 ? LabRegistry.BENCH_DRAWERS : LabRegistry.BENCH, 36, -12, z, Direction.WEST);
+        }
+        put(b, LabRegistry.MICROSCOPE, 36, -11, 25, Direction.WEST);
+        put(b, LabRegistry.MICROSCOPE, 36, -11, 27, Direction.WEST);
+        put(b, LabRegistry.LAPTOP, 36, -11, 29, Direction.WEST);
+        for (int x = 29; x <= 32; x++) {
+            put(b, LabRegistry.BENCH_DRAWERS, x, -12, 27, Direction.NORTH);
+        }
+        put(b, LabRegistry.LAPTOP, 29, -11, 27, Direction.NORTH);
+        put(b, LabRegistry.MICROSCOPE, 30, -11, 27, Direction.NORTH);
+        put(b, LabRegistry.GLASSWARE, 31, -11, 27, Direction.NORTH);
+        put(b, LabRegistry.CENTRIFUGE, 32, -11, 27, Direction.NORTH);
+        put(b, LabRegistry.WALL_MONITOR, 29, -11, 22, Direction.SOUTH);
+        put(b, LabRegistry.LIGHT_SWITCH, 30, -11, 31, Direction.NORTH);
+
+        // serveurs clignotants, coffre biométrique, console de mission et bureau
+        for (int z = 13; z <= 19; z++) {
+            put(b, LabRegistry.SERVER_RACK, 36, -12, z, Direction.WEST);
+        }
+        put(b, LabRegistry.BIOSAFE, 34, -12, 13, Direction.SOUTH);
+        put(b, LabRegistry.LAPTOP, 29, -11, 18, Direction.EAST);
+        put(b, LabRegistry.BENCH_DRAWERS, 29, -12, 18, Direction.EAST);
+        b.set(LAB_CONSOLE[0], LAB_CONSOLE[1], LAB_CONSOLE[2], B.facing(Blocks.LECTERN, Direction.SOUTH));
+        b.chest(32, -12, 13, Direction.SOUTH, "lab", false);
+
+        // cellule et cuves de culture
+        b.fill(31, -12, 42, 36, -9, 42, Blocks.IRON_BARS);
+        for (int x = 32; x <= 35; x += 3) {
+            b.fill(x, -12, 34, x, -12, 35, Blocks.IRON_BLOCK);
+            b.fill(x, -11, 34, x, -10, 35, Blocks.LIME_STAINED_GLASS);
+            b.fill(x, -9, 34, x, -9, 35, Blocks.IRON_BLOCK);
+        }
+
+        // gardes mercenaires et chercheurs
+        b.pair(14, -12, 21, Faction.FALCON, 5);
+        b.pair(33, -12, 39, Faction.FALCON, 3);
+        b.pair(21, -12, 44, Faction.FALCON, 6);
+        b.bot(20, -12, 37, Faction.CIVILIAN, BotRole.SCIENTIST, 3);
+        b.bot(32, -12, 24, Faction.CIVILIAN, BotRole.SCIENTIST, 3);
+    }
+
+    /** Construit le site du laboratoire secret à l'origine donnée (commande de test {@code /mmlabo}). */
+    public static void debugLab(net.minecraft.server.level.ServerLevel level, net.minecraft.core.BlockPos o) {
+        lab(new B(level, new net.minecraft.world.level.levelgen.structure.BoundingBox(o.getX(), o.getY() - 20, o.getZ(),
+                o.getX() + 47, o.getY() + 24, o.getZ() + 47), o.getX(), o.getY(), o.getZ(),
+                net.minecraft.util.RandomSource.create(o.asLong()), level.getSeaLevel()));
+    }
+
     static void lab(B b) {
         b.ground(19, 19, 29, 29, Blocks.COARSE_DIRT.defaultBlockState(), Blocks.DIRT.defaultBlockState(), 7);
         // cabane de trappeur délabrée
@@ -129,56 +308,6 @@ public final class OutpostBuildings {
         b.set(27, 0, 22, Blocks.BARREL.defaultBlockState().setValue(BlockStateProperties.FACING, Direction.UP));
         b.set(21, 0, 27, Blocks.COBWEB);
 
-        // laboratoire enterré
-        b.fill(11, -14, 11, 37, -7, 37, Blocks.WHITE_CONCRETE);
-        b.fill(12, -12, 12, 36, -9, 36, Blocks.AIR);
-        b.fill(12, -13, 12, 36, -13, 36, Blocks.SMOOTH_QUARTZ);
-        b.fill(12, -12, 26, 36, -9, 26, Blocks.LIGHT_GRAY_CONCRETE);                    // cloisons
-        b.fill(27, -12, 12, 27, -9, 25, Blocks.LIGHT_GRAY_CONCRETE);
-        b.fill(19, -12, 26, 20, -11, 26, Blocks.AIR);
-        b.fill(27, -12, 20, 27, -11, 21, Blocks.AIR);
-        for (int x = 15; x <= 33; x += 6) {
-            for (int z = 15; z <= 33; z += 6) {
-                b.set(x, -8, z, Blocks.SEA_LANTERN);
-            }
-        }
-        // trappe et échelle cachées sous la cabane
-        b.fill(22, -12, 21, 22, -2, 21, Blocks.WHITE_CONCRETE);
-        b.fill(22, -12, 22, 22, -2, 22, B.facing(Blocks.LADDER, Direction.SOUTH));
-        b.set(22, -1, 22, Blocks.SPRUCE_TRAPDOOR.defaultBlockState().setValue(BlockStateProperties.HALF, Half.TOP));
-        // paillasses
-        for (int x = 15; x <= 23; x += 4) {
-            for (int z = 15; z <= 19; z += 4) {
-                b.fill(x, -12, z, x + 1, -12, z, B.slab(Blocks.SMOOTH_STONE_SLAB, true));
-                b.set(x, -11, z, Blocks.BREWING_STAND);
-                b.set(x + 1, -11, z, Blocks.FLOWER_POT);
-            }
-        }
-        b.set(13, -12, 22, Blocks.WATER_CAULDRON.defaultBlockState().setValue(BlockStateProperties.LEVEL_CAULDRON, 3));
-        b.set(13, -12, 24, Blocks.CAULDRON);
-        // cuves de culture
-        for (int x = 14; x <= 32; x += 6) {
-            b.fill(x, -12, 33, x + 1, -12, 34, Blocks.IRON_BLOCK);
-            b.fill(x, -11, 33, x + 1, -10, 34, Blocks.LIME_STAINED_GLASS);
-            b.fill(x, -9, 33, x + 1, -9, 34, Blocks.IRON_BLOCK);
-        }
-        // cellule
-        b.fill(12, -12, 30, 16, -10, 30, Blocks.IRON_BARS);
-        // serveurs et bureau des documents
-        for (int z = 13; z <= 23; z += 2) {
-            b.fill(35, -12, z, 36, -12, z, Blocks.OBSERVER);
-            b.fill(35, -11, z, 36, -11, z, Blocks.IRON_BLOCK);
-        }
-        b.set(LAB_CONSOLE[0], LAB_CONSOLE[1], LAB_CONSOLE[2], B.facing(Blocks.LECTERN, Direction.SOUTH));
-        Deco.desk(b, 30, -12, 13, Direction.SOUTH);
-        b.fill(29, -10, 12, 31, -9, 12, Blocks.BOOKSHELF);
-        b.chest(33, -12, 12, Direction.SOUTH, "lab", false);
-        b.chest(12, -12, 14, Direction.EAST, "lab", false);
-        // gardes mercenaires et chercheurs
-        b.pair(18, -12, 22, Faction.FALCON, 6);
-        b.pair(31, -12, 21, Faction.FALCON, 4);
-        b.pair(24, -12, 30, Faction.FALCON, 8);
-        b.bot(17, -12, 17, Faction.CIVILIAN, BotRole.SCIENTIST, 4);
-        b.bot(23, -12, 31, Faction.CIVILIAN, BotRole.SCIENTIST, 4);
+        secretLab(b);
     }
 }

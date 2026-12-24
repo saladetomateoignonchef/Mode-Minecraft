@@ -441,7 +441,8 @@ final class BaseCompounds {
             b.set(20, -1, z, Blocks.YELLOW_CONCRETE);
             b.set(26, -1, z, Blocks.YELLOW_CONCRETE);
         }
-        dec(b, "forklift", 23, 0, 29, Direction.WEST);
+        b.forklift(23, 0, 29, 90);
+        b.pallet(20, 0, 29, 90);
         // parc à palettes, fûts et caisses bâchées
         for (int x = 40; x <= 50; x += 2) {
             dec(b, x % 4 == 0 ? "wooden_pallet" : "crate_stack", x, 0, 26, Direction.SOUTH);
