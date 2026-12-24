@@ -1,0 +1,13 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": [
+    "modeminecraft:siberian_taiga",
+    "modeminecraft:sequoia_forest",
+    "minecraft:taiga",
+    "minecraft:snowy_taiga"
+  ],
+  "features": [
+    "modeminecraft:cover_conifer"
+  ],
+  "step": "vegetal_decoration"
+}

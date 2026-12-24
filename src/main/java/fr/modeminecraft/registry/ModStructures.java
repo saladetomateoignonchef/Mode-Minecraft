@@ -66,6 +66,10 @@ public final class ModStructures {
     /** Décors de nature (troncs creux, cairns, ruines, épaves...) posés hors des villes selon le biome. */
     public static final DeferredHolder<net.minecraft.world.level.levelgen.feature.Feature<?>, fr.modeminecraft.world.nature.NatureDecorFeature> NATURE_DECOR =
             FEATURES.register("nature_decor", fr.modeminecraft.world.nature.NatureDecorFeature::new);
+    public static final DeferredHolder<net.minecraft.world.level.levelgen.feature.Feature<?>, fr.modeminecraft.world.nature.OrganicTreeFeature> ORGANIC_TREE =
+            FEATURES.register("organic_tree", fr.modeminecraft.world.nature.OrganicTreeFeature::new);
+    public static final DeferredHolder<net.minecraft.world.level.levelgen.feature.Feature<?>, fr.modeminecraft.world.nature.GroundCoverFeature> GROUND_COVER =
+            FEATURES.register("ground_cover", fr.modeminecraft.world.nature.GroundCoverFeature::new);
 
     /** Sources chaudes et geysers des biomes froids et montagneux. */
     public static final DeferredHolder<net.minecraft.world.level.levelgen.feature.Feature<?>, fr.modeminecraft.world.nature.HotSpringFeature> HOT_SPRING =

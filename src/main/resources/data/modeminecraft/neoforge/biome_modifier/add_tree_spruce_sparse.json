@@ -1,0 +1,13 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": [
+    "modeminecraft:caucasus",
+    "minecraft:snowy_plains",
+    "minecraft:windswept_hills",
+    "minecraft:snowy_slopes"
+  ],
+  "features": [
+    "modeminecraft:tree_spruce_sparse"
+  ],
+  "step": "vegetal_decoration"
+}

@@ -1,0 +1,8 @@
+{
+  "feature": "modeminecraft:cover_arid",
+  "placement": [
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

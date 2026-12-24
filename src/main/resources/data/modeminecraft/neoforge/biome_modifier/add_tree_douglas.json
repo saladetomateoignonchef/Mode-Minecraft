@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": [
+    "modeminecraft:sequoia_forest"
+  ],
+  "features": [
+    "modeminecraft:tree_douglas"
+  ],
+  "step": "vegetal_decoration"
+}

@@ -3741,5 +3741,9 @@
   "key.modeminecraft.car_mode": "Supercar: drive mode",
   "key.modeminecraft.car_horn": "Supercar: horn",
   "key.modeminecraft.car_roof": "Supercar: soft top",
-  "key.modeminecraft.car_esp": "Supercar: traction control"
+  "key.modeminecraft.car_esp": "Supercar: traction control",
+  "block.modeminecraft.leaf_litter": "Leaf Litter",
+  "block.modeminecraft.needle_litter": "Pine Needle Litter",
+  "block.modeminecraft.pebbles": "Pebbles",
+  "block.modeminecraft.saguaro_stem": "Saguaro"
 }

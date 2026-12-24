@@ -1,0 +1,16 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": [
+    "modeminecraft:caucasus",
+    "modeminecraft:volcanic",
+    "modeminecraft:rocky_archipelago",
+    "minecraft:windswept_hills",
+    "minecraft:jagged_peaks",
+    "minecraft:snowy_slopes",
+    "minecraft:stony_shore"
+  ],
+  "features": [
+    "modeminecraft:cover_rock"
+  ],
+  "step": "vegetal_decoration"
+}

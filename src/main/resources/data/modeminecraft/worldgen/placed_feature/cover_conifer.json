@@ -1,0 +1,8 @@
+{
+  "feature": "modeminecraft:cover_conifer",
+  "placement": [
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

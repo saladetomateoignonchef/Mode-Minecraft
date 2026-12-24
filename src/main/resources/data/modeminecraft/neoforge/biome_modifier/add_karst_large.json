@@ -1,0 +1,12 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": [
+    "modeminecraft:caucasus",
+    "minecraft:windswept_hills",
+    "minecraft:jagged_peaks"
+  ],
+  "features": [
+    "minecraft:large_dripstone"
+  ],
+  "step": "local_modifications"
+}

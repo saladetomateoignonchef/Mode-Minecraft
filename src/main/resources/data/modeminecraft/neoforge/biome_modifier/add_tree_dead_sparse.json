@@ -1,0 +1,14 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": [
+    "modeminecraft:exclusion_zone",
+    "modeminecraft:volcanic",
+    "modeminecraft:bayou",
+    "minecraft:wooded_badlands",
+    "minecraft:badlands"
+  ],
+  "features": [
+    "modeminecraft:tree_dead_sparse"
+  ],
+  "step": "vegetal_decoration"
+}

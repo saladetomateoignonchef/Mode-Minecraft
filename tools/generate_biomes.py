@@ -195,6 +195,8 @@ def main():
             data["effects"].pop("grass_color_modifier", None)
             data["effects"].pop("music", None)
             data["effects"].update(effects)
+            # les arbres cubiques sont remplacés par les arbres du mod (generate_vegetation.py)
+            data["features"] = [[f for f in step if not ("trees" in f or "dark_forest_vegetation" in f)] for step in data["features"]]
             write(os.path.join(DATA, MOD, "worldgen", "biome", name + ".json"), data)
     for tag, names in TAGS.items():
         write(os.path.join(DATA, "minecraft", "tags", "worldgen", "biome", tag + ".json"),

@@ -16,6 +16,19 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 public final class ModBlocks {
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(ModeMinecraft.MODID);
 
+    public static final DeferredBlock<Block> SAGUARO_STEM = BLOCKS.register("saguaro_stem",
+            () -> new fr.modeminecraft.block.nature.SaguaroBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties.of()
+                    .strength(0.5F).sound(net.minecraft.world.level.block.SoundType.WOOL).noOcclusion()));
+    public static final DeferredBlock<Block> LEAF_LITTER = litter("leaf_litter");
+    public static final DeferredBlock<Block> NEEDLE_LITTER = litter("needle_litter");
+    public static final DeferredBlock<Block> PEBBLES = litter("pebbles");
+
+    private static DeferredBlock<Block> litter(String name) {
+        return BLOCKS.register(name, () -> new fr.modeminecraft.block.nature.LitterBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties.of()
+                .instabreak().noCollission().replaceable().sound(net.minecraft.world.level.block.SoundType.GRASS)
+                .pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY)));
+    }
+
     public static final DeferredBlock<Block> RUBIS_ORE = BLOCKS.register("rubis_ore",
             () -> new DropExperienceBlock(UniformInt.of(3, 7),
                     BlockBehaviour.Properties.ofFullCopy(Blocks.DIAMOND_ORE)));
