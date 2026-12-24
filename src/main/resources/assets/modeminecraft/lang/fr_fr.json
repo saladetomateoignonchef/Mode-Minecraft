@@ -3746,5 +3746,20 @@
   "block.modeminecraft.leaf_litter": "Feuilles mortes",
   "block.modeminecraft.needle_litter": "Tapis d'aiguilles",
   "block.modeminecraft.pebbles": "Galets",
-  "block.modeminecraft.saguaro_stem": "Saguaro"
+  "block.modeminecraft.saguaro_stem": "Saguaro",
+  "subtitles.modeminecraft.rattle": "Sonnette de serpent",
+  "subtitles.modeminecraft.crow": "Croassement",
+  "subtitles.modeminecraft.coyote": "Hurlement de coyote",
+  "subtitles.modeminecraft.bear": "Grognement d'ours",
+  "subtitles.modeminecraft.bayou": "Insectes et grenouilles",
+  "entity.modeminecraft.crow": "Corbeau",
+  "entity.modeminecraft.vulture": "Vautour",
+  "entity.modeminecraft.coyote": "Coyote",
+  "entity.modeminecraft.bear": "Ours brun",
+  "entity.modeminecraft.seal": "Phoque",
+  "block.modeminecraft.medicinal_herb": "Achillée médicinale",
+  "block.modeminecraft.oil_seep": "Suintement de pétrole",
+  "block.modeminecraft.water_spring": "Source d'eau potable",
+  "message.modeminecraft.spring_drink": "Vous vous désaltérez à la source.",
+  "message.modeminecraft.spring_wait": "Vous n'avez plus soif pour le moment."
 }

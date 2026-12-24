@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "modeminecraft:block/water_spring",
+    "side": "minecraft:block/mossy_cobblestone"
+  }
+}

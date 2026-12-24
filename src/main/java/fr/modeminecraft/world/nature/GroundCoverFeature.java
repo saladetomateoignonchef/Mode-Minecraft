@@ -57,7 +57,68 @@ public class GroundCoverFeature extends Feature<GroundCoverFeature.Config> {
             }
         }
         boulders(level, chunk, theme, r);
+        forage(level, chunk, theme, r);
         return true;
+    }
+
+    /** À récolter : plantes médicinales, baies, champignons, suintements de pétrole, sources et caisses perdues. */
+    private static void forage(WorldGenLevel level, ChunkPos chunk, String theme, RandomSource r) {
+        boolean green = theme.equals("forest") || theme.equals("conifer") || theme.equals("meadow");
+        if (green && r.nextFloat() < 0.18F) {
+            for (int i = 0; i < 4; i++) {
+                scatter(level, chunk, r, ModBlocks.MEDICINAL_HERB.get().defaultBlockState());
+            }
+        }
+        if (theme.equals("conifer") && r.nextFloat() < 0.12F) {
+            BlockState bush = Blocks.SWEET_BERRY_BUSH.defaultBlockState()
+                    .setValue(net.minecraft.world.level.block.SweetBerryBushBlock.AGE, 3);
+            for (int i = 0; i < 3; i++) {
+                scatter(level, chunk, r, bush);
+            }
+            scatter(level, chunk, r, Blocks.RED_MUSHROOM.defaultBlockState());
+        }
+        if ((theme.equals("arid") || theme.equals("waste")) && r.nextFloat() < 0.012F) {
+            for (int i = 0; i < 5; i++) {
+                scatter(level, chunk, r, ModBlocks.OIL_SEEP.get().defaultBlockState());
+            }
+        }
+        if ((theme.equals("conifer") || theme.equals("rock") || theme.equals("forest")) && r.nextFloat() < 0.012F) {
+            int x = chunk.getMinBlockX() + 2 + r.nextInt(12), z = chunk.getMinBlockZ() + 2 + r.nextInt(12);
+            BlockPos p = new BlockPos(x, level.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, x, z) - 1, z);
+            if (level.getBlockState(p).isFaceSturdy(level, p, Direction.UP)) {
+                level.setBlock(p, ModBlocks.WATER_SPRING.get().defaultBlockState(), 2);
+                for (Direction d : Direction.Plane.HORIZONTAL) {
+                    level.setBlock(p.relative(d), Blocks.MOSSY_COBBLESTONE.defaultBlockState(), 2);
+                }
+            }
+        }
+        // caisse de ravitaillement perdue, sous les restes de son parachute
+        if (r.nextFloat() < 0.006F) {
+            int x = chunk.getMinBlockX() + 2 + r.nextInt(12), z = chunk.getMinBlockZ() + 2 + r.nextInt(12);
+            BlockPos p = new BlockPos(x, level.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, x, z), z);
+            if (level.getFluidState(p).isEmpty() && level.getBlockState(p.below()).isFaceSturdy(level, p.below(), Direction.UP)) {
+                level.setBlock(p, Blocks.BARREL.defaultBlockState().setValue(net.minecraft.world.level.block.BarrelBlock.FACING, Direction.UP), 2);
+                net.minecraft.world.RandomizableContainer.setBlockEntityLootTable(level, r, p, net.minecraft.resources.ResourceKey.create(
+                        net.minecraft.core.registries.Registries.LOOT_TABLE,
+                        fr.modeminecraft.ModeMinecraft.id(r.nextBoolean() ? "chests/camp_supplies" : "chests/military_crate")));
+                for (int i = 0; i < 6; i++) {
+                    BlockPos q = p.offset(r.nextInt(5) - 2, 0, r.nextInt(5) - 2);
+                    q = new BlockPos(q.getX(), level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, q.getX(), q.getZ()), q.getZ());
+                    if (!q.equals(p)) {
+                        set(level, q, Blocks.WHITE_CARPET);
+                    }
+                }
+            }
+        }
+    }
+
+    private static void scatter(WorldGenLevel level, ChunkPos chunk, RandomSource r, BlockState state) {
+        int x = chunk.getMinBlockX() + r.nextInt(16), z = chunk.getMinBlockZ() + r.nextInt(16);
+        BlockPos p = new BlockPos(x, level.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, x, z), z);
+        BlockState there = level.getBlockState(p);
+        if ((there.isAir() || there.canBeReplaced()) && there.getFluidState().isEmpty() && state.canSurvive(level, p)) {
+            level.setBlock(p, state, 2);
+        }
     }
 
     private static void cover(WorldGenLevel level, BlockPos p, String theme, RandomSource r) {
@@ -190,6 +251,19 @@ public class GroundCoverFeature extends Feature<GroundCoverFeature.Config> {
                     : r.nextBoolean() ? new Block[]{Blocks.ANDESITE, Blocks.ANDESITE_SLAB, Blocks.ANDESITE_STAIRS}
                     : new Block[]{Blocks.MOSSY_COBBLESTONE, Blocks.MOSSY_COBBLESTONE_SLAB, Blocks.MOSSY_COBBLESTONE_STAIRS};
             boulder(level, c, 0.8F + r.nextFloat() * (theme.equals("rock") ? 1.8F : 1.1F), kind, r);
+            if ((theme.equals("rock") || theme.equals("conifer")) && r.nextFloat() < 0.25F) {
+                Block ore = switch (r.nextInt(5)) {
+                    case 0, 1 -> Blocks.COAL_ORE;
+                    case 2, 3 -> Blocks.IRON_ORE;
+                    default -> Blocks.COPPER_ORE;
+                };
+                for (int i = 0; i < 4; i++) {
+                    BlockPos vein = c.offset(r.nextInt(3) - 1, r.nextInt(2) - 1, r.nextInt(3) - 1);
+                    if (level.getBlockState(vein).is(kind[0])) {
+                        level.setBlock(vein, ore.defaultBlockState(), 2);
+                    }
+                }
+            }
         }
     }
 

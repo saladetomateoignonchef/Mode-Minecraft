@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "modeminecraft:medicinal_herb"
+    },
+    {
+      "item": "modeminecraft:medicinal_herb"
+    },
+    {
+      "item": "modeminecraft:medicinal_herb"
+    }
+  ],
+  "result": {
+    "id": "modeminecraft:bandage",
+    "count": 2
+  }
+}

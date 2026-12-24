@@ -1547,5 +1547,36 @@
         "attenuation_distance": 80
       }
     ]
+  },
+  "nature.rattle": {
+    "subtitle": "subtitles.modeminecraft.rattle",
+    "sounds": [
+      "modeminecraft:nature/rattle"
+    ]
+  },
+  "nature.crow": {
+    "subtitle": "subtitles.modeminecraft.crow",
+    "sounds": [
+      "modeminecraft:nature/crow_0",
+      "modeminecraft:nature/crow_1"
+    ]
+  },
+  "nature.coyote": {
+    "subtitle": "subtitles.modeminecraft.coyote",
+    "sounds": [
+      "modeminecraft:nature/coyote"
+    ]
+  },
+  "nature.bear": {
+    "subtitle": "subtitles.modeminecraft.bear",
+    "sounds": [
+      "modeminecraft:nature/bear"
+    ]
+  },
+  "nature.bayou": {
+    "subtitle": "subtitles.modeminecraft.bayou",
+    "sounds": [
+      "modeminecraft:nature/bayou"
+    ]
   }
 }

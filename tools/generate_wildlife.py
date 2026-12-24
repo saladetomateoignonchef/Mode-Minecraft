@@ -13,8 +13,14 @@ COLORS = {
     "scorpion": ((196, 146, 84), (112, 72, 42), (58, 30, 22)),
     "snake": ((112, 124, 60), (66, 76, 34), (200, 50, 50)),
     "deer": ((166, 116, 66), (238, 232, 222), (88, 58, 34)),
+    "crow": ((28, 28, 34), (46, 46, 56), (66, 62, 58)),
+    "vulture": ((62, 46, 34), (212, 150, 140), (222, 196, 118)),
+    "coyote": ((164, 132, 92), (214, 196, 164), (48, 36, 28)),
+    "bear": ((94, 62, 40), (140, 104, 70), (40, 28, 20)),
+    "seal": ((126, 132, 140), (172, 174, 178), (40, 40, 46)),
 }
-NAMES = {"eagle": ("Aigle", "Eagle"), "gull": ("Mouette", "Seagull"), "scorpion": ("Scorpion", "Scorpion"), "snake": ("Serpent", "Snake"), "deer": ("Cerf", "Deer")}
+NAMES = {"eagle": ("Aigle", "Eagle"), "gull": ("Mouette", "Seagull"), "scorpion": ("Scorpion", "Scorpion"), "snake": ("Serpent", "Snake"), "deer": ("Cerf", "Deer"),
+         "crow": ("Corbeau", "Crow"), "vulture": ("Vautour", "Vulture"), "coyote": ("Coyote", "Coyote"), "bear": ("Ours brun", "Brown Bear"), "seal": ("Phoque", "Seal")}
 
 
 def main():
@@ -34,6 +40,12 @@ def main():
             d[f"entity.modeminecraft.{name}"] = nm[idx]
         json.dump(d, open(p, "w", encoding="utf-8"), indent=2, ensure_ascii=False)
         open(p, "a").write("\n")
+    # meutes de loups dans les séquoias et le Caucase (la taïga en a déjà)
+    wolves = os.path.join(ROOT, "..", "..", "data", "modeminecraft", "neoforge", "biome_modifier", "add_wolves.json")
+    with open(wolves, "w", encoding="utf-8") as f:
+        json.dump({"type": "neoforge:add_spawns", "biomes": ["modeminecraft:sequoia_forest", "modeminecraft:caucasus"],
+                   "spawners": [{"type": "minecraft:wolf", "weight": 8, "minCount": 3, "maxCount": 4}]}, f, indent=2)
+        f.write("\n")
     print("textures de faune écrites")
 
 

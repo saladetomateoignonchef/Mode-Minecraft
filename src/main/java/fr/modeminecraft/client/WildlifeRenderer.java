@@ -66,6 +66,24 @@ public class WildlifeRenderer extends MobRenderer<WildlifeEntity, WildlifeRender
                 p("tail", 0, 11, 6, -1, -0.5f, 0, 2, 2.6f, 1.2f, 1),
                 p("leg0", 2.2f, 14, -4.5f, -1, 0, -1, 2, 10, 2, 0), p("leg1", -2.2f, 14, -4.5f, -1, 0, -1, 2, 10, 2, 0),
                 p("leg2", 2.2f, 14, 4.5f, -1, 0, -1, 2, 10, 2, 0), p("leg3", -2.2f, 14, 4.5f, -1, 0, -1, 2, 10, 2, 0)));
+        SPECS.put(Kind.CROW, SPECS.get(Kind.GULL));
+        SPECS.put(Kind.VULTURE, SPECS.get(Kind.EAGLE));
+        SPECS.put(Kind.COYOTE, List.of(
+                p("body", 0, 15, 0, -2.5f, -2.5f, -5.5f, 5, 5, 11, 0), p("head", 0, 12.5f, -6, -2.2f, -2, -3, 4.4f, 4, 3.6f, 0), p("nose", 0, 13.5f, -9, -1.1f, -0.8f, -2.4f, 2.2f, 1.8f, 2.6f, 1),
+                p("ear_l", 1.4f, 10.8f, -6.5f, -0.6f, -2.2f, -0.4f, 1.4f, 2.4f, 0.8f, 2), p("ear_r", -1.4f, 10.8f, -6.5f, -0.8f, -2.2f, -0.4f, 1.4f, 2.4f, 0.8f, 2),
+                p("tail", 0, 14, 5.5f, -1.2f, -1, 0, 2.4f, 2.4f, 7, 1),
+                p("leg0", 1.6f, 17, -4, -0.8f, 0, -0.8f, 1.6f, 7, 1.6f, 0), p("leg1", -1.6f, 17, -4, -0.8f, 0, -0.8f, 1.6f, 7, 1.6f, 0),
+                p("leg2", 1.6f, 17, 4, -0.8f, 0, -0.8f, 1.6f, 7, 1.6f, 0), p("leg3", -1.6f, 17, 4, -0.8f, 0, -0.8f, 1.6f, 7, 1.6f, 0)));
+        SPECS.put(Kind.BEAR, List.of(
+                p("body", 0, 13, 1, -5, -5, -7, 10, 10, 15, 0), p("belly", 0, 11, -4, -5.5f, -5, -3, 11, 5, 7, 0),
+                p("head", 0, 11, -8, -3.5f, -3, -5, 7, 6.5f, 5.5f, 0), p("nose", 0, 12.5f, -13, -1.8f, -1.2f, -2.6f, 3.6f, 2.8f, 2.8f, 1),
+                p("ear_l", 2.6f, 8, -9, -1, -1.8f, -0.5f, 2, 2, 1, 2), p("ear_r", -2.6f, 8, -9, -1, -1.8f, -0.5f, 2, 2, 1, 2),
+                p("leg0", 3.2f, 16, -4.5f, -2, 0, -2, 4, 8, 4, 0), p("leg1", -3.2f, 16, -4.5f, -2, 0, -2, 4, 8, 4, 0),
+                p("leg2", 3.2f, 16, 6, -2, 0, -2, 4, 8, 4, 0), p("leg3", -3.2f, 16, 6, -2, 0, -2, 4, 8, 4, 0)));
+        SPECS.put(Kind.SEAL, List.of(
+                p("body", 0, 20, 0, -3.5f, -3, -6, 7, 6.5f, 11, 0), p("belly", 0, 21, 5, -2.5f, -2, 0, 5, 4.5f, 5, 0), p("tail", 0, 22.5f, 10, -3.5f, -0.5f, 0, 7, 1, 3, 2),
+                p("head", 0, 17, -6, -2.6f, -3, -4, 5.2f, 5, 4.6f, 1), p("nose", 0, 17.5f, -10, -1.4f, -0.8f, -1.4f, 2.8f, 2, 1.6f, 2),
+                p("leg0", 3.4f, 22, -3, 0, -0.5f, -1.5f, 4, 1, 3, 2), p("leg1", -3.4f, 22, -3, -4, -0.5f, -1.5f, 4, 1, 3, 2)));
     }
 
     public static ModelLayerLocation layer(Kind kind) {
@@ -124,13 +142,13 @@ public class WildlifeRenderer extends MobRenderer<WildlifeEntity, WildlifeRender
             for (Map.Entry<String, ModelPart> en : parts.entrySet()) {
                 String n = en.getKey();
                 ModelPart part = en.getValue();
-                if (n.startsWith("leg") && kind != Kind.EAGLE && kind != Kind.GULL) {
+                if (n.startsWith("leg") && !kind.flier()) {
                     int i = n.charAt(3) - '0';
                     float k = kind == Kind.SCORPION ? 0.9f : 1.2f;
                     part.xRot = Mth.cos(limbSwing * 0.6662f + (i % 2) * Mth.PI + (i / 2) * 1.2f) * k * limbAmount;
                 } else if (n.equals("wing_l") || n.equals("wing_r")) {
-                    float f = e.flap == 0 ? 0 : Mth.sin(age * (kind == Kind.EAGLE ? 0.25f : 1.5f)) * (kind == Kind.EAGLE ? 0.18f : 0.9f);
-                    part.zRot = (n.equals("wing_l") ? -f : f) - (kind == Kind.EAGLE ? 0.05f : 0.1f) * (n.equals("wing_l") ? 1 : -1);
+                    float f = e.flap == 0 ? 0 : Mth.sin(age * (kind.soars() ? 0.25f : 1.5f)) * (kind.soars() ? 0.18f : 0.9f);
+                    part.zRot = (n.equals("wing_l") ? -f : f) - (kind.soars() ? 0.05f : 0.1f) * (n.equals("wing_l") ? 1 : -1);
                 } else if (n.startsWith("seg")) {
                     int i = n.charAt(3) - '0';
                     part.x = baseX.get(n) + Mth.sin(age * 0.35f + i * 0.9f) * 1.4f * (0.4f + Math.min(1f, limbAmount * 3));
