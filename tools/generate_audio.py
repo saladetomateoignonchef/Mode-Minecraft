@@ -871,6 +871,11 @@ def shared_vehicle_sounds():
     one("naval.elevator", "vehicles/naval/carriers/elevator", x, .6, S_ALERT)
     r = rng_of("slap")
     one("naval.hull_slap", "vehicles/naval/speedboats/hull_slap", mix(burst(r, 0.5, 90, 1500, 0.002, 0.07, 1.0), burst(r, 0.6, 1500, 8000, 0.03, 0.12, 0.45)), .7, S_PROP)
+    r = rng_of("ballast")
+    x = burst(r, 3.2, 600, 7000, 0.15, 0.9, 1.0) + burst(r, 3.2, 40, 400, 0.3, 1.2, 0.8)
+    for _ in range(60):                                                        # grosses bulles
+        place(x, modes(r, [r.uniform(160, 900)], 0.025, amp=r.uniform(.1, .4)), r.uniform(0.4, 2.8))
+    one("naval.ballast", "vehicles/naval/submarines/ballast", x, .8, S_MECH)
     r = rng_of("creak")
     t = T(2.6)
     x = np.sin(2 * np.pi * np.cumsum(90 + 40 * band(noise(len(t), r), hi=4) / 0.02) / SR) * np.sin(np.pi * t / 2.6) ** 2

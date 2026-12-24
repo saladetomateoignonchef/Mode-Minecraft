@@ -16591,6 +16591,13 @@
   "generated": true,
   "subtitle": "subtitles.modeminecraft.prop"
  },
+ "naval.ballast": {
+  "sounds": [
+   "modeminecraft:vehicles/naval/submarines/ballast"
+  ],
+  "generated": true,
+  "subtitle": "subtitles.modeminecraft.machinery"
+ },
  "naval.hull_creak": {
   "sounds": [
    "modeminecraft:vehicles/naval/submarines/hull_creak"
