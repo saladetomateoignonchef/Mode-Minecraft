@@ -3746,5 +3746,20 @@
   "block.modeminecraft.leaf_litter": "Leaf Litter",
   "block.modeminecraft.needle_litter": "Pine Needle Litter",
   "block.modeminecraft.pebbles": "Pebbles",
-  "block.modeminecraft.saguaro_stem": "Saguaro"
+  "block.modeminecraft.saguaro_stem": "Saguaro",
+  "subtitles.modeminecraft.rattle": "Rattlesnake rattle",
+  "subtitles.modeminecraft.crow": "Crow cawing",
+  "subtitles.modeminecraft.coyote": "Coyote howling",
+  "subtitles.modeminecraft.bear": "Bear growling",
+  "subtitles.modeminecraft.bayou": "Insects and frogs",
+  "entity.modeminecraft.crow": "Crow",
+  "entity.modeminecraft.vulture": "Vulture",
+  "entity.modeminecraft.coyote": "Coyote",
+  "entity.modeminecraft.bear": "Brown Bear",
+  "entity.modeminecraft.seal": "Seal",
+  "block.modeminecraft.medicinal_herb": "Medicinal Yarrow",
+  "block.modeminecraft.oil_seep": "Oil Seep",
+  "block.modeminecraft.water_spring": "Drinking Spring",
+  "message.modeminecraft.spring_drink": "You drink from the spring.",
+  "message.modeminecraft.spring_wait": "You are not thirsty yet."
 }

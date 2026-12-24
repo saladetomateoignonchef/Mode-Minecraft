@@ -80,6 +80,68 @@ def surf():
     return norm(body + foam, 0.7)
 
 
+def rattle():
+    """Serpent à sonnette : grelot sec, une soixantaine de chocs par seconde."""
+    rng = np.random.default_rng(21)
+    n = int(SR * 1.1)
+    out = np.zeros(n)
+    step = SR // 60
+    for i in range(0, n - step, step):
+        ln = int(SR * 0.008)
+        out[i:i + ln] += band(rng.standard_normal(ln), 3500, 9000) * np.exp(-np.arange(ln) / SR / 0.002) * rng.uniform(0.6, 1.0)
+    t = np.arange(n) / SR
+    return norm(out * np.clip(t / 0.08, 0, 1) * np.clip((1.1 - t) / 0.2, 0, 1), 0.6)
+
+
+def voice(rng, dur, f0, harmonics, rough, noise_band):
+    t = np.arange(int(SR * dur)) / SR
+    f = f0(t / dur)
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    x = sum(a * np.sin(k * ph) for k, a in enumerate(harmonics, 1))
+    x *= 1 + rough * band(rng.standard_normal(len(t)), 20, 120) * 8
+    x += band(rng.standard_normal(len(t)), *noise_band) * rough
+    return x * np.clip(t / 0.05, 0, 1) * np.clip((dur - t) / (dur * 0.3), 0, 1)
+
+
+def crow(seed):
+    rng = np.random.default_rng(seed)
+    out = np.zeros(int(SR * 0.9))
+    for k in range(2 + seed % 2):
+        caw = voice(rng, 0.22, lambda u: 620 - 180 * u + seed * 15, (0.5, 1.0, 0.8, 0.5, 0.3), 0.8, (900, 3500))
+        i = int(k * 0.28 * SR)
+        out[i:i + len(caw)] += caw[:len(out) - i]
+    return norm(out, 0.6)
+
+
+def coyote():
+    rng = np.random.default_rng(31)
+    howl = voice(rng, 2.6, lambda u: 420 + 480 * np.sin(np.pi * np.clip(u * 1.2, 0, 1)) + 25 * np.sin(u * 60), (1.0, 0.35, 0.15), 0.05, (600, 2000))
+    return norm(howl, 0.5)
+
+
+def bear():
+    rng = np.random.default_rng(41)
+    return norm(voice(rng, 1.2, lambda u: 85 - 20 * u, (1.0, 0.8, 0.6, 0.5, 0.35, 0.2), 0.9, (80, 700)), 0.75)
+
+
+def bayou():
+    """Nuit du bayou : stridulations d'insectes et coassements (boucle de 8 s)."""
+    rng = np.random.default_rng(51)
+    n = SR * 8
+    t = np.arange(n) / SR
+    out = np.sin(2 * np.pi * 4100 * t) * np.clip(np.sin(2 * np.pi * 14 * t), 0, 1) * (0.5 + 0.5 * np.sin(2 * np.pi * 0.25 * t)) * 0.07
+    out += np.sin(2 * np.pi * 5300 * t) * np.clip(np.sin(2 * np.pi * 22 * t), 0, 1) * (0.5 - 0.5 * np.sin(2 * np.pi * 0.375 * t)) * 0.05
+    out += band(rng.standard_normal(n), 200, 900) * 0.02
+    for _ in range(22):
+        f = rng.choice([190, 260, 420, 610])
+        d = int(SR * rng.uniform(0.12, 0.3))
+        tt = np.arange(d) / SR
+        croak = np.sin(2 * np.pi * f * tt + 2.5 * np.sin(2 * np.pi * 38 * tt)) * np.sin(np.pi * tt / (d / SR)) * rng.uniform(0.08, 0.28)
+        i = int(rng.uniform(0, n))
+        np.add.at(out, (i + np.arange(d)) % n, croak)
+    return norm(out, 0.55)
+
+
 def write_ogg(path, x):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     wav = path[:-4] + ".wav"
@@ -98,11 +160,22 @@ def main():
         write_ogg(os.path.join(d, f"ice_crack_{v}.ogg"), ice_crack(11 + v))
     write_ogg(os.path.join(d, "stream_flow.ogg"), stream())
     write_ogg(os.path.join(d, "surf.ogg"), surf())
+    write_ogg(os.path.join(d, "rattle.ogg"), rattle())
+    for v in range(2):
+        write_ogg(os.path.join(d, f"crow_{v}.ogg"), crow(v + 1))
+    write_ogg(os.path.join(d, "coyote.ogg"), coyote())
+    write_ogg(os.path.join(d, "bear.ogg"), bear())
+    write_ogg(os.path.join(d, "bayou.ogg"), bayou())
     p = os.path.join(ROOT, "sounds.json")
     data = json.load(open(p, encoding="utf-8"))
     data["nature.ice_crack"] = {"subtitle": "subtitles.modeminecraft.ice_crack", "sounds": [f"modeminecraft:nature/ice_crack_{v}" for v in range(3)]}
     data["nature.surf"] = {"subtitle": "subtitles.modeminecraft.surf", "sounds": ["modeminecraft:nature/surf"]}
     data["nature.stream_flow"] = {"subtitle": "subtitles.modeminecraft.stream_flow", "sounds": ["modeminecraft:nature/stream_flow"]}
+    animals = {"rattle": (["rattle"], "Sonnette de serpent", "Rattlesnake rattle"), "crow": (["crow_0", "crow_1"], "Croassement", "Crow cawing"),
+               "coyote": (["coyote"], "Hurlement de coyote", "Coyote howling"), "bear": (["bear"], "Grognement d'ours", "Bear growling"),
+               "bayou": (["bayou"], "Insectes et grenouilles", "Insects and frogs")}
+    for key, (files, _, _) in animals.items():
+        data["nature." + key] = {"subtitle": "subtitles.modeminecraft." + key, "sounds": [f"modeminecraft:nature/{f}" for f in files]}
     json.dump(data, open(p, "w", encoding="utf-8"), indent=2, ensure_ascii=False)
     open(p, "a").write("\n")
     for lang, name, subs in (("fr_fr", "fr", ("Craquement de la glace", "Ruissellement d'un ruisseau", "Ressac")), ("en_us", "en", ("Ice cracking", "Stream trickling", "Waves breaking"))):
@@ -111,6 +184,8 @@ def main():
         ld["subtitles.modeminecraft.ice_crack"] = subs[0]
         ld["subtitles.modeminecraft.stream_flow"] = subs[1]
         ld["subtitles.modeminecraft.surf"] = subs[2]
+        for key, (_, fr_name, en_name) in animals.items():
+            ld["subtitles.modeminecraft." + key] = fr_name if lang == "fr_fr" else en_name
         json.dump(ld, open(lp, "w", encoding="utf-8"), indent=2, ensure_ascii=False)
         open(lp, "a").write("\n")
     print("sons de nature écrits")

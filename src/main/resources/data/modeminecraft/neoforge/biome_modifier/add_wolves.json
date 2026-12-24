@@ -1,0 +1,15 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": [
+    "modeminecraft:sequoia_forest",
+    "modeminecraft:caucasus"
+  ],
+  "spawners": [
+    {
+      "type": "minecraft:wolf",
+      "weight": 8,
+      "minCount": 3,
+      "maxCount": 4
+    }
+  ]
+}

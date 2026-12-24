@@ -67,6 +67,37 @@ def textures():
         for y in range(rng.randrange(3), 16, 4):
             skin.putpixel((x, y), (214, 208, 160, 255))
     png(os.path.join(block, "saguaro_stem.png"), skin)
+    herb = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    for x, top in ((5, 6), (8, 4), (11, 7)):
+        for y in range(top, 16):
+            herb.putpixel((x, y), (72, 128, 58, 255))
+            if y % 3 == 0 and y < 15:
+                herb.putpixel((x - 1, y), (94, 152, 66, 255))
+                herb.putpixel((x + 1, y - 1), (94, 152, 66, 255))
+        for dx in (-2, -1, 0, 1, 2):
+            herb.putpixel((x + dx, top - 1), (236, 232, 220, 255))
+        for dx in (-1, 0, 1):
+            herb.putpixel((x + dx, top - 2), (244, 240, 228, 255) if dx else (232, 200, 80, 255))
+    png(os.path.join(block, "medicinal_herb.png"), herb)
+    oil = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    for x in range(16):
+        for y in range(16):
+            d = ((x - 7.5) ** 2 + (y - 8) ** 2) ** 0.5 + rng.uniform(-1.6, 1.6)
+            if d < 6.4:
+                sheen = (46, 34, 66) if (x + y) % 7 == 0 and d < 4 else (16, 13, 12)
+                oil.putpixel((x, y), sheen + (255,))
+    png(os.path.join(block, "oil_seep.png"), oil)
+    spring = Image.new("RGBA", (16, 16))
+    for x in range(16):
+        for y in range(16):
+            d = ((x - 7.5) ** 2 + (y - 7.5) ** 2) ** 0.5
+            if d < 5:
+                c = (66, 140, 196) if (x * 3 + y) % 5 else (150, 208, 232)
+            else:
+                t = rng.randint(92, 130)
+                c = (t - 14, t + 6, t - 24) if rng.random() < 0.3 else (t, t, t)
+            spring.putpixel((x, y), c + (255,))
+    png(os.path.join(block, "water_spring.png"), spring)
 
 
 # ------------------------------------------------------------------ modèles
@@ -101,6 +132,26 @@ def models():
     write(os.path.join(ASSETS, "blockstates", "saguaro_stem.json"), {"multipart": parts})
     write(os.path.join(ASSETS, "models", "item", "saguaro_stem.json"), {"parent": f"{MOD}:block/saguaro_core"})
 
+    # cueillette : plante, suintement de pétrole, source
+    names.update({"medicinal_herb": ("Achillée médicinale", "Medicinal Yarrow"), "oil_seep": ("Suintement de pétrole", "Oil Seep"),
+                  "water_spring": ("Source d'eau potable", "Drinking Spring")})
+    write(os.path.join(ASSETS, "models", "block", "medicinal_herb.json"),
+          {"parent": "minecraft:block/cross", "render_type": "minecraft:cutout", "textures": {"cross": f"{MOD}:block/medicinal_herb"}})
+    write(os.path.join(ASSETS, "models", "block", "oil_seep.json"),
+          {"render_type": "minecraft:cutout", "ambientocclusion": False,
+           "textures": {"t": f"{MOD}:block/oil_seep", "particle": f"{MOD}:block/oil_seep"},
+           "elements": [{"from": [0, 0.3, 0], "to": [16, 0.3, 16], "faces": {"up": {"texture": "#t"}, "down": {"texture": "#t"}}}]})
+    write(os.path.join(ASSETS, "models", "block", "water_spring.json"),
+          {"parent": "minecraft:block/cube_column", "textures": {"end": f"{MOD}:block/water_spring", "side": "minecraft:block/mossy_cobblestone"}})
+    for name in ("medicinal_herb", "oil_seep", "water_spring"):
+        write(os.path.join(ASSETS, "blockstates", name + ".json"), {"variants": {"": {"model": f"{MOD}:block/{name}"}}})
+        write(os.path.join(ASSETS, "models", "item", name + ".json"),
+              {"parent": f"{MOD}:block/{name}"} if name == "water_spring"
+              else {"parent": "minecraft:item/generated", "textures": {"layer0": f"{MOD}:block/{name}"}})
+    write(os.path.join(DATA, "recipe", "bandage_from_herbs.json"),
+          {"type": "minecraft:crafting_shapeless", "category": "misc", "ingredients": [{"item": f"{MOD}:medicinal_herb"}] * 3,
+           "result": {"id": f"{MOD}:bandage", "count": 2}})
+
     for name in names:
         write(os.path.join(DATA, "loot_table", "blocks", name + ".json"),
               {"type": "minecraft:block", "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": f"{MOD}:{name}"}],
@@ -111,6 +162,8 @@ def models():
             data = json.load(f)
         for name, texts in names.items():
             data[f"block.{MOD}.{name}"] = texts[index]
+        data[f"message.{MOD}.spring_drink"] = ("Vous vous désaltérez à la source.", "You drink from the spring.")[index]
+        data[f"message.{MOD}.spring_wait"] = ("Vous n'avez plus soif pour le moment.", "You are not thirsty yet.")[index]
         write(path, data)
 
 

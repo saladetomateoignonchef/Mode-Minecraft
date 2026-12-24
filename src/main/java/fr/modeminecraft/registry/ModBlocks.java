@@ -22,6 +22,13 @@ public final class ModBlocks {
     public static final DeferredBlock<Block> LEAF_LITTER = litter("leaf_litter");
     public static final DeferredBlock<Block> NEEDLE_LITTER = litter("needle_litter");
     public static final DeferredBlock<Block> PEBBLES = litter("pebbles");
+    public static final DeferredBlock<Block> MEDICINAL_HERB = BLOCKS.register("medicinal_herb",
+            () -> new fr.modeminecraft.block.nature.HerbBlock(BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.DANDELION)));
+    public static final DeferredBlock<Block> OIL_SEEP = BLOCKS.register("oil_seep",
+            () -> new fr.modeminecraft.block.nature.OilSeepBlock(BlockBehaviour.Properties.of().noCollission().instabreak()
+                    .sound(net.minecraft.world.level.block.SoundType.SLIME_BLOCK)));
+    public static final DeferredBlock<Block> WATER_SPRING = BLOCKS.register("water_spring",
+            () -> new fr.modeminecraft.block.nature.SpringBlock(BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.MOSSY_COBBLESTONE)));
 
     private static DeferredBlock<Block> litter(String name) {
         return BLOCKS.register(name, () -> new fr.modeminecraft.block.nature.LitterBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties.of()

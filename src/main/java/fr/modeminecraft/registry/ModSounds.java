@@ -84,6 +84,11 @@ public final class ModSounds {
     public static final DeferredHolder<SoundEvent, SoundEvent> STREAM_FLOW = register("nature.stream_flow");
     /** Ressac des vagues sur les plages et les rochers côtiers. */
     public static final DeferredHolder<SoundEvent, SoundEvent> SURF = register("nature.surf");
+    public static final DeferredHolder<SoundEvent, SoundEvent> RATTLE = register("nature.rattle");
+    public static final DeferredHolder<SoundEvent, SoundEvent> CROW_CAW = register("nature.crow");
+    public static final DeferredHolder<SoundEvent, SoundEvent> COYOTE_HOWL = register("nature.coyote");
+    public static final DeferredHolder<SoundEvent, SoundEvent> BEAR_GROWL = register("nature.bear");
+    public static final DeferredHolder<SoundEvent, SoundEvent> BAYOU_NIGHT = register("nature.bayou");
 
     // ---- mise à jour 0.3 : police, prison, ville vivante
     /** Sirène de police : entendue à 80 blocs. */

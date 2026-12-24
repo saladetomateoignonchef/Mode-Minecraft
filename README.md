@@ -35,6 +35,12 @@ glace allonge le freinage et fait déraper, la glace mince cède sous les engins
 roulent avec la houle. La **zone d'exclusion** cache des points chauds : compteur Geiger, tenue anti-radiation ou
 blindé étanche obligatoires.
 
+**Faune et cueillette** : corbeaux des lieux maudits, vautours, coyotes, serpents à sonnette, ours bruns, meutes de
+loups, cerfs et phoques sur la banquise ; vent d'altitude, insectes et grenouilles du bayou, silence pesant des zones
+maudites. On récolte du petit bois sur les buissons morts (clic droit), des baies, des champignons, de l'achillée (3 brins
+= 2 bandages), des filons affleurants, le pétrole des suintements (avec un seau), l'eau des sources et des caisses de
+ravitaillement perdues.
+
 - **En solo :** créer un monde, puis choisir le type de monde **Guerre froide (carte dessinée)**.
 - **Sur un serveur :** mettre `level-type=modeminecraft\:guerre_froide` dans `server.properties`, avec un monde neuf.
 

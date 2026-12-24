@@ -51,6 +51,9 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> LEAF_LITTER = ITEMS.registerSimpleBlockItem(ModBlocks.LEAF_LITTER);
     public static final DeferredItem<BlockItem> NEEDLE_LITTER = ITEMS.registerSimpleBlockItem(ModBlocks.NEEDLE_LITTER);
     public static final DeferredItem<BlockItem> PEBBLES = ITEMS.registerSimpleBlockItem(ModBlocks.PEBBLES);
+    public static final DeferredItem<BlockItem> MEDICINAL_HERB = ITEMS.registerSimpleBlockItem(ModBlocks.MEDICINAL_HERB);
+    public static final DeferredItem<BlockItem> OIL_SEEP = ITEMS.registerSimpleBlockItem(ModBlocks.OIL_SEEP);
+    public static final DeferredItem<BlockItem> WATER_SPRING = ITEMS.registerSimpleBlockItem(ModBlocks.WATER_SPRING);
     public static final DeferredItem<BlockItem> RUBIS_ORE = ITEMS.registerSimpleBlockItem(ModBlocks.RUBIS_ORE);
     public static final DeferredItem<BlockItem> DEEPSLATE_RUBIS_ORE = ITEMS.registerSimpleBlockItem(ModBlocks.DEEPSLATE_RUBIS_ORE);
     public static final DeferredItem<BlockItem> RUBIS_BLOCK = ITEMS.registerSimpleBlockItem(ModBlocks.RUBIS_BLOCK);
