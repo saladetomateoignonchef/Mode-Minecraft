@@ -302,6 +302,20 @@ public final class B {
         }
     }
 
+    /** Vivres garantis d'un bâtiment de la base (voir MessStock) : conteneurs nommés et remplis. */
+    void messStock(fr.modeminecraft.scenario.ScenarioSites.Site site) {
+        for (var spot : fr.modeminecraft.scenario.MessStock.SPOTS) {
+            if (spot.site() != site || !inside(spot.x(), spot.y(), spot.z())) {
+                continue;
+            }
+            set(spot.x(), spot.y(), spot.z(), spot.state());
+            if (level.getBlockEntity(pos(spot.x(), spot.y(), spot.z())) instanceof net.minecraft.world.level.block.entity.BaseContainerBlockEntity box) {
+                fr.modeminecraft.scenario.MessStock.name(box, spot, level.registryAccess());
+                fr.modeminecraft.scenario.MessStock.fill(box, spot);
+            }
+        }
+    }
+
     /** Table de butin d'un conteneur déjà posé (casier de police...). */
     void lootAt(int x, int y, int z, String loot) {
         if (!inside(x, y, z)) {

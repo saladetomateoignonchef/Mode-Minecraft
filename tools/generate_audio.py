@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """
 Banques sonores du cahier « Ingénierie sonore 3D » : un dossier par arme, arme blanche et véhicule, en .ogg MONO 44,1 kHz,
-entièrement synthétisées (aucun enregistrement extérieur). Pour mettre un vrai enregistrement, remplacer le fichier du
+entièrement synthétisées (aucun enregistrement extérieur). Tirs, culasses, chargeurs et lames viennent
+du « Studio Audio d'Armement V4 » (studio_audio/studio_v4.html, exécuté par node). Pour mettre un vrai enregistrement, remplacer le fichier du
 même nom. Les événements sont ajoutés à sounds.json (les autres entrées sont conservées) avec leurs sous-titres.
 
     python3 tools/generate_audio.py
@@ -350,9 +351,114 @@ def mechanics(r, gid, fam, mat):
     return out
 
 
+# ------------------------------------------------------------------ armes : « Studio Audio d'Armement V4 » (studio_audio/)
+STUDIO = os.path.join(os.path.dirname(os.path.abspath(__file__)), "studio_audio", "render.js")
+STUDIO_JOBS = []    # (chemin, crête, réglages du rendu, filtre éventuel)
+
+
+def studio(path, kind, peak, low=None, gain=1.0, **job):
+    """Met un son du studio en file : il est rendu d'un bloc par render_studio()."""
+    job.update(kind=kind, seed=int(hashlib.sha1(path.encode()).hexdigest()[:7], 16) + 1)
+    STUDIO_JOBS.append((path, peak, job, (low, gain)))
+
+
+def trim(x, floor=0.004):
+    """Coupe le silence de fin."""
+    loud = np.nonzero(np.abs(x) > floor * (np.max(np.abs(x)) + 1e-9))[0]
+    return x[:min(len(x), loud[-1] + int(SR * .02))] if len(loud) else x
+
+
+def render_studio():
+    if not STUDIO_JOBS:
+        return
+    with tempfile.TemporaryDirectory() as tmp:
+        jobs = os.path.join(tmp, "jobs.json")
+        with open(jobs, "w", encoding="utf-8") as f:
+            json.dump([j for _, _, j, _ in STUDIO_JOBS], f)
+        subprocess.run(["node", STUDIO, jobs, tmp], check=True)
+        for i, (path, peak, _, (low, gain)) in enumerate(STUDIO_JOBS):
+            x = np.fromfile(os.path.join(tmp, "%d.f32" % i), dtype="<f4").astype(float)
+            if low:
+                x = band(x, hi=low)
+            add(path, trim(x), peak * gain, drive=0)     # la saturation est déjà faite par le studio
+    STUDIO_JOBS.clear()
+
+
+# arme du mod -> profil du studio (les lanceurs, l'arbalète, le taser et les armes à énergie gardent leurs sons)
+PROFILES = {
+    "etalon_pistol_tactical": ["glock17", "glock18", "five_seven", "usp_s", "sig_p226"],
+    "etalon_pistol_glide_slow": ["beretta_m9", "cz75_auto", "luger_p08"],
+    "m1911": ["colt_m1911", "desert_eagle", "colt_python", "sw_model_500", "colt_saa", "mateba_unica", "raging_bull", "taurus_judge"],
+    "makarov": ["makarov"],
+    "beretta_m12": ["uzi", "mac10", "thompson", "ppsh41", "vector", "pp19_bizon", "scorpion_evo"],
+    "mp5_slap": ["mp5", "mp7", "p90", "ump45"],
+    "ak47": ["ak47", "ak74", "ak74u", "galil_ace", "ak12", "an94"],
+    "m16a1": ["m4", "m16a4", "hk416", "famas", "g36", "aug", "tavor"],
+    "fn_fal": ["fn_fal", "g3", "scar_h", "m14_ebr", "m1_garand"],
+    "rem870": ["remington_870", "mossberg_590", "benelli_m4", "spas12", "aa12", "sawed_off"],
+    "m24_sws": ["m24", "awm", "mosin_nagant", "kar98k", "cheytac_m200"],
+    "svd": ["dragunov", "vss"],
+    "pkm": ["m249", "pkm", "m60", "minigun"],
+    "m2hb": ["barrett_m82"],
+}
+STUDIO_GUNS = {g: w for w, guns in PROFILES.items() for g in guns}
+
+
+def studio_firearm(gid, fam, E, mat):
+    w = STUDIO_GUNS[gid]
+    base = "weapons/firearms/%s/" % gid
+    ref = np.mean([GUNS[g][1] for g in PROFILES[w]])
+    pitch = float(np.clip((ref / E) ** .3, .86, 1.16) * rng_of(gid, "pitch").uniform(.97, 1.03))
+    quiet = fam == "integral"                                    # silencieux d'origine (USP-S, VSS)
+    for layer, count, sub in (("close", 3, S_FIRE), ("mid", 2, S_FIRE), ("far", 2, S_FIRE_FAR)):
+        names = [base + "fire_%s_%02d" % (layer, i + 1) for i in range(count)]
+        for name in names:
+            low = {"close": 1800, "mid": 1100, "far": 500}[layer] if quiet else (900 if layer == "far" else None)
+            studio(name, "shot", {"close": .9, "mid": .8, "far": .7}[layer], low=low, weapon=w, pitch=pitch, tail=layer != "close",
+                   roll={"close": 0, "mid": .3, "far": .9}[layer])
+        event("weapon.%s.fire_%s" % (gid, layer), names, S_SUPP if quiet else sub)
+    if not quiet:
+        names = [base + "fire_suppressed_%02d" % (i + 1) for i in range(2)]
+        for name in names:
+            studio(name, "shot", .65, low=1700, weapon=w, pitch=pitch, tail=False)
+        event("weapon.%s.fire_supp" % gid, names, S_SUPP)
+
+    def part(name, kind, peak, sub, **job):
+        job.setdefault("weapon", w)
+        job.setdefault("pitch", pitch)
+        studio(base + name, kind, peak, **job)
+        event("weapon.%s.%s" % (gid, name), [base + name], sub)
+
+    pistol = fam in ("pistol", "pistol45", "magnum", "revolver", "integral") and E < 1.6
+    part("bolt_pull", "bolt_pull", .62 if pistol else .75, S_BOLT)
+    part("bolt_release", "bolt_release", .72 if pistol else .85, S_BOLT)
+    part("mag_release", "click", .45, S_CLICK)
+    if mat == "soviet":                                         # accroche avant puis bascule (chargeur acier)
+        part("mag_out", "foley", .6, S_MAG, item="mag_ak_steel", a=0.0, b=0.36)
+        part("mag_in", "foley", .75, S_MAG, item="mag_ak_steel", a=0.36, b=0.9)
+    else:
+        part("mag_out", "mag_out", .6, S_MAG)
+        part("mag_in", "foley", .75, S_MAG, item="mag_stanag", a=0.0, b=0.40)
+    part("mag_tap", "foley", .5, S_MAG, item="mag_stanag", a=0.41, b=0.8)
+    part("fire_mode", "foley", .5, S_CLICK, item="selector_fire_click", a=0.0, b=0.32)
+    part("dry_fire", "foley", .45, S_CLICK, item="selector_fire_click", a=0.33, b=0.7)
+    part("bolt_lock", "click", .6, S_BOLT, amp=1.2, body=1.0, damping=110)
+    if fam == "revolver":
+        part("cylinder_open", "cyl_open", .6, S_MAG)
+        part("cylinder_close", "cyl_close", .7, S_MAG)
+    if fam in ("revolver", "pump", "semi_sg", "double", "bolt", "dmr"):
+        part("shell_insert", "insert", .65, S_MAG)
+
+
 def firearms():
     for gid, (fam, E, barrel, mat) in GUNS.items():
         base = "weapons/firearms/%s/" % gid
+        if gid in STUDIO_GUNS:
+            studio_firearm(gid, fam, E, mat)
+            equip, peak, sub = mechanics(rng_of(gid, "mech"), gid, fam, mat)["equip"]
+            add(base + "equip", equip, peak, drive=0)
+            event("weapon.%s.equip" % gid, [base + "equip"], sub)
+            continue
         for layer, count, sub in (("close", 3, S_FIRE), ("mid", 2, S_FIRE), ("far", 2, S_FIRE_FAR)):
             names = []
             for i in range(count):
@@ -574,18 +680,26 @@ def melee_bank(mid, folder, sheath, length, mass):
             slide += modes(r, ring[1:], d * 0.7, d, amp=0.08 if sheath != "steel" else 0.2)
         return slide
 
-    r = rng_of("melee", mid, "draw")
-    d = 0.14 + 0.28 * length
-    x = np.zeros(int(SR * (d + .35)))
-    place(x, clank(r, [2600, 4100], 0.004, 0.35 if sheath != "none" else 0.0), 0)
-    place(x, sheath_noise(r, d, True), 0.02)
-    place(x, modes(r, ring if blade else [ring[0] * .6, ring[1] * .6], 0.12 * length + 0.03, amp=0.22), d)
-    emit("draw", [x], .55)
-    r = rng_of("melee", mid, "sheath")
-    x = np.zeros(int(SR * (d + .3)))
-    place(x, sheath_noise(r, d, False), 0)
-    place(x, clank(r, [700, 1500, 3100] if sheath != "kydex" else [1900, 3600], 0.012, 0.8), d)
-    emit("sheath", [x], .55)
+    if blade:                                        # acier contre acier : moteur du studio (studio_audio/)
+        kind = "sword" if folder == "swords" else "knife"
+        ref = .9 if kind == "sword" else .4
+        for part, peak in (("draw", .8 if kind == "sword" else .7), ("sheath", .6)):
+            studio(base + part, part, peak, blade=kind, length=float(np.clip((length / ref) ** .5, .75, 1.25)),
+                   pitch=float(np.clip((ref / length) ** .2, .85, 1.18)))
+            event("melee.%s.%s" % (mid, part), [base + part], S_MELEE)
+    else:
+        r = rng_of("melee", mid, "draw")
+        d = 0.14 + 0.28 * length
+        x = np.zeros(int(SR * (d + .35)))
+        place(x, clank(r, [2600, 4100], 0.004, 0.35 if sheath != "none" else 0.0), 0)
+        place(x, sheath_noise(r, d, True), 0.02)
+        place(x, modes(r, ring if blade else [ring[0] * .6, ring[1] * .6], 0.12 * length + 0.03, amp=0.22), d)
+        emit("draw", [x], .55)
+        r = rng_of("melee", mid, "sheath")
+        x = np.zeros(int(SR * (d + .3)))
+        place(x, sheath_noise(r, d, False), 0)
+        place(x, clank(r, [700, 1500, 3100] if sheath != "kydex" else [1900, 3600], 0.012, 0.8), d)
+        emit("sheath", [x], .55)
     for name, speed, peak in (("swing_light", 1.0, .45), ("swing_heavy", 0.62, .65)):
         outs = []
         for i in range(2):
@@ -633,7 +747,13 @@ def melee_bank(mid, folder, sheath, length, mass):
         if not blade:
             x = mix(x, burst(r, 0.2, 100, 900, 0.001, 0.03, 0.7))
         outs.append(x)
-    emit("parry", outs, .8, S_PARRY)
+    if folder == "swords":
+        names = [base + "parry_%02d" % (i + 1) for i in range(3)]
+        for name in names:
+            studio(name, "foley", .85, item="sword_parry_steel")
+        event("melee.%s.parry" % mid, names, S_PARRY)
+    else:
+        emit("parry", outs, .8, S_PARRY)
 
 
 def melee():
@@ -1093,6 +1213,7 @@ def main():
     shared_vehicle_sounds()
     environment()
     equipment()
+    render_studio()
     for folder in ("weapons", "vehicles", "environment"):
         shutil.rmtree(os.path.join(SOUNDS, folder), ignore_errors=True)
     with tempfile.TemporaryDirectory() as tmp, ThreadPoolExecutor(os.cpu_count()) as pool:
