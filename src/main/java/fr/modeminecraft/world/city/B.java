@@ -126,6 +126,14 @@ public final class B {
         set(x, y, z, b.defaultBlockState());
     }
 
+    /** Feu clignotant : posé pendant la génération, son premier battement doit être programmé ici. */
+    void blink(int x, int y, int z, Block lamp) {
+        set(x, y, z, lamp);
+        if (inside(x, y, z)) {
+            level.scheduleTick(pos(x, y, z), lamp, 20);
+        }
+    }
+
     BlockState get(int x, int y, int z) {
         return inside(x, y, z) ? level.getBlockState(pos(x, y, z)) : Blocks.AIR.defaultBlockState();
     }

@@ -469,9 +469,31 @@ def landmarks(h, biome, land):
     on_ground("geothermal", 2080, -1420, 48)
     on_ground("lighthouse", -80, 2080, 16, lowest=66, highest=90)
     site("reef_wreck", 30, 2500, 48, 62)
-    flat(-600, 2000, 19, 61.2, 16)                                   # les pieds dans l'eau
+    r = np.hypot(XS + 600, ZS - 2000) + 9 * np.sin(XS / 17) * np.cos(ZS / 13)        # étang aux berges irrégulières
+    h = np.where(r < 46, np.minimum(h, 61.2 + (h - 61.2) * smoothstep((r - 22) / 24)), h)
+    clear(-600, 2000, 30)
     site("bayou_camp", -616, 1984, 32, 63)
     on_ground("exclusion_park", 860, 1150, 64)
+    # -- ouvrages dans le relief (aucun aplanissement : ils suivent la paroi ou la gorge)
+    def carve(kind, x, z, rot, y):
+        site(kind, x - 36, z - 36, 72, y, rot)
+
+    def natural(kind, x, z, size, y=None):
+        y = ground_level(h, x, z, 4, 40, 200) if y is None else y
+        site(kind, x - size // 2, z - size // 2, size, y)
+
+    carve("sea_cave", -68, 2240, 2, 62)
+    carve("sea_cave", 2400, 2636, 3, 62)
+    carve("rock_bunker", 1048, -1272, 0, 102)
+    carve("old_mine", -1992, 788, 3, 69)
+    site("gorge_bridge", 1704 - 64, -1200 - 64, 128, 185)
+    natural("sea_arch", -250, 2300, 32, 62)
+    natural("rock_arch", -1800, 1000, 32)
+    natural("karst", -2420, 260, 32)
+    on_ground("sawmill", -2000, -1350, 48, lowest=64, highest=140)
+    on_ground("radar_bunker", -2500, -1780, 32, lowest=64, highest=160)
+    on_ground("weather_beacon", 900, -2300, 16, lowest=63, highest=90)
+    on_ground("weather_beacon", -900, -2250, 16, lowest=63, highest=90)
 
     for i, a in enumerate(sites):                           # aucun chevauchement entre lieux
         for b in sites[i + 1:]:

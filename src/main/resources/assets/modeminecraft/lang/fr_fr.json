@@ -3761,5 +3761,7 @@
   "block.modeminecraft.oil_seep": "Suintement de pétrole",
   "block.modeminecraft.water_spring": "Source d'eau potable",
   "message.modeminecraft.spring_drink": "Vous vous désaltérez à la source.",
-  "message.modeminecraft.spring_wait": "Vous n'avez plus soif pour le moment."
+  "message.modeminecraft.spring_wait": "Vous n'avez plus soif pour le moment.",
+  "block.modeminecraft.beacon_lamp": "Feu de balise",
+  "entity.modeminecraft.tumbleweed": "Virevoltant"
 }

@@ -58,6 +58,9 @@ public class GroundCoverFeature extends Feature<GroundCoverFeature.Config> {
         }
         boulders(level, chunk, theme, r);
         forage(level, chunk, theme, r);
+        if (theme.equals("volcanic")) {
+            volcanic(level, chunk, r);
+        }
         return true;
     }
 
@@ -118,6 +121,47 @@ public class GroundCoverFeature extends Feature<GroundCoverFeature.Config> {
         BlockState there = level.getBlockState(p);
         if ((there.isAir() || there.canBeReplaced()) && there.getFluidState().isEmpty() && state.canSurvive(level, p)) {
             level.setBlock(p, state, 2);
+        }
+    }
+
+    /** Bassins acides turquoise frangés de soufre et fumerolles. */
+    private static void volcanic(WorldGenLevel level, ChunkPos chunk, RandomSource r) {
+        if (r.nextFloat() < 0.16F) {
+            int cx = chunk.getMinBlockX() + 7 + r.nextInt(3), cz = chunk.getMinBlockZ() + 7 + r.nextInt(3);
+            int y = level.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, cx, cz) - 1;
+            float radius = 2.0F + r.nextFloat() * 2.5F;
+            boolean flat = true;
+            for (int a = 0; a < 8 && flat; a++) {
+                int x = cx + Math.round((radius + 1) * (float) Math.cos(a * Math.PI / 4)), z = cz + Math.round((radius + 1) * (float) Math.sin(a * Math.PI / 4));
+                flat = level.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, x, z) - 1 >= y - 2;   // la margelle rattrape la pente
+            }
+            if (flat) {
+                for (int dx = -6; dx <= 6; dx++) {
+                    for (int dz = -6; dz <= 6; dz++) {
+                        double d = Math.hypot(dx, dz);
+                        BlockPos p = new BlockPos(cx + dx, y, cz + dz);
+                        if (d <= radius) {
+                            level.setBlock(p, Blocks.WATER.defaultBlockState(), 2);
+                            level.setBlock(p.below(), (d < radius - 1.2 ? Blocks.WATER : Blocks.PRISMARINE).defaultBlockState(), 2);
+                            level.setBlock(p.below(2), Blocks.PRISMARINE.defaultBlockState(), 2);
+                            level.setBlock(p.above(), Blocks.AIR.defaultBlockState(), 2);
+                        } else if (d <= radius + 1.3) {
+                            level.setBlock(p, (r.nextBoolean() ? Blocks.YELLOW_TERRACOTTA : r.nextBoolean() ? Blocks.ORANGE_TERRACOTTA
+                                    : Blocks.OCHRE_FROGLIGHT).defaultBlockState(), 2);
+                            for (BlockPos q = p.below(); q.getY() >= y - 2 && level.getBlockState(q).canBeReplaced(); q = q.below()) {
+                                level.setBlock(q, Blocks.YELLOW_TERRACOTTA.defaultBlockState(), 2);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        if (r.nextFloat() < 0.3F) {
+            int x = chunk.getMinBlockX() + r.nextInt(16), z = chunk.getMinBlockZ() + r.nextInt(16);
+            BlockPos p = new BlockPos(x, level.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, x, z), z);
+            if (level.getBlockState(p).isAir() && level.getBlockState(p.below()).isFaceSturdy(level, p.below(), Direction.UP)) {
+                level.setBlock(p, ModBlocks.STEAM_VENT.get().defaultBlockState(), 2);
+            }
         }
     }
 

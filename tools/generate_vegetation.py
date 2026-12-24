@@ -152,6 +152,14 @@ def models():
           {"type": "minecraft:crafting_shapeless", "category": "misc", "ingredients": [{"item": f"{MOD}:medicinal_herb"}] * 3,
            "result": {"id": f"{MOD}:bandage", "count": 2}})
 
+    # feu de balise météo
+    names["beacon_lamp"] = ("Feu de balise", "Beacon Lamp")
+    write(os.path.join(ASSETS, "blockstates", "beacon_lamp.json"),
+          {"variants": {f"lit={v}": {"model": f"{MOD}:block/beacon_lamp{'_on' if v == 'true' else ''}"} for v in ("true", "false")}})
+    for suffix, tex in (("", "minecraft:block/redstone_lamp"), ("_on", "minecraft:block/redstone_lamp_on")):
+        write(os.path.join(ASSETS, "models", "block", f"beacon_lamp{suffix}.json"), {"parent": "minecraft:block/cube_all", "textures": {"all": tex}})
+    write(os.path.join(ASSETS, "models", "item", "beacon_lamp.json"), {"parent": f"{MOD}:block/beacon_lamp_on"})
+
     for name in names:
         write(os.path.join(DATA, "loot_table", "blocks", name + ".json"),
               {"type": "minecraft:block", "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": f"{MOD}:{name}"}],
@@ -163,6 +171,7 @@ def models():
         for name, texts in names.items():
             data[f"block.{MOD}.{name}"] = texts[index]
         data[f"message.{MOD}.spring_drink"] = ("Vous vous désaltérez à la source.", "You drink from the spring.")[index]
+        data[f"entity.{MOD}.tumbleweed"] = ("Virevoltant", "Tumbleweed")[index]
         data[f"message.{MOD}.spring_wait"] = ("Vous n'avez plus soif pour le moment.", "You are not thirsty yet.")[index]
         write(path, data)
 
@@ -211,7 +220,8 @@ COVER = {
     "meadow": mc("plains", "sunflower_plains", "meadow"),
     "swamp": own("bayou"),
     "waste": own("exclusion_zone"),
-    "rock": own("caucasus", "volcanic", "rocky_archipelago") + mc("windswept_hills", "jagged_peaks", "snowy_slopes", "stony_shore"),
+    "volcanic": own("volcanic"),
+    "rock": own("caucasus", "rocky_archipelago") + mc("windswept_hills", "jagged_peaks", "snowy_slopes", "stony_shore"),
     "arid": own("aral_steppe") + mc("desert", "badlands", "wooded_badlands"),
 }
 # arbres cubiques retirés des biomes vanilla

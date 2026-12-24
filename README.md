@@ -41,6 +41,11 @@ maudites. On récolte du petit bois sur les buissons morts (clic droit), des bai
 = 2 bandages), des filons affleurants, le pétrole des suintements (avec un seau), l'eau des sources et des caisses de
 ravitaillement perdues.
 
+**Relief habité** : grottes marines de contrebandiers navigables, arches de grès et de mer, pont suspendu sur les gorges du
+Caucase, bunker taillé dans le roc sous son paravalanche, mine abandonnée et son puits d'aération, gouffre à rivière
+souterraine, scierie et casemate radar camouflée dans les séquoias, balises météo clignotantes, bassins acides, geysers
+et fumerolles des volcans, virevoltants qui roulent avec le vent.
+
 - **En solo :** créer un monde, puis choisir le type de monde **Guerre froide (carte dessinée)**.
 - **Sur un serveur :** mettre `level-type=modeminecraft\:guerre_froide` dans `server.properties`, avec un monde neuf.
 

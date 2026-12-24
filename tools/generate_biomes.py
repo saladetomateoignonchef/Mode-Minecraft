@@ -30,7 +30,7 @@ BIOMES = {
     "exclusion_zone": ("forest", 0.7, True, {"grass_color": 0x9A8B4A, "foliage_color": 0x9C5A2B, "water_color": 0x4E5E2A,
                                              "water_fog_color": 0x232A10, "fog_color": 0xA7A58A, "sky_color": 0x9AA39A,
                                              "particle": ash("ash", 0.006)}),
-    "volcanic": ("windswept_hills", 0.6, True, {"grass_color": 0x6B6A4A, "foliage_color": 0x55603A, "fog_color": 0x9A9590,
+    "volcanic": ("windswept_hills", 0.6, True, {"water_color": 0x2FD9B8, "water_fog_color": 0x1E8C78, "grass_color": 0x6B6A4A, "foliage_color": 0x55603A, "fog_color": 0x9A9590,
                                                 "water_color": 0x2FA7A0, "water_fog_color": 0x0C3A38, "particle": ash("white_ash", 0.006)}),
     "rocky_archipelago": ("stony_shore", 0.3, True, {"water_color": 0x2E5D7A, "water_fog_color": 0x0A1E30, "fog_color": 0xAFC0CC,
                                                      "grass_color": 0x6E8A5A}),

@@ -106,6 +106,7 @@ public final class ClientSetup {
         }
         event.registerEntityRenderer(ModEntities.AIRDROP.get(), AirdropRenderer::new);
         event.registerEntityRenderer(ModEntities.GEYSER.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);
+        event.registerEntityRenderer(ModEntities.TUMBLEWEED.get(), TumbleweedRenderer::new);
         event.registerEntityRenderer(ModEntities.VEHICLE.get(), VehicleRenderer::new);
         event.registerEntityRenderer(ModEntities.FIRE_VEHICLE.get(), FireVehicleRenderer::new);
         event.registerEntityRenderer(ModEntities.ELECTRIC_CAR.get(), ElectricCarRenderer::new);

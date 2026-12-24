@@ -1,0 +1,8 @@
+{
+  "feature": "modeminecraft:cover_volcanic",
+  "placement": [
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}
