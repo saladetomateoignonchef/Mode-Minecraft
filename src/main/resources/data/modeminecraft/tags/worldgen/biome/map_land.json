@@ -27,6 +27,14 @@
     "minecraft:birch_forest",
     "minecraft:flower_forest",
     "modeminecraft:haunted_mangrove",
-    "modeminecraft:great_war"
+    "modeminecraft:great_war",
+    "modeminecraft:sequoia_forest",
+    "modeminecraft:bayou",
+    "modeminecraft:siberian_taiga",
+    "modeminecraft:caucasus",
+    "modeminecraft:aral_steppe",
+    "modeminecraft:exclusion_zone",
+    "modeminecraft:volcanic",
+    "modeminecraft:rocky_archipelago"
   ]
 }

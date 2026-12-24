@@ -6,7 +6,8 @@
     "minecraft:mangrove_swamp",
     "minecraft:plains",
     "minecraft:river",
-    "minecraft:swamp"
+    "minecraft:swamp",
+    "modeminecraft:bayou"
   ],
   "features": [
     "modeminecraft:nature_pond_flora"

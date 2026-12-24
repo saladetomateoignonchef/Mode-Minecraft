@@ -6,6 +6,11 @@ import fr.modeminecraft.ModeMinecraft;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.WorldGenRegion;
+import net.minecraft.world.level.StructureManager;
+import net.minecraft.world.level.biome.BiomeManager;
+import net.minecraft.world.level.chunk.ChunkAccess;
+import net.minecraft.world.level.levelgen.GenerationStep;
 import net.minecraft.world.level.LevelHeightAccessor;
 import net.minecraft.world.level.biome.BiomeSource;
 import net.minecraft.world.level.chunk.ChunkGenerator;
@@ -43,6 +48,15 @@ public class MapChunkGenerator extends NoiseBasedChunkGenerator {
             return id.getNamespace().equals(ModeMinecraft.MODID) && id.getPath().startsWith("map_")
                     || id.equals(ResourceLocation.withDefaultNamespace("strongholds"));
         }).map(set -> (Holder<StructureSet>) set));
+    }
+
+    /** Grottes et ravins partout, sauf sous les ouvrages de la carte (rien ne doit les éventrer). */
+    @Override
+    public void applyCarvers(WorldGenRegion region, long seed, RandomState random, BiomeManager biomes, StructureManager structures,
+                             ChunkAccess chunk, GenerationStep.Carving step) {
+        if (!MapPlan.get().built(chunk.getPos())) {
+            super.applyCarvers(region, seed, random, biomes, structures, chunk, step);
+        }
     }
 
     /** Hauteur lue directement sur la carte (bien plus rapide que de calculer la colonne de bruit). */

@@ -7,7 +7,8 @@
     "minecraft:savanna",
     "minecraft:savanna_plateau",
     "minecraft:windswept_savanna",
-    "minecraft:wooded_badlands"
+    "minecraft:wooded_badlands",
+    "modeminecraft:aral_steppe"
   ],
   "features": [
     "modeminecraft:nature_desert"
