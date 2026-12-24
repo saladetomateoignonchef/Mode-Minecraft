@@ -1,0 +1,19 @@
+{
+  "type": "neoforge:remove_features",
+  "biomes": "#minecraft:is_overworld",
+  "features": [
+    "minecraft:trees_plains",
+    "minecraft:trees_birch_and_oak",
+    "minecraft:dark_forest_vegetation",
+    "minecraft:trees_taiga",
+    "minecraft:trees_snowy",
+    "minecraft:trees_windswept_hills",
+    "minecraft:trees_badlands",
+    "minecraft:trees_jungle",
+    "minecraft:trees_meadow",
+    "minecraft:trees_birch",
+    "minecraft:trees_flower_forest",
+    "minecraft:trees_water"
+  ],
+  "steps": "vegetal_decoration"
+}

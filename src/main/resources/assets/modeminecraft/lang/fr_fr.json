@@ -3741,5 +3741,9 @@
   "key.modeminecraft.car_mode": "Supercar : mode de conduite",
   "key.modeminecraft.car_horn": "Supercar : klaxon",
   "key.modeminecraft.car_roof": "Supercar : capote",
-  "key.modeminecraft.car_esp": "Supercar : antipatinage"
+  "key.modeminecraft.car_esp": "Supercar : antipatinage",
+  "block.modeminecraft.leaf_litter": "Feuilles mortes",
+  "block.modeminecraft.needle_litter": "Tapis d'aiguilles",
+  "block.modeminecraft.pebbles": "Galets",
+  "block.modeminecraft.saguaro_stem": "Saguaro"
 }

@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": [
+    "modeminecraft:bayou"
+  ],
+  "features": [
+    "modeminecraft:tree_cypress"
+  ],
+  "step": "vegetal_decoration"
+}

@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "modeminecraft:block/leaf_litter",
+        "y": 0
+      },
+      {
+        "model": "modeminecraft:block/leaf_litter",
+        "y": 90
+      },
+      {
+        "model": "modeminecraft:block/leaf_litter",
+        "y": 180
+      },
+      {
+        "model": "modeminecraft:block/leaf_litter",
+        "y": 270
+      }
+    ]
+  }
+}

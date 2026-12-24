@@ -461,6 +461,18 @@ def landmarks(h, biome, land):
     on_ground("experiments", -1380, -1950, 64)
     on_ground("fake_factory", -600, 1070, 64, highest=84)
 
+    # -- lieux propres aux biomes
+    on_ground("ship_graveyard", 2000, 1100, 96, lowest=64)
+    on_ground("duga_radar", 2480, 1340, 96, lowest=64)
+    for x, z in ((-2300, -1550), (-1850, -1750), (-2200, -1100)):
+        on_ground("fire_lookout", x, z, 16, lowest=64, highest=140)
+    on_ground("geothermal", 2080, -1420, 48)
+    on_ground("lighthouse", -80, 2080, 16, lowest=66, highest=90)
+    site("reef_wreck", 30, 2500, 48, 62)
+    flat(-600, 2000, 19, 61.2, 16)                                   # les pieds dans l'eau
+    site("bayou_camp", -616, 1984, 32, 63)
+    on_ground("exclusion_park", 860, 1150, 64)
+
     for i, a in enumerate(sites):                           # aucun chevauchement entre lieux
         for b in sites[i + 1:]:
             if a["x"] < b["x"] + b["size"] and b["x"] < a["x"] + a["size"] \

@@ -1,0 +1,13 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": [
+    "minecraft:plains",
+    "minecraft:sunflower_plains",
+    "minecraft:meadow",
+    "minecraft:wooded_badlands"
+  ],
+  "features": [
+    "modeminecraft:tree_oak_lone"
+  ],
+  "step": "vegetal_decoration"
+}

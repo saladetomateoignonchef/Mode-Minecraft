@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": [
+    "modeminecraft:exclusion_zone"
+  ],
+  "features": [
+    "modeminecraft:cover_waste"
+  ],
+  "step": "vegetal_decoration"
+}

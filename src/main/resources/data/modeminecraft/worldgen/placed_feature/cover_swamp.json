@@ -1,0 +1,8 @@
+{
+  "feature": "modeminecraft:cover_swamp",
+  "placement": [
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

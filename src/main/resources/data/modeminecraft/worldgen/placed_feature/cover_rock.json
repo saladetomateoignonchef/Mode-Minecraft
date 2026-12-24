@@ -1,0 +1,8 @@
+{
+  "feature": "modeminecraft:cover_rock",
+  "placement": [
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

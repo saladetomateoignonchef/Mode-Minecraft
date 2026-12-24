@@ -1,0 +1,18 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": [
+    "modeminecraft:sequoia_forest",
+    "modeminecraft:siberian_taiga",
+    "modeminecraft:exclusion_zone",
+    "modeminecraft:bayou",
+    "minecraft:forest",
+    "minecraft:dark_forest",
+    "minecraft:birch_forest",
+    "minecraft:flower_forest",
+    "minecraft:taiga"
+  ],
+  "features": [
+    "modeminecraft:tree_fallen"
+  ],
+  "step": "vegetal_decoration"
+}

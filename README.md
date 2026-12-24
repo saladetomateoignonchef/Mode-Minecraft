@@ -20,6 +20,14 @@ taïga sibérienne, **massif du Caucase** (jusqu'à 250 de haut, parois stratifi
 fjords profonds au nord, archipel de pitons et de récifs au milieu du golfe. Les climats se mêlent sur 150 à 250 blocs,
 les fleuves font 12 à 44 blocs de large et les ravins naturels épargnent les ouvrages.
 
+**La végétation** remplace les arbres cubiques : séquoias de 35 à 55 blocs aux racines évasées, sapins et pins étagés,
+bouleaux penchés, chênes à grosses branches, peupliers brise-vent, cyprès à mousse pendante, forêt rousse, troncs
+couchés, saguaros à bras, rochers arrondis et sol couvert d'herbes, de fougères, de feuilles mortes et d'aiguilles.
+
+**Lieux propres aux régions** (fouillables) : cimetière de navires et radar Duga sur l'ancienne mer d'Aral, tours de guet
+incendie dans les séquoias, centrale géothermique au pied des volcans, phare et pétrolier brisé dans l'archipel, camp de
+contrebande du bayou, fête foraine abandonnée de la zone d'exclusion.
+
 - **En solo :** créer un monde, puis choisir le type de monde **Guerre froide (carte dessinée)**.
 - **Sur un serveur :** mettre `level-type=modeminecraft\:guerre_froide` dans `server.properties`, avec un monde neuf.
 

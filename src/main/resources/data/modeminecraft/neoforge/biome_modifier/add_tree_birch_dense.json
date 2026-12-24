@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": [
+    "minecraft:birch_forest"
+  ],
+  "features": [
+    "modeminecraft:tree_birch_dense"
+  ],
+  "step": "vegetal_decoration"
+}

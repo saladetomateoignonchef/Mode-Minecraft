@@ -1,0 +1,13 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": [
+    "modeminecraft:caucasus",
+    "minecraft:windswept_hills",
+    "minecraft:jagged_peaks"
+  ],
+  "features": [
+    "minecraft:dripstone_cluster",
+    "minecraft:pointed_dripstone"
+  ],
+  "step": "underground_decoration"
+}

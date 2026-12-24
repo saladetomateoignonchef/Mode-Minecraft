@@ -1,0 +1,8 @@
+{
+  "feature": "modeminecraft:cover_forest",
+  "placement": [
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

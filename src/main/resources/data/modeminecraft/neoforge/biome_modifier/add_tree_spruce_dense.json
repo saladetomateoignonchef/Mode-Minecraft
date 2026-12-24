@@ -1,0 +1,12 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": [
+    "modeminecraft:siberian_taiga",
+    "minecraft:taiga",
+    "minecraft:snowy_taiga"
+  ],
+  "features": [
+    "modeminecraft:tree_spruce_dense"
+  ],
+  "step": "vegetal_decoration"
+}

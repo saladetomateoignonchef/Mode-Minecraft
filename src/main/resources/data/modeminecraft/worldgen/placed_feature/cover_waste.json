@@ -1,0 +1,8 @@
+{
+  "feature": "modeminecraft:cover_waste",
+  "placement": [
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

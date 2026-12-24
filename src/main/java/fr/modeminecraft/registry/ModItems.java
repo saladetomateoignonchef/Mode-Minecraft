@@ -47,6 +47,10 @@ public final class ModItems {
     // ---------- Matériaux ----------
     public static final DeferredItem<Item> RUBIS = ITEMS.registerSimpleItem("rubis");
 
+    public static final DeferredItem<BlockItem> SAGUARO_STEM = ITEMS.registerSimpleBlockItem(ModBlocks.SAGUARO_STEM);
+    public static final DeferredItem<BlockItem> LEAF_LITTER = ITEMS.registerSimpleBlockItem(ModBlocks.LEAF_LITTER);
+    public static final DeferredItem<BlockItem> NEEDLE_LITTER = ITEMS.registerSimpleBlockItem(ModBlocks.NEEDLE_LITTER);
+    public static final DeferredItem<BlockItem> PEBBLES = ITEMS.registerSimpleBlockItem(ModBlocks.PEBBLES);
     public static final DeferredItem<BlockItem> RUBIS_ORE = ITEMS.registerSimpleBlockItem(ModBlocks.RUBIS_ORE);
     public static final DeferredItem<BlockItem> DEEPSLATE_RUBIS_ORE = ITEMS.registerSimpleBlockItem(ModBlocks.DEEPSLATE_RUBIS_ORE);
     public static final DeferredItem<BlockItem> RUBIS_BLOCK = ITEMS.registerSimpleBlockItem(ModBlocks.RUBIS_BLOCK);

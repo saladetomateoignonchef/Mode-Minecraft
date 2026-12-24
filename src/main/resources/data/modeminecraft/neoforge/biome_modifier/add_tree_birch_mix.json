@@ -1,0 +1,12 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": [
+    "modeminecraft:siberian_taiga",
+    "minecraft:forest",
+    "minecraft:flower_forest"
+  ],
+  "features": [
+    "modeminecraft:tree_birch_mix"
+  ],
+  "step": "vegetal_decoration"
+}

@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": [
+    "modeminecraft:exclusion_zone"
+  ],
+  "features": [
+    "modeminecraft:tree_red_pine"
+  ],
+  "step": "vegetal_decoration"
+}
