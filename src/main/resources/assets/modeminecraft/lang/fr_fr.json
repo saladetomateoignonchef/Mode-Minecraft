@@ -1588,7 +1588,7 @@
   "gui.modeminecraft.launcher.range": "Portée estimée (terrain plat) : %s blocs",
   "gui.modeminecraft.launcher.redstone": "Un signal de redstone sur le lanceur déclenche une salve",
   "gui.modeminecraft.launcher.status": "Azimut %s°  Élévation %s°  Portée ~%s blocs",
-  "gui.modeminecraft.launcher.keys": "Clic gauche : 1 roquette · clic droit / Espace : salve",
+  "gui.modeminecraft.launcher.keys": "Clic gauche : 1 roquette · maintenir clic droit / Espace : salve",
   "message.modeminecraft.shield.two_handed": "Impossible d'utiliser un bouclier avec une arme à deux mains",
   "container.modeminecraft.outfit_chest": "Coffre de la tenue : %s",
   "message.modeminecraft.strategic.lost": "Contact perdu : cible hors de portée de suivi",

@@ -1588,7 +1588,7 @@
   "gui.modeminecraft.launcher.range": "Estimated range (flat ground): %s blocks",
   "gui.modeminecraft.launcher.redstone": "A redstone signal on the launcher fires a salvo",
   "gui.modeminecraft.launcher.status": "Bearing %s°  Elevation %s°  Range ~%s blocks",
-  "gui.modeminecraft.launcher.keys": "Left click: 1 rocket · right click / Space: salvo",
+  "gui.modeminecraft.launcher.keys": "Left click: 1 rocket · hold right click / Space: salvo",
   "message.modeminecraft.shield.two_handed": "You cannot use a shield with a two-handed weapon",
   "container.modeminecraft.outfit_chest": "Outfit chest: %s",
   "message.modeminecraft.strategic.lost": "Contact lost: target out of tracking range",

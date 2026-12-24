@@ -13,7 +13,6 @@ import net.minecraft.util.Mth;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RenderGuiEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 
@@ -116,16 +115,6 @@ public class RocketLauncherScreen extends Screen {
     }
 
     // ------------------------------------------------------------------ servant monté
-    @SubscribeEvent
-    public static void onTick(ClientTickEvent.Post event) {
-        Minecraft mc = Minecraft.getInstance();
-        if (mc.player != null && mc.player.getVehicle() instanceof RocketLauncherEntity l && mc.screen == null) {
-            while (mc.options.keyJump.consumeClick()) {
-                PacketDistributor.sendToServer(new LauncherPayload(l.getId(), LauncherPayload.SALVO, 0, 0));
-            }
-        }
-    }
-
     @SubscribeEvent
     public static void onHud(RenderGuiEvent.Post event) {
         Minecraft mc = Minecraft.getInstance();

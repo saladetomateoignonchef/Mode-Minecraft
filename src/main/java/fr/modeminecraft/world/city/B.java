@@ -89,6 +89,30 @@ public final class B {
     fr.modeminecraft.block.security.SecurityFenceBlock.Sign zone = fr.modeminecraft.block.security.SecurityFenceBlock.Sign.CIVIL;
 
     void set(int x, int y, int z, BlockState s) {
+        place(x, y, z, s);
+        // toute porte en fer reçoit un bouton de chaque côté (posé avec le battant du haut, les murs sont déjà là)
+        if (s.is(Blocks.IRON_DOOR) && s.getValue(BlockStateProperties.DOUBLE_BLOCK_HALF)
+                == net.minecraft.world.level.block.state.properties.DoubleBlockHalf.UPPER) {
+            doorButtons(x, y, z, s.getValue(BlockStateProperties.HORIZONTAL_FACING));
+        }
+    }
+
+    private void doorButtons(int x, int y, int z, Direction facing) {
+        for (Direction side : new Direction[]{facing, facing.getOpposite()}) {
+            for (Direction along : new Direction[]{side.getClockWise(), side.getCounterClockWise()}) {
+                int wx = x + along.getStepX(), wz = z + along.getStepZ();
+                int bx = wx + side.getStepX(), bz = wz + side.getStepZ();
+                BlockState wall = get(wx, y, wz);
+                if (inside(bx, y, bz) && wall.isSolid() && !(wall.getBlock() instanceof net.minecraft.world.level.block.DoorBlock)
+                        && get(bx, y, bz).isAir()) {
+                    place(bx, y, bz, B.facing(Blocks.STONE_BUTTON, side));
+                    break;
+                }
+            }
+        }
+    }
+
+    private void place(int x, int y, int z, BlockState s) {
         if (inside(x, y, z)) {
             s = fr.modeminecraft.world.night.NightOps.cityLight(s);   // éclairage qui s'allume la nuit
             s = solidGlass(s);                                         // vitres pleines sur tous les bâtiments

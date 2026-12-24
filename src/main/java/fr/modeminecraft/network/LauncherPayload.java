@@ -25,7 +25,7 @@ public record LauncherPayload(int entity, int action, float azimuth, float eleva
     public static void handle(LauncherPayload p, IPayloadContext context) {
         context.enqueueWork(() -> {
             if (!(context.player() instanceof ServerPlayer sp) || !(sp.level().getEntity(p.entity()) instanceof RocketLauncherEntity l)
-                    || l.distanceToSqr(sp) > 8 * 8) {
+                    || l.distanceToSqr(sp) > 8 * 8 || p.action() != AIM && fr.modeminecraft.item.gun.TriggerHandler.locked(sp)) {
                 return;
             }
             switch (p.action()) {
