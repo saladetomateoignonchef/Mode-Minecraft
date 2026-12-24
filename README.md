@@ -258,6 +258,29 @@ brouillard qui s'épaissit. Plus personne ne vous tire dessus : l'ennemi, c'est 
 - Un **panneau d'objectif** à gauche de l'écran indique la quête, les compteurs, la direction et la distance.
 - Administration : `/mmwinter status`, `/mmwinter next` (passer la quête), `/mmwinter stop`.
 
+### Supercars : trois électriques, trois thermiques
+
+Six voitures de sport à l'échelle 1:1 (4,55 à 4,95 m), aux carrosseries courbes, portières en ciseaux ou papillon, capots, moteur
+visible sous la lunette, aileron, habitacle complet et deux places.
+
+| Modèle | Énergie | Vitesse | Particularité |
+|---|---|---|---|
+| Cyber Roadster EV | électrique 85 kWh | 260 km/h | capote rétractable |
+| Stealth Hyper EV | électrique 115 kWh | 330 km/h | surboost 8 s |
+| Prototype LMDh EV | électrique 100 kWh | 355 km/h | recharge rapide, forte récupération |
+| Rosso GT3 V8 | 75 L | 320 km/h | V8 biturbo, flammes à l'échappement |
+| Toro SV V12 | 75 L | 350 km/h | V12 atmosphérique |
+| Aero Spider V8 | 75 L | 335 km/h | aérofrein actif, propulsion |
+
+- **Au volant** : `I` démarrer, `Z/S/Q/D`, `Espace` frein à main, `G` mode (confort, sport, piste), `L` phares, `,` `;` `:`
+  clignotants et warnings, `K` klaxon, `H` capote, `B` antipatinage, touche de sprint pour le surboost.
+- **À pied** : clic droit sur une portière pour l'ouvrir puis monter ; clic droit accroupi à l'avant ou à l'arrière pour les capots ;
+  clic droit sur l'aile arrière gauche pour la trappe, puis de nouveau pour se brancher à la borne ou à la pompe la plus proche.
+  La clé électronique verrouille à distance.
+- **Sons** : couches moteur fondues selon le régime, variantes étouffée (habitacle) et réverbérée (tunnel, parking), effet Doppler.
+- **Dans le monde** : parkings (les électriques branchées sur les places vertes), stations de recharge et concessions à plateau
+  tournant.
+
 ## Installation et mises à jour automatiques
 1. **Une seule fois** : télécharge le dernier `.jar` sur la page
    [Releases](https://github.com/saladetomateoignonchef/Mode-Minecraft/releases/latest) et mets-le dans le dossier `mods`

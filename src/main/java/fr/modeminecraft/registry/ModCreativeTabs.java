@@ -70,7 +70,8 @@ public final class ModCreativeTabs {
             return Tab.AIR;
         }
         if (GROUND_IDS.contains(path) || item instanceof fr.modeminecraft.item.VehicleItem || item instanceof fr.modeminecraft.item.CraneItem
-                || item instanceof fr.modeminecraft.item.military.RocketLauncherItem || item instanceof fr.modeminecraft.item.MountedGunItem) {
+                || item instanceof fr.modeminecraft.item.military.RocketLauncherItem || item instanceof fr.modeminecraft.item.MountedGunItem
+                || item instanceof fr.modeminecraft.supercar.SupercarItem) {
             return Tab.GROUND;
         }
         if (item instanceof fr.modeminecraft.item.AccessCardItem || item instanceof fr.modeminecraft.item.BossCardItem) {

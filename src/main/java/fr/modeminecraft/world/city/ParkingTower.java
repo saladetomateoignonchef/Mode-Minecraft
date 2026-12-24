@@ -110,7 +110,9 @@ final class ParkingTower {
                 } else {
                     fixture(b, cx, y, head, 3, Direction.NORTH);                     // butée de roue
                 }
-                if (b.chance(moto ? 0.5f : ev ? 0.65f : 0.42f)) {
+                if (!moto && !pmr && b.chance(0.14f)) {
+                    supercar(b, x, y, z0, cx, yaw, ev, i);
+                } else if (b.chance(moto ? 0.5f : ev ? 0.65f : 0.42f)) {
                     VehicleEntity.Type car = moto ? VehicleEntity.Type.QUAD
                             : ev ? (b.chance(0.5f) ? VehicleEntity.Type.EV_SEDAN : VehicleEntity.Type.EV_CITY) : CARS[b.nextInt(CARS.length)];
                     b.vehicle(cx, y, z0 + 2, car, yaw);
@@ -124,6 +126,18 @@ final class ParkingTower {
         for (int z = 3; z <= 28; z += 25) {                                          // moulures de couleur en façade
             b.fill(3, floor, z == 3 ? 2 : 29, 44, floor, z == 3 ? 2 : 29, k == 0 ? Blocks.GRAY_CONCRETE : COLORS[k]);
         }
+    }
+
+    /** Une supercar entre les lignes blanches : branchée sur les places vertes (électriques), sinon l'une des six. */
+    private static void supercar(B b, int x, int y, int z0, int cx, float yaw, boolean ev, int i) {
+        fr.modeminecraft.supercar.CarModel model = fr.modeminecraft.supercar.CarModel.of(b.nextInt(ev ? 3 : 6));
+        net.minecraft.core.BlockPos charger = b.pos(x + 1, y, z0);
+        b.supercar(cx, y, z0 + 2, ev ? 0.75 : 0.5, 0, ev ? 0.75 : 0.5, model, yaw, car -> {
+            if (ev) {
+                car.plugInto(charger);
+                car.setEnergy(35 + i * 8);
+            }
+        });
     }
 
     /** Éclairage, extincteurs, dévidoirs, sprinklers, miroirs, panneaux de sortie et caisse automatique. */

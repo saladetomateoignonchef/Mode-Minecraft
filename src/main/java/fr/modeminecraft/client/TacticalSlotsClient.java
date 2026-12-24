@@ -79,8 +79,9 @@ public final class TacticalSlotsClient {
     @SubscribeEvent
     public static void onTick(ClientTickEvent.Post event) {
         while (ModKeyMappings.BACKPACK.consumeClick()) {
-            if (Minecraft.getInstance().player != null && Minecraft.getInstance().player.getVehicle() instanceof fr.modeminecraft.entity.FireVehicleEntity) {
-                continue;                                               // K : stabilisateurs de l'échelle
+            if (Minecraft.getInstance().player != null && Minecraft.getInstance().player.getVehicle() instanceof fr.modeminecraft.entity.FireVehicleEntity
+                    || Minecraft.getInstance().player != null && Minecraft.getInstance().player.getVehicle() instanceof fr.modeminecraft.supercar.SupercarEntity) {
+                continue;                                               // K : stabilisateurs de l'échelle ou klaxon
             }
             if (Minecraft.getInstance().player != null && Minecraft.getInstance().screen == null) {
                 PacketDistributor.sendToServer(new OpenBackpackPayload());

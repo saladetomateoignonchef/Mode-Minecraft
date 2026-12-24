@@ -83,6 +83,7 @@ public final class ClientSetup {
         event.registerEntityRenderer(fr.modeminecraft.space.rocket.RocketRegistry.ROCKET_US.get(), fr.modeminecraft.client.space.LunarRocketRenderer::new);
         event.registerEntityRenderer(fr.modeminecraft.space.rocket.RocketRegistry.ROCKET_URSS.get(), fr.modeminecraft.client.space.LunarRocketRenderer::new);
         event.registerBlockEntityRenderer(fr.modeminecraft.space.rocket.RocketRegistry.CRYO_SPHERE.get(), fr.modeminecraft.client.space.CryoSphereRenderer::new);
+        event.registerEntityRenderer(fr.modeminecraft.supercar.CarRegistry.SUPERCAR.get(), fr.modeminecraft.client.supercar.CarRenderer::new);
         event.registerEntityRenderer(fr.modeminecraft.winter.WinterRegistry.NPC.get(), fr.modeminecraft.client.winter.CampaignNpcRenderer::new);
         event.registerEntityRenderer(ModEntities.SEAT.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);
         event.registerEntityRenderer(ModEntities.BULLET.get(), BulletRenderer::new);
@@ -148,6 +149,7 @@ public final class ClientSetup {
 
     @SubscribeEvent
     public static void registerKeys(RegisterKeyMappingsEvent event) {
+        fr.modeminecraft.client.supercar.CarClient.register(event);
         event.register(ModKeyMappings.RELOAD);
         event.register(ModKeyMappings.CRANE_UP);
         event.register(ModKeyMappings.CRANE_DOWN);
@@ -223,6 +225,7 @@ public final class ClientSetup {
         event.registerAbove(VanillaGuiLayers.CROSSHAIR, ModeMinecraft.id("robbery"), RobberyClient::render);
         event.registerAbove(VanillaGuiLayers.HOTBAR, ModeMinecraft.id("fire_gauges"), FireClient::renderHud);
         event.registerAbove(VanillaGuiLayers.HOTBAR, ModeMinecraft.id("battery"), ElectricCarRenderer::renderHud);
+        event.registerAbove(VanillaGuiLayers.HOTBAR, ModeMinecraft.id("car_dashboard"), fr.modeminecraft.client.supercar.CarClient::renderHud);
         event.registerAboveAll(ModeMinecraft.id("flashbang"), FlashClient::render);
         event.registerAboveAll(ModeMinecraft.id("drone_hud"), DroneClient::renderHud);
         event.registerAboveAll(ModeMinecraft.id("military_hud"), MilClient::renderHud);

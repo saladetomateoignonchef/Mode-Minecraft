@@ -1061,6 +1061,20 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> CRYO_PIPE = ITEMS.registerSimpleBlockItem(ModBlocks.CRYO_PIPE);
     public static final DeferredItem<BlockItem> CRYO_SPHERE = ITEMS.registerSimpleBlockItem(ModBlocks.CRYO_SPHERE);
 
+    // ---------- supercars ----------
+    public static final java.util.Map<fr.modeminecraft.supercar.CarModel, DeferredItem<Item>> CARS = cars();
+    public static final DeferredItem<Item> CAR_KEYFOB = ITEMS.register("supercar_keyfob",
+            () -> new fr.modeminecraft.supercar.KeyfobItem(new Item.Properties().stacksTo(1)));
+
+    private static java.util.Map<fr.modeminecraft.supercar.CarModel, DeferredItem<Item>> cars() {
+        var out = new java.util.EnumMap<fr.modeminecraft.supercar.CarModel, DeferredItem<Item>>(fr.modeminecraft.supercar.CarModel.class);
+        for (var model : fr.modeminecraft.supercar.CarModel.values()) {
+            out.put(model, ITEMS.register(model.id, () -> new fr.modeminecraft.supercar.SupercarItem(model,
+                    new Item.Properties().stacksTo(1).rarity(Rarity.EPIC))));
+        }
+        return out;
+    }
+
     // ---------- Acte II : matériel de quête ----------
     public static final java.util.Map<fr.modeminecraft.winter.SalvageKind, DeferredItem<Item>> QUEST_ITEMS = questItems();
     public static final DeferredItem<Item> SURVEY_BEACON = ITEMS.register("survey_beacon",

@@ -87,6 +87,27 @@ public class ChargerBlock extends Block {
                 best = car;
             }
         }
+        // supercar électrique à côté (et plus proche) : on la branche
+        fr.modeminecraft.supercar.SupercarEntity sport = null;
+        for (var car : level.getEntitiesOfClass(fr.modeminecraft.supercar.SupercarEntity.class, new AABB(pos).inflate(5),
+                c -> c.model().electric)) {
+            if (car.plug().map(pos::equals).orElse(false)) {
+                car.unplug();
+                level.playSound(null, pos, SoundEvents.IRON_TRAPDOOR_CLOSE, SoundSource.BLOCKS, 0.8f, 1.6f);
+                say(player, "message.modeminecraft.ev.unplugged", Math.round(car.energy()));
+                return InteractionResult.CONSUME;
+            }
+            if (sport == null || car.distanceToSqr(pos.getCenter()) < sport.distanceToSqr(pos.getCenter())) {
+                sport = car;
+            }
+        }
+        if (sport != null && Math.abs(sport.syncedSpeed()) < 0.03f
+                && (best == null || sport.distanceToSqr(pos.getCenter()) < best.distanceToSqr(pos.getCenter()))) {
+            sport.plugInto(pos);
+            level.playSound(null, pos, SoundEvents.IRON_TRAPDOOR_OPEN, SoundSource.BLOCKS, 0.8f, 1.6f);
+            say(player, "message.modeminecraft.ev.plugged", Math.round(sport.energy()));
+            return InteractionResult.CONSUME;
+        }
         if (best == null || Math.abs(best.speed()) > 0.03f) {
             say(player, "message.modeminecraft.ev.no_car");
             return InteractionResult.CONSUME;

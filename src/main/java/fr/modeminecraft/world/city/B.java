@@ -372,6 +372,26 @@ public final class B {
         return v;
     }
 
+    /** Supercar garée au point local (x + dx, y + dy, z + dz), nez selon `yaw`. */
+    void supercar(int x, int y, int z, double dx, double dy, double dz, fr.modeminecraft.supercar.CarModel model, float yaw,
+                  java.util.function.Consumer<fr.modeminecraft.supercar.SupercarEntity> setup) {
+        if (!inside(x, y, z)) {
+            return;
+        }
+        var car = fr.modeminecraft.supercar.CarRegistry.SUPERCAR.get().create(level.getLevel());
+        if (car == null) {
+            return;
+        }
+        // le décalage suit l'orientation de l'ouvrage
+        BlockPos p = pos(x, y, z), ex = pos(x + 1, y, z).subtract(p), ez = pos(x, y, z + 1).subtract(p);
+        double wx = p.getX() + 0.5 + ex.getX() * (dx - 0.5) + ez.getX() * (dz - 0.5);
+        double wz = p.getZ() + 0.5 + ex.getZ() * (dx - 0.5) + ez.getZ() * (dz - 0.5);
+        car.setPos(wx, p.getY() + dy, wz);
+        car.setup(model, yaw(yaw));
+        setup.accept(car);
+        level.addFreshEntity(car);
+    }
+
     /** Véhicule militaire garé (réservoir partiellement rempli, soutes à moitié pleines). */
     void milVehicle(int x, int y, int z, fr.modeminecraft.entity.military.MilType type, float yaw) {
         if (!inside(x, y, z)) {

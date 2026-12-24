@@ -145,6 +145,7 @@ public final class CityLayout {
             new Weighted("parking", 8, 0.05), new Weighted("market", 8, 0.04), new Weighted("pocket_park", 10, 0.04),
             new Weighted("glass_round", 34, 0.08), new Weighted("artdeco", 44, 0.07), new Weighted("loft", 28, 0.07),
             new Weighted("cinema", 16, 0.04), new Weighted("diner", 16, 0.05),
+            new Weighted("showroom", 10, 0.025),
             new Weighted("library", 18, 0.03), new Weighted("terraces", 28, 0.06)};
     private static final Weighted[] RESIDENTIAL_POOL = {
             new Weighted("house", 12, 0.16), new Weighted("apartment", 22, 0.10), new Weighted("gas_station", 10, 0.04),

@@ -30,6 +30,7 @@ public class ModeMinecraft {
         // L'ordre n'a pas d'importance : NeoForge enregistre chaque registre au bon moment.
         ModBlocks.BLOCKS.register(modEventBus);
         fr.modeminecraft.winter.WinterRegistry.register(modEventBus);
+        fr.modeminecraft.supercar.CarRegistry.register(modEventBus);
         fr.modeminecraft.space.rocket.RocketRegistry.ENTITIES.register(modEventBus);
         fr.modeminecraft.space.rocket.RocketRegistry.BLOCK_ENTITIES.register(modEventBus);
         fr.modeminecraft.registry.ModAttachments.ATTACHMENTS.register(modEventBus);

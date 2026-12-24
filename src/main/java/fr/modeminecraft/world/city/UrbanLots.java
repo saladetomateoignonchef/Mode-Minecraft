@@ -31,7 +31,9 @@ final class UrbanLots {
             if (b.chance(0.6f)) {
                 b.vehicle(x, 0, 3, cars[(n++ + (int) (h * 10)) % cars.length], 0);
             }
-            if (b.chance(0.5f)) {
+            if (x == 8 && h > 0.6) {                                                           // parfois une supercar
+                b.supercar(x, 0, 12, 0.5, 0, 0.4, fr.modeminecraft.supercar.CarModel.of((int) (h * 613)), 180, car -> { });
+            } else if (b.chance(0.5f)) {
                 b.vehicle(x, 0, 12, cars[(n++ + (int) (h * 7)) % cars.length], 180);
             }
         }

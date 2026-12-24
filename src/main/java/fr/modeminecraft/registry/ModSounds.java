@@ -171,6 +171,30 @@ public final class ModSounds {
     public static final DeferredHolder<SoundEvent, SoundEvent> EVA_QUINDAR = register("eva.quindar");
 
     // Fusée lunaire (tools/generate_rocket.py)
+    // supercars (les boucles moteur et pneus sont jouées par le client depuis sounds.json)
+    public static final DeferredHolder<SoundEvent, SoundEvent> CAR_START_FLAT = register("supercar.flat.cold_start");
+    public static final DeferredHolder<SoundEvent, SoundEvent> CAR_START_V12 = register("supercar.v12.cold_start");
+    public static final DeferredHolder<SoundEvent, SoundEvent> CAR_START_V8 = register("supercar.v8.cold_start");
+    public static final DeferredHolder<SoundEvent, SoundEvent> CAR_ENGINE_OFF = register("supercar.ice.off");
+    public static final DeferredHolder<SoundEvent, SoundEvent> CAR_EV_ON = register("supercar.ev.power_on");
+    public static final DeferredHolder<SoundEvent, SoundEvent> CAR_EV_OFF = register("supercar.ev.power_off");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SUPERCAR_HORN = register("supercar.horn");
+    public static final DeferredHolder<SoundEvent, SoundEvent> CAR_DOOR_OPEN = register("supercar.door_scissor_open");
+    public static final DeferredHolder<SoundEvent, SoundEvent> CAR_DOOR_CLOSE = register("supercar.door_scissor_close");
+    public static final DeferredHolder<SoundEvent, SoundEvent> CAR_FLAP = register("supercar.flap");
+    public static final DeferredHolder<SoundEvent, SoundEvent> CAR_LOCK = register("supercar.lock");
+    public static final DeferredHolder<SoundEvent, SoundEvent> CAR_BLINKER = register("supercar.blinker");
+    public static final DeferredHolder<SoundEvent, SoundEvent> CAR_WING = register("supercar.aero_wing_deploy");
+    public static final DeferredHolder<SoundEvent, SoundEvent> CAR_SCRAPE = register("supercar.carbon_scrape");
+
+    public static SoundEvent carStart(fr.modeminecraft.supercar.CarModel m) {
+        return switch (m) {
+            case TORO_SV -> CAR_START_V12.get();
+            case AERO_SPIDER -> CAR_START_V8.get();
+            default -> CAR_START_FLAT.get();
+        };
+    }
+
     public static final DeferredHolder<SoundEvent, SoundEvent> ROCKET_CRYO_VENT = register("rocket.cryo_vent");
     public static final DeferredHolder<SoundEvent, SoundEvent> ROCKET_SIREN = register("rocket.siren");
     public static final DeferredHolder<SoundEvent, SoundEvent> ROCKET_ROAR = register("rocket.roar");

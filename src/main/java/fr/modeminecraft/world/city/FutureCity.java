@@ -515,6 +515,12 @@ final class FutureCity {
         // voitures en charge, nez vers l'allée
         charging(b, 3, 4, VehicleEntity.Type.EV_SEDAN, 0, 1);
         charging(b, 11, 11, VehicleEntity.Type.EV_CITY, 180, 14);
+        net.minecraft.core.BlockPos fast = b.pos(7, 0, 14);
+        fr.modeminecraft.supercar.CarModel model = fr.modeminecraft.supercar.CarModel.of(b.nextInt(3));
+        b.supercar(7, 0, 11, 0.5, 0, 0.4, model, 180, car -> {
+            car.plugInto(fast);
+            car.setEnergy(24);
+        });
         Deco.vendingMachine(b, 15, 0, 7, Direction.WEST);
         ScenarioBuildings.sign(b, 14, 1, 7, Direction.EAST, "", "⚡ RECHARGE", "standard / rapide", "");
     }
