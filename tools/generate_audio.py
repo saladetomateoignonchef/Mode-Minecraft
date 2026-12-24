@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
 Banques sonores du cahier « Ingénierie sonore 3D » : un dossier par arme, arme blanche et véhicule, en .ogg MONO 44,1 kHz,
-entièrement synthétisées (aucun enregistrement extérieur). Tirs, culasses, chargeurs et lames viennent
-du « Studio Audio d'Armement V4 » (studio_audio/studio_v4.html, exécuté par node). Pour mettre un vrai enregistrement, remplacer le fichier du
+synthétisées, sauf les culasses et les chargeurs : ce sont de vraies prises de métal (recordings/, licence CC0).
+Tirs et lames viennent du « Studio Audio d'Armement V4 » (studio_audio/studio_v4.html, exécuté par node). Pour mettre un vrai enregistrement, remplacer le fichier du
 même nom. Les événements sont ajoutés à sounds.json (les autres entrées sont conservées) avec leurs sous-titres.
 
     python3 tools/generate_audio.py
@@ -303,51 +303,82 @@ def launcher_shot(r, fam, E, distance):
     return x
 
 
-def mechanics(r, gid, fam, mat):
+REC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "recordings")    # prises réelles CC0, voir CREDITS.md
+RECORDINGS = {}
+
+
+def recording(name, pitch=1.0):
+    """Une prise réelle ; « pitch » > 1 la rend plus aiguë et plus brève (petite arme), < 1 plus grave."""
+    if name not in RECORDINGS:
+        raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", os.path.join(REC, name + ".flac"), "-f", "f32le",
+                              "-ac", "1", "-ar", str(SR), "-"], check=True, capture_output=True).stdout
+        RECORDINGS[name] = np.frombuffer(raw, dtype="<f4").astype(float)
+    x = RECORDINGS[name]
+    return np.interp(np.arange(0, len(x) - 1, pitch), np.arange(len(x)), x)
+
+
+def mechanics(r, gid, fam, E, mat):
     """Les manipulations d'une arme : chaque étape a son propre fichier (synchronisé à l'animation côté jeu)."""
-    f = [v * r.uniform(.88, 1.12) for v in MATERIAL[mat]]
-    hi = [v * 1.5 for v in f[1:]]
-    big = 1.0 if fam not in ("pistol", "pistol45", "revolver") else 0.6
+    k = sum(map(ord, gid))                                      # la prise choisie reste la même d'une génération à l'autre
+    take = lambda *names: names[k % len(names)]
+    profile = STUDIO_GUNS.get(gid)
+    pitch = float(np.clip((1.1 / E) ** .12, .92, 1.08)) * r.uniform(.98, 1.02)
+
+    if fam == "revolver":
+        bolt, mags = ("revolver_pull", "revolver_release"), ("cylinder_open", "cylinder_close", "cylinder_insert")
+    elif fam in ("pistol", "pistol45", "magnum", "integral", "flintlock", "taser") and gid != "vss":
+        t = take("pistol_a", "pistol_b", "pistol_c", "pistol_d")
+        bolt = (t + "_pull", t + "_release")
+        m = take("pistol_a", "pistol_b")
+        mags = (m + "_mag_out", m + "_mag_in", "pistol_tap")
+    elif fam in ("smg", "smg45"):
+        t = take("pistol_d", "pistol_b")
+        bolt, mags = (t + "_pull", t + "_release"), ("pistol_b_mag_out", "pistol_b_mag_in", "pistol_tap")
+        pitch *= .93
+    elif fam in ("pump", "semi_sg", "double", "auto_sg"):
+        t = take("shotgun_a", "shotgun_b", "shotgun_c")
+        bolt, mags = (t + "_pull", t + "_release"), ("rifle_mag_out", "rifle_mag_in", "rifle_mag_tap")
+    elif fam == "bolt":
+        bolt, mags = ("bolt_pull", "bolt_release"), ("rifle_mag_out", "rifle_mag_in", "rifle_mag_tap")
+    elif fam == "amr":
+        bolt, mags = ("amr_pull", "amr_release"), ("mg_mag_out", "mg_mag_in", "rifle_mag_tap")
+    elif fam in ("lmg", "minigun", "rocket", "missile"):
+        bolt, mags = ("mg_pull", "mg_release"), ("mg_mag_out", "mg_mag_in", "rifle_mag_tap")
+    elif mat == "soviet" or fam == "crossbow":                  # Kalachnikov et cousines
+        t = take("ak_a", "ak_b", "ak_c")
+        bolt, mags = (t + "_pull", t + "_release"), ("ak_mag_out", "ak_mag_in", "rifle_mag_tap")
+    else:                                                       # fusils OTAN
+        bolt = ("rifle_a_pull", "rifle_a_release") if profile == "m16a1" else ("ak_b_pull", "ak_b_release")
+        mags = ("rifle_mag_out", "rifle_mag_in", "rifle_mag_tap")
+
     out = {}
-    out["mag_release"] = (clank(r, hi, 0.005, 1.0, 0.5), .45, S_CLICK)
-    out["mag_out"] = (mix(scrape(r, 0.17, f[1] * .7, f[3], 0.55, 38 if mat == "polymer" else 0),
-                          place(np.zeros(int(SR * .3)), clank(r, f, 0.012, 0.45), 0.16)), .6, S_MAG)
-    if mat == "soviet":   # accroche avant puis bascule
-        x = np.zeros(int(SR * .4))
-        place(x, clank(r, f, 0.012, 0.6), 0.0)
-        place(x, scrape(r, 0.07, 700, 3800, 0.35), 0.05)
-        place(x, clank(r, [f[0] * .7, f[1], f[2]], 0.022, 1.0), 0.14)
-    else:
-        x = np.zeros(int(SR * .32))
-        place(x, scrape(r, 0.09, 900, 5200, 0.35), 0.0)
-        place(x, clank(r, [f[0] * .8, f[1], f[3]], 0.016, 1.0), 0.09)
-    out["mag_in"] = (x, .75, S_MAG)
-    out["mag_tap"] = (mix(burst(r, 0.12, 90, 900, 0.001, 0.025, 1.0), clank(r, f, 0.006, 0.25)), .5, S_MAG)
-    x = np.zeros(int(SR * .36))
-    t = T(0.14)
-    spring = np.sin(2 * np.pi * np.cumsum(f[0] * .8 + 2600 * t) / SR) * 0.12 * np.sin(np.pi * t / t[-1])
-    place(x, mix(scrape(r, 0.14, f[1], f[3] * 1.2, 0.5 * big), spring), 0.0)
-    place(x, clank(r, f, 0.014, 0.8 * big), 0.14)
-    out["bolt_pull"] = (x, .72 if big == 1 else .62, S_BOLT)
-    out["bolt_release"] = (mix(clank(r, [f[0] * .75, f[1], f[2], f[3]], 0.022, 1.0, 0.8), modes(r, [f[1] * 1.3], 0.09, amp=0.12)),
-                           .85 if big == 1 else .72, S_BOLT)
-    x = np.zeros(int(SR * .2))
-    place(x, clank(r, f, 0.008, 0.9), 0.0)
-    place(x, clank(r, hi, 0.006, 0.6), 0.035)
-    out["bolt_lock"] = (x, .6, S_BOLT)
-    out["fire_mode"] = (clank(r, f if mat == "soviet" else hi, 0.012 if mat == "soviet" else 0.005, 1.0, 0.4), .6 if mat == "soviet" else .35, S_CLICK)
-    out["dry_fire"] = (clank(r, hi, 0.0045, 1.0, 0.7), .4, S_CLICK)
+
+    def part(name, clip, peak, sub, p=1.0):
+        out[name] = (recording(clip, pitch * p), peak, sub)
+
+    part("mag_release", "click_release", .55, S_CLICK)
+    part("mag_out", mags[0], .75, S_MAG)
+    part("mag_in", mags[1], .88, S_MAG)
+    part("mag_tap", mags[2] if fam != "revolver" else "cylinder_insert", .6, S_MAG)
+    part("bolt_pull", bolt[0], .85, S_BOLT)
+    part("bolt_release", bolt[1], .92, S_BOLT)
+    part("bolt_lock", "click_lock", .7, S_BOLT)
+    part("fire_mode", "click_selector", .4, S_CLICK)
+    part("dry_fire", "click_dry", .5, S_CLICK)
+    if fam == "revolver":
+        part("cylinder_open", "cylinder_open", .7, S_MAG)
+        part("cylinder_close", "cylinder_close", .8, S_MAG)
+    if fam in ("revolver", "pump", "semi_sg", "double", "bolt", "grenade", "dmr", "rocket", "missile", "flintlock", "crossbow"):
+        clip = "cylinder_insert" if fam == "revolver" else "shell_shotgun" if fam in ("pump", "semi_sg", "double") else "shell_rifle"
+        part("shell_insert", clip, .7, S_MAG, .82 if fam in ("rocket", "missile", "grenade") else 1.0)
+
+    f = [v * r.uniform(.88, 1.12) for v in MATERIAL[mat]]       # prise en main : froissement de tissu et petit choc
     x = np.zeros(int(SR * .55))
     t = T(0.4)
     cloth = band(noise(len(t), r), 300, 3500) * np.abs(band(noise(len(t), r), hi=14)) * np.sin(np.pi * t / t[-1])
     place(x, cloth / (np.max(np.abs(cloth)) + 1e-9) * 0.8, 0.0)
-    place(x, clank(r, f, 0.01, 0.35 * big + 0.1), 0.24 + r.uniform(0, .1))
+    place(x, clank(r, f, 0.01, 0.35 if fam in ("pistol", "pistol45", "revolver") else 0.45), 0.24 + r.uniform(0, .1))
     out["equip"] = (x, .5, S_GEAR)
-    if fam == "revolver":
-        out["cylinder_open"] = (mix(clank(r, hi, 0.006, 0.6), place(np.zeros(int(SR * .25)), clank(r, f, 0.02, 0.8), 0.07)), .6, S_MAG)
-        out["cylinder_close"] = (mix(scrape(r, 0.1, 1500, 6000, 0.3, 90), place(np.zeros(int(SR * .25)), clank(r, f, 0.018, 1.0), 0.1)), .7, S_MAG)
-    if fam in ("revolver", "pump", "semi_sg", "double", "bolt", "grenade", "dmr", "rocket", "missile", "flintlock", "crossbow"):
-        out["shell_insert"] = (mix(scrape(r, 0.08, 700, 3800, 0.4), place(np.zeros(int(SR * .2)), clank(r, f, 0.011, 0.8), 0.075)), .65, S_MAG)
     return out
 
 
@@ -423,31 +454,12 @@ def studio_firearm(gid, fam, E, mat):
             studio(name, "shot", .65, low=1700, weapon=w, pitch=pitch, tail=False)
         event("weapon.%s.fire_supp" % gid, names, S_SUPP)
 
-    def part(name, kind, peak, sub, **job):
-        job.setdefault("weapon", w)
-        job.setdefault("pitch", pitch)
-        studio(base + name, kind, peak, **job)
-        event("weapon.%s.%s" % (gid, name), [base + name], sub)
 
-    pistol = fam in ("pistol", "pistol45", "magnum", "revolver", "integral") and E < 1.6
-    part("bolt_pull", "bolt_pull", .62 if pistol else .75, S_BOLT)
-    part("bolt_release", "bolt_release", .72 if pistol else .85, S_BOLT)
-    part("mag_release", "click", .45, S_CLICK)
-    if mat == "soviet":                                         # accroche avant puis bascule (chargeur acier)
-        part("mag_out", "foley", .6, S_MAG, item="mag_ak_steel", a=0.0, b=0.36)
-        part("mag_in", "foley", .75, S_MAG, item="mag_ak_steel", a=0.36, b=0.9)
-    else:
-        part("mag_out", "mag_out", .6, S_MAG)
-        part("mag_in", "foley", .75, S_MAG, item="mag_stanag", a=0.0, b=0.40)
-    part("mag_tap", "foley", .5, S_MAG, item="mag_stanag", a=0.41, b=0.8)
-    part("fire_mode", "foley", .5, S_CLICK, item="selector_fire_click", a=0.0, b=0.32)
-    part("dry_fire", "foley", .45, S_CLICK, item="selector_fire_click", a=0.33, b=0.7)
-    part("bolt_lock", "click", .6, S_BOLT, amp=1.2, body=1.0, damping=110)
-    if fam == "revolver":
-        part("cylinder_open", "cyl_open", .6, S_MAG)
-        part("cylinder_close", "cyl_close", .7, S_MAG)
-    if fam in ("revolver", "pump", "semi_sg", "double", "bolt", "dmr"):
-        part("shell_insert", "insert", .65, S_MAG)
+def manipulations(gid, fam, E, mat):
+    base = "weapons/firearms/%s/" % gid
+    for part, (x, peak, sub) in mechanics(rng_of(gid, "mech"), gid, fam, E, mat).items():
+        add(base + part, x, peak, drive=0)
+        event("weapon.%s.%s" % (gid, part), [base + part], sub)
 
 
 def firearms():
@@ -455,9 +467,7 @@ def firearms():
         base = "weapons/firearms/%s/" % gid
         if gid in STUDIO_GUNS:
             studio_firearm(gid, fam, E, mat)
-            equip, peak, sub = mechanics(rng_of(gid, "mech"), gid, fam, mat)["equip"]
-            add(base + "equip", equip, peak, drive=0)
-            event("weapon.%s.equip" % gid, [base + "equip"], sub)
+            manipulations(gid, fam, E, mat)
             continue
         for layer, count, sub in (("close", 3, S_FIRE), ("mid", 2, S_FIRE), ("far", 2, S_FIRE_FAR)):
             names = []
@@ -475,9 +485,7 @@ def firearms():
                 add(base + "fire_suppressed_%02d" % (i + 1), suppressed_shot(rng_of(gid, "supp", i), E, mat, "close"), .7)
                 names.append(base + "fire_suppressed_%02d" % (i + 1))
             event("weapon.%s.fire_supp" % gid, names, S_SUPP)
-        for part, (x, peak, sub) in mechanics(rng_of(gid, "mech"), gid, "pistol" if fam == "integral" and E < .9 else fam, mat).items():
-            add(base + part, x, peak, drive=0)
-            event("weapon.%s.%s" % (gid, part), [base + part], sub)
+        manipulations(gid, fam, E, mat)
 
 
 def suppressed_shot(r, E, mat, layer):
