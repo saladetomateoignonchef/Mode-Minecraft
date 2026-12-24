@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": [
+    "modeminecraft:volcanic"
+  ],
+  "features": [
+    "modeminecraft:cover_volcanic"
+  ],
+  "step": "vegetal_decoration"
+}

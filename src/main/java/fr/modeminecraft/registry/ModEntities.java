@@ -143,6 +143,9 @@ public final class ModEntities {
     public static final DeferredHolder<EntityType<?>, EntityType<fr.modeminecraft.entity.GeyserEntity>> GEYSER = ENTITY_TYPES.register("geyser",
             () -> EntityType.Builder.<fr.modeminecraft.entity.GeyserEntity>of(fr.modeminecraft.entity.GeyserEntity::new, net.minecraft.world.entity.MobCategory.MISC)
                     .sized(0.5f, 0.5f).clientTrackingRange(8).build("geyser"));
+    public static final DeferredHolder<EntityType<?>, EntityType<fr.modeminecraft.entity.TumbleweedEntity>> TUMBLEWEED = ENTITY_TYPES.register("tumbleweed",
+            () -> EntityType.Builder.<fr.modeminecraft.entity.TumbleweedEntity>of(fr.modeminecraft.entity.TumbleweedEntity::new, net.minecraft.world.entity.MobCategory.MISC)
+                    .sized(0.8f, 0.8f).clientTrackingRange(6).updateInterval(2).build("tumbleweed"));
     /** Largage aérien (caisse sous parachute). */
     public static final DeferredHolder<EntityType<?>, EntityType<fr.modeminecraft.entity.AirdropEntity>> AIRDROP = ENTITY_TYPES.register("airdrop",
             () -> EntityType.Builder.<fr.modeminecraft.entity.AirdropEntity>of(fr.modeminecraft.entity.AirdropEntity::new, net.minecraft.world.entity.MobCategory.MISC)

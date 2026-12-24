@@ -3761,5 +3761,7 @@
   "block.modeminecraft.oil_seep": "Oil Seep",
   "block.modeminecraft.water_spring": "Drinking Spring",
   "message.modeminecraft.spring_drink": "You drink from the spring.",
-  "message.modeminecraft.spring_wait": "You are not thirsty yet."
+  "message.modeminecraft.spring_wait": "You are not thirsty yet.",
+  "block.modeminecraft.beacon_lamp": "Beacon Lamp",
+  "entity.modeminecraft.tumbleweed": "Tumbleweed"
 }

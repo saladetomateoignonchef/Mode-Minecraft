@@ -24,6 +24,10 @@ public final class ModBlocks {
     public static final DeferredBlock<Block> PEBBLES = litter("pebbles");
     public static final DeferredBlock<Block> MEDICINAL_HERB = BLOCKS.register("medicinal_herb",
             () -> new fr.modeminecraft.block.nature.HerbBlock(BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.DANDELION)));
+    public static final DeferredBlock<Block> BEACON_LAMP = BLOCKS.register("beacon_lamp",
+            () -> new fr.modeminecraft.block.nature.BlinkingLampBlock(BlockBehaviour.Properties.of().strength(1f)
+                    .sound(net.minecraft.world.level.block.SoundType.GLASS)
+                    .lightLevel(s -> s.getValue(fr.modeminecraft.block.nature.BlinkingLampBlock.LIT) ? 15 : 0)));
     public static final DeferredBlock<Block> OIL_SEEP = BLOCKS.register("oil_seep",
             () -> new fr.modeminecraft.block.nature.OilSeepBlock(BlockBehaviour.Properties.of().noCollission().instabreak()
                     .sound(net.minecraft.world.level.block.SoundType.SLIME_BLOCK)));

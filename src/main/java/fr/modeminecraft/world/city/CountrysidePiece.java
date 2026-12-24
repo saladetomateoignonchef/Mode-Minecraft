@@ -57,7 +57,7 @@ public class CountrysidePiece extends StructurePiece {
         B b = new B(level, chunkBox, ox, oy, oz, RandomSource.create(seed), generator.getSeaLevel());
         if (kind.equals("great_war")) {
             GreatWar.build(b);
-        } else if (!BiomeSites.build(b, kind) && !Landmarks.build(b, kind, size, rot)) {
+        } else if (!BiomeSites.build(b, kind) && !WildSites.build(b, kind, rot) && !Landmarks.build(b, kind, size, rot)) {
             new Countryside(b, size, rot).build(kind);
         }
     }

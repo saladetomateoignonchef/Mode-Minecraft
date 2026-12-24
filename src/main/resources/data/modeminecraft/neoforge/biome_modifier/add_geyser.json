@@ -9,7 +9,8 @@
     "minecraft:snowy_slopes",
     "minecraft:snowy_taiga",
     "minecraft:stony_peaks",
-    "minecraft:windswept_hills"
+    "minecraft:windswept_hills",
+    "modeminecraft:volcanic"
   ],
   "features": [
     "modeminecraft:geyser"

@@ -103,7 +103,8 @@ SPECIAL = {
     "hot_spring": ("hot_spring", {"geyser": False}, 30, ["minecraft:snowy_plains", "minecraft:snowy_taiga", "minecraft:snowy_slopes", "minecraft:grove", "minecraft:ice_spikes",
                                                        "minecraft:frozen_peaks", "minecraft:jagged_peaks", "minecraft:stony_peaks", "minecraft:windswept_hills"], "vegetal_decoration"),
     "geyser": ("hot_spring", {"geyser": True}, 45, ["minecraft:snowy_plains", "minecraft:snowy_taiga", "minecraft:snowy_slopes", "minecraft:grove", "minecraft:ice_spikes",
-                                                  "minecraft:frozen_peaks", "minecraft:jagged_peaks", "minecraft:stony_peaks", "minecraft:windswept_hills"], "vegetal_decoration"),
+                                                  "minecraft:frozen_peaks", "minecraft:jagged_peaks", "minecraft:stony_peaks", "minecraft:windswept_hills",
+                                                  f"{MOD}:volcanic"], "vegetal_decoration"),
     "ice_floe_frozen": ("ice_floe", {"max_radius": 11}, 2, ["minecraft:frozen_ocean", "minecraft:deep_frozen_ocean"], "top_layer_modification"),
     "ice_floe_cold": ("ice_floe", {"max_radius": 7}, 6, ["minecraft:cold_ocean", "minecraft:deep_cold_ocean"], "top_layer_modification"),
 }
