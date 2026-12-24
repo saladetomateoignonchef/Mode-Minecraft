@@ -29,7 +29,7 @@ public class PlansTerminalBlock extends fr.modeminecraft.block.police.FacingDeco
         var city = CityPlanner.cityAtCached(CityPlanner.Env.of(sl), pos.getX(), pos.getZ(), 8);
         Side side = city == null ? null : city.variant().equals("base") ? Side.US : city.variant().equals("soviet") ? Side.SOVIET : null;
         if (Missions.stealPlans(sp, side)) {
-            level.playSound(null, pos, SoundEvents.UI_CARTOGRAPHY_TABLE_TAKE_RESULT, SoundSource.BLOCKS, 1f, 1.4f);
+            level.playSound(null, pos, fr.modeminecraft.audio.Audio.event("prop.console_boot"), SoundSource.BLOCKS, 1f, 1f);
         } else {
             level.playSound(null, pos, SoundEvents.NOTE_BLOCK_BIT.value(), SoundSource.BLOCKS, 0.6f, 0.6f);
             sp.displayClientMessage(net.minecraft.network.chat.Component.translatable("message.modeminecraft.terminal.locked"), true);

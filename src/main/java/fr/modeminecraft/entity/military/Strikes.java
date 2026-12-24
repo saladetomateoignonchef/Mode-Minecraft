@@ -89,7 +89,7 @@ public final class Strikes {
         visual.setPos(from.x, from.y, from.z);
         visual.visualAscent();
         level.addFreshEntity(visual);
-        level.playSound(null, from.x, from.y, from.z, ModSounds.MISSILE_LAUNCH.get(), SoundSource.NEUTRAL, 8f, 0.6f);
+        fr.modeminecraft.audio.Audio.layered(level, from, "weapon.s500_tubes.fire", 420, 1f, 1f, -1);
         ModeMinecraft.LOGGER.info("Frappe Iskander ({}) vers {} — impact dans {} s", w, BlockPos.containing(t), (s.impact - s.launch) / 20);
         return s;
     }
@@ -119,7 +119,7 @@ public final class Strikes {
         ACTIVE.remove(s);
         level.sendParticles(ParticleTypes.EXPLOSION_EMITTER, at.x, at.y, at.z, 2, 2, 2, 2, 0);
         level.sendParticles(ParticleTypes.FLASH, at.x, at.y, at.z, 3, 1, 1, 1, 0);
-        level.playSound(null, at.x, at.y, at.z, ModSounds.HUGE_EXPLOSION.get(), SoundSource.NEUTRAL, 16f, 1.4f);
+        fr.modeminecraft.audio.Audio.layered(level, at, "explosion.big", 420, 1f, 1f, -1);
         ModeMinecraft.LOGGER.info("Frappe {} interceptée à {}", s.warhead, BlockPos.containing(at));
         return true;
     }
@@ -154,7 +154,7 @@ public final class Strikes {
                 }
                 level.sendParticles(ParticleTypes.EXPLOSION_EMITTER, p.x, p.y, p.z, 2, 2, 2, 2, 0);
                 level.sendParticles(ParticleTypes.FLASH, p.x, p.y, p.z, 3, 1, 1, 1, 0);
-                level.playSound(null, p.x, p.y, p.z, ModSounds.HUGE_EXPLOSION.get(), SoundSource.NEUTRAL, 16f, 1.4f);
+                fr.modeminecraft.audio.Audio.layered(level, p, "explosion.big", 420, 1f, 1f, -1);
                 ModeMinecraft.LOGGER.info("Frappe {} interceptée à {}", s.warhead, BlockPos.containing(p));
                 continue;
             }
@@ -219,7 +219,7 @@ public final class Strikes {
         }
         level.sendParticles(ParticleTypes.EXPLOSION_EMITTER, at.x, at.y + 2, at.z, 6, 6, 3, 6, 0);
         level.sendParticles(ParticleTypes.CAMPFIRE_SIGNAL_SMOKE, at.x, at.y + 4, at.z, 120, 6, 8, 6, 0.08);
-        level.playSound(null, at.x, at.y, at.z, ModSounds.HUGE_EXPLOSION.get(), SoundSource.NEUTRAL, 24f, 0.7f);
+        fr.modeminecraft.audio.Audio.layered(level, at, "explosion.big", 420, 1f, 1f, -1);
         fr.modeminecraft.entity.bot.CivilianLife.panic(level, at, 120, 600);
     }
 

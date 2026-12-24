@@ -119,46 +119,51 @@ public class GunItem extends Item {
         return stats.category() == GunStats.Category.SNIPER && stats.fireDelay() >= 24;
     }
 
-    /** Bruit de la culasse / du verrou / de la pompe. */
-    public net.minecraft.sounds.SoundEvent actionSound() {
-        if (stats.casing() == GunStats.Casing.SHELL) {
-            return ModSounds.PUMP.get();
-        }
-        return isBoltAction() ? ModSounds.BOLT.get() : ModSounds.RACK.get();
+    /** Identifiant de l'arme : nom de sa banque sonore (weapons/firearms/<id>/). */
+    public String soundId() {
+        return net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(this).getPath();
+    }
+
+    private java.util.function.Supplier<net.minecraft.sounds.SoundEvent> sfx(String part) {
+        return () -> fr.modeminecraft.audio.Audio.event("weapon." + soundId() + "." + part);
+    }
+
+    /** Tir d'un bot ou d'un soldat : même banque que le joueur. */
+    public void playBotShot(net.minecraft.world.entity.Entity shooter) {
+        fr.modeminecraft.audio.Audio.layered(shooter.level(), shooter.position().add(0, 1.4, 0), "weapon." + soundId() + ".fire",
+                stats.special() == GunStats.Special.INTEGRATED_SILENCER ? 60 : 200, 1f,
+                1f + (shooter.level().random.nextFloat() - 0.5f) * 0.05f, shooter.getId());
+    }
+
+    /** Son de manipulation d'un porteur qui n'est pas un joueur (« mag_out », « mag_in »...). */
+    public void playHandling(net.minecraft.world.entity.Entity holder, String part) {
+        holder.level().playSound(null, holder.getX(), holder.getY(), holder.getZ(), sfx(part).get(), SoundSource.HOSTILE, 0.8f, 1f);
+    }
+
+    private void handling(Player player, String part, float volume, float pitch) {
+        player.level().playSound(null, player.getX(), player.getY(), player.getZ(), sfx(part).get(), SoundSource.PLAYERS, volume, pitch);
     }
 
     /**
-     * Son du tir : entendu de loin (portée = 16 blocs x volume), silencieux si besoin,
-     * et un grondement lointain pour les joueurs encore plus éloignés.
+     * Son du tir propre à l'arme : couches proche / moyenne / lointaine choisies par chaque auditeur selon sa distance ;
+     * au silencieux, un souffle sec qui ne porte qu'à quelques dizaines de mètres.
      */
     private void playShotSound(Level level, Player player, ResolvedGun gun, AmmoType type, boolean silenced) {
         float loudness = gun.volume() * type.volumeMul;
         if (loudness <= 0.001f) {
             return; // silencieux à écho : aucun bruit
         }
-        float pitch = stats.pitch() + (level.random.nextFloat() - 0.5f) * 0.06f;
-        net.minecraft.sounds.SoundEvent sound = stats.sound().get();
-        if (silenced && stats.projectile() == GunStats.ProjectileKind.BULLET) {
-            boolean light = stats.pistol() || stats.category() == GunStats.Category.SMG;
-            sound = (light ? ModSounds.SHOT_SUPPRESSED : ModSounds.SHOT_SUPPRESSED_HEAVY).get();
-        }
-        float volume = loudness * 8f; // au-delà de 1, Minecraft augmente la portée (16 blocs par point)
-        level.playSound(null, player.getX(), player.getY(), player.getZ(), sound, SoundSource.PLAYERS, volume, pitch);
-        if (silenced || !(level instanceof ServerLevel server)) {
-            return;
-        }
-        double range = 16 * volume, far = Math.min(320, range * 4);
-        var holder = net.minecraft.core.registries.BuiltInRegistries.SOUND_EVENT.wrapAsHolder(ModSounds.SHOT_DISTANT.get());
-        for (var listener : server.players()) {
-            double d = listener.distanceTo(player);
-            if (d > range && d < far) {
-                // Son placé à 6 blocs de l'auditeur, dans la direction du tireur : on sait d'où ça vient
-                Vec3 dir = player.position().subtract(listener.position()).normalize();
-                Vec3 at = listener.getEyePosition().add(dir.scale(6));
-                listener.connection.send(new net.minecraft.network.protocol.game.ClientboundSoundPacket(holder, SoundSource.PLAYERS,
-                        at.x, at.y, at.z, (float) (0.25 + 0.6 * (1 - d / far)), 0.85f + level.random.nextFloat() * 0.2f,
-                        level.random.nextLong()));
-            }
+        float pitch = 1f + (level.random.nextFloat() - 0.5f) * 0.05f;
+        Vec3 at = player.position().add(0, 1.4, 0);
+        String bank = "weapon." + soundId() + ".fire";
+        boolean integral = stats.special() == GunStats.Special.INTEGRATED_SILENCER;
+        if (silenced && stats.projectile() == GunStats.ProjectileKind.BULLET && !integral) {
+            fr.modeminecraft.audio.Audio.far(level, at, "weapon." + soundId() + ".fire_supp", 48, 0.8f, pitch, player.getId());
+        } else if (integral) {
+            fr.modeminecraft.audio.Audio.layered(level, at, bank, 60, 0.75f, pitch, player.getId());
+        } else {
+            float range = net.minecraft.util.Mth.clamp(loudness * 280, 50, fr.modeminecraft.audio.Audio.MAX_RANGE);
+            fr.modeminecraft.audio.Audio.layered(level, at, bank, range, 1f, pitch, player.getId());
         }
     }
 
@@ -272,8 +277,7 @@ public class GunItem extends Item {
         }
         player.displayClientMessage(Component.translatable("message.modeminecraft.fire_mode", name)
                 .withStyle(ChatFormatting.YELLOW), true);
-        player.level().playSound(null, player.getX(), player.getY(), player.getZ(),
-                SoundEvents.LEVER_CLICK, SoundSource.PLAYERS, 0.6f, 1.6f);
+        handling(player, "fire_mode", 0.8f, 1f);
     }
 
     /** Statistiques finales (accessoires compris). */
@@ -496,8 +500,7 @@ public class GunItem extends Item {
                     } else if (trigger.shots == 0) {
                         rackOrReload(player, stack);
                     } else {
-                        level.playSound(null, player.getX(), player.getY(), player.getZ(),
-                                ModSounds.EMPTY_CLICK.get(), SoundSource.PLAYERS, 0.8f, 1.0f);
+                        handling(player, "dry_fire", 0.8f, 1f);
                     }
                 }
                 trigger.lock();
@@ -631,8 +634,8 @@ public class GunItem extends Item {
         setChambered(stack, true);
         stack.set(ModDataComponents.RACK_AT.get(), player.level().getGameTime());
         player.getCooldowns().addCooldown(this, rackTicks());
-        player.level().playSound(null, player.getX(), player.getY(), player.getZ(),
-                actionSound(), SoundSource.PLAYERS, 1.0f, 1.0f);
+        handling(player, "bolt_pull", 1f, 1f);
+        DelayedSounds.play(player, sfx("bolt_release"), 1f, 1f, Math.max(3, rackTicks() / 2));
     }
 
     /** Durée de l'inspection de l'arme (touche H). */
@@ -656,8 +659,7 @@ public class GunItem extends Item {
         player.displayClientMessage(state, true);
         stack.set(ModDataComponents.CHECK_AT.get(), player.level().getGameTime());
         player.getCooldowns().addCooldown(this, INSPECT_TICKS);
-        player.level().playSound(null, player.getX(), player.getY(), player.getZ(),
-                actionSound(), SoundSource.PLAYERS, 0.4f, 1.25f);
+        handling(player, "bolt_pull", 0.4f, 1.1f);                    // vérification de la chambre
     }
 
     /** Le joueur se déplace-t-il ? (la précision baisse en marchant) */
@@ -763,6 +765,10 @@ public class GunItem extends Item {
         }
 
         playShotSound(level, player, gun, type, silenced);
+        // culasse bloquée en arrière après la dernière cartouche
+        if (stats.slideLock() && getAmmo(stack) == 0 && !isChambered(stack) && !player.getAbilities().instabuild) {
+            DelayedSounds.play(player, sfx("bolt_lock"), 0.9f, 1.0f, 2);
+        }
         if (stats.special() == GunStats.Special.EN_BLOC && getAmmo(stack) == 0 && !isChambered(stack)
                 && !player.getAbilities().instabuild) {
             // M1 Garand : le clip vide est éjecté avec son fameux « ping »
@@ -775,9 +781,11 @@ public class GunItem extends Item {
         }
         // Pompe / verrou : le tireur réarme juste après le tir
         if (stats.casing() == GunStats.Casing.SHELL && stats.fireDelay() >= 12) {
-            DelayedSounds.play(player, ModSounds.PUMP, 0.9f, 1.0f, 4);
+            DelayedSounds.play(player, sfx("bolt_pull"), 1f, 1.0f, 4);
+            DelayedSounds.play(player, sfx("bolt_release"), 1f, 1.0f, 8);
         } else if (isBoltAction()) {
-            DelayedSounds.play(player, ModSounds.BOLT, 0.9f, 1.0f, 5);
+            DelayedSounds.play(player, sfx("bolt_pull"), 0.9f, 1.0f, 6);
+            DelayedSounds.play(player, sfx("bolt_release"), 0.9f, 1.0f, 13);
         }
         // Les joueurs proches voient le flash et la culasse de ce tir
         if (player instanceof net.minecraft.server.level.ServerPlayer sp) {
@@ -1153,8 +1161,7 @@ public class GunItem extends Item {
         if (taken == 0) {
             player.displayClientMessage(Component.translatable("message.modeminecraft.no_ammo",
                     stats.ammo().get().getDescription()).withStyle(ChatFormatting.RED), true);
-            player.level().playSound(null, player.getX(), player.getY(), player.getZ(),
-                    ModSounds.EMPTY_CLICK.get(), SoundSource.PLAYERS, 0.8f, 1.0f);
+            handling(player, "dry_fire", 0.8f, 1f);
             return;
         }
 
@@ -1179,18 +1186,35 @@ public class GunItem extends Item {
         stack.set(ModDataComponents.RELOAD_START.get(), now);
         stack.set(ModDataComponents.RELOAD_END.get(), now + time);
         player.getCooldowns().addCooldown(this, time);
-        // Sons du rechargement : chargeur retiré / mis, ou une cartouche après l'autre, puis la culasse
+        // Sons du rechargement, synchronisés à l'animation : déverrouillage, retrait, insertion, tape ; la culasse ne
+        // s'entend que sur un rechargement à vide. Barillets et chargeurs tubulaires : cartouche après cartouche.
+        boolean empty = stats.chamber() && !wasChambered;
+        boolean revolver = stats.category() == GunStats.Category.PISTOL && stats.reloadPerRound();
         if (stats.reloadPerRound()) {
+            if (revolver) {
+                handling(player, "cylinder_open", 0.9f, 1f);
+            }
             for (int i = 0; i < taken; i++) {
-                DelayedSounds.play(player, ModSounds.SHELL_INSERT, 0.8f, 0.95f + player.getRandom().nextFloat() * 0.1f,
+                DelayedSounds.play(player, sfx("shell_insert"), 0.85f, 0.95f + player.getRandom().nextFloat() * 0.1f,
                         per * i + per / 2);
             }
+            if (revolver) {
+                DelayedSounds.play(player, sfx("cylinder_close"), 0.9f, 1f, per * taken);
+            }
         } else {
-            DelayedSounds.play(player, ModSounds.MAG_OUT, 0.9f, 1.0f, 0);
-            DelayedSounds.play(player, ModSounds.MAG_IN, 1.0f, 1.0f, Math.round((stats.chamber() && !wasChambered ? time - rackTicks() : time) * 0.7f));
+            int body = empty ? time - rackTicks() : time;
+            handling(player, "mag_release", 0.8f, 1f);
+            DelayedSounds.play(player, sfx("mag_out"), 0.9f, 1f, Math.min(4, body / 6));
+            DelayedSounds.play(player, sfx("mag_in"), 1f, 1f, Math.round(body * 0.62f));
+            DelayedSounds.play(player, sfx("mag_tap"), 0.8f, 1f, Math.round(body * 0.78f));
         }
-        if (stats.chamber() && !wasChambered) {
-            DelayedSounds.play(player, this::actionSound, 1.0f, 1.0f, time - rackTicks());
+        if (empty) {
+            if (stats.slideLock()) {
+                DelayedSounds.play(player, sfx("bolt_release"), 1f, 1f, time - rackTicks() / 2);
+            } else {
+                DelayedSounds.play(player, sfx("bolt_pull"), 1f, 1f, time - rackTicks());
+                DelayedSounds.play(player, sfx("bolt_release"), 1f, 1f, time - rackTicks() / 2);
+            }
         }
     }
 

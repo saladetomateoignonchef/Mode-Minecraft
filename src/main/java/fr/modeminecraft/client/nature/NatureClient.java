@@ -60,6 +60,15 @@ import java.util.Map;
 public final class NatureClient {
     // intensités lissées (0 à 1), pour que le passage d'un biome à l'autre soit progressif
     private static float sand, fog, blizzard, haze, aurora, mist, storm;
+
+    /** Intensité du blizzard et de la tempête de sable (0 à 1), pour le paysage sonore. */
+    public static float blizzardLevel() {
+        return blizzard;
+    }
+
+    public static float sandLevel() {
+        return sand;
+    }
     private static int boltCooldown = 100;
     private static int surfCooldown, fallCooldown, butterflyCooldown;
     private static final Map<Integer, double[]> LAST_PRINT = new HashMap<>();

@@ -75,7 +75,7 @@ public class BossVaultDoorBlock extends DoorBlock {
     protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         if (isOpen(state)) {
             setOpen(null, level, state, pos, false);
-            level.playSound(null, pos, SoundEvents.IRON_DOOR_CLOSE, SoundSource.BLOCKS, 1.2f, 0.7f);
+            level.playSound(null, pos, fr.modeminecraft.audio.Audio.event("prop.blast_door"), SoundSource.BLOCKS, 1.4f, 0.85f);
         }
     }
 

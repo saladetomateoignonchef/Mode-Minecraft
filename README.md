@@ -314,6 +314,22 @@ visible sous la lunette, aileron, habitacle complet et deux places.
 - **Dans le monde** : parkings (les électriques branchées sur les places vertes), stations de recharge et concessions à plateau
   tournant.
 
+## Son 3D
+
+Chaque arme, arme blanche et véhicule a sa propre banque sonore, en mono (donc placée dans l'espace).
+
+- **Distance** : un tir ou une explosion sonne différemment de près (sec), à moyenne distance (écho) et au loin (grondement
+  retardé d'environ 0,3 s par 100 blocs).
+- **Lieu** : réverbération dans les bunkers, tunnels et hangars ; sons étouffés sous l'eau et dans un habitacle ; silence du
+  vide sur la Lune.
+- **Armes** : rechargement détaillé (la culasse seulement à vide), silencieux, douilles selon le sol, balles qui claquent ou
+  sifflent près de soi, impacts selon la matière.
+- **Armes blanches** : dégainage, coups, parades avec étincelles, impacts sur chair, armure, bois et pierre.
+- **Véhicules** : moteurs à trois régimes fondus, chenilles, tourelle, postcombustion, Doppler, trains, navires.
+
+Les sons sont synthétisés par `python3 tools/generate_audio.py` et contrôlés par `python3 tools/check_audio.py`. Pour
+utiliser un vrai enregistrement, remplacer le fichier `.ogg` (mono) du même nom.
+
 ## Installation et mises à jour automatiques
 1. **Une seule fois** : télécharge le dernier `.jar` sur la page
    [Releases](https://github.com/saladetomateoignonchef/Mode-Minecraft/releases/latest) et mets-le dans le dossier `mods`

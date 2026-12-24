@@ -109,7 +109,7 @@ public class SectionalDoorBlock extends Block {
             }
         }
         if (changed) {
-            level.playSound(null, door.get(0), open ? SoundEvents.IRON_DOOR_OPEN : SoundEvents.IRON_DOOR_CLOSE, SoundSource.BLOCKS, 1.4f, 0.5f);
+            level.playSound(null, door.get(0), fr.modeminecraft.audio.Audio.event("prop.blast_door"), SoundSource.BLOCKS, 1.2f, open ? 1f : 0.9f);
         }
     }
 

@@ -41,9 +41,15 @@ public class CasingParticle extends TextureSheetParticle {
         if (onGround && !landed) {
             // Tintement de la douille qui touche le sol (cartouche en plastique : bruit sourd)
             landed = true;
-            level.playLocalSound(x, y, z, (shell ? fr.modeminecraft.registry.ModSounds.SHELL_CASING
-                            : fr.modeminecraft.registry.ModSounds.CASING).get(), net.minecraft.sounds.SoundSource.PLAYERS,
-                    0.35f, 0.9f + random.nextFloat() * 0.2f, false);
+            // tintement selon la surface : clair sur le béton, résonnant sur le métal, sourd dans la terre
+            var below = level.getBlockState(net.minecraft.core.BlockPos.containing(x, y - 0.1, z));
+            var type = below.getSoundType();
+            String surface = type == net.minecraft.world.level.block.SoundType.METAL || type == net.minecraft.world.level.block.SoundType.COPPER
+                    || type == net.minecraft.world.level.block.SoundType.NETHERITE_BLOCK ? "metal"
+                    : below.is(net.minecraft.tags.BlockTags.DIRT) || below.is(net.minecraft.tags.BlockTags.SAND)
+                    || below.is(net.minecraft.tags.BlockTags.SNOW) || below.is(net.minecraft.tags.BlockTags.WOOL) ? "dirt" : "concrete";
+            level.playLocalSound(x, y, z, fr.modeminecraft.audio.Audio.event("ballistic." + (shell ? "shell_" : "") + "casing_" + surface),
+                    net.minecraft.sounds.SoundSource.PLAYERS, 0.5f, 0.92f + random.nextFloat() * 0.16f, false);
         }
         if (onGround) {
             // Petit rebond, puis la douille glisse et s'arrête

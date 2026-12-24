@@ -68,7 +68,7 @@ public class KeycardDoorBlock extends DoorBlock {
                 toggle(level, pos.relative(d), open);
             }
         }
-        level.playSound(null, pos, open ? SoundEvents.IRON_DOOR_OPEN : SoundEvents.IRON_DOOR_CLOSE, SoundSource.BLOCKS, 1.2f, 0.7f);
+        level.playSound(null, pos, fr.modeminecraft.audio.Audio.event("prop.blast_door"), SoundSource.BLOCKS, 1.2f, open ? 1f : 0.9f);
         for (BlockPos p : BlockPos.betweenClosed(pos.offset(-3, 0, -3), pos.offset(3, 2, 3))) {
             BlockState s = level.getBlockState(p);
             if (s.is(ModBlocks.KEYCARD_TERMINAL.get()) && s.getValue(OPEN) != open) {

@@ -83,7 +83,7 @@ public final class DecoInteractions {
             Map.entry("tube_radio", SoundEvents.NOTE_BLOCK_BIT.value()), Map.entry("cartel_radio_set", SoundEvents.NOTE_BLOCK_BIT.value()),
             Map.entry("call_bell", SoundEvents.NOTE_BLOCK_BELL.value()), Map.entry("crank_telephone", SoundEvents.NOTE_BLOCK_BELL.value()),
             Map.entry("red_hotline_phone", SoundEvents.NOTE_BLOCK_BELL.value()), Map.entry("phone_booth", SoundEvents.NOTE_BLOCK_BELL.value()),
-            Map.entry("satellite_phone", SoundEvents.NOTE_BLOCK_BIT.value()), Map.entry("little_church", SoundEvents.BELL_BLOCK),
+            Map.entry("satellite_phone", SoundEvents.NOTE_BLOCK_BIT.value()), Map.entry("little_church", fr.modeminecraft.audio.Audio.event("prop.church_bell")),
             Map.entry("wall_siren", SoundEvents.BELL_RESONATE), Map.entry("street_loudspeaker", SoundEvents.BELL_RESONATE));
 
     private static Map<String, Double> seats(String list) {
@@ -169,7 +169,8 @@ public final class DecoInteractions {
             level.removeBlock(pos, false);
             done(level, pos, SoundEvents.ITEM_PICKUP, 1f);
         } else if (WATER.contains(id)) {
-            done(level, pos, SoundEvents.BUCKET_EMPTY, 1.2f);
+            done(level, pos, id.contains("sink") || id.contains("shower") || id.contains("bath") ? fr.modeminecraft.audio.Audio.event("prop.faucet")
+                    : SoundEvents.BUCKET_EMPTY, 1f);
             server.sendParticles(ParticleTypes.SPLASH, pos.getX() + 0.5, pos.getY() + 1, pos.getZ() + 0.5, 30, 0.25, 0.2, 0.25, 0.1);
             player.clearFire();
         } else if (DRINKS.contains(id)) {
@@ -210,6 +211,10 @@ public final class DecoInteractions {
                 || id.equals("arcade_cabinet") || id.equals("punching_bag") || id.equals("basketball_hoop")) {
             say(player, Component.translatable("message.modeminecraft.deco.score", level.random.nextInt(101)));
             done(level, pos, SoundEvents.NOTE_BLOCK_HAT.value(), 1.4f);
+        } else if (id.contains("computer") || id.contains("console") || id.contains("server_rack") || id.contains("terminal")
+                || id.contains("radar_screen")) {
+            done(level, pos, fr.modeminecraft.audio.Audio.event("prop.console_boot"), 1f);
+            say(player, state.getBlock().getName());
         } else {                                                                 // à défaut : on l'examine
             say(player, state.getBlock().getName());
             done(level, pos, state.getSoundType(level, pos, player).getHitSound(), 1f);

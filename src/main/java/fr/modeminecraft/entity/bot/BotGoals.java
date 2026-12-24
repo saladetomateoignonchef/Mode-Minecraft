@@ -498,8 +498,10 @@ public final class BotGoals {
             int t = Math.max(20, stats.reloadTicks());
             bot.setReloadEnd(now + t);
             cooldown = t + 5;
-            bot.level().playSound(null, bot.getX(), bot.getY(), bot.getZ(), ModSounds.MAG_OUT.get(), SoundSource.HOSTILE, 0.8f, 1.0f);
-            DelayedSound.schedule(bot, t - 6, ModSounds.MAG_IN.get());
+            if (bot.getMainHandItem().getItem() instanceof GunItem gunItem) {
+                gunItem.playHandling(bot, "mag_out");
+                DelayedSound.schedule(bot, t - 6, fr.modeminecraft.audio.Audio.event("weapon." + gunItem.soundId() + ".mag_in"));
+            }
         }
 
         private void fire(GunStats stats, LivingEntity target) {
@@ -533,8 +535,9 @@ public final class BotGoals {
                 }
             }
             bot.swing(InteractionHand.MAIN_HAND);
-            level.playSound(null, bot.getX(), bot.getY(), bot.getZ(), stats.sound().get(), SoundSource.HOSTILE, 4f,
-                    stats.pitch() + (bot.getRandom().nextFloat() - 0.5f) * 0.06f);
+            if (bot.getMainHandItem().getItem() instanceof fr.modeminecraft.item.gun.GunItem gunItem) {
+            gunItem.playBotShot(bot);
+        }
             level.gameEvent(bot, net.minecraft.world.level.gameevent.GameEvent.PROJECTILE_SHOOT, bot.position());
         }
 

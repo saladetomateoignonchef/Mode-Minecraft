@@ -434,9 +434,6 @@ public class MesaTrainCarEntity extends Entity {
         if (tickCount % 4 == 0) {
             TrainStaff.tick(this, cars);
         }
-        if (Math.abs(speed) > 0.02f && tickCount % 24 == 0) {
-            sl.playSound(null, getX(), getY(), getZ(), SoundEvents.MINECART_RIDING, SoundSource.NEUTRAL, 0.9f, 0.5f);
-        }
     }
 
     /** Locomotive, wagon-citerne et porte-conteneurs qui entrent en gare par l'ouest (nez à l'abscisse x). */
@@ -502,9 +499,6 @@ public class MesaTrainCarEntity extends Entity {
             c.setYRot(-90);
             c.nose = nose;
             c.entityData.set(SPEED, speed);
-        }
-        if (speed > 0.02f && tickCount % 24 == 0) {
-            sl.playSound(null, getX(), getY(), getZ(), SoundEvents.MINECART_RIDING, SoundSource.NEUTRAL, 0.9f, 0.5f);
         }
     }
 
@@ -585,11 +579,11 @@ public class MesaTrainCarEntity extends Entity {
         validated.clear();
         setDoorsAll(trainCars(), false);
         speed = 0;
-        sl.playSound(null, getX(), getY(), getZ(), ModSounds.TRAIN_WHISTLE.get(), SoundSource.NEUTRAL, 6f, 1f);
+        fr.modeminecraft.audio.Audio.far(sl, position(), "train.horn", 200, 1f, 1f, getId());
     }
 
     private void whistle(ServerLevel sl) {
-        sl.playSound(null, getX(), getY(), getZ(), ModSounds.TRAIN_WHISTLE.get(), SoundSource.NEUTRAL, 6f, 1f);
+        fr.modeminecraft.audio.Audio.far(sl, position(), "train.horn", 200, 1f, 1f, getId());
     }
 
     /** Touche H : sifflet du conducteur. */

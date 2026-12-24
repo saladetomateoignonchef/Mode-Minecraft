@@ -82,6 +82,7 @@ public final class ModNetwork {
                 .playToClient(ShotFxPayload.TYPE, ShotFxPayload.STREAM_CODEC, ShotFxPayload::handle)
                 .playToClient(CityAmbiencePayload.TYPE, CityAmbiencePayload.STREAM_CODEC, CityAmbiencePayload::handle)
                 .playToClient(HitMarkerPayload.TYPE, HitMarkerPayload.STREAM_CODEC, HitMarkerPayload::handle)
+                .playToClient(SoundBankPayload.TYPE, SoundBankPayload.STREAM_CODEC, SoundBankPayload::handle)
                 .playToClient(ImpactPayload.TYPE, ImpactPayload.STREAM_CODEC, ImpactPayload::handle)
                 .playToClient(BackGunsPayload.TYPE, BackGunsPayload.STREAM_CODEC, BackGunsPayload::handle)
                 .playToClient(TacticalSyncPayload.TYPE, TacticalSyncPayload.STREAM_CODEC, TacticalSyncPayload::handle)

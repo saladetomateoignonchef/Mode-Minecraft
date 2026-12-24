@@ -165,7 +165,7 @@ public final class StrategicSystems {
         }
         sl.addFreshEntity(m);
         sl.sendParticles(net.minecraft.core.particles.ParticleTypes.CLOUD, tube.x, tube.y, tube.z, 30, 0.6, 0.3, 0.6, 0.05);
-        sl.playSound(null, tube.x, tube.y, tube.z, fr.modeminecraft.registry.ModSounds.MISSILE_LAUNCH.get(), net.minecraft.sounds.SoundSource.NEUTRAL, 8f, 0.8f);
+        fr.modeminecraft.audio.Audio.layered(sl, tube, "weapon.s400_tubes.fire", 420, 1f, 1f, -1);
     }
 
     /** Console S-400 / S-500 : tir sur les contacts choisis (jusqu'à 4 / 2). */
@@ -244,7 +244,7 @@ public final class StrategicSystems {
         ShellEntity.preloadPath(sl, tube, new Vec3(x + 0.5, y, z + 0.5));
         sl.addFreshEntity(m);
         sl.sendParticles(net.minecraft.core.particles.ParticleTypes.CLOUD, tube.x, tube.y, tube.z, 30, 0.6, 0.3, 0.6, 0.05);
-        sl.playSound(null, tube.x, tube.y, tube.z, fr.modeminecraft.registry.ModSounds.MISSILE_LAUNCH.get(), net.minecraft.sounds.SoundSource.NEUTRAL, 8f, 0.8f);
+        fr.modeminecraft.audio.Audio.layered(sl, tube, "weapon.s400_tubes.fire", 420, 1f, 1f, -1);
         p.displayClientMessage(Component.translatable("message.modeminecraft.strategic.launched_point", x, (int) y, z).withStyle(ChatFormatting.GREEN), true);
     }
 

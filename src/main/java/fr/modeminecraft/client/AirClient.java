@@ -95,7 +95,7 @@ public final class AirClient {
         cWasDown = down;
         if (pilot && v.is(MilVehicleEntity.MISSILE_WARN) && warnBeep-- <= 0) {
             warnBeep = 20;
-            mc.player.playSound(ModSounds.MISSILE_WARNING.get(), 0.9f, 1f);
+            mc.player.playSound(fr.modeminecraft.audio.Audio.event("air.rwr"), 0.9f, 1f);
         }
     }
 

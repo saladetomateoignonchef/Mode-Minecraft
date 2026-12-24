@@ -105,7 +105,9 @@ public class GunAttackGoal extends Goal {
             // Rechargement
             magazine = stats.magazineSize();
             cooldown = stats.reloadTicks() + 10;
-            mob.playSound(fr.modeminecraft.registry.ModSounds.MAG_IN.get(), 0.8f, 1.0f);
+            if (mob.getMainHandItem().getItem() instanceof fr.modeminecraft.item.gun.GunItem gunItem) {
+                gunItem.playHandling(mob, "mag_in");
+            }
             return;
         }
         fire(stats, target);
@@ -140,8 +142,9 @@ public class GunAttackGoal extends Goal {
             level.addFreshEntity(bullet);
         }
         mob.swing(InteractionHand.MAIN_HAND);
-        level.playSound(null, mob.getX(), mob.getY(), mob.getZ(), stats.sound().get(), SoundSource.HOSTILE, 4f,
-                stats.pitch() + (mob.getRandom().nextFloat() - 0.5f) * 0.06f);
+        if (mob.getMainHandItem().getItem() instanceof fr.modeminecraft.item.gun.GunItem gunItem) {
+            gunItem.playBotShot(mob);
+        }
         ItemStack stack = mob.getMainHandItem();
         GunItem.setAmmo(stack, Math.max(0, magazine - 1));
     }

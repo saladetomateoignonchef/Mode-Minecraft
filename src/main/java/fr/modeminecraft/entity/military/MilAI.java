@@ -193,7 +193,9 @@ public final class MilAI {
         b.shoot(to.x - eye.x, to.y - eye.y, to.z - eye.z, stats.velocity(), 3.5f);
         v.level().addFreshEntity(b);
         bot.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
-        v.level().playSound(null, bot.getX(), bot.getY(), bot.getZ(), stats.sound().get(), net.minecraft.sounds.SoundSource.HOSTILE, 4f, stats.pitch());
+        if (bot.getMainHandItem().getItem() instanceof fr.modeminecraft.item.gun.GunItem gunItem) {
+            gunItem.playBotShot(bot);
+        }
     }
 
     private MilAI() {}

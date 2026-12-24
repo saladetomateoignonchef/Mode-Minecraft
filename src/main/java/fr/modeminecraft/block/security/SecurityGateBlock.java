@@ -133,7 +133,7 @@ public class SecurityGateBlock extends Block implements EntityBlock {
         if (!changed) {
             return;
         }
-        level.playSound(null, pos, open ? SoundEvents.IRON_DOOR_OPEN : SoundEvents.IRON_DOOR_CLOSE, SoundSource.BLOCKS, 1.6f, 0.5f);
+        level.playSound(null, pos, fr.modeminecraft.audio.Audio.event("prop.blast_door"), SoundSource.BLOCKS, 1.2f, open ? 1f : 0.9f);
         level.playSound(null, pos, SoundEvents.MINECART_RIDING, SoundSource.BLOCKS, 0.4f, 1.4f);
         // barrières anti-bélier liées : abaissées quand le portail s'ouvre
         for (BlockPos p : gate) {

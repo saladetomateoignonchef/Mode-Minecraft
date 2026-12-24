@@ -28,7 +28,7 @@ import net.neoforged.neoforge.client.event.sound.PlaySoundEvent;
  */
 @EventBusSubscriber(modid = ModeMinecraft.MODID, value = Dist.CLIENT)
 public final class Soundscape {
-    private static Loop wind, bayou;
+    private static Loop wind, bayou, blizzard, sand;
     private static boolean silent;
 
     private static ResourceKey<Biome> mod(String id) {
@@ -50,6 +50,21 @@ public final class Soundscape {
         float swamp = earth && (biome.is(mod("bayou")) || biome.is(Biomes.MANGROVE_SWAMP)) ? 0.55f : 0f;
         wind = update(wind, ModSounds.WIND_LOOP.get(), windy);
         bayou = update(bayou, ModSounds.BAYOU_NIGHT.get(), swamp);
+        float shelter = mc.level.canSeeSky(pos.above()) ? 1f : 0.3f;
+        blizzard = update(blizzard, fr.modeminecraft.audio.Audio.event("biome.blizzard"), NatureClient.blizzardLevel() * 0.8f * shelter);
+        sand = update(sand, fr.modeminecraft.audio.Audio.event("biome.sandstorm"), NatureClient.sandLevel() * 0.8f * shelter);
+        // mouettes sur les côtes et les ports, corbeaux sur le champ de bataille (jamais dans les bases)
+        var random = mc.level.random;
+        if (earth && !CityAmbience.military() && mc.level.canSeeSky(pos.above()) && mc.level.isDay()) {
+            boolean coast = biome.is(net.minecraft.tags.BiomeTags.IS_BEACH) || biome.is(net.minecraft.tags.BiomeTags.IS_OCEAN);
+            boolean war = biome.is(mod("great_war"));
+            if ((coast && random.nextInt(260) == 0) || (war && random.nextInt(320) == 0)) {
+                double a = random.nextDouble() * Math.PI * 2, r = 8 + random.nextDouble() * 20;
+                mc.level.playLocalSound(mc.player.getX() + Math.cos(a) * r, mc.player.getY() + 6 + random.nextInt(8),
+                        mc.player.getZ() + Math.sin(a) * r, war ? ModSounds.CROW_CAW.get() : fr.modeminecraft.audio.Audio.event("biome.gulls"),
+                        SoundSource.AMBIENT, 1.4f, 0.9f + random.nextFloat() * 0.2f, false);
+            }
+        }
     }
 
     private static Loop update(Loop loop, SoundEvent sound, float target) {

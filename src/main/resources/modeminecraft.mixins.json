@@ -10,7 +10,8 @@
     "client.HumanoidModelMixin",
     "client.CreativeScreenMixin",
     "client.LightTextureMixin",
-    "client.ClientLevelMixin"
+    "client.ClientLevelMixin",
+    "client.ChannelAccessor"
   ],
   "injectors": {
     "defaultRequire": 1

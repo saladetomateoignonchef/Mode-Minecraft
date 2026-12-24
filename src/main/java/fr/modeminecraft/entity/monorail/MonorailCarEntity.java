@@ -8,8 +8,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -94,13 +92,6 @@ public class MonorailCarEntity extends Entity {
             return;
         }
         place(now);
-        if (index() == 1) {                                                   // carillon des portes
-            long phase = now % MonorailLine.LEG;
-            if (phase == 10 || phase == MonorailLine.DWELL - 30) {
-                level().playSound(null, getX(), getY() + 1, getZ(), SoundEvents.NOTE_BLOCK_CHIME.value(), SoundSource.NEUTRAL, 2f,
-                        phase == 10 ? 1.2f : 0.8f);
-            }
-        }
     }
 
     public boolean moving() {
