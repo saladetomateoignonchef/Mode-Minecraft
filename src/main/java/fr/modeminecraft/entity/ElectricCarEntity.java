@@ -50,7 +50,7 @@ public class ElectricCarEntity extends VehicleEntity {
 
     public ElectricCarEntity(Level level, Type type, double x, double y, double z, float yaw) {
         super(ModEntities.ELECTRIC_CAR.get(), level, type, x, y, z, yaw);
-        entityData.set(BATTERY, 35f + level.random.nextInt(60));
+        entityData.set(BATTERY, 35f + random.nextInt(60));   // hasard propre à l’entité : appelé pendant la génération (hors fil serveur)
     }
 
     @Override

@@ -389,6 +389,10 @@ public final class B {
         level.addFreshEntityWithPassengers(t);
     }
 
+    // Les entités posées ici sont créées pendant la génération, sur un fil de travail, avec le ServerLevel : leur constructeur
+    // et leur setup ne doivent jamais toucher à level.random (partagé avec le serveur : « Accessing LegacyRandomSource from
+    // multiple threads » ferme la partie). Utiliser le hasard de l'entité (random) ou celui du bâtisseur.
+
     /** Véhicule garé (posé seulement par le chunk qui contient sa position). */
     fr.modeminecraft.entity.VehicleEntity vehicle(int x, int y, int z, fr.modeminecraft.entity.VehicleEntity.Type type, float yaw) {
         return vehicle(x, y, z, type, yaw, v -> {
