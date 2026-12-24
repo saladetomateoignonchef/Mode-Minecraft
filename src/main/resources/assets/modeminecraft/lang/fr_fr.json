@@ -1664,6 +1664,7 @@
   "message.modeminecraft.nbc_no_filter": "Plus de cartouche filtrante : le masque laisse passer les radiations !",
   "message.modeminecraft.mil.refuel": "Ravitaillement en kérosène : %s %%",
   "hud.modeminecraft.geiger.left": "Dissipation dans %s j %s h",
+  "hud.modeminecraft.geiger.hotspot": "Zone contaminée",
   "hud.modeminecraft.geiger.near": "Approche d'une zone irradiée",
   "hud.modeminecraft.geiger.safe": "Zone sûre",
   "hud.modeminecraft.geiger.no_suit": "Aucune tenue anti-radiation",

@@ -137,6 +137,9 @@ public class RadiationZones extends SavedData {
         if (now % 20 != 0) {
             return;
         }
+        for (ServerPlayer player : level.players()) {
+            fr.modeminecraft.world.nature.Hotspots.expose(level, player);
+        }
         RadiationZones data = get(level);
         if (data.zones.isEmpty()) {
             return;

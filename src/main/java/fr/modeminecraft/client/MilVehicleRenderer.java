@@ -86,8 +86,12 @@ public class MilVehicleRenderer extends EntityRenderer<MilVehicleEntity> {
             // navire : gîte et assiette autour de la ligne de flottaison
             float hy = t.draft();
             pose.translate(0, hy, 0);
-            pose.mulPose(Axis.ZP.rotationDegrees(Mth.lerp(partial, v.tiltO, v.tilt)));
-            pose.mulPose(Axis.XP.rotationDegrees(Mth.lerp(partial, v.rollO, v.roll)));
+            // houle : une petite coque roule et tangue bien plus qu'un grand bâtiment, surtout par gros temps
+            float swell = v.isInWater() ? Mth.clamp(36f / MilVehicleEntity.dims(t)[0], 0.25f, 3.5f)
+                    * (1f + 1.5f * v.level().getThunderLevel(partial)) : 0f;
+            float phase = (v.level().getGameTime() % 24000 + partial) * 0.07f + v.getId();
+            pose.mulPose(Axis.ZP.rotationDegrees(Mth.lerp(partial, v.tiltO, v.tilt) + swell * 0.6f * Mth.sin(phase * 0.8f)));
+            pose.mulPose(Axis.XP.rotationDegrees(Mth.lerp(partial, v.rollO, v.roll) + swell * Mth.sin(phase)));
             pose.translate(0, -hy, 0);
         } else if (t.heli()) {
             pose.mulPose(Axis.ZP.rotationDegrees(Mth.lerp(partial, v.tiltO, v.tilt)));

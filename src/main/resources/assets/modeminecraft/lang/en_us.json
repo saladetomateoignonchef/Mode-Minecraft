@@ -1664,6 +1664,7 @@
   "message.modeminecraft.nbc_no_filter": "Out of filter cartridges: the mask lets radiation through!",
   "message.modeminecraft.mil.refuel": "Refuelling with kerosene: %s %%",
   "hud.modeminecraft.geiger.left": "Clears in %s d %s h",
+  "hud.modeminecraft.geiger.hotspot": "Contaminated area",
   "hud.modeminecraft.geiger.near": "Approaching an irradiated zone",
   "hud.modeminecraft.geiger.safe": "Safe area",
   "hud.modeminecraft.geiger.no_suit": "No radiation suit",

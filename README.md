@@ -28,6 +28,13 @@ couchés, saguaros à bras, rochers arrondis et sol couvert d'herbes, de fougèr
 incendie dans les séquoias, centrale géothermique au pied des volcans, phare et pétrolier brisé dans l'archipel, camp de
 contrebande du bayou, fête foraine abandonnée de la zone d'exclusion.
 
+**Météo et terrain** : tempêtes de sable (badlands, mer d'Aral), blizzards avec givre à l'écran (toundra, banquise,
+sommets), brume basse sur le bayou et les séquoias, orages spectaculaires en plaine et en mer, aurores boréales. La
+boue (et la terre détrempée) ralentit les voitures à deux roues motrices, le sable et la neige profonde freinent, la
+glace allonge le freinage et fait déraper, la glace mince cède sous les engins de plus de 40 tonnes et les navires
+roulent avec la houle. La **zone d'exclusion** cache des points chauds : compteur Geiger, tenue anti-radiation ou
+blindé étanche obligatoires.
+
 - **En solo :** créer un monde, puis choisir le type de monde **Guerre froide (carte dessinée)**.
 - **Sur un serveur :** mettre `level-type=modeminecraft\:guerre_froide` dans `server.properties`, avec un monde neuf.
 

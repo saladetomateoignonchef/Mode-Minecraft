@@ -342,12 +342,24 @@ public class VehicleEntity extends Entity {
         if (!powered()) {
             forward = 0;
         }
+        // sol : la boue et le sable mou freinent surtout les deux roues motrices ; la glace allonge le freinage
+        var ground = fr.modeminecraft.world.nature.GroundPhysics.under(this);
+        boolean fourWheel = t == Type.QUAD || t == Type.JEEP || t == Type.ARMORED_TRUCK || t == Type.TRACTOR;
+        float surface = switch (ground) {
+            case MUD -> fourWheel ? 0.9f : 0.45f;
+            case SOFT -> fourWheel ? 0.9f : 0.7f;
+            default -> 1f;
+        };
+        boolean ice = ground == fr.modeminecraft.world.nature.GroundPhysics.Ground.ICE;
+        float brake = ice ? 0.25f : 1f;
+        fr.modeminecraft.world.nature.GroundPhysics.spray(this, ground, speed, t.width * 0.5f);
+        float top = topSpeed() * (water ? 0.3f : 1f) * surface;
         if (forward > 0) {
-            speed = Math.min(topSpeed() * (water ? 0.3f : 1f), speed + t.accel);
+            speed = speed > top ? Math.max(top, speed - t.accel * 2) : Math.min(top, speed + t.accel * (ice ? 0.4f : 1f));
         } else if (forward < 0) {
-            speed = speed > 0 ? Math.max(0, speed - t.accel * 3) : Math.max(-t.maxSpeed * 0.35f, speed - t.accel * 0.6f);
+            speed = speed > 0 ? Math.max(0, speed - t.accel * 3 * brake) : Math.max(-t.maxSpeed * 0.35f * surface, speed - t.accel * 0.6f);
         } else {
-            speed *= onGround() ? coast() : 0.99f;
+            speed *= onGround() ? ice ? 0.992f : coast() * (surface < 0.6f ? 0.93f : 1f) : 0.99f;
             if (Math.abs(speed) < 0.003f) {
                 speed = 0;
             }
@@ -362,7 +374,12 @@ public class VehicleEntity extends Entity {
         if (water) {
             vy = Math.min(vy + 0.06, 0.02);
         }
-        setDeltaMovement(dir.x * speed, vy, dir.z * speed);
+        double mx = dir.x * speed, mz = dir.z * speed;
+        if (ice && Math.abs(speed) > 0.1f) {
+            mx = Mth.lerp(0.12, dm.x, mx);                                     // dérapage : la trajectoire suit avec retard
+            mz = Mth.lerp(0.12, dm.z, mz);
+        }
+        setDeltaMovement(mx, vy, mz);
         Vec3 before = position();
         move(MoverType.SELF, getDeltaMovement());
         if (horizontalCollision && Math.abs(speed) > 0.2f) {
