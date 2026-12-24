@@ -12,7 +12,7 @@ const to = html.indexOf('// 7. MOTEUR WEB AUDIO');
 if (from < 0 || to < 0) throw new Error('studio_v4.html : bloc de synthèse introuvable');
 const core = html.slice(from, to) + `
 ;globalThis.studio = { state, WEAPONS_DB, createRng, makeBiquad, addTribologicalSteelSlide, addModalSteelHit,
-  finalizePcmBuffer, synthesizeWeaponBoltPcm, synthesizeExtraFoleyPcm, synthesizeGunshotPcm, synthesizeOutdoorReleaseTailOnly };`;
+  finalizePcmBuffer, synthesizeExtraFoleyPcm, synthesizeGunshotPcm, synthesizeOutdoorReleaseTailOnly };`;
 
 const math = Object.create(Math);
 const context = vm.createContext({ Math: math });
@@ -32,7 +32,6 @@ function weaponOf(job) {
   });
 }
 
-const at = (markers, ...labels) => markers.find((m) => labels.includes(m.label));
 const cut = (pcm, a, b) => pcm.slice(Math.floor(a * SR), Math.min(pcm.length, Math.floor(b * SR)));
 const blank = (sec) => new Float32Array(Math.ceil(sec * SR));
 const done = (buf) => s.finalizePcmBuffer(buf, 115);
@@ -50,32 +49,12 @@ function render(job) {
     for (let i = 0; i < roll.length; i++) out[i] = Math.max(-0.99, Math.min(0.99, out[i] + roll[i] * job.roll));
     return out;
   }
-  if (job.kind === 'bolt_pull') {                       // tirage : tout ce qui précède le retour en batterie
-    const r = s.synthesizeWeaponBoltPcm(weaponOf(job), { seed });
-    const back = at(r.markers, 'RETOUR RESSORT', 'HK SLAP !', '3. POUSSÉE ACIER');
-    return back ? cut(r.pcm, 0, back.t) : r.pcm;
-  }
-  if (job.kind === 'bolt_release') {
-    const w = weaponOf(job);
-    if (w.kinematics === 'bolt_4step') {                // verrou : poussée puis rabattement
-      const r = s.synthesizeWeaponBoltPcm(w, { seed });
-      return cut(r.pcm, at(r.markers, '3. POUSSÉE ACIER').t - 0.004, r.pcm.length / SR);
-    }
-    return s.synthesizeWeaponBoltPcm(w, { seed, forceSlideRelease: true }).pcm;
-  }
   if (job.kind === 'foley') {
     const r = s.synthesizeExtraFoleyPcm(job.item);
     return cut(r.pcm, job.a || 0, job.b || r.pcm.length / SR);
   }
   const rand = s.createRng(seed);
-  const w = job.weapon ? weaponOf(job) : null;
-  const hit = (buf, t, amp, body, damping) => s.addModalSteelHit(buf, t, { amp, bodyHz: w.bodyHz * body, modes: w.alloyModes, damping, rand });
-  const slide = (buf, t, ms, a, b, amp, profile) => s.addTribologicalSteelSlide(buf, t, ms, profile || w, { xStart: a, xEnd: b, amp, rand });
-  if (job.kind === 'click') { const b = blank(0.22); hit(b, 0.004, job.amp || 1, job.body || 1.4, job.damping || 165); return done(b); }
-  if (job.kind === 'mag_out') { const b = blank(0.45); hit(b, 0.004, 0.6, 1.5, 165); slide(b, 0.02, 150, 0.9, 0.05, 0.9); hit(b, 0.19, 0.45, 1.1, 130); return done(b); }
-  if (job.kind === 'insert') { const b = blank(0.4); slide(b, 0.004, 85, 0.2, 0.9, 0.8); hit(b, 0.092, 0.85, 1.1, 130); return done(b); }
-  if (job.kind === 'cyl_open') { const b = blank(0.4); hit(b, 0.004, 0.55, 1.6, 165); slide(b, 0.02, 60, 0.3, 0.8, 0.55); hit(b, 0.09, 0.8, 0.95, 95); return done(b); }
-  if (job.kind === 'cyl_close') { const b = blank(0.4); slide(b, 0.004, 90, 0.9, 0.2, 0.55); hit(b, 0.1, 1.2, 1.0, 100); hit(b, 0.116, 0.6, 1.5, 150); return done(b); }
+  const slide = (buf, t, ms, a, b, amp, profile) => s.addTribologicalSteelSlide(buf, t, ms, profile, { xStart: a, xEnd: b, amp, rand });
   // ------------------------------------------------ lames : mêmes profils que les cartes « Lames » du studio
   const blade = job.blade === 'sword'
     ? { combMinMs: 0.35, combMaxMs: 1.42, combFb: 0.82, striationHz: 1380, fmDepth: 1.45, bodyHz: 620, springAmt: 0.10,
