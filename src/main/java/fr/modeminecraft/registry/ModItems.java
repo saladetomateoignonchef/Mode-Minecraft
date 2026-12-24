@@ -1047,6 +1047,20 @@ public final class ModItems {
             () -> new net.minecraft.world.item.PickaxeItem(net.minecraft.world.item.Tiers.DIAMOND, new Item.Properties()
                     .attributes(net.minecraft.world.item.PickaxeItem.createAttributes(net.minecraft.world.item.Tiers.DIAMOND, 1f, -2.8f))));
 
+    // ---------- Fusée et pas de tir ----------
+    public static final DeferredItem<Item> LUNAR_ROCKET_US = ITEMS.register("lunar_rocket_us",
+            () -> new fr.modeminecraft.space.rocket.LunarRocketItem(false, new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)));
+    public static final DeferredItem<Item> LUNAR_ROCKET_URSS = ITEMS.register("lunar_rocket_urss",
+            () -> new fr.modeminecraft.space.rocket.LunarRocketItem(true, new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)));
+    public static final DeferredItem<Item> ROCKET_FUEL_CELL = ITEMS.registerSimpleItem("rocket_fuel_cell", new Item.Properties().stacksTo(16));
+    public static final DeferredItem<BlockItem> LAUNCH_TRUSS = ITEMS.registerSimpleBlockItem(ModBlocks.LAUNCH_TRUSS);
+    public static final DeferredItem<BlockItem> LAUNCH_GRATING = ITEMS.registerSimpleBlockItem(ModBlocks.LAUNCH_GRATING);
+    public static final DeferredItem<BlockItem> LAUNCH_CONCRETE = ITEMS.registerSimpleBlockItem(ModBlocks.LAUNCH_CONCRETE);
+    public static final DeferredItem<BlockItem> FLAME_BRICK = ITEMS.registerSimpleBlockItem(ModBlocks.FLAME_BRICK);
+    public static final DeferredItem<BlockItem> LAUNCH_CLAMP = ITEMS.registerSimpleBlockItem(ModBlocks.LAUNCH_CLAMP);
+    public static final DeferredItem<BlockItem> CRYO_PIPE = ITEMS.registerSimpleBlockItem(ModBlocks.CRYO_PIPE);
+    public static final DeferredItem<BlockItem> CRYO_SPHERE = ITEMS.registerSimpleBlockItem(ModBlocks.CRYO_SPHERE);
+
     /** Manuel d'armement & d'ingénierie militaire : ouvre le livre des recettes. */
     public static final DeferredItem<Item> MILITARY_FIELD_MANUAL = ITEMS.register("military_field_manual",
             () -> new fr.modeminecraft.item.FieldManualItem(new Item.Properties().stacksTo(1)));

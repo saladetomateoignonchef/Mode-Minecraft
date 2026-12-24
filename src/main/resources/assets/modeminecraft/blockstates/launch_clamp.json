@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "modeminecraft:block/rocket/launch_clamp"
+  },
+  "facing=east": {
+   "model": "modeminecraft:block/rocket/launch_clamp",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "modeminecraft:block/rocket/launch_clamp",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "modeminecraft:block/rocket/launch_clamp",
+   "y": 270
+  }
+ }
+}

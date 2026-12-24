@@ -170,6 +170,13 @@ public final class ModSounds {
     public static final DeferredHolder<SoundEvent, SoundEvent> EVA_HISS = register("eva.hiss");
     public static final DeferredHolder<SoundEvent, SoundEvent> EVA_QUINDAR = register("eva.quindar");
 
+    // Fusée lunaire (tools/generate_rocket.py)
+    public static final DeferredHolder<SoundEvent, SoundEvent> ROCKET_CRYO_VENT = register("rocket.cryo_vent");
+    public static final DeferredHolder<SoundEvent, SoundEvent> ROCKET_SIREN = register("rocket.siren");
+    public static final DeferredHolder<SoundEvent, SoundEvent> ROCKET_ROAR = register("rocket.roar");
+    public static final DeferredHolder<SoundEvent, SoundEvent> ROCKET_CLAMPS = register("rocket.clamps");
+    public static final DeferredHolder<SoundEvent, SoundEvent> ROCKET_LEGS = register("rocket.legs");
+
     private static DeferredHolder<SoundEvent, SoundEvent> register(String name) {
         return SOUNDS.register(name, () -> SoundEvent.createVariableRangeEvent(ModeMinecraft.id(name)));
     }

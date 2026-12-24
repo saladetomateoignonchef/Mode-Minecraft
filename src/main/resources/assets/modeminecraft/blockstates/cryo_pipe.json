@@ -1,0 +1,16 @@
+{
+ "variants": {
+  "axis=y": {
+   "model": "modeminecraft:block/rocket/cryo_pipe"
+  },
+  "axis=z": {
+   "model": "modeminecraft:block/rocket/cryo_pipe",
+   "x": 90
+  },
+  "axis=x": {
+   "model": "modeminecraft:block/rocket/cryo_pipe",
+   "x": 90,
+   "y": 90
+  }
+ }
+}

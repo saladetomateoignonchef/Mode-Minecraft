@@ -186,6 +186,37 @@ public final class ModBlocks {
             () -> new fr.modeminecraft.world.moon.LunarPropBlock(true, BlockBehaviour.Properties.of().strength(1f).noOcclusion()
                     .lightLevel(s -> 4).sound(net.minecraft.world.level.block.SoundType.METAL)));
 
+    // ---------- Pas de tir lunaire ----------
+    private static BlockBehaviour.Properties pad() {
+        return BlockBehaviour.Properties.of().mapColor(net.minecraft.world.level.material.MapColor.METAL).strength(4f, 12f)
+                .requiresCorrectToolForDrops().sound(net.minecraft.world.level.block.SoundType.METAL);
+    }
+
+    public static final DeferredBlock<Block> LAUNCH_TRUSS = BLOCKS.register("launch_truss",
+            () -> new Block(pad().noOcclusion().isViewBlocking((s, l, p) -> false)));
+    public static final DeferredBlock<Block> LAUNCH_GRATING = BLOCKS.register("launch_grating",
+            () -> new Block(pad().noOcclusion().isViewBlocking((s, l, p) -> false)));
+    public static final DeferredBlock<Block> LAUNCH_CONCRETE = BLOCKS.register("launch_concrete",
+            () -> new Block(pad().sound(net.minecraft.world.level.block.SoundType.STONE)));
+    public static final DeferredBlock<Block> FLAME_BRICK = BLOCKS.register("flame_brick",
+            () -> new Block(pad().sound(net.minecraft.world.level.block.SoundType.NETHER_BRICKS)));
+    public static final DeferredBlock<Block> LAUNCH_CLAMP = BLOCKS.register("launch_clamp",
+            () -> new fr.modeminecraft.block.police.FacingDecoBlock(pad().noOcclusion(), Block.box(2, 0, 2, 14, 16, 16)));
+    public static final DeferredBlock<Block> CRYO_PIPE = BLOCKS.register("cryo_pipe",
+            () -> new net.minecraft.world.level.block.RotatedPillarBlock(pad().noOcclusion()) {
+                @Override
+                protected net.minecraft.world.phys.shapes.VoxelShape getShape(net.minecraft.world.level.block.state.BlockState s,
+                        net.minecraft.world.level.BlockGetter l, net.minecraft.core.BlockPos p, net.minecraft.world.phys.shapes.CollisionContext c) {
+                    return switch (s.getValue(AXIS)) {
+                        case X -> Block.box(0, 4, 4, 16, 12, 12);
+                        case Y -> Block.box(4, 0, 4, 12, 16, 12);
+                        case Z -> Block.box(4, 4, 0, 12, 12, 16);
+                    };
+                }
+            });
+    public static final DeferredBlock<Block> CRYO_SPHERE = BLOCKS.register("cryo_sphere",
+            () -> new fr.modeminecraft.space.rocket.CryoSphereBlock(pad().noOcclusion()));
+
     /** Éclairage de ville (allumé la nuit, éteint par les pannes de secteur) et transformateur haute tension. */
     public static final DeferredBlock<Block> CITY_LAMP = BLOCKS.register("city_lamp",
             () -> new fr.modeminecraft.world.night.CityLightBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.REDSTONE_LAMP)));

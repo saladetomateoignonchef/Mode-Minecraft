@@ -156,15 +156,17 @@ public final class SpatialAudit {
             java.util.Collections.sort(heights);
             return heights.get(heights.size() / 2);
         }
+        List<Integer> low = new ArrayList<>();
         for (int i = 0; i < w; i += 6) {
             for (int j = 0; j < d; j += 6) {
                 if (loaded(x0 + i, z0 + j)) {
                     int y = level.getHeight(Heightmap.Types.OCEAN_FLOOR, x0 + i, z0 + j);
-                    if (y > level.getSeaLevel()) {
-                        heights.add(y);
-                    }
+                    (y > level.getSeaLevel() ? heights : low).add(y);
                 }
             }
+        }
+        if (heights.isEmpty()) {
+            heights.addAll(low);                        // terrain entièrement sous le niveau de la mer (monde plat)
         }
         java.util.Collections.sort(heights);
         return heights.isEmpty() ? level.getSeaLevel() + 1 : heights.get(heights.size() / 3);
