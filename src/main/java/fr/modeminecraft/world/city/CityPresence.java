@@ -40,5 +40,10 @@ public final class CityPresence {
         }
     }
 
+    @SubscribeEvent
+    public static void onLogout(net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent event) {
+        CURRENT.remove(event.getEntity().getUUID());           // à la reconnexion, le lieu est renvoyé au client
+    }
+
     private CityPresence() {}
 }

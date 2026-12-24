@@ -141,6 +141,9 @@ final class CommandCenter {
 
         hall(b, side, f, us);
         upstairs(b, side, f, us);
+        // boutons de sortie, posés après l'aménagement du hall pour que rien ne les recouvre
+        b.set(14, 1, Z1 - 1, B.facing(Blocks.STONE_BUTTON, Direction.NORTH));
+        b.set(17, 1, Z1 - 1, B.facing(Blocks.STONE_BUTTON, Direction.NORTH));
 
         // ---- gardes : deux sentinelles à l'entrée, une patrouille sur le parvis
         b.bot(13, 0, 27, f, BotRole.SOLDIER, 3);

@@ -50,6 +50,27 @@ public final class TriggerHandler {
     private static final Set<UUID> AIM_SERVER = ConcurrentHashMap.newKeySet();
     private static final Set<UUID> AIM_CLIENT = ConcurrentHashMap.newKeySet();
 
+    /** Verrou d'embarquement : ticks restants ; ensuite il faut encore avoir relâché les deux boutons. */
+    private static final Map<UUID, Integer> MOUNT_SERVER = new ConcurrentHashMap<>();
+    private static final Map<UUID, Integer> MOUNT_CLIENT = new ConcurrentHashMap<>();
+    public static final int MOUNT_SAFETY = 20;
+
+    private static Map<UUID, Integer> mounts(Player p) {
+        return p.level().isClientSide ? MOUNT_CLIENT : MOUNT_SERVER;
+    }
+
+    public static boolean locked(Player player) {
+        return mounts(player).containsKey(player.getUUID());
+    }
+
+    /** Monter dans un engin ne doit rien faire partir : le clic qui a servi à monter n'est pas un ordre de tir. */
+    @SubscribeEvent
+    public static void onMount(net.neoforged.neoforge.event.entity.EntityMountEvent event) {
+        if (event.isMounting() && event.getEntityMounting() instanceof Player p) {
+            mounts(p).put(p.getUUID(), MOUNT_SAFETY);
+        }
+    }
+
     private static Map<UUID, Trigger> triggers(Player p) {
         return p.level().isClientSide ? CLIENT : SERVER;
     }
@@ -70,7 +91,7 @@ public final class TriggerHandler {
 
     public static boolean isTriggerDown(Player player) {
         Trigger t = triggers(player).get(player.getUUID());
-        return t != null && t.down;
+        return t != null && t.down && !locked(player);
     }
 
     public static void setAiming(Player player, boolean aiming) {
@@ -93,7 +114,7 @@ public final class TriggerHandler {
 
     /** Clic droit maintenu (même avec une arme qui ne vise pas : fanning du Colt SAA). */
     public static boolean isRightHeld(Player player) {
-        return (player.level().isClientSide ? AIM_CLIENT : AIM_SERVER).contains(player.getUUID());
+        return !locked(player) && (player.level().isClientSide ? AIM_CLIENT : AIM_SERVER).contains(player.getUUID());
     }
 
     public static boolean isAiming(Player player) {
@@ -111,6 +132,15 @@ public final class TriggerHandler {
     public static void onPlayerTick(PlayerTickEvent.Post event) {
         Player player = event.getEntity();
         Trigger t = triggers(player).get(player.getUUID());
+        Integer safety = mounts(player).get(player.getUUID());
+        if (safety != null) {
+            if (safety > 0) {
+                mounts(player).put(player.getUUID(), safety - 1);
+            } else if ((t == null || !t.down) && !(player.level().isClientSide ? AIM_CLIENT : AIM_SERVER).contains(player.getUUID())) {
+                mounts(player).remove(player.getUUID());
+            }
+            return;
+        }
         if (t == null || !t.down) {
             return;
         }
@@ -139,6 +169,8 @@ public final class TriggerHandler {
         CLIENT.remove(id);
         AIM_SERVER.remove(id);
         AIM_CLIENT.remove(id);
+        MOUNT_SERVER.remove(id);
+        MOUNT_CLIENT.remove(id);
     }
 
     private TriggerHandler() {}

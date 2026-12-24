@@ -69,7 +69,7 @@ public class RocketLauncherEntity extends Entity {
     private static final EntityDataAccessor<Integer> LOADED = SynchedEntityData.defineId(RocketLauncherEntity.class, EntityDataSerializers.INT);
 
     private int cooldown, salvo, salvoGap;
-    private boolean powered;
+    private boolean powered, triggerWas;
     private java.util.UUID lastUser;
 
     public RocketLauncherEntity(EntityType<? extends RocketLauncherEntity> type, Level level) {
@@ -146,6 +146,26 @@ public class RocketLauncherEntity extends Entity {
     @Override
     protected boolean canAddPassenger(Entity passenger) {
         return getPassengers().isEmpty();
+    }
+
+    @Override
+    protected void addPassenger(Entity passenger) {
+        super.addPassenger(passenger);
+        safe();
+    }
+
+    @Override
+    protected void removePassenger(Entity passenger) {
+        super.removePassenger(passenger);
+        safe();
+    }
+
+    /** Aucune salve en cours ne survit à un changement de servant. */
+    private void safe() {
+        salvo = 0;
+        salvoGap = 0;
+        triggerWas = false;
+        cooldown = Math.max(cooldown, TriggerHandler.MOUNT_SAFETY);
     }
 
     /** Le servant s'assoit derrière le lanceur. */
@@ -289,12 +309,17 @@ public class RocketLauncherEntity extends Entity {
         Entity rider = getFirstPassenger();
         if (rider instanceof Player p) {
             setAim(p.getYRot(), -p.getXRot());
-            if (TriggerHandler.isTriggerDown(p) && cooldown <= 0 && salvo == 0) {
+            // clic gauche : une roquette par appui ; clic droit ou Espace maintenu : salve tant qu'on tient
+            boolean trigger = TriggerHandler.isTriggerDown(p);
+            if (trigger && !triggerWas && cooldown <= 0 && salvo == 0) {
                 command(p, false);
+                cooldown = 12;
+            } else if (TriggerHandler.isRightHeld(p) && salvo == 0 && cooldown <= 0 && loaded() > 0) {
+                lastUser = p.getUUID();
+                fireOne();
+                cooldown = kind() == Kind.BATTERY ? 5 : 8;
             }
-            if (TriggerHandler.isRightHeld(p) && salvo == 0 && loaded() > 0 && cooldown <= 0) {
-                command(p, true);
-            }
+            triggerWas = trigger;
         }
         // redstone : salve sur front montant (bloc sous le lanceur ou à côté)
         boolean signal = level().hasNeighborSignal(blockPosition()) || level().hasNeighborSignal(blockPosition().below());

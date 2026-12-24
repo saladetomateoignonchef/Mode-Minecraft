@@ -98,7 +98,8 @@ public final class GunClientEvents {
                 && !player.isSpectator() && mc.mouseHandler.isMouseGrabbed();
         boolean trigger = gun && mc.options.keyAttack.isDown();
         // bouclier balistique + arme de poing : le clic droit lève le bouclier au lieu de viser
-        boolean aim = gun && mc.options.keyUse.isDown() && !fr.modeminecraft.item.ShieldCombat.active(player);
+        boolean aim = gun && (mc.options.keyUse.isDown() && !fr.modeminecraft.item.ShieldCombat.active(player)
+                || player.getVehicle() instanceof fr.modeminecraft.entity.military.RocketLauncherEntity && mc.options.keyJump.isDown());
         boolean use = mc.options.keyUse.isDown();
         if (use && !useWasDown) {
             usePressTick = player.level().getGameTime();

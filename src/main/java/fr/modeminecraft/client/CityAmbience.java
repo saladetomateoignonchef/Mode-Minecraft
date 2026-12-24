@@ -51,6 +51,22 @@ public final class CityAmbience {
         }
         variant = v;
         baseY = y;
+        if (military()) {
+            Minecraft.getInstance().getMusicManager().stopPlaying();
+        }
+    }
+
+    /** Dans une base militaire (US ou soviétique). */
+    public static boolean military() {
+        return variant.equals("base") || variant.equals("soviet");
+    }
+
+    /** Pas de musique dans les bases. */
+    @SubscribeEvent
+    public static void onPlay(net.neoforged.neoforge.client.event.sound.PlaySoundEvent event) {
+        if (military() && event.getSound() != null && event.getSound().getSource() == SoundSource.MUSIC) {
+            event.setSound(null);
+        }
     }
 
     public static String variant() {
@@ -73,6 +89,12 @@ public final class CityAmbience {
         boolean city = !variant.isEmpty();
         boolean night = fr.modeminecraft.world.night.NightOps.isNight(level);
         float rain = level.getRainLevel(1f);
+        if (military()) {
+            // bases : silence. Aucune boucle, aucune musique, aucune annonce ; seuls les bruits des actions réelles
+            BED.values().forEach(l -> l.target = 0);
+            SPOTS.values().forEach(l -> l.target = 0);
+            return;
+        }
         // fonds sonores (non positionnés), qui montent et descendent en douceur
         bed("traffic", ModSounds.TRAFFIC_LOOP, city && (variant.equals("metropolis") || variant.equals("soviet")) ? (night ? 0.18f : 0.38f) : 0);
         float high = city && variant.equals("metropolis") ? Mth.clamp((float) (p.getY() - baseY - 12) / 30f, 0.08f, 0.6f) : 0;

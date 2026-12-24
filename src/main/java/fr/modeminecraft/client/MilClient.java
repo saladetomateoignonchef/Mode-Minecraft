@@ -110,6 +110,27 @@ public final class MilClient {
     }
 
     // ------------------------------------------------------------------ touches
+    private static net.minecraft.world.entity.Entity lastRide;
+
+    /** En montant à bord, les appuis faits à pied (saut, C, R...) sont oubliés : ni largage ni éjection ni salve. */
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public static void onBoard(ClientTickEvent.Pre event) {
+        Minecraft mc = Minecraft.getInstance();
+        net.minecraft.world.entity.Entity ride = mc.player == null ? null : mc.player.getVehicle();
+        if (ride != lastRide) {
+            lastRide = ride;
+            if (ride != null) {
+                for (var key : new net.minecraft.client.KeyMapping[]{mc.options.keyJump, mc.options.keyUse, ModKeyMappings.MELEE,
+                        ModKeyMappings.RELOAD, ModKeyMappings.SIREN, ModKeyMappings.AMMO_TYPE, ModKeyMappings.BOMB_BAY,
+                        ModKeyMappings.UNDERBARREL, ModKeyMappings.PRONE, ModKeyMappings.HELMET_MODULE}) {
+                    while (key.consumeClick()) {
+                        // appui périmé
+                    }
+                }
+            }
+        }
+    }
+
     @SubscribeEvent(priority = EventPriority.HIGH)
     public static void onTickPre(ClientTickEvent.Pre event) {
         Minecraft mc = Minecraft.getInstance();
@@ -366,7 +387,7 @@ public final class MilClient {
         }
         SOUNDS.values().removeIf(Loop::isStopped);
         for (MilVehicleEntity v : mc.level.getEntitiesOfClass(MilVehicleEntity.class, mc.player.getBoundingBox().inflate(190))) {
-            boolean running = v.type().heli() ? v.rotor() > 0.05f : v.getControllingPassenger() != null;
+            boolean running = audible(v);
             if (running && !SOUNDS.containsKey(v.getId())) {
                 Loop l = new Loop(v);
                 SOUNDS.put(v.getId(), l);
@@ -378,6 +399,13 @@ public final class MilClient {
                 }
             }
         }
+    }
+
+    /** Moteur audible : conduit par un joueur, ou réellement en mouvement (un bot en faction ne fait pas de bruit). */
+    private static boolean audible(MilVehicleEntity v) {
+        boolean player = v.getControllingPassenger() instanceof net.minecraft.world.entity.player.Player;
+        boolean moving = Math.abs(v.speed()) > 0.03f || !v.onGround() && (v.type().heli() || v.type().plane());
+        return v.type().heli() ? v.rotor() > 0.05f && (player || moving) : player || v.getControllingPassenger() != null && moving;
     }
 
     static final class Loop extends AbstractTickableSoundInstance {
@@ -404,7 +432,7 @@ public final class MilClient {
 
         @Override
         public void tick() {
-            boolean running = v.type().heli() ? v.rotor() > 0.05f : v.getControllingPassenger() != null;
+            boolean running = audible(v);
             if (v.isRemoved() || !running) {
                 stop();
                 return;
