@@ -17,7 +17,8 @@ import numpy as np
 from PIL import Image
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from generate_world_plan import CAMPS, COAST, FRONT, NO_MANS_LAND, RIDGES, RIVERS, ROADS, ZONES  # noqa: E402
+from generate_world_plan import (ARCHIPELAGO, BIOME_ZONES, CAMPS, CAUCASUS, CAUCASUS_WIDTH, COAST, FJORDS, FRONT,  # noqa: E402
+                                 NO_MANS_LAND, RIDGES, RIVERS, ROADS, SEAS, VOLCANOES, ZONES)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "src", "main", "resources", "data", "modeminecraft")
@@ -31,13 +32,16 @@ BIOMES = ["plains", "forest", "dark_forest", "taiga", "snowy_plains", "snowy_tai
           "windswept_hills", "badlands", "wooded_badlands", "desert", "jungle", "mangrove_swamp", "river", "frozen_river",
           "beach", "snowy_beach", "ocean", "deep_ocean", "frozen_ocean", "deep_frozen_ocean",
           # ajouter à la fin : les mondes déjà créés gardent leurs numéros
-          "sunflower_plains", "meadow", "birch_forest", "flower_forest", "haunted_mangrove", "great_war"]
+          "sunflower_plains", "meadow", "birch_forest", "flower_forest", "haunted_mangrove", "great_war",
+          "sequoia_forest", "bayou", "siberian_taiga", "caucasus", "aral_steppe", "exclusion_zone", "volcanic", "rocky_archipelago"]
+OWN = ("haunted_mangrove", "great_war", "sequoia_forest", "bayou", "siberian_taiga", "caucasus", "aral_steppe", "exclusion_zone",
+       "volcanic", "rocky_archipelago")
 B = {name: i for i, name in enumerate(BIOMES)}
 
 
 def biome_id(name):
     """Identifiant complet : les biomes propres au mod sont dans son espace de noms."""
-    return ("modeminecraft:" if name in ("haunted_mangrove", "great_war") else "minecraft:") + name
+    return ("modeminecraft:" if name in OWN else "minecraft:") + name
 
 # villes : variante du plan de ville, demi-taille en chunks (la même que CityStructure.radius)
 CITIES = [("metropolis", 15, -1950, -250), ("base", 9, -1150, -950), ("frontier", 6, -1550, 700),
@@ -46,7 +50,7 @@ CITIES = [("metropolis", 15, -1950, -250), ("base", 9, -1150, -950), ("frontier"
 OUTPOSTS = [("silo_us", -820, -1590), ("silo_soviet", 830, -1530), ("bunker_us", -520, -520),
             ("bunker_soviet", 540, 100), ("secret_lab", 850, 900)]
 NAVAL = [("naval_base", False, -2330, 610), ("naval_base", True, 2330, 560), ("carrier", False, -2850, -1550),
-         ("carrier", True, 2850, -950), ("oil_rig", False, -700, 2820), ("oil_rig", False, 2750, 2500)]
+         ("carrier", True, 2850, -950), ("oil_rig", False, 0, 1650), ("oil_rig", False, 2750, 2500)]
 
 
 # ------------------------------------------------------------------ outils
@@ -101,10 +105,16 @@ def blur(a, blocks):
 def terrain():
     land = inside(COAST, WX, WZ)
     coast = distance(COAST, WX, WZ, closed=True)
-    for x, z, r in ((-700, 2820, 130), (2750, 2500, 130)):          # îlots près des plateformes
+    for x, z, r in ((2750, 2500, 130),):                            # îlot près de la plateforme de l'est
         d = np.hypot(WX - x - 170, WZ - z + 40)
         land |= d < r
         coast = np.where(d < r, r - d, np.minimum(coast, np.abs(d - r)))
+
+    # océan central et baie arctique : ils découpent le continent, avec leur propre trait de côte
+    for poly in SEAS:
+        cut = inside(poly, WX, WZ)
+        coast = np.where(land, np.minimum(coast, distance(poly, WX, WZ, closed=True)), coast)     # au large : pas de haut-fond
+        land &= ~cut
 
     # climats : la dernière zone qui couvre un point l'emporte (0 plaine, 1 forêt, 2 canyons, 3 jungle, 4 désert, 5 toundra)
     kinds = {"Plaines": 0, "Forêt": 1, "Canyons": 2, "Jungle": 3, "Désert": 4, "Toundra enneigée": 5}
@@ -132,6 +142,33 @@ def terrain():
         h += smoothstep(k) * np.maximum(crest, 20) * (0.55 + 0.45 * k)
         ridge_k = np.maximum(ridge_k, k)
 
+    # Caucase : arêtes vives, parois et cols ; vallées en U creusées en travers
+    k = np.clip(1 - distance(CAUCASUS, WX, WZ) / CAUCASUS_WIDTH, 0, 1)
+    spur = 1 - np.abs(noise(110, 1.0))                              # éperons et ravins
+    crest = 205 + noise(130, 40) + noise(45, 18) + noise(18, 7)
+    alps = np.power(k, 1.3) * crest * (0.72 + 0.28 * spur)
+    valley = smoothstep((np.abs(noise(230, 1.0)) - 0.06) / 0.22)    # fond plat, versants raides : profil en U
+    alps *= 0.52 + 0.48 * valley
+    h += np.where(land, alps, 0)
+    ridge_k = np.maximum(ridge_k, k)
+
+    # volcans : cônes à cratère
+    for x, z, r, high in VOLCANOES:
+        d = np.hypot(WX - x, WZ - z)
+        cone = np.clip(1 - d / r, 0, 1) ** 1.5 * high * 1.25 + np.clip(1 - d / r, 0, 1) * noise(40, 5)
+        crater = smoothstep((r * 0.17 - d) / (r * 0.09))
+        h += np.where(land, cone - crater * high * 0.38, 0)
+
+    # steppe d'Aral : ancien fond marin plat, bordé des falaises de l'ancien rivage
+    aral = BIOME_ZONES["aral_steppe"]
+    inner = inside(aral, WX, WZ)
+    edge = distance(aral, WX, WZ, closed=True)
+    floor = 64.2 + noise(300, 0.7) + np.maximum(0, noise(46, 2.2) - 1.0)
+    h = np.where(land & inner, floor + (h - floor) * (1 - smoothstep(edge / 70)), h)
+    cliff = land & inner & (edge > 62) & (edge < 76)
+    h = np.where(cliff, np.minimum(h, floor), h)
+    h = np.where(land & ~inner & (edge < 90), h + 7 * (1 - smoothstep(edge / 90)), h)
+
     h = np.where(land, np.maximum(h, 64.0), h)
     # plages en pente douce puis fonds marins
     h = np.where(land, 63.0 + (h - 63.0) * smoothstep(coast / 70), h)
@@ -142,13 +179,35 @@ def terrain():
     river = np.zeros(XS.shape, bool)
     valley_noise = noise(140, 14)
     for i, line in enumerate(RIVERS):
-        half = 16 if i == 0 else 10
+        half = np.clip((17 if i == 0 else 11) + noise(380, 7.0), 6, 22)          # de 12 à 44 blocs de large
         d = distance(line, WX, WZ)
-        bank = smoothstep((d - half) / (70 + valley_noise + np.maximum(0, h - 70) * 1.6))
+        side = np.clip(0.5 + noise(260, 1.6), 0, 1)                              # berge douce d'un côté, abrupte de l'autre
+        bank = smoothstep((d - half) / (30 + 80 * side + valley_noise + np.clip(h - 70, 0, 50) * 1.3 + np.maximum(0, h - 120) * 0.25))     # gorge en montagne
         bed = 57.0 + smoothstep(d / half) * 3
         h = np.where(land & (d < half), np.minimum(h, bed), h)
         h = np.where(land & (d >= half), np.minimum(h, 63.2 + (h - 63.2) * bank), h)
         river |= land & (d < half)
+
+    # fjords : bras de mer étroits et profonds (porte-avions et sous-marins), parois raides
+    for line in FJORDS:
+        d = distance(line, WX, WZ)
+        width = 30 + noise(150, 9)
+        deep = d < width
+        h = np.where(deep, np.minimum(h, 31.0 + (d / width) ** 4 * 16), h)
+        wall = (d >= width) & (d < width + 60) & land
+        h = np.where(wall, np.minimum(h, 66 + (h - 66) * smoothstep((d - width) / 60) + (d - width) * 0.9), h)
+        land &= ~deep
+        coast = np.minimum(coast, np.abs(d - width))
+
+    # archipel : pitons rocheux et récifs à fleur d'eau
+    for x, z, r, high in ARCHIPELAGO:
+        d = np.hypot(WX - x, WZ - z) + noise(26, 7) + noise(9, 3)
+        rock = d < r
+        top = 63.0 + high * smoothstep((r - d) / (r * 0.55)) + noise(14, 2.5)
+        h = np.where(rock, np.maximum(h, top), h)
+        land |= rock
+        reef = (d >= r) & (d < r * 2.1) & (noise(12, 1.0) > 0.45)
+        h = np.where(reef, np.maximum(h, 61.0 + noise(20, 1.4)), h)
     return h, land, coast, zone, ridge_k, river
 
 
@@ -191,7 +250,7 @@ def build():
         else:
             y = ground_level(h, mx, mz, half, 65, 96 if variant == "mine" else 82)
             h = pad(h, mx, mz, half, half, 90, float(y))
-        plan["cities"].append({"variant": variant, "cx": cx, "cz": cz, "y": y})
+        plan["cities"].append({"variant": variant, "cx": cx, "cz": cz, "y": y, "rad": rad})
 
     for kind, x, z in OUTPOSTS:
         cx, cz = x >> 4, z >> 4
@@ -230,9 +289,16 @@ def build():
     top = np.clip(np.floor(h), 1, 250).astype(np.uint8)
     biome = np.full(XS.shape, B["plains"], np.uint8)
     patches = noise(230, 1.0)
+    # écotones : près des frontières, les climats s'interpénètrent par taches sur 150 à 250 blocs
+    ex = noise(150, 55) + noise(46, 60) + noise(16, 28)
+    ez = noise(150, 55) + noise(46, 60) + noise(16, 28)
+    mi = np.clip(((WX + ex - MIN) / CELL).astype(np.int32), 0, SIZE - 1)
+    mj = np.clip(((WZ + ez - MIN) / CELL).astype(np.int32), 0, SIZE - 1)
+    zone = zone[mj, mi]
     biome[zone == 1] = B["forest"]
     biome[(zone == 1) & (patches > 0.45)] = B["dark_forest"]
-    biome[(zone == 1) & (XS > 0) & (ZS + noise(220, 190) < -600)] = B["taiga"]
+    biome[(zone == 1) & (XS > 0) & (ZS + noise(220, 190) < 150)] = B["siberian_taiga"]
+    biome[(zone == 1) & (XS > 0) & (ZS + noise(220, 190) < 150) & (patches < -0.55)] = B["taiga"]
     biome[zone == 2] = B["badlands"]
     biome[(zone == 2) & (patches > 0.4)] = B["wooded_badlands"]
     biome[zone == 3] = B["jungle"]
@@ -248,14 +314,29 @@ def build():
     biome[open_land & (grove > 0.42)] = B["forest"]
     biome[open_land & (grove > 0.42) & (kind > 0.15)] = B["birch_forest"]
     biome[open_land & (grove > 0.42) & (kind < -0.45)] = B["flower_forest"]
-    mountain = (ridge_k > 0.2) & (top > 84)
+    # biomes à zone propre (bords mélangés comme les climats)
+    for name, poly in BIOME_ZONES.items():
+        area = inside(poly, WX + ex, WZ + ez)
+        if name == "bayou":
+            area &= zone == 3
+        elif name == "sequoia_forest":
+            area &= zone != 5
+        biome[area] = B[name]
+    for x, z, r, _ in VOLCANOES:
+        biome[np.hypot(XS + ex - x, ZS + ez - z) < r * 1.25] = B["volcanic"]
+    special = np.isin(biome, [B[n] for n in ("aral_steppe", "volcanic", "exclusion_zone")])
+    mountain = (ridge_k > 0.2) & (top > 84) & ~special
     biome[mountain & (zone != 2)] = B["windswept_hills"]
     biome[mountain & (top > 112) & (zone != 2)] = B["snowy_slopes"]
     biome[mountain & (top > 150) & (zone != 2)] = B["jagged_peaks"]
+    k = np.clip(1 - distance(CAUCASUS, WX + ex, WZ + ez) / CAUCASUS_WIDTH, 0, 1)
+    biome[(k > 0.08) & (top > 80)] = B["caucasus"]
     mx, mz, half = stilts_water
     biome[(np.abs(XS - mx) < half + 120) & (np.abs(ZS - mz) < half + 120) & (zone == 3)] = B["mangrove_swamp"]
     biome[(np.abs(XS - mx) < half + 12) & (np.abs(ZS - mz) < half + 12)] = B["river"]     # pas d'arbres dans le village
-    beach = land & (coast < 24) & (top <= 64) & (zone != 3) & (zone != 2)
+    for x, z, r, _ in ARCHIPELAGO:
+        biome[np.hypot(XS - x, ZS - z) < r * 2.4] = B["rocky_archipelago"]
+    beach = land & (coast < 24) & (top <= 64) & (zone != 3) & (zone != 2) & ~np.isin(biome, [B["aral_steppe"], B["rocky_archipelago"], B["bayou"]])
     biome[beach] = B["beach"]
     biome[beach & north] = B["snowy_beach"]
     biome[river] = B["river"]
@@ -272,8 +353,10 @@ def build():
     haunted = (XS >= (gx - 1) * 16 - 24) & (XS < (gx + 6) * 16 + 24) & (ZS >= (gz + 2) * 16 - 12) & (ZS < (gz + 6) * 16 + 28)
     biome[sea] = B["ocean"]
     biome[sea & (top <= 45)] = B["deep_ocean"]
-    biome[sea & north & (XS + noise(240, 420) > 1400)] = B["frozen_ocean"]
-    biome[sea & north & (XS + noise(240, 420) > 1400) & (top <= 45)] = B["deep_frozen_ocean"]
+    biome[sea & north] = B["frozen_ocean"]
+    biome[sea & north & (top <= 45)] = B["deep_frozen_ocean"]
+    for x, z, r, _ in ARCHIPELAGO:
+        biome[sea & (np.hypot(XS - x, ZS - z) < r * 2.4)] = B["rocky_archipelago"]
     sites, h = landmarks(h, biome, land)
     plan["rural"], h = countryside(h, biome, river, plan, roads_near, sites)
     top = np.clip(np.floor(h), 1, 250).astype(np.uint8)
@@ -288,7 +371,8 @@ def build():
 # ------------------------------------------------------------------ lieux à position fixe (front, grand nord, côtes...)
 BARE = {"forest": "plains", "dark_forest": "plains", "birch_forest": "plains", "flower_forest": "plains",
         "sunflower_plains": "plains", "taiga": "plains", "windswept_hills": "plains", "snowy_taiga": "snowy_plains",
-        "snowy_slopes": "snowy_plains", "wooded_badlands": "badlands", "jungle": "plains"}
+        "snowy_slopes": "snowy_plains", "wooded_badlands": "badlands", "jungle": "plains", "sequoia_forest": "plains",
+        "siberian_taiga": "plains", "bayou": "plains", "exclusion_zone": "plains", "caucasus": "plains"}
 
 
 def landmarks(h, biome, land):
@@ -330,7 +414,7 @@ def landmarks(h, biome, land):
     flat(182, 443, 32, 69, 30)
     site("checkpoint", 150, 411, 64, 69)
     for i in range(10):
-        z = 1340 + 32 * i
+        z = 560 + 32 * i                                    # sur l'isthme, entre le checkpoint et le golfe
         site("frontwall", 124, z, 32, ground_level(h, 148, z + 16, 8, 63, 70))
         clear(140, z + 16, 24)
 
@@ -360,7 +444,7 @@ def landmarks(h, biome, land):
         on_ground("arsenal", shore + step * 150, bz, 64, 2 if soviet else 0, highest=72)
 
     # -- plateformes
-    site("rig_annex", -866, 2792, 64, 62)
+    site("rig_annex", -166, 1622, 64, 62)
     site("pirates", 2520, 2464, 80, 62)
 
     # -- silos, lanceurs mobiles, lignes fortifiées, abris
@@ -496,7 +580,8 @@ def great_war(h, biome, river, front, roads_near, taken, sites, centers, add):
             if any(abs(x - tx) < th + half and abs(z - tz) < th + half for tx, tz, th in taken):
                 continue
             area = cells(x, z, half)
-            if river[area].mean() > 0.02 or np.isin(biome[area], [B["ocean"], B["deep_ocean"], B["desert"], B["jungle"]]).any():
+            if river[area].mean() > 0.02 or np.isin(biome[area], [B[n] for n in ("ocean", "deep_ocean", "desert", "jungle", "aral_steppe", "volcanic",
+                                                                      "exclusion_zone", "bayou", "caucasus", "rocky_archipelago")]).any():
                 continue
             low, high = np.percentile(h[area], 3), np.percentile(h[area], 97)
             if low < 63 or high - low > 22:
@@ -534,7 +619,9 @@ def roads(biome):
     """Routes du plan, coupées avant le front, puis en tronçons qui gardent le même style de chaussée."""
     family = {"desert": "desert", "badlands": "mesa", "wooded_badlands": "mesa", "jungle": "jungle", "mangrove_swamp": "jungle",
               "forest": "forest", "dark_forest": "forest", "taiga": "forest", "snowy_plains": "snow", "snowy_taiga": "snow",
-              "snowy_slopes": "snow", "jagged_peaks": "snow", "frozen_river": "snow", "snowy_beach": "snow"}
+              "snowy_slopes": "snow", "jagged_peaks": "snow", "frozen_river": "snow", "snowy_beach": "snow",
+              "sequoia_forest": "forest", "siberian_taiga": "forest", "bayou": "jungle", "caucasus": "forest", "aral_steppe": "desert",
+              "exclusion_zone": "plains", "volcanic": "mesa"}
     out = []
     for road in ROADS:
         pts = catmull(road)

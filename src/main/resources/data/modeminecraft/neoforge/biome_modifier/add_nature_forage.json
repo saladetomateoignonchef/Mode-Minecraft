@@ -12,7 +12,10 @@
     "minecraft:old_growth_spruce_taiga",
     "minecraft:plains",
     "minecraft:snowy_taiga",
-    "minecraft:taiga"
+    "minecraft:taiga",
+    "modeminecraft:exclusion_zone",
+    "modeminecraft:sequoia_forest",
+    "modeminecraft:siberian_taiga"
   ],
   "features": [
     "modeminecraft:nature_forage"

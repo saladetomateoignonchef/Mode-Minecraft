@@ -6,12 +6,19 @@
 
 ## La carte « Guerre froide »
 
-Un continent dessiné à la main (6 000 × 6 000 blocs), sans le terrain ordinaire de Minecraft : ouest américain, est
-soviétique, front au milieu, montagnes, fleuves, canyons, jungle, désert et grand nord. Les villes, les bases, les
+Une carte dessinée à la main (6 000 × 6 000 blocs), sans le terrain ordinaire de Minecraft : à l'ouest le continent
+américain, à l'est le continent soviétique, entre eux l'**océan central** au sud et la **banquise arctique** au nord, reliés
+seulement par un isthme disputé où passe le front. Les villes, les bases, les
 ports, les silos, les bunkers, le laboratoire, les camps et les routes sont toujours au même endroit, et aucune route
 ne traverse le front.
 
 ![Plan de la carte](docs/plan_carte.png)
+
+**Les régions :** forêt de séquoias (nord-ouest), grandes plaines, canyons et badlands, bayou et jungle (sud-ouest),
+taïga sibérienne, **massif du Caucase** (jusqu'à 250 de haut, parois stratifiées, neiges éternelles, gorge), steppe d'Aral
+(mer asséchée, croûtes de sel, anciennes falaises), zone d'exclusion à la forêt rousse, volcans à cratère (nord-est),
+fjords profonds au nord, archipel de pitons et de récifs au milieu du golfe. Les climats se mêlent sur 150 à 250 blocs,
+les fleuves font 12 à 44 blocs de large et les ravins naturels épargnent les ouvrages.
 
 - **En solo :** créer un monde, puis choisir le type de monde **Guerre froide (carte dessinée)**.
 - **Sur un serveur :** mettre `level-type=modeminecraft\:guerre_froide` dans `server.properties`, avec un monde neuf.

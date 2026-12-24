@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "modeminecraft:sequoia_forest",
+    "modeminecraft:bayou",
+    "modeminecraft:siberian_taiga",
+    "modeminecraft:caucasus",
+    "modeminecraft:aral_steppe",
+    "modeminecraft:exclusion_zone",
+    "modeminecraft:volcanic",
+    "modeminecraft:rocky_archipelago"
+  ]
+}

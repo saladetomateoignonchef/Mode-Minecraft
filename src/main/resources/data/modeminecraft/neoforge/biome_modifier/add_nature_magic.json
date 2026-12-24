@@ -12,7 +12,11 @@
     "minecraft:old_growth_spruce_taiga",
     "minecraft:snowy_taiga",
     "minecraft:swamp",
-    "minecraft:taiga"
+    "minecraft:taiga",
+    "modeminecraft:bayou",
+    "modeminecraft:exclusion_zone",
+    "modeminecraft:sequoia_forest",
+    "modeminecraft:siberian_taiga"
   ],
   "features": [
     "modeminecraft:nature_magic"

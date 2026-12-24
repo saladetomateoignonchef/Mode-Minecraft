@@ -23,7 +23,7 @@ public final class MapPlan {
     /** Côté d'un district de ville, en chunks (comme la grille des villes). */
     public static final int DISTRICT = 11;
 
-    public record CitySite(String variant, ChunkPos center, int y) {}
+    public record CitySite(String variant, ChunkPos center, int y, int rad) {}
 
     public record Site(String kind, ChunkPos chunk, int y, boolean soviet, int dir) {}
 
@@ -63,7 +63,8 @@ public final class MapPlan {
         biome = unzip("biome.bin.gz");
         for (JsonElement e : plan.getAsJsonArray("cities")) {
             JsonObject o = e.getAsJsonObject();
-            cities.add(new CitySite(o.get("variant").getAsString(), chunk(o), o.get("y").getAsInt()));
+            cities.add(new CitySite(o.get("variant").getAsString(), chunk(o), o.get("y").getAsInt(),
+                    o.has("rad") ? o.get("rad").getAsInt() : 6));
         }
         sites(plan.getAsJsonArray("outposts"), outposts);
         sites(plan.getAsJsonArray("naval"), naval);
@@ -144,6 +145,34 @@ public final class MapPlan {
     /** Numéro du biome (ordre de la liste du type de monde). */
     public int biome(int x, int z) {
         return at(biome, Math.floorDiv(x - min, cell), Math.floorDiv(z - min, cell));
+    }
+
+    /** Un ouvrage de la carte occupe ce chunk ou ses abords : pas de ravin ni de grotte qui l'entaille. */
+    public boolean built(ChunkPos chunk) {
+        for (CitySite c : cities) {
+            if (c.center().getChessboardDistance(chunk) <= c.rad() + 2) {
+                return true;
+            }
+        }
+        if (near(outposts, chunk, 3) || near(naval, chunk, 8) || near(camps, chunk, 2)) {
+            return true;
+        }
+        int x = chunk.getMinBlockX(), z = chunk.getMinBlockZ();
+        for (Rural r : rural.values()) {
+            if (r.x() - 24 <= x + 15 && r.x() + r.size() + 24 >= x && r.z() - 24 <= z + 15 && r.z() + r.size() + 24 >= z) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static boolean near(List<Site> sites, ChunkPos chunk, int radius) {
+        for (Site s : sites) {
+            if (s.chunk().getChessboardDistance(chunk) <= radius) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public Rural rural(ChunkPos chunk) {

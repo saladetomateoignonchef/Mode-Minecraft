@@ -17,7 +17,11 @@
     "minecraft:snowy_slopes",
     "minecraft:snowy_taiga",
     "minecraft:stony_peaks",
-    "minecraft:taiga"
+    "minecraft:taiga",
+    "modeminecraft:caucasus",
+    "modeminecraft:exclusion_zone",
+    "modeminecraft:sequoia_forest",
+    "modeminecraft:siberian_taiga"
   ],
   "features": [
     "modeminecraft:nature_camp"

@@ -4,7 +4,8 @@
     "minecraft:badlands",
     "minecraft:desert",
     "minecraft:eroded_badlands",
-    "minecraft:wooded_badlands"
+    "minecraft:wooded_badlands",
+    "modeminecraft:aral_steppe"
   ],
   "features": [
     "modeminecraft:nature_arid_flora"

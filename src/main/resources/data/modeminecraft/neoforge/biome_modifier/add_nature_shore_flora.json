@@ -4,7 +4,8 @@
     "minecraft:frozen_river",
     "minecraft:mangrove_swamp",
     "minecraft:river",
-    "minecraft:swamp"
+    "minecraft:swamp",
+    "modeminecraft:bayou"
   ],
   "features": [
     "modeminecraft:nature_shore_flora"

@@ -32,7 +32,7 @@ THEMES = {
 }
 
 
-VANILLA_JAR = "/root/.gradle/caches/neoformruntime/intermediate_results/stripServer_8bb3d3745bd6f4ac9d34d27c8a1809cf14c56fdd_resourcesOutput.jar"
+VANILLA_JAR = "/root/.gradle/caches/neoformruntime/artifacts/minecraft_1.21.1_client.jar"
 TAGS_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "vanilla_biome_tags.json")
 
 
@@ -57,6 +57,11 @@ def vanilla_tag(name, _seen=None):
     return out
 
 
+# biomes du mod rangés dans les mêmes familles (voir generate_biomes.py)
+EXTRA = {"#minecraft:is_forest": ["sequoia_forest", "exclusion_zone"], "#minecraft:is_taiga": ["siberian_taiga"],
+         "#minecraft:is_mountain": ["caucasus"], "minecraft:swamp": ["bayou"], "minecraft:desert": ["aral_steppe"]}
+
+
 def expand(biomes):
     """Liste de biomes sans doublon : les tags (sauf is_overworld, seul dans sa liste) sont remplacés par leur contenu. Une même fonction ne doit jamais
     figurer deux fois dans un biome (cycle d'ordre des fonctions : « Feature order cycle found », plantage de la génération du monde)."""
@@ -64,6 +69,7 @@ def expand(biomes):
         return biomes[0]                                                     # un seul tag : aucun doublon possible
     out = set()
     for b in biomes:
+        out.update(f"{MOD}:{n}" for n in EXTRA.get(b, []))
         if b.startswith("#minecraft:"):
             out.update(vanilla_tag(b[len("#minecraft:"):]))
         else:
